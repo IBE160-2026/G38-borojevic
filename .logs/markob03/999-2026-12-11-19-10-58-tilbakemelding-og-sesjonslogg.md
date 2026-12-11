@@ -15,6 +15,7 @@ Hente faglærers tilbakemelding på product brief (`docs/tilbakemelding-product-
 - Tilbakemelding: «Godt utgangspunkt med justeringer», vanskelighetsgrad middels. Hovedendringer: (1) faglig kvalitetssikring med kilder og gjennomgåer, (2) testbare KI-suksesskriterier med faste scenarioer, (3) kjøring uten egen API-nøkkel (`.env.example` + demomodus). Anbefalt byggerekkefølge: kurs → quiz → veileder → felthjelper.
 - `CLAUDE.md`: lagt til at hver økt starter med å lese `issues.md` og nyeste loggfil (ikke committet).
 - Opprettet `.logs/markob03/issues.md` med åpne punkter fra tilbakemeldingen.
+- Laget `CLAUDE.md` i foreldremappa `Prog. med KI/` (utenfor dette repoet). Den importerer `G38-borojevic/CLAUDE.md` og peker til `sesjonslogg`-skillen, slik at reglene også gjelder når Claude Code startes i foreldremappa.
 
 ### Åpne punkter
 - Oppdatere `docs/brief.md`: avsnitt om faglig kvalitetssikring (kilder + hvem som går gjennom innholdet).
