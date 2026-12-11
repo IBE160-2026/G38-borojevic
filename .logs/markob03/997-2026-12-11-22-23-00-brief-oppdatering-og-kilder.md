@@ -35,6 +35,10 @@ Svare på faglærers tilbakemelding på product brief. Først avklare hvem som g
 - **Addendum:** omordnet med PRD-krav først.
 - **Commit `e24da74`:** `docs/brief.md` (kopiert fra `.docs`), `docs/kilder.md` og `docs/kvalitetssikring.md`. Pushet til `origin/main` sammen med loggen etter at brukeren ba om det.
 - **Issues lukket:** #1, #2, #3, #4 og #5.
+- **Kopiert inn i repoet,** siden `.docs/` ligger utenfor repoet og ikke har remote. Filene er committet og pushet:
+  - `docs/brief-addendum.md`, med stier tilpasset repoet
+  - `docs/research/domain-sikker-trefelling-motorsag-privatpersone-2026-12-11/research.md` og `research-briefing.html`
+- **Ligger fortsatt bare lokalt i `.docs/`:** memlogger og digests for research og brief. Det er prosesslogger, ikke leveranser.
 
 ### Åpne punkter
 - Lag PRD basert på oppdatert brief (#6).
