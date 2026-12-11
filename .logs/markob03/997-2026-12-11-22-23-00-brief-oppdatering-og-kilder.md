@@ -33,7 +33,7 @@ Svare på faglærers tilbakemelding på product brief. Først avklare hvem som g
   - byggerekkefølge og stoppregler for felthjelperen
   - skadepåstanden er omformulert ærlig
 - **Addendum:** omordnet med PRD-krav først.
-- **Commit `e24da74`:** `docs/brief.md` (kopiert fra `.docs`), `docs/kilder.md` og `docs/kvalitetssikring.md`. Ikke pushet.
+- **Commit `e24da74`:** `docs/brief.md` (kopiert fra `.docs`), `docs/kilder.md` og `docs/kvalitetssikring.md`. Pushet til `origin/main` sammen med loggen etter at brukeren ba om det.
 - **Issues lukket:** #1, #2, #3, #4 og #5.
 
 ### Åpne punkter
