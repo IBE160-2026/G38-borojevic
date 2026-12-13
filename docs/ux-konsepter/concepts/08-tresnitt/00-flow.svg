@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<pattern id="dotsP" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#1F3A32" opacity="0.10"/><circle cx="5.5" cy="5" r="0.6" fill="#8E4A2F" opacity="0.10"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1F3A32"/></marker>
+<marker id="ahS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C2330F"/></marker>
+<marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8E4A2F"/></marker>
+</defs>
+<rect width="1600" height="1000" fill="#E9DFCB"/><rect width="1600" height="1000" fill="url(#dotsP)"/>
+<text x="40" y="46" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="26" font-weight="700" fill="#1F3A32" text-anchor="start" >Tresnitt · Flyt og dynamikk (S0 til S12)</text>
+<text x="40" y="72" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#1F3A32" text-anchor="start" >Hvert fullført steg trykker en plate inn i arket. Kari sin vei er markert i oker og nummerert. Røde piler er stopp og bomtrykk.</text>
+<path d="M230 200 H356" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M230 200 H356" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M550 200 H676" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M550 200 H676" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M870 200 H996" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M870 200 H996" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M730 130 C 730 96, 830 96, 830 126" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M730 130 C 730 96, 830 96, 830 126" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M1095 260 V376" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1095 260 V376" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M1000 450 H874" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1000 450 H874" fill="none" stroke="#C2330F" stroke-width="3.4" marker-end="url(#ahS)"/>
+<path d="M1190 450 H1316" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1190 450 H1316" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M775 380 V264" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M775 380 V264" fill="none" stroke="#C2330F" stroke-width="3.4" marker-end="url(#ahS)"/>
+<path d="M830 510 C 830 570, 1050 570, 1050 514" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M830 510 C 830 570, 1050 570, 1050 514" fill="none" stroke="#8E4A2F" stroke-width="3.4" marker-end="url(#ahR)"/>
+<path d="M1415 510 V626" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1415 510 V626" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M1320 700 H1194" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1320 700 H1194" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M1000 700 H874" fill="none" stroke="#D6A140" stroke-width="12" opacity="0.95"/>
+<path d="M1000 700 H874" fill="none" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<path d="M680 700 H554" fill="none" stroke="#C2330F" stroke-width="3.4" marker-end="url(#ahS)"/>
+<path d="M360 700 H234" fill="none" stroke="#C2330F" stroke-width="3.4" marker-end="url(#ahS)"/>
+<path d="M135 260 V376" fill="none" stroke="#8E4A2F" stroke-width="3.4" stroke-dasharray="8 6" marker-end="url(#ahR)"/>
+<path d="M230 470 H455 V264" fill="none" stroke="#8E4A2F" stroke-width="3.4" stroke-dasharray="8 6" marker-end="url(#ahR)"/>
+<path d="M1095 840 V764" fill="none" stroke="#8E4A2F" stroke-width="3.4" stroke-dasharray="8 6" marker-end="url(#ahR)"/>
+<rect x="34" y="124" width="202" height="142" fill="#D6A140"/>
+<rect x="40" y="130" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="40" y="130" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="50" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S0</text>
+<text x="220" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Startside</text>
+<text x="118" y="188" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Fell treet.</text>
+<text x="118" y="208" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Riktig vei.</text>
+<text x="118" y="224" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Start kurset</text>
+<path d="M80 174 L58 212 L102 212z" fill="#1F3A32"/><rect x="76" y="212" width="8" height="8" fill="#8E4A2F"/><path d="M56 222 H104" stroke="#1F3A32" stroke-width="3"/>
+<rect x="178" y="234" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="201" y="249" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="354" y="124" width="202" height="142" fill="#D6A140"/>
+<rect x="360" y="130" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="360" y="130" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="370" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S1</text>
+<text x="540" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Kursarket</text>
+<text x="438" y="188" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Arket ditt</text>
+<text x="438" y="208" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >7 av 13 plater</text>
+<text x="438" y="224" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >trykt</text>
+<rect x="374" y="174" width="16" height="16" fill="#1F3A32"/><path d="M377 187 L382 177 L387 187z" fill="#D6A140"/>
+<rect x="394" y="174" width="16" height="16" fill="#1F3A32"/><path d="M397 187 L402 177 L407 187z" fill="#D6A140"/>
+<rect x="414" y="174" width="16" height="16" fill="#1F3A32"/><path d="M417 187 L422 177 L427 187z" fill="#D6A140"/>
+<rect x="374" y="194" width="16" height="16" fill="none" stroke="#1F3A32" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="394" y="194" width="16" height="16" fill="none" stroke="#1F3A32" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="414" y="194" width="16" height="16" fill="none" stroke="#1F3A32" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="498" y="234" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="521" y="249" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="674" y="124" width="202" height="142" fill="#D6A140"/>
+<rect x="680" y="130" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="680" y="130" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="690" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S2</text>
+<text x="860" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Kurssteg</text>
+<text x="758" y="188" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Én plate</text>
+<text x="758" y="208" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Kilde og</text>
+<text x="758" y="224" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Ferdig, neste</text>
+<rect x="694" y="174" width="16" height="16" fill="#1F3A32"/><path d="M697 187 L702 177 L707 187z" fill="#D6A140"/>
+<rect x="818" y="234" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="841" y="249" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="994" y="124" width="202" height="142" fill="#D6A140"/>
+<rect x="1000" y="130" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="1000" y="130" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="1010" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S3</text>
+<text x="1180" y="150" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Kurs fullført</text>
+<text x="1078" y="188" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Arket er fullt</text>
+<text x="1078" y="208" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >13 av 13</text>
+<text x="1078" y="224" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Quiz åpnes</text>
+<rect x="1014" y="174" width="16" height="16" fill="#1F3A32"/><path d="M1017 187 L1022 177 L1027 187z" fill="#D6A140"/>
+<rect x="1034" y="174" width="16" height="16" fill="#1F3A32"/><path d="M1037 187 L1042 177 L1047 187z" fill="#D6A140"/>
+<rect x="1054" y="174" width="16" height="16" fill="#1F3A32"/><path d="M1057 187 L1062 177 L1067 187z" fill="#D6A140"/>
+<rect x="1014" y="194" width="16" height="16" fill="#1F3A32"/><path d="M1017 207 L1022 197 L1027 207z" fill="#D6A140"/>
+<rect x="1034" y="194" width="16" height="16" fill="#1F3A32"/><path d="M1037 207 L1042 197 L1047 207z" fill="#D6A140"/>
+<rect x="1054" y="194" width="16" height="16" fill="#1F3A32"/><path d="M1057 207 L1062 197 L1067 207z" fill="#D6A140"/>
+<rect x="1138" y="234" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1161" y="249" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="40" y="380" width="190" height="130" fill="#E5D7BB" stroke="#1F3A32" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="40" y="380" width="190" height="28" fill="#8E4A2F" stroke="#1F3A32" stroke-width="3"/>
+<text x="50" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S6</text>
+<text x="220" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Låst</text>
+<text x="118" y="438" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Felthjelper</text>
+<text x="118" y="458" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Må bestå</text>
+<text x="118" y="474" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >quizen først</text>
+<path d="M68 440 V432 a10 10 0 0 1 20 0 V440" fill="none" stroke="#1F3A32" stroke-width="4"/><rect x="62" y="440" width="32" height="26" fill="#8E4A2F" stroke="#1F3A32" stroke-width="2.5"/><rect x="76" y="448" width="4" height="10" fill="#F1E8D6"/>
+<rect x="674" y="374" width="202" height="142" fill="#D6A140"/>
+<rect x="680" y="380" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="680" y="380" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="690" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S5</text>
+<text x="860" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Ikke bestått</text>
+<text x="758" y="438" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >17 av 20</text>
+<text x="758" y="458" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Blanke plater</text>
+<text x="758" y="474" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >for bommene</text>
+<rect x="694" y="424" width="16" height="16" fill="#1F3A32"/><path d="M697 437 L702 427 L707 437z" fill="#D6A140"/>
+<rect x="714" y="424" width="16" height="16" fill="#1F3A32"/><path d="M717 437 L722 427 L727 437z" fill="#D6A140"/>
+<rect x="734" y="424" width="16" height="16" fill="#1F3A32"/><path d="M737 437 L742 427 L747 437z" fill="#D6A140"/>
+<rect x="694" y="444" width="16" height="16" fill="#1F3A32"/><path d="M697 457 L702 447 L707 457z" fill="#D6A140"/>
+<rect x="714" y="444" width="16" height="16" fill="none" stroke="#C2330F" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="734" y="444" width="16" height="16" fill="none" stroke="#C2330F" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="818" y="484" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="841" y="499" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="994" y="374" width="202" height="142" fill="#D6A140"/>
+<rect x="1000" y="380" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="1000" y="380" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="1010" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S4</text>
+<text x="1180" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Quiz</text>
+<text x="1078" y="438" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >7 / 20</text>
+<text x="1078" y="458" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Én type per</text>
+<text x="1078" y="474" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >skjerm</text>
+<text x="1016" y="458" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="22" font-weight="700" fill="#1F3A32" text-anchor="start" >?</text>
+<rect x="1138" y="484" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1161" y="499" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="1314" y="374" width="202" height="142" fill="#D6A140"/>
+<rect x="1320" y="380" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="1320" y="380" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="1330" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S5</text>
+<text x="1500" y="400" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Bestått</text>
+<text x="1398" y="438" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >19 av 20</text>
+<text x="1398" y="458" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Arket trekkes</text>
+<text x="1398" y="474" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >fra pressen</text>
+<rect x="1334" y="424" width="16" height="16" fill="#1F3A32"/><path d="M1337 437 L1342 427 L1347 437z" fill="#D6A140"/>
+<rect x="1354" y="424" width="16" height="16" fill="#1F3A32"/><path d="M1357 437 L1362 427 L1367 437z" fill="#D6A140"/>
+<rect x="1374" y="424" width="16" height="16" fill="#1F3A32"/><path d="M1377 437 L1382 427 L1387 437z" fill="#D6A140"/>
+<rect x="1334" y="444" width="16" height="16" fill="#1F3A32"/><path d="M1337 457 L1342 447 L1347 457z" fill="#D6A140"/>
+<rect x="1354" y="444" width="16" height="16" fill="#1F3A32"/><path d="M1357 457 L1362 447 L1367 457z" fill="#D6A140"/>
+<rect x="1374" y="444" width="16" height="16" fill="#1F3A32"/><path d="M1377 457 L1382 447 L1387 457z" fill="#D6A140"/>
+<rect x="1458" y="484" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1481" y="499" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="1314" y="624" width="202" height="142" fill="#D6A140"/>
+<rect x="1320" y="630" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="1320" y="630" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="1330" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S7</text>
+<text x="1500" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Sikkerhetsport</text>
+<text x="1398" y="688" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Slå av sagen</text>
+<text x="1398" y="708" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Hold 2 sek</text>
+<text x="1398" y="724" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >for å bekrefte</text>
+<rect x="1334" y="680" width="52" height="34" fill="#C2330F" stroke="#1F3A32" stroke-width="2.5"/><path d="M1342 688 L1378 706" stroke="#F1E8D6" stroke-width="4"/><rect x="1344" y="696" width="24" height="7" fill="#F1E8D6"/>
+<rect x="1458" y="734" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1481" y="749" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="994" y="624" width="202" height="142" fill="#D6A140"/>
+<rect x="1000" y="630" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="1000" y="630" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="1010" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S8</text>
+<text x="1180" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Bilder og plan</text>
+<text x="1078" y="688" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Maks 5 bilder</text>
+<text x="1078" y="708" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Personvern</text>
+<text x="1078" y="724" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >vises</text>
+<rect x="1014" y="674" width="15" height="20" fill="#E5D7BB" stroke="#1F3A32" stroke-width="2"/><path d="M1021 678 l-4 12 h8z" fill="#1F3A32"/>
+<rect x="1032" y="674" width="15" height="20" fill="#E5D7BB" stroke="#1F3A32" stroke-width="2"/><path d="M1039 678 l-4 12 h8z" fill="#1F3A32"/>
+<rect x="1050" y="674" width="15" height="20" fill="#E5D7BB" stroke="#1F3A32" stroke-width="2"/><path d="M1057 678 l-4 12 h8z" fill="#1F3A32"/>
+<rect x="1014" y="700" width="51" height="14" fill="#F1E8D6" stroke="#1F3A32" stroke-width="2"/>
+<rect x="1138" y="734" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1161" y="749" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="674" y="624" width="202" height="142" fill="#D6A140"/>
+<rect x="680" y="630" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="680" y="630" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="690" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S9</text>
+<text x="860" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Risikodialog</text>
+<text x="758" y="688" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Diameter først</text>
+<text x="758" y="708" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Advarsler som</text>
+<text x="758" y="724" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >egne etiketter</text>
+<rect x="694" y="674" width="52" height="18" fill="#C2330F" stroke="#1F3A32" stroke-width="2"/><rect x="698" y="681" width="30" height="4" fill="#F1E8D6"/>
+<rect x="694" y="696" width="52" height="18" fill="#C2330F" stroke="#1F3A32" stroke-width="2"/><rect x="698" y="703" width="30" height="4" fill="#F1E8D6"/>
+<rect x="818" y="734" width="46" height="20" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="841" y="749" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="12" font-weight="700" fill="#1F3A32" text-anchor="middle" >KARI</text>
+<rect x="360" y="630" width="190" height="130" fill="#C2330F" stroke="#1F3A32" stroke-width="3"/>
+<rect x="360" y="630" width="190" height="28" fill="#C2330F" stroke="#1F3A32" stroke-width="3"/>
+<text x="370" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S10</text>
+<text x="540" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Full stopp</text>
+<text x="438" y="688" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#F1E8D6" text-anchor="start" >Ingen råd mer</text>
+<text x="438" y="708" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#F1E8D6" text-anchor="start" >Henvisning</text>
+<text x="438" y="724" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#F1E8D6" text-anchor="start" >til fagfolk</text>
+<path d="M386 674 H414 L426 686 V714 L414 726 H386 L374 714 V686z" fill="#F1E8D6" stroke="#1F3A32" stroke-width="2.5"/>
+<text x="400" y="705" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="11" font-weight="700" fill="#C2330F" text-anchor="middle" >STOPP</text>
+<rect x="40" y="630" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="40" y="630" width="190" height="28" fill="#C2330F" stroke="#1F3A32" stroke-width="3"/>
+<text x="50" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >Slutt</text>
+<text x="220" y="650" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Økta avsluttes</text>
+<text x="118" y="688" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Ikke fell selv</text>
+<text x="118" y="708" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Kontakt</text>
+<text x="118" y="724" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >netteier</text>
+<path d="M66 674 H94 L106 686 V714 L94 726 H66 L54 714 V686z" fill="#F1E8D6" stroke="#1F3A32" stroke-width="2.5"/>
+<text x="80" y="705" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="11" font-weight="700" fill="#C2330F" text-anchor="middle" >STOPP</text>
+<rect x="680" y="840" width="190" height="130" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<rect x="680" y="840" width="190" height="28" fill="#1F3A32" stroke="#1F3A32" stroke-width="3"/>
+<text x="690" y="860" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S11</text>
+<text x="860" y="860" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Kilder og Om</text>
+<text x="758" y="898" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >Kilder</text>
+<text x="758" y="918" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Utgiver og år,</text>
+<text x="758" y="934" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >om innholdet</text>
+<rect x="694" y="884" width="52" height="5" fill="#1F3A32"/>
+<rect x="694" y="896" width="44" height="5" fill="#1F3A32"/>
+<rect x="694" y="908" width="36" height="5" fill="#1F3A32"/>
+<rect x="694" y="920" width="28" height="5" fill="#1F3A32"/>
+<rect x="1000" y="840" width="190" height="130" fill="#E5D7BB" stroke="#1F3A32" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="1000" y="840" width="190" height="28" fill="#8E4A2F" stroke="#1F3A32" stroke-width="3"/>
+<text x="1010" y="860" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="start" >S12</text>
+<text x="1180" y="860" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="15" font-weight="700" fill="#F1E8D6" text-anchor="end" >Demomodus</text>
+<text x="1078" y="898" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="14" font-weight="700" fill="#1F3A32" text-anchor="start" >DEMO</text>
+<text x="1078" y="918" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >10 test-</text>
+<text x="1078" y="934" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >scenarier</text>
+<rect x="1014" y="892" width="52" height="26" fill="#D6A140" stroke="#1F3A32" stroke-width="2.5"/>
+<text x="1040" y="910" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >DEMO</text>
+<text x="848" y="108" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Ferdig, neste: platen trekkes opp fra hjørnet</text>
+<text x="1112" y="304" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="start" >Quizen låses opp:</text>
+<text x="1112" y="319" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >en slått går opp</text>
+<rect x="1081" y="284" width="28" height="28" fill="#E9DFCB"/><path d="M1088 296 V291 a7 7 0 0 1 14 0 V288" fill="none" stroke="#1F3A32" stroke-width="3" transform="translate(0,-6)"/><rect x="1085" y="296" width="20" height="14" fill="#D6A140" stroke="#1F3A32" stroke-width="2.2"/>
+<text x="788" y="304" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#C2330F" text-anchor="start" >Bommet tema = blank plate.</text>
+<text x="788" y="319" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="start" >Lenken åpner steget igjen.</text>
+<text x="1432" y="546" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="start" >Plate 14 trykkes:</text>
+<text x="1432" y="561" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Felthjelper låses</text>
+<text x="1432" y="576" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >opp. Edru feiring.</text>
+<rect x="1401" y="534" width="28" height="28" fill="#E9DFCB"/><path d="M1408 546 V541 a7 7 0 0 1 14 0 V538" fill="none" stroke="#1F3A32" stroke-width="3" transform="translate(0,-6)"/><rect x="1405" y="546" width="20" height="14" fill="#D6A140" stroke="#1F3A32" stroke-width="2.2"/>
+<text x="152" y="310" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8E4A2F" text-anchor="start" >Felthjelper-fanen</text>
+<text x="152" y="325" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#8E4A2F" text-anchor="start" >før bestått:</text>
+<text x="152" y="340" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#8E4A2F" text-anchor="start" >tom plate</text>
+<rect x="121" y="284" width="28" height="28" fill="#E9DFCB"/><path d="M128 296 V291 a7 7 0 0 1 14 0 V296" fill="none" stroke="#1F3A32" stroke-width="3" transform="translate(0,0)"/><rect x="125" y="296" width="20" height="14" fill="#D6A140" stroke="#1F3A32" stroke-width="2.2"/>
+<text x="244" y="448" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8E4A2F" text-anchor="start" >Tilbake til kurset</text>
+<text x="1112" y="788" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8E4A2F" text-anchor="start" >Velg testscenario:</text>
+<text x="1112" y="803" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#8E4A2F" text-anchor="start" >DEMO-merke på</text>
+<text x="1112" y="818" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#8E4A2F" text-anchor="start" >hver skjerm</text>
+<text x="886" y="900" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8E4A2F" text-anchor="start" >Fra bunnteksten</text>
+<text x="886" y="915" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#8E4A2F" text-anchor="start" >på alle sider</text>
+<text x="295" y="152" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >Start kurset:</text>
+<text x="295" y="167" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >arket ligger</text>
+<text x="295" y="182" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >tomt foran deg</text>
+<text x="615" y="152" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >Velg et steg:</text>
+<text x="615" y="167" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >neste blanke</text>
+<text x="615" y="182" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >plate åpnes</text>
+<text x="935" y="152" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >Siste plate</text>
+<text x="935" y="167" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >trykkes: arket</text>
+<text x="935" y="182" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >fylles</text>
+<text x="935" y="402" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#C2330F" text-anchor="middle" >17 / 20:</text>
+<text x="935" y="417" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >bomtrykk gir</text>
+<text x="935" y="432" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >blank plate</text>
+<text x="1255" y="402" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >19 / 20:</text>
+<text x="1255" y="417" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >en lang pause,</text>
+<text x="1255" y="432" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >så trykket</text>
+<text x="1255" y="652" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >Stempelet</text>
+<text x="1255" y="667" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >holdes inne,</text>
+<text x="1255" y="682" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >så setter det seg</text>
+<text x="935" y="652" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >Spørsmål først:</text>
+<text x="935" y="667" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >diameter,</text>
+<text x="935" y="682" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="middle" >avstand</text>
+<text x="615" y="652" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#C2330F" text-anchor="middle" >Strømledning</text>
+<text x="615" y="667" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >i fallsonen:</text>
+<text x="615" y="682" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >rød flate</text>
+<text x="295" y="652" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#C2330F" text-anchor="middle" >Ingen flere</text>
+<text x="295" y="667" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >råd om</text>
+<text x="295" y="682" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#C2330F" text-anchor="middle" >dette treet</text>
+<text x="980" y="578" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8E4A2F" text-anchor="middle" >Prøv igjen: ca. halvparten nye spørsmål</text>
+<circle cx="244" cy="200" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="244" y="205" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >1</text>
+<circle cx="564" cy="200" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="564" y="205" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >2</text>
+<circle cx="884" cy="200" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="884" y="205" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >3</text>
+<circle cx="1095" cy="274" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1095" y="279" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >4</text>
+<circle cx="986" cy="450" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="986" y="455" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >5</text>
+<circle cx="775" cy="366" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="775" y="371" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >6</text>
+<circle cx="830" cy="524" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="830" y="529" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >7</text>
+<circle cx="1204" cy="450" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1204" y="455" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >8</text>
+<circle cx="1415" cy="524" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1415" y="529" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >9</text>
+<circle cx="1306" cy="700" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="1306" y="705" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >10</text>
+<circle cx="986" cy="700" r="11" fill="#D6A140" stroke="#1F3A32" stroke-width="2"/>
+<text x="986" y="705" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="13" font-weight="700" fill="#1F3A32" text-anchor="middle" >11</text>
+<rect x="40" y="840" width="600" height="120" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<text x="56" y="868" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="16" font-weight="700" fill="#1F3A32" text-anchor="start" >Tegnforklaring</text>
+<path d="M56 890 H120" stroke="#D6A140" stroke-width="12"/><path d="M56 890 H116" stroke="#1F3A32" stroke-width="3.4" marker-end="url(#ah)"/>
+<text x="134" y="895" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >Kari sin vei, steg for steg</text>
+<path d="M56 915 H116" stroke="#C2330F" stroke-width="3.4" marker-end="url(#ahS)"/>
+<text x="134" y="920" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >Bomtrykk eller full stopp</text>
+<path d="M56 940 H116" stroke="#8E4A2F" stroke-width="3.4" stroke-dasharray="8 6" marker-end="url(#ahR)"/>
+<text x="134" y="945" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >Lås, retur og sidevei</text>
+<text x="346" y="895" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >Kari: 17 / 20, tilbake til steg 7,</text>
+<text x="346" y="913" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >så 19 / 20. Per stopper i S9 med to</text>
+<text x="346" y="931" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#1F3A32" text-anchor="start" >advarsler. Aldri «klarert» eller «trygt».</text>
+<rect x="1320" y="840" width="240" height="120" fill="#F1E8D6" stroke="#1F3A32" stroke-width="3"/>
+<text x="1334" y="866" font-family="'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif" font-size="16" font-weight="700" fill="#1F3A32" text-anchor="start" >Arket ditt, 14 plater</text>
+<rect x="1334" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1339 901 L1347 885 L1355 901z" fill="#D6A140"/>
+<rect x="1366" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1371 901 L1379 885 L1387 901z" fill="#D6A140"/>
+<rect x="1398" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1403 901 L1411 885 L1419 901z" fill="#D6A140"/>
+<rect x="1430" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1435 901 L1443 885 L1451 901z" fill="#D6A140"/>
+<rect x="1462" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1467 901 L1475 885 L1483 901z" fill="#D6A140"/>
+<rect x="1494" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1499 901 L1507 885 L1515 901z" fill="#D6A140"/>
+<rect x="1526" y="880" width="26" height="26" fill="#1F3A32"/><path d="M1531 901 L1539 885 L1547 901z" fill="#D6A140"/>
+<rect x="1334" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1366" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1398" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1430" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1462" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1494" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="1526" y="912" width="26" height="26" fill="none" stroke="#1F3A32" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="1334" y="952" font-family="'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#1F3A32" text-anchor="start" >Kari, dag 2: 7 trykt</text>
+</svg>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><title>Felleklar – Fortellingen – Flyt og dynamikk</title>
+<defs><marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#2B2A26"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#C63D16"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<text x="30" y="44" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="26" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="30" dy="0">09 Fortellingen · Flyten (S0–S12)</tspan></text>
+<text x="30" y="72" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="16" font-weight="400" fill="#6A645A" text-anchor="start"><tspan x="30" dy="0">Hver skjerm er et panel i Karis historie. Stripa blir fargelagt etter hvert som du går, og etter prøven blir neste panel ditt eget. Karis vei er markert med sennep.</tspan></text>
+<text x="30" y="100" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="14" font-weight="400" fill="#6A645A" text-anchor="start"><tspan x="30" dy="0">Slik leses det: heltrukne piler er fremgang, stiplede er meny og sidevei, rødoransje er fare. Notatene sier hva du ser og kjenner ved hvert overgang.</tspan></text>
+<rect x="20" y="155" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="25" y="160" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS0"><rect x="33" y="168" width="194" height="68"/></clipPath><g clip-path="url(#tS0)">
+<rect x="33" y="168" width="194" height="68" rx="0" fill="#DCE6D6" stroke="none" stroke-width="0" />
+<rect x="33" y="222" width="194" height="14" rx="0" fill="#AFBF8C" stroke="none" stroke-width="0" />
+<circle cx="197" cy="188" r="10" fill="#E2B33C" stroke="none" stroke-width="0"/>
+<path d="M 167 222 L 167 178" fill="none" stroke="#EDE9DD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="167" cy="184" r="15" fill="#9DB36A" stroke="#2B2A26" stroke-width="2"/>
+<g transform="translate(63,234) scale(0.28)">
+<path d="M -9 -66 L -10 -10" fill="none" stroke="#2B2A26" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /><path d="M -9 -66 L -10 -10" fill="none" stroke="#4E5A6B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M 9 -66 L 10 -10" fill="none" stroke="#2B2A26" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" /><path d="M 9 -66 L 10 -10" fill="none" stroke="#4E5A6B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M -22 -2 Q -22 -12 -10 -12 L -4 -12 L -4 0 Z" fill="#2B2A26" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 22 -2 Q 22 -12 10 -12 L 4 -12 L 4 0 Z" fill="#2B2A26" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M -20 -120 Q -32 -98 -30 -76" fill="none" stroke="#2B2A26" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M -20 -120 Q -32 -98 -30 -76" fill="none" stroke="#B5694A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M 20 -120 Q 32 -98 30 -76" fill="none" stroke="#2B2A26" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 20 -120 Q 32 -98 30 -76" fill="none" stroke="#B5694A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-30" cy="-72" r="6" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2" /><circle cx="30" cy="-72" r="6" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2" /><path d="M -24 -126 Q -27 -98 -22 -62 L 22 -62 Q 27 -98 24 -126 Q 0 -134 -24 -126 Z" fill="#B5694A" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="0" y1="-128" x2="0" y2="-64" stroke="#7A4A32" stroke-width="2" stroke-linecap="round" /><circle cx="0" cy="-150" r="17" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2.5" /><path d="M -18 -148 Q -19 -172 0 -170 Q 19 -172 18 -149 Q 12 -160 0 -160 Q -10 -160 -18 -148 Z" fill="#7A4A32" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M -16 -154 Q -32 -150 -26 -132 Q -20 -142 -17 -146 Z" fill="#7A4A32" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-6" cy="-149" r="2" fill="#2B2A26" stroke="none" stroke-width="0" /><circle cx="6" cy="-149" r="2" fill="#2B2A26" stroke="none" stroke-width="0" /><path d="M -5 -142 Q 0 -138 5 -142" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(99,234) scale(0.28)">
+<path d="M -10 -72 L -11 -10" fill="none" stroke="#2B2A26" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" /><path d="M -10 -72 L -11 -10" fill="none" stroke="#4C4A44" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 -72 L 11 -10" fill="none" stroke="#2B2A26" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 -72 L 11 -10" fill="none" stroke="#4C4A44" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -2 Q -24 -12 -11 -12 L -4 -12 L -4 0 Z" fill="#2B2A26" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 24 -2 Q 24 -12 11 -12 L 4 -12 L 4 0 Z" fill="#2B2A26" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -128 Q -36 -102 -34 -80" fill="none" stroke="#2B2A26" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -128 Q -36 -102 -34 -80" fill="none" stroke="#D6D0C3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M 24 -128 Q 36 -102 34 -80" fill="none" stroke="#2B2A26" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M 24 -128 Q 36 -102 34 -80" fill="none" stroke="#D6D0C3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-34" cy="-76" r="6.5" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2" /><circle cx="34" cy="-76" r="6.5" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2" /><path d="M -27 -134 Q -32 -100 -26 -66 L 26 -66 Q 32 -100 27 -134 Q 0 -142 -27 -134 Z" fill="#D6D0C3" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -118 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4" fill="none" stroke="#6A645A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -104 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4" fill="none" stroke="#6A645A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M -24 -90 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4" fill="none" stroke="#6A645A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-160" r="18" fill="#EDC9A8" stroke="#2B2A26" stroke-width="2.5" /><path d="M -15 -156 Q -18 -134 0 -132 Q 18 -134 15 -156 Q 8 -148 0 -149 Q -8 -148 -15 -156 Z" fill="#EFEBE2" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-6" cy="-161" r="2" fill="#2B2A26" stroke="none" stroke-width="0" /><circle cx="6" cy="-161" r="2" fill="#2B2A26" stroke="none" stroke-width="0" /><path d="M -10 -167 L -3 -166 M 3 -166 L 10 -167" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M -4 -151 Q 0 -148 4 -151" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M -18 -166 Q -18 -184 0 -184 Q 18 -184 18 -166 Z" fill="#56693F" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 -167 L 30 -165" fill="none" stroke="#2B2A26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="37" y="172" width="70" height="16" rx="0" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.2" />
+</g>
+<rect x="33" y="168" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="25" y="244" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="42" y="260" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="42" dy="0">S0</tspan></text>
+<text x="67" y="262" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="67" dy="0">Forsiden</tspan></text>
+<text x="35" y="284" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="35" dy="0">Kari spør «Hvor begynner jeg?»</tspan></text>
+<rect x="355" y="155" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="360" y="160" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS1"><rect x="368" y="168" width="194" height="68"/></clipPath><g clip-path="url(#tS1)">
+<rect x="368" y="168" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="376" y="176" width="26" height="25" rx="2" fill="#9DB36A" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="406" y="176" width="26" height="25" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="436" y="176" width="26" height="25" rx="2" fill="#EDC9A8" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="466" y="176" width="26" height="25" rx="2" fill="#DCE6D6" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="496" y="176" width="26" height="25" rx="2" fill="none" stroke="#2B2A26" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="526" y="176" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="376" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="406" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="436" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="466" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="496" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+<rect x="526" y="205" width="26" height="25" rx="2" fill="none" stroke="#B9B3A5" stroke-width="1.2" />
+</g>
+<rect x="368" y="168" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="360" y="244" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="377" y="260" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="377" dy="0">S1</tspan></text>
+<text x="402" y="262" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="402" dy="0">Stripa</tspan></text>
+<text x="370" y="284" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="370" dy="0">12 ruter: ferdige i farger, neste</tspan><tspan x="370" dy="15">som skisse</tspan></text>
+<rect x="690" y="155" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="695" y="160" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS2"><rect x="703" y="168" width="194" height="68"/></clipPath><g clip-path="url(#tS2)">
+<rect x="703" y="168" width="194" height="68" rx="0" fill="#DCE6D6" stroke="none" stroke-width="0" />
+<rect x="703" y="222" width="194" height="14" rx="0" fill="#AFBF8C" stroke="none" stroke-width="0" />
+<path d="M 763 236 L 763 184 L 787 184 L 787 236" fill="#FFFDF8" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 763 208 L 781 214 L 763 220 Z" fill="#E2B33C" stroke="#2B2A26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="803" y="176" width="70" height="26" rx="0" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.5" />
+<line x1="809" y1="185" x2="863" y2="185" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" />
+<line x1="809" y1="193" x2="849" y2="193" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" />
+</g>
+<rect x="703" y="168" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="695" y="244" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="712" y="260" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="712" dy="0">S2</tspan></text>
+<text x="737" y="262" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="737" dy="0">Rute (×12)</tspan></text>
+<text x="705" y="284" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="705" dy="0">Ett panel, ett bilde, kilde.</tspan><tspan x="705" dy="15">Ferdig, neste.</tspan></text>
+<rect x="1025" y="155" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="1030" y="160" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS3"><rect x="1038" y="168" width="194" height="68"/></clipPath><g clip-path="url(#tS3)">
+<rect x="1038" y="168" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="1044.0" y="178" width="12" height="12" rx="2" fill="#9DB36A" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1058.5" y="178" width="12" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1073.0" y="178" width="12" height="12" rx="2" fill="#EDC9A8" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1087.5" y="178" width="12" height="12" rx="2" fill="#DCE6D6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1102.0" y="178" width="12" height="12" rx="2" fill="#9DB36A" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1116.5" y="178" width="12" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1131.0" y="178" width="12" height="12" rx="2" fill="#EDC9A8" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1145.5" y="178" width="12" height="12" rx="2" fill="#DCE6D6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1160.0" y="178" width="12" height="12" rx="2" fill="#9DB36A" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1174.5" y="178" width="12" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1189.0" y="178" width="12" height="12" rx="2" fill="#EDC9A8" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1203.5" y="178" width="12" height="12" rx="2" fill="#DCE6D6" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="1127.0" y="205" width="16" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="2"/>
+<path d="M 1130.0 205 L 1130.0 201 A 5 5 0 0 1 1140.0 201" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1135.0" y="230" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12" font-weight="700" fill="#2B2A26" text-anchor="middle"><tspan x="1135.0" dy="0">Kurset ferdig</tspan></text>
+</g>
+<rect x="1038" y="168" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="1030" y="244" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="1047" y="260" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1047" dy="0">S3</tspan></text>
+<text x="1072" y="262" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1072" dy="0">Kurset ferdig</tspan></text>
+<text x="1040" y="284" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1040" dy="0">Stafettpinnen ligger klar. Prøven</tspan><tspan x="1040" dy="15">låses opp.</tspan></text>
+<rect x="1360" y="155" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="1365" y="160" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS4"><rect x="1373" y="168" width="194" height="68"/></clipPath><g clip-path="url(#tS4)">
+<rect x="1373" y="168" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="1379.0" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1387.5" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1396.0" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1404.5" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1413.0" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1421.5" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1430.0" y="174" width="7" height="5" rx="0" fill="#56693F" stroke="#2B2A26" stroke-width="1" />
+<rect x="1438.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1447.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1455.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1464.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1472.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1481.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1489.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1498.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1506.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1515.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1523.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1532.0" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<rect x="1540.5" y="174" width="7" height="5" rx="0" fill="none" stroke="#B9B3A5" stroke-width="1" />
+<circle cx="1387" cy="194" r="4" fill="#FFFFFF" stroke="#2B2A26" stroke-width="1.3"/>
+<line x1="1397" y1="194" x2="1543" y2="194" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" />
+<circle cx="1387" cy="208" r="4" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1.3"/>
+<line x1="1397" y1="208" x2="1543" y2="208" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" />
+<circle cx="1387" cy="222" r="4" fill="#FFFFFF" stroke="#2B2A26" stroke-width="1.3"/>
+<line x1="1397" y1="222" x2="1543" y2="222" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" />
+</g>
+<rect x="1373" y="168" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="1365" y="244" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="1382" y="260" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1382" dy="0">S4</tspan></text>
+<text x="1407" y="262" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1407" dy="0">Prøven</tspan></text>
+<text x="1375" y="284" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1375" dy="0">20 spørsmål i Karis verden.</tspan><tspan x="1375" dy="15">Teller 7 / 20.</tspan></text>
+<rect x="1360" y="425" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="1365" y="430" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS5"><rect x="1373" y="438" width="194" height="68"/></clipPath><g clip-path="url(#tS5)">
+<rect x="1373" y="438" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<text x="1425.38" y="478" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="30" font-weight="800" fill="#6A645A" text-anchor="middle"><tspan x="1425.38" dy="0">17</tspan></text>
+<text x="1514.62" y="478" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="30" font-weight="800" fill="#56693F" text-anchor="middle"><tspan x="1514.62" dy="0">19</tspan></text>
+<line x1="1470.0" y1="446" x2="1470.0" y2="498" stroke="#B9B3A5" stroke-width="1.5" stroke-linecap="round" />
+<text x="1425.38" y="496" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="1425.38" dy="0">prøv igjen</tspan></text>
+<text x="1514.62" y="496" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2B2A26" text-anchor="middle"><tspan x="1514.62" dy="0">bestått</tspan></text>
+</g>
+<rect x="1373" y="438" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="1365" y="514" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="1382" y="530" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1382" dy="0">S5</tspan></text>
+<text x="1407" y="532" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1407" dy="0">Resultat</tspan></text>
+<text x="1375" y="554" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1375" dy="0">17: bommet-liste, prøv igjen. 19:</tspan><tspan x="1375" dy="15">bestått.</tspan></text>
+<rect x="1025" y="425" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="1030" y="430" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#C63D16" stroke-width="3" />
+<clipPath id="tS7"><rect x="1038" y="438" width="194" height="68"/></clipPath><g clip-path="url(#tS7)">
+<rect x="1038" y="438" width="194" height="68" rx="0" fill="#C63D16" stroke="none" stroke-width="0" />
+<path d="M 1128.6 448.6 A 9 9 0 1 0 1141.4 448.6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="1135.0" y1="443" x2="1135.0" y2="455" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+<text x="1135.0" y="480" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1135.0" dy="0">SLÅ AV MOTORSAGEN</tspan></text>
+<rect x="1085.0" y="487" width="14" height="12" rx="2" fill="#FFFFFF" stroke="#2B2A26" stroke-width="1.5" />
+<line x1="1107.0" y1="493" x2="1179.0" y2="493" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+</g>
+<rect x="1038" y="438" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="1030" y="514" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="1047" y="530" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1047" dy="0">S7</tspan></text>
+<text x="1072" y="532" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="13.5" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1072" dy="0">Sikkerhetsbekreftelse</tspan></text>
+<text x="1040" y="554" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1040" dy="0">Aktiv avhuking. Ingen figurer.</tspan></text>
+<rect x="690" y="425" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="695" y="430" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS8"><rect x="703" y="438" width="194" height="68"/></clipPath><g clip-path="url(#tS8)">
+<rect x="703" y="438" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="711" y="444" width="34" height="34" rx="1" fill="#FFFFFF" stroke="#D6D0C3" stroke-width="1" />
+<rect x="714" y="447" width="28" height="24" rx="0" fill="#C7D1C3" stroke="none" stroke-width="0" />
+<rect x="714" y="463" width="28" height="8" rx="0" fill="#8F9A74" stroke="none" stroke-width="0" />
+<rect x="725" y="450" width="4" height="18" rx="0" fill="#EDE9DD" stroke="none" stroke-width="0" />
+<circle cx="728" cy="452" r="6" fill="#7F9A58" stroke="none" stroke-width="0"/>
+<rect x="753" y="444" width="34" height="34" rx="1" fill="#FFFFFF" stroke="#D6D0C3" stroke-width="1" />
+<rect x="756" y="447" width="28" height="24" rx="0" fill="#C7D1C3" stroke="none" stroke-width="0" />
+<rect x="756" y="463" width="28" height="8" rx="0" fill="#8F9A74" stroke="none" stroke-width="0" />
+<rect x="769" y="450" width="4" height="18" rx="0" fill="#EDE9DD" stroke="none" stroke-width="0" />
+<circle cx="772" cy="452" r="6" fill="#7F9A58" stroke="none" stroke-width="0"/>
+<rect x="795" y="444" width="34" height="34" rx="1" fill="#FFFFFF" stroke="#D6D0C3" stroke-width="1" />
+<rect x="798" y="447" width="28" height="24" rx="0" fill="#C7D1C3" stroke="none" stroke-width="0" />
+<rect x="798" y="463" width="28" height="8" rx="0" fill="#8F9A74" stroke="none" stroke-width="0" />
+<rect x="813" y="450" width="4" height="18" rx="0" fill="#EDE9DD" stroke="none" stroke-width="0" />
+<circle cx="816" cy="452" r="6" fill="#7F9A58" stroke="none" stroke-width="0"/>
+<rect x="837" y="444" width="34" height="34" rx="3" fill="none" stroke="#6A645A" stroke-width="1.3" stroke-dasharray="4 3"/>
+<rect x="711" y="484" width="178" height="16" rx="2" fill="#FFFFFF" stroke="#2B2A26" stroke-width="1.3" />
+<line x1="717" y1="492" x2="857" y2="492" stroke="#B9B3A5" stroke-width="2" stroke-linecap="round" />
+</g>
+<rect x="703" y="438" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="695" y="514" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="712" y="530" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="712" dy="0">S8</tspan></text>
+<text x="737" y="532" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="737" dy="0">Bilder og plan</tspan></text>
+<text x="705" y="554" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="705" dy="0">Opptil 5 bilder, personvern-note.</tspan></text>
+<rect x="355" y="425" width="220" height="160" rx="14" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<rect x="360" y="430" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS9"><rect x="368" y="438" width="194" height="68"/></clipPath><g clip-path="url(#tS9)">
+<rect x="368" y="438" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="368" y="438" width="194" height="9" rx="0" fill="#C63D16" stroke="none" stroke-width="0" />
+<rect x="374" y="451" width="80" height="10" rx="1" fill="#FFFFFF" stroke="#B9B3A5" stroke-width="1" />
+<rect x="496" y="464" width="60" height="9" rx="1" fill="#F6E3A6" stroke="#2B2A26" stroke-width="1" />
+<rect x="374" y="476" width="182" height="13" rx="2" fill="#FCE6DB" stroke="#C63D16" stroke-width="1.8" />
+<rect x="374" y="476" width="12" height="13" rx="0" fill="#C63D16" stroke="none" stroke-width="0" />
+<rect x="374" y="491" width="182" height="13" rx="2" fill="#FCE6DB" stroke="#C63D16" stroke-width="1.8" />
+<rect x="374" y="491" width="12" height="13" rx="0" fill="#C63D16" stroke="none" stroke-width="0" />
+</g>
+<rect x="368" y="438" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="360" y="514" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="377" y="530" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="377" dy="0">S9</tspan></text>
+<text x="402" y="532" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="402" dy="0">Risikosamtale</tspan></text>
+<text x="370" y="554" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="370" dy="0">Chat + varselkort + «AV»-stripe.</tspan></text>
+<rect x="500" y="418" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#2B2A26" stroke-width="2" />
+<text x="532" y="434" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="532" dy="0">Per</tspan></text>
+<rect x="25" y="430" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS6"><rect x="33" y="438" width="194" height="68"/></clipPath><g clip-path="url(#tS6)">
+<rect x="33" y="438" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="112.0" y="468" width="36" height="28" rx="3" fill="#D6D0C3" stroke="#2B2A26" stroke-width="2.5" />
+<path d="M 119.0 468 L 119.0 458 A 11 11 0 0 1 141.0 458 L 141.0 468" fill="none" stroke="#2B2A26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<rect x="33" y="438" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="25" y="514" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="42" y="530" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="42" dy="0">S6</tspan></text>
+<text x="67" y="532" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="67" dy="0">Felthjelper låst</tspan></text>
+<text x="35" y="554" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="35" dy="0">Låst til prøven er bestått.</tspan></text>
+<rect x="360" y="700" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#C63D16" stroke-width="3" />
+<clipPath id="tS10"><rect x="368" y="708" width="194" height="68"/></clipPath><g clip-path="url(#tS10)">
+<rect x="368" y="708" width="194" height="68" rx="0" fill="#C63D16" stroke="none" stroke-width="0" />
+<path d="M 475.0 726 L 455.0 726 L 443.0 736 L 443.0 752 L 455.0 762 L 475.0 762 L 487.0 752 L 487.0 736 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="465.0" y="745" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="11" font-weight="800" fill="#C63D16" text-anchor="middle"><tspan x="465.0" dy="0">STOPP</tspan></text>
+<text x="465.0" y="771" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle"><tspan x="465.0" dy="0">Kontakt netteier</tspan></text>
+</g>
+<rect x="368" y="708" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="360" y="784" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="377" y="800" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="377" dy="0">S10</tspan></text>
+<text x="402" y="802" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="402" dy="0">Hard stopp</tspan></text>
+<text x="370" y="824" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="370" dy="0">Rød skjerm. Henvisning, ingen</tspan><tspan x="370" dy="15">råd.</tspan></text>
+<rect x="695" y="700" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS12"><rect x="703" y="708" width="194" height="68"/></clipPath><g clip-path="url(#tS12)">
+<rect x="703" y="708" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<rect x="711" y="715" width="52" height="16" rx="8" fill="#FFFFFF" stroke="#2B2A26" stroke-width="2" />
+<text x="737" y="727" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="11" font-weight="800" fill="#2B2A26" text-anchor="middle"><tspan x="737" dy="0">DEMO</tspan></text>
+<rect x="711" y="736" width="178" height="10" rx="2" fill="#FFFDF8" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="711" y="749" width="178" height="10" rx="2" fill="#FFFDF8" stroke="#2B2A26" stroke-width="1.2" />
+<rect x="711" y="762" width="178" height="10" rx="2" fill="#FFFDF8" stroke="#2B2A26" stroke-width="1.2" />
+</g>
+<rect x="703" y="708" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="695" y="784" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="712" y="800" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="712" dy="0">S12</tspan></text>
+<text x="737" y="802" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="737" dy="0">Demo-modus</tspan></text>
+<text x="705" y="824" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="705" dy="0">Uten AI-nøkkel: 10 testscenarier.</tspan><tspan x="705" dy="15">Merket DEMO.</tspan></text>
+<rect x="1030" y="700" width="210" height="150" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="3" />
+<clipPath id="tS11"><rect x="1038" y="708" width="194" height="68"/></clipPath><g clip-path="url(#tS11)">
+<rect x="1038" y="708" width="194" height="68" rx="0" fill="#F6F0E4" stroke="none" stroke-width="0" />
+<line x1="1048" y1="720" x2="1144.7" y2="720" stroke="#2B2A26" stroke-width="2.2" stroke-linecap="round" />
+<line x1="1158.28" y1="720" x2="1222" y2="720" stroke="#B9B3A5" stroke-width="2" stroke-linecap="round" />
+<line x1="1048" y1="734" x2="1144.7" y2="734" stroke="#2B2A26" stroke-width="2.2" stroke-linecap="round" />
+<line x1="1158.28" y1="734" x2="1222" y2="734" stroke="#B9B3A5" stroke-width="2" stroke-linecap="round" />
+<line x1="1048" y1="748" x2="1144.7" y2="748" stroke="#2B2A26" stroke-width="2.2" stroke-linecap="round" />
+<line x1="1158.28" y1="748" x2="1222" y2="748" stroke="#B9B3A5" stroke-width="2" stroke-linecap="round" />
+<line x1="1048" y1="762" x2="1144.7" y2="762" stroke="#2B2A26" stroke-width="2.2" stroke-linecap="round" />
+<line x1="1158.28" y1="762" x2="1222" y2="762" stroke="#B9B3A5" stroke-width="2" stroke-linecap="round" />
+</g>
+<rect x="1038" y="708" width="194" height="68" rx="0" fill="none" stroke="#2B2A26" stroke-width="1.5" />
+<rect x="1030" y="784" width="34" height="22" rx="0" fill="#2B2A26" stroke="none" stroke-width="0" />
+<text x="1047" y="800" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle"><tspan x="1047" dy="0">S11</tspan></text>
+<text x="1072" y="802" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="13.5" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1072" dy="0">Kilder / Om innholdet</tspan></text>
+<text x="1040" y="824" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1040" dy="0">Fra toppmenyen på alle skjermer.</tspan></text>
+<path d="M 238 235 L 355 235" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 238 235 L 355 235" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="297" y="189" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="297" dy="0">«Start kurset»</tspan><tspan x="297" dy="15">Stripa åpnes,</tspan><tspan x="297" dy="15">Kari går med deg</tspan></text>
+<path d="M 573 235 L 690 235" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 573 235 L 690 235" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="632" y="189" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="632" dy="0">Åpne rute</tspan><tspan x="632" dy="15">Siden vendes,</tspan><tspan x="632" dy="15">ruta får farge</tspan></text>
+<path d="M 908 235 L 1025 235" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 908 235 L 1025 235" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="967" y="189" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="967" dy="0">Rute 12 ferdig</tspan><tspan x="967" dy="15">Siste panel: Kari</tspan><tspan x="967" dy="15">står klar</tspan></text>
+<path d="M 1243 235 L 1360 235" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 1243 235 L 1360 235" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<rect x="1294" y="168" width="16" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="2"/>
+<path d="M 1297 168 L 1297 164 A 5 5 0 0 1 1307 164" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1302" y="204" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="1302" dy="0">Låsen vippes opp</tspan><tspan x="1302" dy="15">Prøven åpnes</tspan></text>
+<path d="M 745 155 C 745 118 855 118 855 155" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="800" y="120" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="800" dy="0">Ferdig, neste. Ingen hopper over</tspan></text>
+<path d="M 1420 313 L 1420 425" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 1420 313 L 1420 425" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="1433" y="358" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1433" dy="0">Svar levert:</tspan><tspan x="1433" dy="15">19 av 20 teller</tspan></text>
+<path d="M 1550 427 L 1550 315" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text transform="translate(1567,405) rotate(-90)" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" fill="#2B2A26">«Prøv igjen»</text>
+<path d="M 1377 427 L 1377 355 L 800 355 L 800 314" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ai)"/>
+<text x="1090" y="348" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="1090" dy="0">17 / 20: «Les rute 6, 8 og 11 igjen»</tspan></text>
+<path d="M 1362 505 L 1245 505" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 1362 505 L 1245 505" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<rect x="1294" y="522" width="16" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="2"/>
+<path d="M 1297 522 L 1297 518 A 5 5 0 0 1 1307 518" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1302" y="459" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="1302" dy="0">19 / 20: bestått</tspan><tspan x="1302" dy="15">Kari gir fra seg</tspan><tspan x="1302" dy="15">staffeten</tspan></text>
+<path d="M 1027 505 L 910 505" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 1027 505 L 910 505" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="967" y="459" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="967" dy="0">Huk av først</tspan><tspan x="967" dy="15">Knappen er</tspan><tspan x="967" dy="15">låst til da</tspan></text>
+<path d="M 692 505 L 575 505" fill="none" stroke="#E2B33C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 692 505 L 575 505" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ai)"/>
+<text x="632" y="459" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="middle"><tspan x="632" dy="0">Send inn</tspan><tspan x="632" dy="15">Dine bilder og</tspan><tspan x="632" dy="15">din plan</tspan></text>
+<path d="M 465 583 L 465 695" fill="none" stroke="#C63D16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ad)"/>
+<text x="478" y="630" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#C63D16" text-anchor="start"><tspan x="478" dy="0">Strømledning i fallsonen:</tspan><tspan x="478" dy="15">skjermen blir rød,</tspan><tspan x="478" dy="15">ingen flere råd</tspan></text>
+<path d="M 130 313 L 130 425" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ai)"/>
+<text x="141" y="362" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="141" dy="0">Felthjelper</tspan><tspan x="141" dy="15">før prøven:</tspan><tspan x="141" dy="15">låst</tspan></text>
+<path d="M 215 427 L 215 355 L 400 355 L 400 314" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ai)"/>
+<text x="230" y="348" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="230" dy="0">Til kurset og prøven</tspan></text>
+<path d="M 800 697 L 800 585" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ai)"/>
+<text x="813" y="630" font-family="'Patrick Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Neue', sans-serif" font-size="12.5" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="813" dy="0">Velg ett av 10</tspan><tspan x="813" dy="15">scenarier i stedet</tspan><tspan x="813" dy="15">for egne bilder</tspan></text>
+<rect x="1365" y="700" width="210" height="150" rx="6" fill="none" stroke="#6A645A" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1377" y="724" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="15" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="1377" dy="0">Tegnforklaring</tspan></text>
+<rect x="1377" y="736" width="36" height="12" rx="6" fill="none" stroke="#E2B33C" stroke-width="7" opacity="0.9"/>
+<text x="1423" y="748" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1423" dy="0">Karis vei</tspan></text>
+<line x1="1377" y1="768" x2="1413" y2="768" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" />
+<text x="1423" y="772" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1423" dy="0">fremgang</tspan></text>
+<line x1="1377" y1="790" x2="1413" y2="790" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="1423" y="794" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1423" dy="0">meny / sidevei</tspan></text>
+<line x1="1377" y1="812" x2="1413" y2="812" stroke="#C63D16" stroke-width="2.5" stroke-linecap="round" />
+<text x="1423" y="816" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1423" dy="0">fare: hard stopp</tspan></text>
+<rect x="1379" y="829" width="16" height="12" rx="2" fill="#F6E3A6" stroke="#2B2A26" stroke-width="2"/>
+<path d="M 1382 829 L 1382 825 A 5 5 0 0 1 1392 825" fill="none" stroke="#2B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1423" y="837" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1423" dy="0">lås åpnes</tspan></text>
+<rect x="25" y="880" width="1550" height="95" rx="6" fill="#FFFDF8" stroke="#2B2A26" stroke-width="2.5" />
+<text x="42" y="908" font-family="'Bricolage Grotesque', 'Avenir Next', 'Trebuchet MS', sans-serif" font-size="16" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="42" dy="0">Hva brukeren kjenner</tspan></text>
+<text x="42" y="932" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="14" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="42" dy="0">Kurset</tspan></text>
+<text x="42" y="948" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="42" dy="0">Du leser en tegneserie. Hver rute er ett panel, og</tspan><tspan x="42" dy="16">stripa fylles med farge.</tspan></text>
+<text x="427" y="932" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="14" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="427" dy="0">Prøven</tspan></text>
+<text x="427" y="948" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="427" dy="0">Feil svar er grå, ikke røde. Hvert svar peker til</tspan><tspan x="427" dy="16">ruta det kom fra.</tspan></text>
+<text x="812" y="932" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="14" font-weight="800" fill="#2B2A26" text-anchor="start"><tspan x="812" dy="0">Låsen</tspan></text>
+<text x="812" y="948" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="812" dy="0">Etter 19 av 20 går Kari ut av bildet. Neste panel er</tspan><tspan x="812" dy="16">tomt, og det er ditt.</tspan></text>
+<text x="1197" y="932" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="14" font-weight="800" fill="#C63D16" text-anchor="start"><tspan x="1197" dy="0">Felthjelperen</tspan></text>
+<text x="1197" y="948" font-family="'Atkinson Hyperlegible', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif" font-size="13" font-weight="400" fill="#2B2A26" text-anchor="start"><tspan x="1197" dy="0">Alvor uten tegneserie: rød bekreftelse, varselkort,</tspan><tspan x="1197" dy="16">og «AV»-stripa hele tiden.</tspan></text>
+</svg>

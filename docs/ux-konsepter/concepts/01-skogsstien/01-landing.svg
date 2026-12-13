@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1900" height="1000" viewBox="0 0 1900 1000">
+<defs>
+<g id="spruce">
+  <rect x="-3" y="-14" width="6" height="14" fill="#6B4A2F"/>
+  <path d="M0,-100 L16,-66 H8 L22,-40 H12 L28,-14 H-28 L-12,-40 H-22 L-8,-66 H-16 Z" fill="#34482A"/>
+</g>
+<g id="spruce2">
+  <rect x="-3" y="-14" width="6" height="14" fill="#6B4A2F"/>
+  <path d="M0,-100 L16,-66 H8 L22,-40 H12 L28,-14 H-28 L-12,-40 H-22 L-8,-66 H-16 Z" fill="#46603A"/>
+</g>
+<g id="birch">
+  <rect x="-4" y="-70" width="8" height="70" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+  <path d="M-4,-55 h4 M0,-38 h4 M-4,-22 h5 M1,-10 h3" stroke="#2B2118" stroke-width="2"/>
+  <ellipse cx="0" cy="-80" rx="24" ry="30" fill="#8FA866"/>
+  <ellipse cx="-8" cy="-88" rx="12" ry="14" fill="#A3BA78"/>
+</g>
+<g id="waymark">
+  <rect x="-3.5" y="-30" width="7" height="30" rx="1.5" fill="#6B4A2F"/>
+  <rect x="-3.5" y="-26" width="7" height="8" fill="#E2A93B"/>
+</g>
+<g id="kari">
+  <path d="M-2,-16 L-7,0 M2,-16 L6,-1" stroke="#6B4A2F" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M-4,-31 L-9,-19 M4,-30 L8,-20" stroke="#34482A" stroke-width="3" stroke-linecap="round"/>
+  <rect x="-6" y="-33" width="12" height="19" rx="5" fill="#4F6B3A"/>
+  <circle cx="0" cy="-39" r="6" fill="#E9B98F"/>
+  <path d="M-6.5,-39 a6.5,6.5 0 0 1 13,0 l1,4 h-3 l-1,-3 h-8 z" fill="#7A4B2A"/>
+</g>
+<filter id="mist" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#2B2118" flood-opacity="0.16"/></filter>
+</defs>
+<rect width="1900" height="1000" fill="#E9E1CC"/>
+<text x="30" y="44" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="22" font-weight="700" fill="#2B2118" text-anchor="start" >Skogsstien · Startsiden (S0), første besøk</text>
+<text x="1870" y="44" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#5A4636" text-anchor="end" >Desktop 1440 · Mobil 390</text>
+<g transform="translate(20,76)"><clipPath id="dclip"><rect width="1440" height="900" rx="10"/></clipPath><rect x="-1" y="-1" width="1442" height="902" rx="11" fill="none" stroke="#2B2118" stroke-width="2"/><g clip-path="url(#dclip)"><rect width="1440" height="900" fill="#F6F1E4"/>
+<use xlink:href="#waymark" transform="translate(52,50) scale(1.1)" />
+<text x="72" y="44" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="28" font-weight="700" fill="#2B2118" text-anchor="start" >Felleklar</text>
+<text x="830" y="42" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start" >Stien</text>
+<text x="910" y="42" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start" >Kilder</text>
+<text x="1000" y="42" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start" >Om innholdet</text>
+<rect x="1150" y="18" width="250" height="34" rx="17" fill="#E2A93B"/>
+<text x="1275" y="41" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="middle" >DEMO-MODUS · uten AI-nøkkel</text>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2E5"/><stop offset="1" stop-color="#F4DFAE"/></linearGradient>
+<rect x="0" y="64" width="1440" height="520" fill="url(#sky)"/>
+<circle cx="1150" cy="175" r="92" fill="#E2A93B" opacity="0.16"/><circle cx="1150" cy="175" r="54" fill="#E2A93B"/>
+<path d="M0,470 C220,455 420,452 600,436 C780,420 900,392 1080,394 C1240,396 1340,372 1440,380 L1440,584 L0,584Z" fill="#BCCB94"/>
+<use xlink:href="#spruce2" transform="translate(930,446) scale(1.2124432807636911)" />
+<use xlink:href="#spruce" transform="translate(964,458) scale(1.6490952145789)" />
+<use xlink:href="#spruce2" transform="translate(998,445) scale(1.1394750437221692)" />
+<use xlink:href="#spruce" transform="translate(1032,460) scale(1.0178354588257663)" />
+<use xlink:href="#spruce2" transform="translate(1066,468) scale(1.8261595387789469)" />
+<use xlink:href="#spruce" transform="translate(1100,444) scale(1.8910223431039328)" />
+<use xlink:href="#spruce2" transform="translate(1134,460) scale(1.199735358121286)" />
+<use xlink:href="#spruce" transform="translate(1168,467) scale(1.3242204185501811)" />
+<use xlink:href="#spruce2" transform="translate(1202,446) scale(1.1553980763568321)" />
+<use xlink:href="#spruce" transform="translate(1236,443) scale(1.2355476207506686)" />
+<use xlink:href="#spruce2" transform="translate(1270,468) scale(1.7460280439005775)" />
+<use xlink:href="#spruce" transform="translate(1304,451) scale(1.2342287355691421)" />
+<use xlink:href="#spruce2" transform="translate(1338,452) scale(1.174092056217316)" />
+<use xlink:href="#spruce" transform="translate(1372,466) scale(1.2606766228696558)" />
+<use xlink:href="#spruce2" transform="translate(1406,454) scale(1.8648306665508712)" />
+<use xlink:href="#spruce" transform="translate(1440,462) scale(1.0780464273714296)" />
+<ellipse cx="1300" cy="476" rx="70" ry="14" fill="#C9D6A3"/>
+<use xlink:href="#birch" transform="translate(1300,478) scale(1.35)" />
+<path d="M0,500 C260,478 520,498 760,486 C960,476 1080,470 1220,476 C1320,480 1400,476 1440,474 L1440,584 L0,584Z" fill="#C9D6A3"/>
+<ellipse cx="900" cy="490" rx="92" ry="20" fill="#DDE5BC"/>
+<text x="900" y="466" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start" ></text>
+<path d="M0,548 C300,532 620,566 900,552 C1120,542 1300,562 1440,556 L1440,584 L0,584Z" fill="#AFC385"/>
+<rect x="-10" y="438" width="84" height="110" fill="#B5643C"/><path d="M-20,440 L32,398 L86,440Z" fill="#2B2118"/><rect x="20" y="466" width="26" height="30" fill="#FCF9F1" stroke="#2B2118" stroke-width="2"/>
+<path d="M190,590 C240,548 330,536 430,526 C560,513 650,505 760,495 C840,488 880,488 940,486 C1020,484 1100,482 1180,478 C1220,476 1250,476 1270,476" fill="none" stroke="#D8BD7E" stroke-width="30" stroke-linecap="round"/>
+<path d="M190,590 C240,548 330,536 430,526 C560,513 650,505 760,495 C840,488 880,488 940,486 C1020,484 1100,482 1180,478 C1220,476 1250,476 1270,476" fill="none" stroke="#F1DCA6" stroke-width="24" stroke-linecap="round"/>
+<path d="M70,556 V522 l5,-6 l5,6 V556Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M88,556 V522 l5,-6 l5,6 V556Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M106,556 V522 l5,-6 l5,6 V556Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M124,556 V522 l5,-6 l5,6 V556Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M142,556 V522 l5,-6 l5,6 V556Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M66,530 H150 M66,548 H150" stroke="#2B2118" stroke-width="1.8"/>
+<path d="M150,556 L132,566 V532 L150,520Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.8"/>
+<rect x="146" y="512" width="7" height="48" fill="#6B4A2F"/><rect x="200" y="512" width="7" height="48" fill="#6B4A2F"/>
+<use xlink:href="#waymark" transform="translate(300,526) scale(1.0)" />
+<use xlink:href="#waymark" transform="translate(420,514) scale(1.0)" />
+<use xlink:href="#waymark" transform="translate(540,502) scale(1.0)" />
+<use xlink:href="#waymark" transform="translate(650,492) scale(1.0)" />
+<use xlink:href="#waymark" transform="translate(760,482) scale(1.0)" />
+<text x="300" y="488" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start" ></text>
+<use xlink:href="#kari" transform="translate(232,572) scale(1.7)" />
+<ellipse cx="1060" cy="440" rx="140" ry="46" fill="#FFFFFF" opacity="0.85" filter="url(#mist)"/><ellipse cx="1220" cy="420" rx="170" ry="60" fill="#FFFFFF" opacity="0.9" filter="url(#mist)"/><ellipse cx="1370" cy="432" rx="140" ry="56" fill="#FFFFFF" opacity="0.9" filter="url(#mist)"/><ellipse cx="1280" cy="370" rx="160" ry="46" fill="#FFFFFF" opacity="0.7" filter="url(#mist)"/><ellipse cx="1110" cy="392" rx="120" ry="36" fill="#FFFFFF" opacity="0.6" filter="url(#mist)"/><ellipse cx="980" cy="470" rx="90" ry="24" fill="#FFFFFF" opacity="0.55" filter="url(#mist)"/>
+<g filter="url(#soft)"><rect x="560" y="432" width="236" height="58" rx="10" fill="#FCF9F1"/></g><rect x="560" y="432" width="236" height="58" rx="10" fill="none" stroke="#2B2118" stroke-width="1.5"/><text x="576" y="457" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Stien: 12 merkede poster</text><text x="576" y="478" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#5A4636" text-anchor="start" >Lesing, ett bilde per post</text>
+<path d="M650,490 L650,506" stroke="#2B2118" stroke-width="1.5" stroke-dasharray="3 3"/>
+<g filter="url(#soft)"><rect x="782" y="368" width="216" height="58" rx="10" fill="#FCF9F1"/></g><rect x="782" y="368" width="216" height="58" rx="10" fill="none" stroke="#2B2118" stroke-width="1.5"/><text x="798" y="393" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Lysningen: prøven</text><text x="798" y="414" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#5A4636" text-anchor="start" >20 spørsmål, 19 må sitte</text>
+<path d="M890,426 L890,436" stroke="#2B2118" stroke-width="1.5"/>
+<g filter="url(#soft)"><rect x="1170" y="294" width="262" height="58" rx="10" fill="#FCF9F1"/></g><rect x="1170" y="294" width="262" height="58" rx="10" fill="none" stroke="#2B2118" stroke-width="1.5"/><text x="1186" y="319" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Treet ditt: Felthjelperen</text><text x="1186" y="340" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#5A4636" text-anchor="start" >Åpner seg når du har bestått</text>
+<g transform="translate(1412,314) scale(0.9)"><path d="M-5,-2 V-6 a5,5 0 0 1 10,0 V-2" fill="none" stroke="#2B2118" stroke-width="2.2"/><rect x="-7.5" y="-2" width="15" height="11" rx="2.5" fill="#2B2118"/></g>
+<path d="M1300,352 L1300,380" stroke="#2B2118" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="80" y="168" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="64" font-weight="600" fill="#2B2118" text-anchor="start" letter-spacing="-1">Gå stien før</text>
+<text x="80" y="238" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="64" font-weight="600" fill="#2B2118" text-anchor="start" letter-spacing="-1">du feller treet.</text>
+<text x="80" y="286" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#5A4636" text-anchor="start" >Et gratis nettkurs for deg som skal felle ett tre hjemme med</text>
+<text x="80" y="314" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#5A4636" text-anchor="start" >motorsag. Du går stien post for post, tar prøven i lysningen,</text>
+<text x="80" y="342" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#5A4636" text-anchor="start" >og først da får du hjelp med ditt eget tre.</text>
+<rect x="80" y="382" width="206" height="56" rx="28.0" fill="#4F6B3A" stroke="#4F6B3A" stroke-width="2"/><text x="183.0" y="416.48" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Start kurset</text>
+<text x="318" y="416" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#2B2118" text-anchor="start" text-decoration="underline">Les hva Felleklar ikke er</text>
+<rect x="0" y="584" width="1440" height="316" fill="#F6F1E4"/>
+<path d="M0,584 H1440" stroke="#6B4A2F" stroke-width="3"/>
+<text x="80" y="652" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="32" font-weight="600" fill="#2B2118" text-anchor="start" >Ærlig om grensene</text>
+<rect x="80" y="686" width="10" height="10" rx="2" fill="#6B4A2F"/>
+<text x="104" y="696" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#2B2118" text-anchor="start" >Ikke et sertifikat.</text>
+<text x="104" y="720" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#5A4636" text-anchor="start" >Bestått prøve betyr at du har lest og svart riktig. Ikke at du kan felle.</text>
+<rect x="80" y="746" width="10" height="10" rx="2" fill="#6B4A2F"/>
+<text x="104" y="756" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#2B2118" text-anchor="start" >Ikke en instruktør.</text>
+<text x="104" y="780" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#5A4636" text-anchor="start" >Sjekket mot kildene av den som laget appen, ikke av en instruktør.</text>
+<rect x="80" y="806" width="10" height="10" rx="2" fill="#6B4A2F"/>
+<text x="104" y="816" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#2B2118" text-anchor="start" >Ikke en godkjenning.</text>
+<text x="104" y="840" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#5A4636" text-anchor="start" >Felthjelperen peker på risiko. Den sier aldri at fellingen er trygg.</text>
+<text x="104" y="884" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" text-decoration="underline">Les mer om innholdet og kildene</text>
+<rect x="760" y="626" width="600" height="118" rx="14" fill="#FCF9F1" stroke="#D8CDB4" stroke-width="2"/>
+<g transform="translate(806,686)"><rect x="-18" y="-22" width="36" height="44" rx="10" fill="#4F6B3A"/><path d="M-10,-22 a10,9 0 0 1 20,0" fill="none" stroke="#2B2118" stroke-width="3"/><rect x="-11" y="2" width="22" height="13" rx="4" fill="#34482A"/></g>
+<text x="846" y="666" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#2B2118" text-anchor="start" >Fremgangen din bor i denne nettleseren</text>
+<text x="846" y="692" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#5A4636" text-anchor="start" >Ingen konto, ingenting sendes. Åpner du Felleklar på en annen</text>
+<text x="846" y="714" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#5A4636" text-anchor="start" >telefon eller PC, starter du ved første post igjen.</text>
+<rect x="800" y="800" width="6" height="90" fill="#6B4A2F"/><rect x="1300" y="800" width="6" height="90" fill="#6B4A2F"/>
+<rect x="760" y="772" width="600" height="72" rx="8" fill="#6B4A2F"/>
+<text x="1060" y="806" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle" >Hode før muskler · Ikke jobb alene · Tenk smart</text>
+<text x="1060" y="830" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#F1E4CC" text-anchor="middle" >Tre ting du møter på hver post langs stien</text></g></g>
+<rect x="1481" y="95" width="408" height="862" rx="54" fill="#2B2118"/>
+<clipPath id="scr1"><rect x="1490" y="104" width="390" height="844" rx="46"/></clipPath>
+<g clip-path="url(#scr1)"><rect x="1490" y="104" width="390" height="844" fill="#F6F1E4"/>
+<g transform="translate(1490,104)"><use xlink:href="#waymark" transform="translate(30,84) scale(0.9)" />
+<text x="46" y="78" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="22" font-weight="700" fill="#2B2118" text-anchor="start" >Felleklar</text>
+<rect x="254" y="58" width="116" height="28" rx="14" fill="#E2A93B"/><text x="312" y="77" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2B2118" text-anchor="middle" >DEMO-MODUS</text>
+<text x="24" y="150" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="40" font-weight="600" fill="#2B2118" text-anchor="start" letter-spacing="-0.6">Gå stien før</text>
+<text x="24" y="196" font-family="'Fraunces', 'Iowan Old Style', Georgia, serif" font-size="40" font-weight="600" fill="#2B2118" text-anchor="start" letter-spacing="-0.6">du feller treet.</text>
+<text x="24" y="232" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#5A4636" text-anchor="start" >Gratis kurs i trefelling med motorsag.</text>
+<text x="24" y="256" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#5A4636" text-anchor="start" >Først stien, så prøven, så hjelp med ditt</text>
+<text x="24" y="280" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#5A4636" text-anchor="start" >eget tre.</text>
+<linearGradient id="skyp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F1E4"/><stop offset="1" stop-color="#F3DCA8"/></linearGradient>
+<rect x="0" y="306" width="390" height="262" fill="url(#skyp)"/>
+<circle cx="80" cy="350" r="24" fill="#E2A93B"/>
+<path d="M0,420 C120,410 220,380 390,372 L390,568 L0,568Z" fill="#BCCB94"/>
+<use xlink:href="#spruce2" transform="translate(200,400) scale(0.85)" />
+<use xlink:href="#spruce" transform="translate(224,406) scale(1.05)" />
+<use xlink:href="#spruce2" transform="translate(248,412) scale(1.25)" />
+<use xlink:href="#spruce" transform="translate(272,400) scale(0.85)" />
+<use xlink:href="#spruce2" transform="translate(296,406) scale(1.05)" />
+<use xlink:href="#spruce" transform="translate(320,412) scale(1.25)" />
+<use xlink:href="#spruce2" transform="translate(344,400) scale(0.85)" />
+<use xlink:href="#spruce" transform="translate(368,406) scale(1.05)" />
+<use xlink:href="#spruce2" transform="translate(392,412) scale(1.25)" />
+<use xlink:href="#birch" transform="translate(322,412) scale(1.0)" />
+<path d="M0,470 C120,452 260,440 390,430 L390,568 L0,568Z" fill="#C9D6A3"/>
+<path d="M0,528 C140,516 280,530 390,520 L390,568 L0,568Z" fill="#AFC385"/>
+<path d="M70,580 C110,540 170,520 200,500 C230,480 210,462 250,450 C280,442 300,436 322,430" fill="none" stroke="#D8BD7E" stroke-width="22" stroke-linecap="round"/>
+<path d="M70,580 C110,540 170,520 200,500 C230,480 210,462 250,450 C280,442 300,436 322,430" fill="none" stroke="#F1DCA6" stroke-width="17" stroke-linecap="round"/>
+<use xlink:href="#waymark" transform="translate(150,520) scale(0.75)" />
+<use xlink:href="#waymark" transform="translate(214,478) scale(0.75)" />
+<use xlink:href="#waymark" transform="translate(262,456) scale(0.75)" />
+<path d="M14,562 V538 l4,-5 l4,5 V562Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<path d="M28,562 V538 l4,-5 l4,5 V562Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<path d="M42,562 V538 l4,-5 l4,5 V562Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<path d="M56,562 V538 l4,-5 l4,5 V562Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<path d="M70,562 V538 l4,-5 l4,5 V562Z" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<path d="M10,546 H84" stroke="#2B2118" stroke-width="1.5"/>
+<use xlink:href="#kari" transform="translate(110,560) scale(1.15)" />
+<ellipse cx="300" cy="400" rx="110" ry="34" fill="#FFFFFF" opacity="0.9" filter="url(#mist)"/>
+<ellipse cx="360" cy="380" rx="70" ry="30" fill="#FFFFFF" opacity="0.85" filter="url(#mist)"/>
+<ellipse cx="250" cy="384" rx="70" ry="22" fill="#FFFFFF" opacity="0.6" filter="url(#mist)"/>
+<rect x="250" y="320" width="126" height="28" rx="8" fill="#FCF9F1" stroke="#2B2118" stroke-width="1.4"/>
+<g transform="translate(266,334) scale(0.75)"><path d="M-5,-2 V-6 a5,5 0 0 1 10,0 V-2" fill="none" stroke="#2B2118" stroke-width="2.2"/><rect x="-7.5" y="-2" width="15" height="11" rx="2.5" fill="#2B2118"/></g><text x="278" y="339" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2B2118" text-anchor="start" >Treet ditt</text>
+<path d="M0,568 H390" stroke="#6B4A2F" stroke-width="2.5"/>
+<rect x="24" y="588" width="342" height="56" rx="28.0" fill="#4F6B3A" stroke="#4F6B3A" stroke-width="2"/><text x="195.0" y="622.48" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Start kurset</text>
+<path d="M40,676 V808" stroke="#E2A93B" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="40" cy="676" r="9" fill="#E2A93B" stroke="#2B2118" stroke-width="2"/>
+<text x="62" y="678" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Stien</text><text x="62" y="697" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#5A4636" text-anchor="start" >12 poster. Du kan ikke hoppe over noen.</text>
+<circle cx="40" cy="724" r="9" fill="#E2A93B" stroke="#2B2118" stroke-width="2"/>
+<text x="62" y="726" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Lysningen</text><text x="62" y="745" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#5A4636" text-anchor="start" >20 spørsmål. 19 riktige for å bestå.</text>
+<circle cx="40" cy="772" r="11" fill="#EEF0EA" stroke="#2B2118" stroke-width="1.5"/><g transform="translate(40,771) scale(0.6)"><path d="M-5,-2 V-6 a5,5 0 0 1 10,0 V-2" fill="none" stroke="#2B2118" stroke-width="2.2"/><rect x="-7.5" y="-2" width="15" height="11" rx="2.5" fill="#2B2118"/></g>
+<text x="62" y="774" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start" >Treet ditt</text><text x="62" y="793" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#5A4636" text-anchor="start" >Felthjelperen, etter bestått prøve.</text>
+<rect x="0" y="812" width="390" height="40" fill="#F6F1E4" opacity="0.9"/>
+<text x="24" y="830" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start" >Lagres bare i denne nettleseren.</text><text x="30" y="30" font-family="'Nunito', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="start" >09:41</text><rect x="332" y="19" width="24" height="12" rx="3" fill="none" stroke="#2B2118" stroke-width="1.5"/><rect x="334" y="21" width="16" height="8" rx="1.5" fill="#2B2118"/><rect x="135.0" y="10" width="120" height="30" rx="15" fill="#2B2118"/><rect x="129.0" y="830" width="132" height="5" rx="2.5" fill="#2B2118" opacity="0.5"/></g></g>
+</svg>

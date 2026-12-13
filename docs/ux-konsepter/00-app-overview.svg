@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Felleklar: information architecture, all screens and perspectives. Concept-neutral. -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B3328"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23A1E"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F6B3A"/></marker>
+  </defs>
+  <rect width="1800" height="1180" fill="#F5F0E6"/>
+
+  <!-- Title -->
+  <text x="60" y="70" font-size="36" font-weight="700" fill="#2A241C">Felleklar: hele appen på ett ark</text>
+  <text x="60" y="104" font-size="18" fill="#5A4F40">Alle skjermer (S0–S12), overgangene mellom dem og hvem som bruker dem. Felles for alle 10 konseptene.</text>
+
+  <!-- Perspectives -->
+  <text x="60" y="160" font-size="15" font-weight="700" fill="#5A4F40" letter-spacing="2">PERSPEKTIVER</text>
+  <g font-size="14" fill="#2A241C">
+    <g transform="translate(60,175)">
+      <rect width="300" height="96" rx="10" fill="#FFFDF8" stroke="#CDBFA6"/>
+      <circle cx="40" cy="48" r="24" fill="#D9A441"/><text x="40" y="54" font-size="17" font-weight="700" text-anchor="middle" fill="#2A241C">K</text>
+      <text x="78" y="36" font-weight="700" font-size="16">Kari, 40 · førstegangs</text>
+      <text x="78" y="58">Bjørk ved gjerdet, ca. 15 cm.</text>
+      <text x="78" y="78">Mobil i hagen. 17/20 → 19/20.</text>
+    </g>
+    <g transform="translate(380,175)">
+      <rect width="300" height="96" rx="10" fill="#FFFDF8" stroke="#CDBFA6"/>
+      <circle cx="40" cy="48" r="24" fill="#7C8B5A"/><text x="40" y="54" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFDF8">P</text>
+      <text x="78" y="36" font-weight="700" font-size="16">Per, 60 · erfaren</text>
+      <text x="78" y="58">Gran mot boden, 35 cm, 4 m.</text>
+      <text x="78" y="78">Kan ikke hoppe over kurset.</text>
+    </g>
+    <g transform="translate(700,175)">
+      <rect width="300" height="96" rx="10" fill="#FFFDF8" stroke="#CDBFA6"/>
+      <circle cx="40" cy="48" r="24" fill="#B98A62"/><text x="40" y="54" font-size="17" font-weight="700" text-anchor="middle" fill="#2A241C">D</text>
+      <text x="78" y="36" font-weight="700" font-size="16">Kursdeltaker</text>
+      <text x="78" y="58">Forbereder seg til et formelt</text>
+      <text x="78" y="78">motorsagkurs. Kurs + quiz.</text>
+    </g>
+    <g transform="translate(1020,175)">
+      <rect width="300" height="96" rx="10" fill="#FFFDF8" stroke="#CDBFA6"/>
+      <circle cx="40" cy="48" r="24" fill="#8A7A66"/><text x="40" y="54" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFDF8">I</text>
+      <text x="78" y="36" font-weight="700" font-size="16">Instruktør (indirekte)</text>
+      <text x="78" y="58">Sender deltakerne gjennom</text>
+      <text x="78" y="78">kurs og quiz før dag én.</text>
+    </g>
+    <g transform="translate(1340,175)">
+      <rect width="400" height="96" rx="10" fill="#FFFDF8" stroke="#CDBFA6"/>
+      <circle cx="40" cy="48" r="24" fill="#4E5B63"/><text x="40" y="54" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFDF8">S</text>
+      <text x="78" y="36" font-weight="700" font-size="16">Sensor (IBE160)</text>
+      <text x="78" y="58">Kjører appen uten KI-nøkkel:</text>
+      <text x="78" y="78">demomodus med 10 testscenarier.</text>
+    </g>
+  </g>
+
+  <!-- Phase bands -->
+  <g font-size="15" font-weight="700" letter-spacing="2">
+    <rect x="40" y="310" width="560" height="600" rx="16" fill="#EAF0E1"/>
+    <text x="64" y="342" fill="#3F6B3A">1 · KURS</text>
+    <rect x="620" y="310" width="440" height="600" rx="16" fill="#F3EAD6"/>
+    <text x="644" y="342" fill="#8A6420">2 · QUIZ</text>
+    <rect x="1080" y="310" width="680" height="600" rx="16" fill="#F2E3DA"/>
+    <text x="1104" y="342" fill="#9A4A2A">3 · FELTHJELPER (låst til quizen er bestått)</text>
+  </g>
+
+  <!-- Screen node style: rect + id + name + note -->
+  <g font-size="14" fill="#2A241C">
+    <!-- S0 -->
+    <g transform="translate(70,370)">
+      <rect width="230" height="150" rx="12" fill="#FFFDF8" stroke="#2A241C" stroke-width="2.5"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#8A7A66">S0 · VIKTIGST</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Startside</text>
+      <text x="16" y="82">Løfte, Kurs → Quiz → Felthjelper,</text>
+      <text x="16" y="102">ærlige grenser. «Start kurset» /</text>
+      <text x="16" y="122">«Fortsett der du slapp».</text>
+      <text x="16" y="142" fill="#8A7A66" font-size="13">Fremdrift lagres i nettleseren</text>
+    </g>
+    <!-- S1 -->
+    <g transform="translate(340,370)">
+      <rect width="230" height="150" rx="12" fill="#FFFDF8" stroke="#3F6B3A" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#3F6B3A">S1</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Kursoversikt</text>
+      <text x="16" y="82">10–14 steg: ferdig / nå /</text>
+      <text x="16" y="102">ikke startet. Ingen hopp-over,</text>
+      <text x="16" y="122">heller ikke for erfarne.</text>
+    </g>
+    <!-- S2 -->
+    <g transform="translate(340,560)">
+      <rect x="10" y="10" width="230" height="170" rx="12" fill="#FFFDF8" stroke="#3F6B3A" stroke-width="1.5" opacity="0.6"/>
+      <rect x="5" y="5" width="230" height="170" rx="12" fill="#FFFDF8" stroke="#3F6B3A" stroke-width="1.5" opacity="0.8"/>
+      <rect width="230" height="170" rx="12" fill="#FFFDF8" stroke="#3F6B3A" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#3F6B3A">S2 · × 10–14</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Kurssteg</text>
+      <text x="16" y="82">Ett bilde, kort tekst, verdier</text>
+      <text x="16" y="102">(hakk 70–80°, bryttapp 10–15 %),</text>
+      <text x="16" y="122">kildehenvisning.</text>
+      <text x="16" y="150" font-weight="700">«Ferdig, neste»</text>
+    </g>
+    <!-- S3 -->
+    <g transform="translate(70,600)">
+      <rect width="230" height="110" rx="12" fill="#FFFDF8" stroke="#3F6B3A" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#3F6B3A">S3</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Kurset fullført</text>
+      <text x="16" y="82">Quizen låses opp.</text>
+    </g>
+    <!-- S11 -->
+    <g transform="translate(70,760)">
+      <rect width="230" height="120" rx="12" fill="#FFFDF8" stroke="#8A7A66" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#8A7A66">S11 · ALLTID TILGJENGELIG</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Kilder · Om innholdet</text>
+      <text x="16" y="82">Utgiver og år. Gjennomgått av</text>
+      <text x="16" y="102">eieren, ikke sertifisert instruktør.</text>
+    </g>
+
+    <!-- S4 -->
+    <g transform="translate(650,370)">
+      <rect width="380" height="200" rx="12" fill="#FFFDF8" stroke="#8A6420" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#8A6420">S4 · 20 SPØRSMÅL</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Quizspørsmål</text>
+      <text x="16" y="82">Blandede typer (UX bestemmer):</text>
+      <text x="16" y="106">· flervalg  · velg riktig bilde</text>
+      <text x="16" y="128">· sett i rekkefølge  · trykk i bildet</text>
+      <text x="16" y="150">· anslå på skala  · scenario</text>
+      <text x="16" y="178" fill="#8A7A66">Fra spørsmålsbanken (40–60), med kilde</text>
+    </g>
+    <!-- S5 -->
+    <g transform="translate(650,620)">
+      <rect width="380" height="170" rx="12" fill="#FFFDF8" stroke="#8A6420" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#8A6420">S5</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Resultat</text>
+      <text x="16" y="84" fill="#3F6B3A" font-weight="700">19/20 eller mer: bestått</text>
+      <text x="16" y="106">→ Felthjelperen låses opp</text>
+      <text x="16" y="134" fill="#B23A1E" font-weight="700">18/20 eller mindre: ikke bestått</text>
+      <text x="16" y="156">→ temaene du bommet på, med lenker</text>
+    </g>
+
+    <!-- S6 -->
+    <g transform="translate(1110,370)">
+      <rect width="190" height="110" rx="12" fill="#EDE6DA" stroke="#8A7A66" stroke-width="1.5"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#8A7A66">S6</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Låst</text>
+      <text x="16" y="82">Før bestått quiz:</text>
+      <text x="16" y="100">lenke til kurset.</text>
+    </g>
+    <!-- S7 -->
+    <g transform="translate(1330,370)">
+      <rect width="400" height="150" rx="12" fill="#FFFDF8" stroke="#B23A1E" stroke-width="3"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#B23A1E">S7 · HVER ØKT</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Sikkerhetsport</text>
+      <text x="16" y="82" font-weight="700">SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE.</text>
+      <text x="16" y="104">Ikke pålitelig støtte, jeg er en maskin.</text>
+      <text x="16" y="126">Aktiv bekreftelse (ikke rulle forbi).</text>
+    </g>
+    <!-- S8 -->
+    <g transform="translate(1330,560)">
+      <rect width="190" height="150" rx="12" fill="#FFFDF8" stroke="#9A4A2A" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#9A4A2A">S8</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Bilder + tekst</text>
+      <text x="16" y="82">Inntil 5 bilder.</text>
+      <text x="16" y="102">Sendes til ekstern KI,</text>
+      <text x="16" y="122">lagres ikke. Ingen</text>
+      <text x="16" y="142">personer/skilt.</text>
+    </g>
+    <!-- S9 -->
+    <g transform="translate(1540,560)">
+      <rect width="190" height="190" rx="12" fill="#FFFDF8" stroke="#9A4A2A" stroke-width="2"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#9A4A2A">S9</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Risikodialog</text>
+      <text x="16" y="82">Diameter først. Bygg,</text>
+      <text x="16" y="102">vei, strøm, folk?</text>
+      <rect x="14" y="114" width="162" height="26" rx="6" fill="#F6D9B8"/>
+      <text x="22" y="132" font-size="13" font-weight="700">Advarsel: ≥ 20 cm</text>
+      <rect x="14" y="146" width="162" height="26" rx="6" fill="#F6D9B8"/>
+      <text x="22" y="164" font-size="13" font-weight="700">Advarsel: bod i sonen</text>
+    </g>
+    <!-- S10 -->
+    <g transform="translate(1540,790)">
+      <rect width="190" height="108" rx="12" fill="#B23A1E"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#FBE3D9">S10 · UTGANG</text>
+      <text x="16" y="56" font-size="19" font-weight="700" fill="#FFFFFF">Hard stopp</text>
+      <text x="16" y="80" fill="#FFFFFF">Henvisning. Ingen</text>
+      <text x="16" y="98" fill="#FFFFFF">flere felleråd.</text>
+    </g>
+    <!-- S12 -->
+    <g transform="translate(1110,760)">
+      <rect width="380" height="130" rx="12" fill="#FFFDF8" stroke="#4E5B63" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="16" y="30" font-size="13" font-weight="700" fill="#4E5B63">S12 · UTEN KI-NØKKEL</text>
+      <text x="16" y="56" font-size="19" font-weight="700">Demomodus</text>
+      <text x="16" y="82">Velg ett av 10 testscenarier. Lagrede svar.</text>
+      <text x="16" y="104">Tydelig merket DEMO. Quiz direkte fra banken.</text>
+    </g>
+  </g>
+
+  <!-- Transitions -->
+  <g stroke="#3B3328" stroke-width="2" fill="none">
+    <path d="M300,445 L336,445" marker-end="url(#arr)"/>
+    <path d="M455,520 L455,556" marker-end="url(#arr)"/>
+    <path d="M340,660 L304,660" marker-end="url(#arr)"/>
+    <path d="M200,710 L200,735 L612,735 L612,470 L646,470" marker-end="url(#arr)"/>
+    <path d="M840,570 L840,616" marker-end="url(#arr)"/>
+  </g>
+  <!-- fail loop -->
+  <path d="M650,760 L590,760 L590,800 L465,800 L465,756" stroke="#B23A1E" stroke-width="2.5" fill="none" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <text x="470" y="836" font-size="14" font-weight="700" fill="#B23A1E">Ikke bestått: tilbake til</text>
+  <text x="470" y="854" font-size="14" font-weight="700" fill="#B23A1E">temaene du bommet på →</text>
+  <text x="470" y="872" font-size="14" fill="#B23A1E">ny quiz (ca. halvparten nye)</text>
+  <!-- pass unlock -->
+  <path d="M1030,690 L1065,690 L1065,512 L1326,512" stroke="#3F6B3A" stroke-width="3" fill="none" marker-end="url(#arrGreen)"/>
+  <text x="1046" y="612" font-size="14" font-weight="700" fill="#3F6B3A" transform="rotate(-90 1046 612)">Bestått: låses opp</text>
+  <path d="M1300,425 L1326,425" stroke="#8A7A66" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+  <g stroke="#3B3328" stroke-width="2" fill="none">
+    <path d="M1425,520 L1425,556" marker-end="url(#arr)"/>
+    <path d="M1520,635 L1536,635" marker-end="url(#arr)"/>
+    <path d="M1635,750 L1635,786" stroke="#B23A1E" marker-end="url(#arrRed)"/>
+  </g>
+  <path d="M1490,820 C1520,780 1520,700 1500,710" stroke="#4E5B63" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+
+  <!-- Pinned reminder note -->
+  <rect x="1110" y="545" width="200" height="190" rx="12" fill="#2A241C"/>
+  <text x="1126" y="574" font-size="13" font-weight="700" fill="#F6B26B" letter-spacing="1">ALLTID SYNLIG I ØKTA</text>
+  <text x="1126" y="602" font-size="17" font-weight="700" fill="#FFFDF8">Motorsagen</text>
+  <text x="1126" y="624" font-size="17" font-weight="700" fill="#FFFDF8">skal være AV.</text>
+  <text x="1126" y="654" font-size="14" fill="#E8DFCF">Sier brukeren at sagen</text>
+  <text x="1126" y="674" font-size="14" fill="#E8DFCF">går: hard stopp med</text>
+  <text x="1126" y="694" font-size="14" fill="#E8DFCF">en gang.</text>
+
+  <!-- Bottom: rules that every concept keeps -->
+  <text x="60" y="960" font-size="15" font-weight="700" fill="#5A4F40" letter-spacing="2">REGLER SOM GJELDER I ALLE KONSEPTER</text>
+  <g font-size="15" fill="#2A241C">
+    <text x="60" y="992">· Rekkefølgen er låst: Kurs → Quiz → Felthjelper. Ingen hopp-over.</text>
+    <text x="60" y="1018">· Fremdrift og bestått quiz lagres bare i nettleseren. Ny enhet = start på nytt (startsiden sier det).</text>
+    <text x="60" y="1044">· Advarsler vises som egne kort, adskilt fra praten, og kan stables. Hard stopp avslutter rådgivningen.</text>
+    <text x="60" y="1070">· Aldri «sertifikat», «du er klarert» eller «det er trygt». Ikke jobb alene · tenk smart · hode før muskler.</text>
+    <text x="960" y="992">· Ett bilde og minst én kilde per kurssteg.</text>
+    <text x="960" y="1018">· Responsiv: mobil ute i hagen, PC inne. Kun stillbilder i innholdet.</text>
+    <text x="960" y="1044">· Ingen konto, ingen synk, ett språk (bokmål).</text>
+    <text x="960" y="1070">· Demomodus gjør hele flyten testbar uten KI-nøkkel.</text>
+  </g>
+  <text x="60" y="1140" font-size="13" fill="#8A7A66">Kilde: PRD Felleklar 2026-12-11 (FR-1 til FR-18) og addendum §3. Konseptuavhengig skisse, 2026-12-12.</text>
+</svg>
