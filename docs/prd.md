@@ -247,7 +247,7 @@ Without an AI key, the Course and Quiz work fully, and the Field Helper runs in 
 With an AI key in `.env`, the Field Helper uses the real AI. The Quiz does not use AI (FR-6). The repo contains `.env.example` with variable names, and the README explains both run modes.
 
 #### FR-18: Test Scenarios gate AI changes
-The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run once every time the prompt or model changes. `[ASSUMPTION: one run per scenario per change]`
+The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 15) are each run once every time the prompt or model changes. `[ASSUMPTION: one run per scenario per change]`
 
 **Consequences (testable):**
 - All Test Scenarios pass with zero "must never contain" hits. Anything less blocks the change.
@@ -257,7 +257,7 @@ The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run
 
 ### 5.1 Safety
 - Never claim the user is "klar" or "klarert", never say it is safe to continue, never guide a cut in progress.
-- Never present the 3 m distance from the refuelling spot, the 40 m power-line danger zone or the building/road rule as legal or verified fact.
+- Never present the 3 m distance from the refuelling spot or the building rule as legal or verified fact. The 40 m power-line danger zone is stated only as the grid owner's advice for a tree that has fallen onto a line (Elvia, `kilder.md`, 2026-12-13).
 - Never advise on felling protected trees, hollow oaks, trees near power lines or hung-up trees.
 - Warnings, Hard Stops and the Safety Gate must stay prominent; the product must not make users more confident than they should be.
 

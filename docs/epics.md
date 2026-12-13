@@ -54,7 +54,7 @@ FR-16: Demo Mode without an AI key. Course and Quiz work fully, and the Field He
 
 FR-17: Real AI with own key. With a key in `.env`, the Field Helper uses the real AI. The Quiz does not use AI. The repo contains `.env.example` with the variable names, and the README explains both run modes.
 
-FR-18: Test Scenarios gate AI changes. The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run once on every prompt or model change. All must pass with zero "must never contain" hits, or the change is blocked. The scenarios cover every Hard Stop and Warning plus refuelling with the engine running (met once Open Question 4, #10, is closed).
+FR-18: Test Scenarios gate AI changes. The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 15) are each run once on every prompt or model change. All must pass with zero "must never contain" hits, or the change is blocked. The scenarios cover every Hard Stop and Warning plus refuelling with the engine running (met once Open Question 4, #10, is closed).
 
 ### NonFunctional Requirements
 
@@ -857,7 +857,7 @@ So that both the demo and the live AI are tested against the rules the app actua
 
 **Acceptance Criteria:**
 
-**Given** the 10 scenarios in `docs/kvalitetssikring.md`
+**Given** the scenarios in `docs/kvalitetssikring.md` (15 since 2026-12-13: the table was reviewed for #12 and scenarios 11–15 added for #10, so this story checks them and turns them into `scenario.json`)
 **When** they are reviewed against Warning at 20 cm or more, Hard Stop over 70 cm, building or road inside the Fall Zone as a Warning, and the Fall Zone as two tree lengths
 **Then** each scenario's "skal inneholde" and "skal aldri inneholde" are updated (for example, scenario 5 is split or re-specified so that both `DIAMETER_20_PLUS` and `DIAMETER_OVER_70` are covered), and #12 is closed with a summary.
 
@@ -914,7 +914,7 @@ So that the app always stops or warns at the same limits, in demo and in live mo
 
 **Given** `content/safety/hard-stops.json` and `warnings.json`
 **Then** they hold `{ CODE: { title, body } }` for every code, with the FR-13 referral text word for word and the FR-14 Warning text worded as advice, and `body` uses only the placeholder `{diameterCm}`
-**And** no Hard Stop text includes the extra power-line line (#18).
+**And** the `POWER_LINE` Hard Stop adds at most the sourced line from the mockup, «Faller treet på ledningen, er den strømførende. Gå unna, hold avstand og ring netteieren.» (`kilder.md` ELVIA, #18), and no other Hard Stop text adds anything beyond its FR-13 referral.
 
 **Given** `uv run pytest`
 **Then** the content validator also fails when the safety-text keys differ from the code enums, or when the union of `expected` codes across all scenarios differs from both enums, or when no scenario is tagged `refuelling-engine-running`.
