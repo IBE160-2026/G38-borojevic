@@ -1,0 +1,194 @@
+[
+  {
+    "id": "SK",
+    "title": "Anbefalt verneutstyr ved bruk av motorsag og motorryddesag (PDF)",
+    "publisher": "Skogkurs, godkjent av Skogbrukets HMS-utvalg",
+    "date": "2020-09-22",
+    "url": "https://skogkurs.no/wp-content/uploads/Anbefalt-verneutstyr-ved-bruk-av-motorsag-og-motorryddesag.pdf",
+    "group": "fag"
+  },
+  {
+    "id": "MSK",
+    "title": "Motorsagskolen (PDF)",
+    "publisher": "Magasinet Skog / Norges Skogeierforbund. Skogkurs-instruktørene Åsmund Grønning og Jannicke Modell Røhmen",
+    "date": "2017",
+    "url": "https://cdn.sanity.io/files/gnvfphrt/production/83228b2c16bcb5234c1cfddd41b162d9ed0d5bec.pdf",
+    "group": "fag"
+  },
+  {
+    "id": "SKOG",
+    "title": "Slik feller du trær",
+    "publisher": "Norges Skogeierforbund (del 1 av MSK)",
+    "date": "2018-01-24",
+    "url": "https://www.skog.no/nyheter/slik-feller-du-traer",
+    "group": "fag"
+  },
+  {
+    "id": "HQ",
+    "title": "Grunnleggende motorsagsikkerhet",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/grunnleggende-motorsagsikkerhet/",
+    "group": "fag"
+  },
+  {
+    "id": "HQ-START",
+    "title": "Slik starter man en motorsag",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/slik-starter-man-en-motorsag/",
+    "group": "fag"
+  },
+  {
+    "id": "HQ-FORB",
+    "title": "Slik forbereder man trefelling",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/slik-forbereder-man-trefelling/",
+    "group": "fag"
+  },
+  {
+    "id": "HQ-STYR",
+    "title": "Slik lager man et styreskår",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/slik-lager-man-et-styreskar/",
+    "group": "fag"
+  },
+  {
+    "id": "HQ-HOV",
+    "title": "Slik lager man et hovedskår",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/slik-lager-man-et-hovedskar/",
+    "group": "fag"
+  },
+  {
+    "id": "HQ-HENG",
+    "title": "Slik løsner man et felt tre som har satt seg fast",
+    "publisher": "Husqvarna Chainsaw Academy",
+    "date": "2026-03-17",
+    "url": "https://www.husqvarna.com/no/laer-og-oppdag/chainsaw-academy/grunnleggende-trefelling/slik-losner-man-et-felt-tre-som-har-satt-seg-fast/",
+    "group": "fag"
+  },
+  {
+    "id": "STIHL",
+    "title": "Hvordan felle et tre med motorsag",
+    "publisher": "STIHL Norge, med arborist Viktoria Carstens. Gjelder trær opptil 15 cm",
+    "date": "2026-05-27",
+    "url": "https://www.stihl.no/nb/prosjekter/slikfellerduettremedmotorsag",
+    "group": "fag"
+  },
+  {
+    "id": "FK",
+    "title": "Lær trefelling – trinn for trinn",
+    "publisher": "Felleskjøpet, bygger på Stihl",
+    "date": "2026-10-27",
+    "url": "https://www.felleskjopet.no/artikler/skog-og-ved/laer-trefelling-trinn-for-trinn",
+    "group": "fag"
+  },
+  {
+    "id": "FK2",
+    "title": "Sikker bruk av motorsag",
+    "publisher": "Felleskjøpet",
+    "date": "2026-10-27",
+    "url": "https://www.felleskjopet.no/artikler/skog-og-ved/sikker-bruk-av-motorsag",
+    "group": "fag"
+  },
+  {
+    "id": "HL",
+    "title": "Beste årstid for trefelling",
+    "publisher": "Hage & Landskap",
+    "date": "2026-11-10",
+    "url": "https://hageoglandskap.no/beste-arstid-for-trefelling",
+    "group": "arstid"
+  },
+  {
+    "id": "LIEN",
+    "title": "Trefelling på vinter vs. sommer",
+    "publisher": "Lien Trepleie & Utemiljø AS",
+    "date": "2025-05-09",
+    "url": "https://lientrepleie.no/trefelling-pa-vinter-vs-sommer/",
+    "group": "arstid"
+  },
+  {
+    "id": "JHS",
+    "title": "Beste årstid for trefelling",
+    "publisher": "JHS Trefelling AS",
+    "date": "2026-08-24",
+    "url": "https://jhstrefelling.no/beste-arstid-for-trefelling",
+    "group": "arstid"
+  },
+  {
+    "id": "GRL",
+    "title": "Grannelova, §§ 2, 3, 6, 9, 10 og 12",
+    "publisher": "Lovdata",
+    "date": "1961-06-16",
+    "url": "https://lovdata.no/dokument/NL/lov/1961-06-16-15",
+    "group": "regler"
+  },
+  {
+    "id": "VRL",
+    "title": "Vannressursloven § 11",
+    "publisher": "Lovdata",
+    "date": "2000-11-24",
+    "url": "https://lovdata.no/lov/2000-11-24-82/§11",
+    "group": "regler"
+  },
+  {
+    "id": "OSLO",
+    "title": "Oslo kommune: Felle eller beskjære tre på privat eiendom",
+    "publisher": "Oslo kommune",
+    "date": null,
+    "url": "https://www.oslo.kommune.no/plan-bygg-og-eiendom/skal-du-bygge-rive-eller-endre/ma-du-sende-byggesoknad/felle-eller-beskjare-tre-pa-privat-eiendom/",
+    "group": "regler"
+  },
+  {
+    "id": "BERGEN",
+    "title": "Bergen kommune: Vis hensyn til fugler og dyr i yngle- og hekketiden",
+    "publisher": "Bergen kommune",
+    "date": null,
+    "url": "https://www.bergen.kommune.no/innbyggerhjelpen/natur-klima-miljo/natur/biologisk-mangfold/vis-hensyn-til-maker-og-andre-fugler-og-dyr-i-yngleog-hekketiden",
+    "group": "regler"
+  },
+  {
+    "id": "ASKER",
+    "title": "Asker kommune: Trefelling på kommunal eiendom",
+    "publisher": "Asker kommune",
+    "date": null,
+    "url": "https://www.asker.kommune.no/friluftsliv/trefelling/",
+    "group": "regler"
+  },
+  {
+    "id": "HUS",
+    "title": "Huseierne: Trær på naboens tomt",
+    "publisher": "Huseierne",
+    "date": null,
+    "url": "https://www.huseierne.no/alt-om-bolig/eie-bolig/nabosaker/trar-pa-naboens-tomt/",
+    "group": "regler"
+  },
+  {
+    "id": "SF",
+    "title": "Statsforvalteren i Innlandet: Eik i hagen",
+    "publisher": "Statsforvalteren i Innlandet",
+    "date": null,
+    "url": "https://www.statsforvalteren.no/innlandet/miljo-og-klima/naturmangfold/hul/",
+    "group": "regler"
+  },
+  {
+    "id": "SNL",
+    "title": "Store norske leksikon: Allemannsretten",
+    "publisher": "Store norske leksikon",
+    "date": null,
+    "url": "https://snl.no/allemannsretten",
+    "group": "regler"
+  },
+  {
+    "id": "M617",
+    "title": "Miljødirektoratet, veileder M-617 (PDF)",
+    "publisher": "Miljødirektoratet",
+    "date": null,
+    "url": "https://www.miljodirektoratet.no/globalassets/publikasjoner/m617/m617.pdf",
+    "group": "regler"
+  }
+]
