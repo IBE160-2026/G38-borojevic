@@ -1,7 +1,7 @@
 ---
 title: Felleklar PRD — Addendum
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Addendum: Felleklar PRD
@@ -14,7 +14,7 @@ Supporting detail for the PRD (`prd.md`) that does not belong in the PRD itself.
 |---|---|---|---|
 | Quiz pass mark | about 80 % | 95 % (19/20) | Quiz is the final exam; higher bar before the Field Helper unlocks. |
 | Quiz length | open | 20 questions | 95 % of 15 would require 15/15; 20 allows one mistake. |
-| Quiz questions | open (fixed vs AI) | Hand-written Question Bank; AI selects and rephrases | Keeps sources per question and works without an AI key. |
+| Quiz questions | open (fixed vs AI) | Hand-written Question Bank; the app selects, the AI rewords only the question text (changed 2026-12-13, architecture AD-4, #20) | Keeps sources per question and works without an AI key. |
 | Question types | assumed multiple choice | Mixed types | Makes the user think more deeply. |
 | Read-vs-skip criterion | quiz must separate readers from skippers | Dropped | The Course is mandatory, so skipping is impossible. |
 | AI tutor | build step 3 | Dropped | Would clutter the product. |
