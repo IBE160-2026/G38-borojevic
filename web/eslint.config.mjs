@@ -2,9 +2,35 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+// A feature folder never imports another feature (AR24).
+const features = ["course", "quiz", "field-helper"];
+const featureBoundaries = features.map((feature) => ({
+  files: [`features/${feature}/**`],
+  rules: {
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: features
+          .filter((other) => other !== feature)
+          .flatMap((other) => [
+            {
+              group: [`@/features/${other}`, `@/features/${other}/**`],
+              message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
+            },
+            {
+              group: [`../${other}`, `../${other}/**`, `**/features/${other}/**`],
+              message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
+            },
+          ]),
+      },
+    ],
+  },
+}));
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  ...featureBoundaries,
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

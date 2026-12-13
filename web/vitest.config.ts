@@ -1,8 +1,11 @@
+import { fileURLToPath } from "node:url";
 import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: {
+    alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
+  },
   test: {
-    // No unit tests yet; the first arrive in Story 1.4.
     passWithNoTests: true,
     // Playwright owns e2e/.
     exclude: [...configDefaults.exclude, "e2e/**"],
