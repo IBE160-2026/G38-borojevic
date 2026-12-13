@@ -35,6 +35,7 @@ Filene er kopier fra BMad-arbeidsmappa `.docs/planning-artifacts/`, som ligger u
 | Versjoner i arkitekturen: TypeScript 7, `@types/node ^20`, `zdr`-flagget alene. | Versjons-reviewen gjenskapte en installasjonsfeil og fant et personvernhull. Rettet til TypeScript 5.9, `@types/node ^24` og kontoinnstillingen «ZDR only». | [architecture/review-versions.md](architecture/review-versions.md) |
 | Reviewen foreslo innholds-hash mellom containerne (F20). | Forkastet av eieren som for mye for en MVP, med begrunnelse. | [architecture/memlog.md](architecture/memlog.md) |
 | PRD FR-6 lot KI velge quizspørsmålene. | Arkitekturen flyttet utvalget til appen. PRD-en ble oppdatert med en datert endringsnote (#20). | PRD FR-6 |
+| Da tiden ble knapp, ville eieren droppe ekte KI helt. KI pekte på at appen da ikke ville ha KI når den kjører, og på faglærerens egen reserveplan (ett bilde, faste spørsmål, ett svar). | Eieren valgte den slanke felthjelperen og droppet bare KI-omformuleringen i quizen. Demo-modus ble lagt om til samme skjema (#14). | [sprint-change-proposal-2026-12-13.md](../sprint-change-proposal-2026-12-13.md), PRD §8.2 |
 
 ## Se også
 

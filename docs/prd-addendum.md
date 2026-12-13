@@ -14,10 +14,11 @@ Supporting detail for the PRD (`prd.md`) that does not belong in the PRD itself.
 |---|---|---|---|
 | Quiz pass mark | about 80 % | 95 % (19/20) | Quiz is the final exam; higher bar before the Field Helper unlocks. |
 | Quiz length | open | 20 questions | 95 % of 15 would require 15/15; 20 allows one mistake. |
-| Quiz questions | open (fixed vs AI) | Hand-written Question Bank; the app selects, the AI rewords only the question text (changed 2026-12-13, architecture AD-4, #20) | Keeps sources per question and works without an AI key. |
+| Quiz questions | open (fixed vs AI) | Hand-written Question Bank, shown word for word; the app selects (architecture AD-4, #20). AI rewording dropped 2026-12-13 (#14) | Keeps sources per question and works without an AI key. Rewording was cut for time. |
 | Question types | assumed multiple choice | Mixed types | Makes the user think more deeply. |
 | Read-vs-skip criterion | quiz must separate readers from skippers | Dropped | The Course is mandatory, so skipping is impossible. |
 | AI tutor | build step 3 | Dropped | Would clutter the product. |
+| Field Helper input | up to 5 photos and a free dialogue | A fixed Risk-Check Form, one photo and one AI answer per session (2026-12-13, #14) | Time before delivery; the teacher's feedback names this as the fallback. Safety rules, Warnings and Hard Stops are unchanged. |
 | Tree size | Hard Stop, limit to be set (research: about 15 cm) | Warning at ≥ 20 cm, Hard Stop at > 70 cm | Product owner's decision. |
 | Tree near building or road | Hard Stop | Warning | Product owner's decision; the source was weak anyway. |
 | Success metrics | "most" first-time users | 70 % design target, no real-user testing | Study project, not deployed. |
@@ -31,22 +32,24 @@ The brief also recommends having someone with real chainsaw experience review th
 - **Fully AI-generated quiz questions.** Rejected because it breaks the no-key requirement and cannot guarantee a Source Reference per question.
 - **AI as a live guide during the cut** (from the brief). Rejected for safety (wrong advice next to a running saw can cause an accident), practicality (hands on the saw, protective equipment on) and honesty (implies reliability the system cannot have).
 - **AI tutor in the Course.** Dropped to keep the product focused.
+- **No runtime AI (Field Helper in Demo Mode only).** Considered 2026-12-13 when time ran short. Rejected: the app would have no AI at runtime, the eval against the Test Scenarios would disappear, and the teacher's feedback ranks the Field Helper with photo analysis as what lifts the project. The teacher's own fallback (one photo, fixed questions, one answer) was chosen instead (`docs/sprint-change-proposal-2026-12-13.md`).
 
 ## 3. For UX
 
 - Safety Gate: active confirmation, shown every session; permanent "saw off" reminder.
-- Warnings shown visibly apart from the conversation text; several can stack.
+- Warnings shown visibly above and apart from the answer text; several can stack.
 - Hard Stop screen with referral text and no further felling advice.
 - Quiz result screen linking missed topics to Course Steps.
 - Question types beyond multiple choice (choose image, order the steps).
 - Course must work on a phone outdoors and a computer indoors.
+- Field Helper (2026-12-13): Risk-Check Form, one photo and one answer, no chat. Demo Mode shows the same form, pre-filled and read-only.
 
 ## 4. For architecture
 
-- Tech stack and AI provider are open (GitHub #11). Provider must take up to 5 images plus text per request, fit a student budget, and ideally not store or train on images.
+- Tech stack and AI provider are open (GitHub #11). Provider must take one image plus text per request, fit a student budget, and ideally not store or train on images.
 - Strip EXIF and location data client-side before sending; never persist images.
 - Local browser storage for Course progress and Quiz pass.
-- Question Bank stored with the app (about 40–60 items with Source Reference, correct answer, type). AI rephrasing must not change the answer key.
+- Question Bank stored with the app (about 40–60 items with Source Reference, correct answer, type). Question text is shown as written (no AI rewording since 2026-12-13).
 - Demo Mode: stored answers for the Test Scenarios; Quiz from the Question Bank directly.
 - `.env` / `.env.example`; README covers both run modes.
 
