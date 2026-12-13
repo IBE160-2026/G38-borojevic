@@ -31,14 +31,30 @@ Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitets
 | LIEN | [Trefelling på vinter vs. sommer](https://lientrepleie.no/trefelling-pa-vinter-vs-sommer/) | Lien Trepleie & Utemiljø AS | 2025-05-09 |
 | JHS | [Beste årstid for trefelling](https://jhstrefelling.no/beste-arstid-for-trefelling) | JHS Trefelling AS | 2026-08-24 |
 
+### Strøm og vei (lagt til 2026-12-13, #8 og #18)
+
+| Kode | Kilde | Utgiver | Dato |
+|---|---|---|---|
+| ELVIA | [Trefelling nær strømlinjer kan være livsfarlig (pressemelding)](https://kommunikasjon.ntb.no/pressemelding/18884897/trefelling-naer-stromlinjer-kan-vaere-livsfarlig?publisherId=17847555) | Elvia (netteier) | 2026-04-30 |
+| ELVIA-T | [Linjerydding, trefelling og beskjæring](https://www.elvia.no/drift-og-vedlikehold/trefelling-og-beskjaering/) | Elvia (netteier) | uten dato, lest 2026-12-13 |
+| SVV | [Arbeidsvarsling](https://www.vegvesen.no/fag/veg-og-gate/arbeidsvarsling/) | Statens vegvesen | uten dato, lest 2026-12-13 |
+
+### Standarder for verneutstyr (lagt til 2026-12-13, #9)
+
+| Kode | Kilde | Hva den viser |
+|---|---|---|
+| STD-11393 | [SIS: SS-EN 381-5](https://www.sis.se/en/produkter/environment-health-protection-safety/protective-equipment/protective-clothing/ssen3815/) | EN 381-5 (vernebukse) er trukket tilbake og erstattet av EN ISO 11393-2:2019 |
+| STD-17249 | [DIN: EN ISO 17249](https://www.dinmedia.de/en/standard/din-en-iso-17249/63812087) og [BSI: EN 345-2](https://knowledge.bsigroup.com/products/safety-footwear-for-professional-use-additional-specifications) | EN 345-2 (vernestøvler) er trukket tilbake (BSI: 2004). DIN oppgir at EN ISO 17249 (vernestøvler med motorsagbeskyttelse) erstattet den. Nyeste utgave er fra 2013 |
+
 ### Regler
 
-Lest i sin helhet:
+Lest i sin helhet. Ordlyden i §§ 2, 3 og 12 i grannelova, vannressursloven § 11 og naturmangfoldloven § 15 er kontrollert mot Lovdata 2026-12-13 (#16):
 
 | Kode | Kilde |
 |---|---|
-| GRL | [Grannelova (Lovdata)](https://lovdata.no/dokument/NL/lov/1961-06-16-15), §§ 2, 3, 6, 9, 10 og 12 |
+| GRL | [Grannelova (Lovdata)](https://lovdata.no/dokument/NL/lov/1961-06-16-15), §§ 2, 3, 6, 9, 10 og 12. Sist endret ved lov 22. april 2016 nr. 3 |
 | VRL | [Vannressursloven § 11 (Lovdata)](https://lovdata.no/lov/2000-11-24-82/§11) |
+| NML | [Naturmangfoldloven § 15 (Lovdata)](https://lovdata.no/dokument/NL/lov/2009-06-19-100) |
 | OSLO | [Oslo kommune: Felle eller beskjære tre på privat eiendom](https://www.oslo.kommune.no/plan-bygg-og-eiendom/skal-du-bygge-rive-eller-endre/ma-du-sende-byggesoknad/felle-eller-beskjare-tre-pa-privat-eiendom/) |
 
 Bare fra søkeresultater, ikke lest i sin helhet:
@@ -72,9 +88,11 @@ SK, MSK og Husqvarna-sidene er hovedkildene. SK er den eneste som er godkjent av
 
 ### Verneutstyr
 Anbefalt av Skogbrukets HMS-utvalg ved bruk av motorsag (SK):
-- Godkjente vernestøvler (EN 381-6 eller EN 345-2)
-- Godkjent vernebukse (EN 381-5)
-- Godkjent hjelm (EN 397) med hørselvern (EN 352) og visir eller vernebriller
+- Godkjente vernestøvler med sagbeskyttelse. SK oppgir EN 381-6 eller EN 345-2. EN 345-2 er trukket tilbake, og dagens standard for vernestøvler med motorsagbeskyttelse er EN ISO 17249. (SK, STD-17249)
+- Godkjent vernebukse. SK oppgir EN 381-5, som er erstattet av EN ISO 11393-2. (SK, STD-11393)
+- Godkjent hjelm (EN 397) med hørselvern (EN 352) og visir eller vernebriller. Fant ikke at EN 397 eller EN 352 er erstattet. (SK)
+
+**Bruk i appen (#9):** skriv ikke standardnumre i kurset. Skriv «CE-merket vernebukse og vernestøvler med sagbeskyttelse», og si at merkingen står på plagget. Standardnumrene endres, men kravet om sagbeskyttelse står fast.
 - Signalfarget jakke
 - Enkeltmannspakke og/eller førstehjelpsskrin på arbeidsstedet
 
@@ -165,7 +183,9 @@ Oppstart (HQ-START):
   - Parker slik at du kommer deg raskt ut. (HQ, FK2)
 
 ### Når du ikke skal gjøre det selv
-- Trær nær bygninger, kraftlinjer eller vei: aldri felle selv. (LIEN)
+- **Strømledning:** står treet eller greinene tett på en strømledning, skal du ikke gjøre jobben selv. Kontakt netteieren. (ELVIA) Faller treet på ledningen, er den strømførende og farlig for alle innen 40 meter: gå unna, hold avstand og ring netteierens driftssentral. (ELVIA, ELVIA-T)
+- **Vei:** alle som skal arbeide på riks- eller fylkesvei må ha opplæring i arbeidsvarsling, også når arbeidet ikke er lønnet, og arbeidet må varsles før det starter. (SVV) Kan treet falle ut i veien, er jobben derfor ikke noe for en privatperson alene.
+- **Bygning:** ingen kilde sier «aldri felle selv» nær bygning, bortsett fra en kommersiell kilde (LIEN). Fallsonen er to trelengder (HQ-FORB), og å tvinge treet bort fra den naturlige fallretningen gir alltid økt risiko (HQ-FORB). Står en bygning i fallsonen, er det en advarsel: fagfolk er det tryggere valget. (FR-14)
 - Store eller kompliserte fellinger: overlat til fagfolk. STIHL-veiledningen gjelder bare trær opptil 15 cm. (LIEN, STIHL)
 - Hengetrær du ikke får løs trygt. (HQ-HENG)
 - Er du usikker, få en arborist til å vurdere treet. (LIEN)
@@ -190,7 +210,7 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 - Kommunal grunn: felling krever søknad, og tillatelse gis normalt ikke fra 1. mai til 1. august. (ASKER, *søk*)
 
 **Natur**
-- **Hekketid:** det er forbudt å skade reir, egg og unger og å forstyrre fugl i yngletiden, som hovedsakelig er april til juni/juli. (BERGEN, *søk*)
+- **Hekketid:** ved enhver aktivitet skal unødig skade og lidelse på viltlevende dyr og deres reir, bo eller hi unngås. (NML § 15) Yngletiden er hovedsakelig april til juni/juli. (BERGEN, *søk*) Skriv «unngå å skade reir», ikke «forbudt»: loven sier *unødig*.
 - **Langs bekker og elver:** et naturlig vegetasjonsbelte skal bevares langs vassdrag med vannføring hele året. Kommunen kan fastsette bredden. (VRL)
 - **Hule eiker:** dette er en utvalgt naturtype. Eiker med diameter minst 63 cm (omkrets 200 cm i brysthøyde) omfattes selv om de ikke er synlig hule. Fell ikke uten at en arborist har vurdert det. (SF, *søk*)
 - **Skog og utmark:** hogst er grunneierens rett, ikke en del av allemannsretten. (SNL, *søk*)
@@ -212,5 +232,6 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 ## Hull som gjenstår
 - **Fallsone i meter:** kildene bruker trelengder, ikke meter. Det er greit, appen kan bruke trelengder.
 - **Drivstoff:** blanding, påfylling og avstand fra påfyllingsstedet før start. Ingen kilde dekker det. Ligger i sagas bruksanvisning.
-- **Regler:** grannelova, vannressursloven og Oslo kommune er lest. Hekketid (naturmangfoldloven § 15), hule eiker og allemannsretten er bare fra søk og bør leses på Lovdata eller Miljødirektoratet.
+- **Regler:** grannelova, vannressursloven, naturmangfoldloven § 15 og Oslo kommune er lest. Hule eiker og allemannsretten er bare fra søk og bør leses hos Miljødirektoratet eller Statsforvalteren.
+- **Opplæringskrav (#7):** ingen myndighet sier rett ut at kravet om opplæring ikke gjelder privatpersoner. Til det er avklart, skriver appen at kravet «gjelder arbeidstakere», uten å si at privatpersoner er unntatt.
 - **Bondekompaniet:** ikke lest.

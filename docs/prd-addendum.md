@@ -59,6 +59,7 @@ The brief also recommends having someone with real chainsaw experience review th
 - Hinge at least 10 %, preferably not over 15 % of the diameter.
 - Two escape routes about 45° diagonally backward.
 - No other persons inside the Fall Zone (two tree lengths). The source says one tree length if alone; the app uses the conservative value.
-- Protective equipment: EN 381-6 / EN 345-2 boots, EN 381-5 trousers, EN 397 helmet, EN 352 hearing protection, visor or glasses, signal jacket, first aid kit (check revisions, GitHub #9).
+- Protective equipment: boots with chainsaw protection (EN 345-2 is withdrawn; today EN ISO 17249), trousers with chainsaw protection (EN 381-5 is replaced by EN ISO 11393-2), EN 397 helmet, EN 352 hearing protection, visor or glasses, signal jacket, first aid kit. The Course names no standard numbers, only "CE-marked, with chainsaw protection" (checked 2026-12-13, #9).
 - Fuel: follow the saw's manual for the mix (Husqvarna 50:1); stop the engine and let it cool before refuelling; DSB storage limits (10 l in a dwelling, 50 l in a garage or shed).
-- Unverified, never stated as fact: 3 m from the refuelling spot before starting; 40 m power-line danger zone; "never fell near buildings or road".
+- Power line: the 40 m danger zone is now sourced, but only for a tree that has fallen onto the line (Elvia, `kilder.md` ELVIA). Road: work on a national or county road needs work-zone warning training (Statens vegvesen, SVV). Building: no authority source; stays a Warning worded as advice (#8, 2026-12-13).
+- Unverified, never stated as fact: 3 m from the refuelling spot before starting; "never fell near buildings".
