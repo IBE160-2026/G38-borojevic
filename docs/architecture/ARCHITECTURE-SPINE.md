@@ -74,7 +74,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 - **Binds:** `content/`, `web`, `api`, FR-1, FR-2, FR-4, FR-5, FR-8, FR-10, FR-11, FR-13, FR-14, FR-16, FR-18
 - **Prevents:** text, questions, referrals, thresholds or images copied into components or prompts, two shapes for the same file, or `docs/` and `content/` disagreeing.
 - **Rule:** Code references content by id and never inlines it. The files and their shapes:
-  - `course/<slug>.md` — frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1] }` + Markdown body. Ring count = number of files; never hard-coded. Exactly one illustration per step (FR-2).
+  - `course/<slug>.md` — frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[1–3]: [{ value, caption }] }` + Markdown body. Ring count = number of files; never hard-coded. Exactly one illustration per step (FR-2). `keyValues` added 2026-12-13 during epic design, implemented in Story 2.2: the 1–3 numbers a step highlights (the KeyValue component, EXPERIENCE.md S2) come from content, never from the component; the validator fails on fewer than 1 or more than 3.
   - `quiz/question-bank.json` — `{ version, questions: Question[] }`, `Question = { id, type: "multiple-choice" | "choose-image" | "order", stem, options: [{ id, text?, image?, imageAlt? }], correct: optionId | optionId[] (order: full sequence), explanation, sourceIds[≥1], stepIds[≥1] }`.
   - `sources.json` — `[{ id, title, publisher, date, url }]`; `id` is the source's code in `docs/kilder.md` (`MSK`, `HQ-STYR`, …); the app shows publisher and year (FR-2).
   - `safety/` — `safety-gate.json`, `privacy-notice.json` (S8, incl. "don't photograph people or licence plates", FR-11), `hard-stops.json` and `warnings.json` as `{ "<CODE>": { title, body } }` (`body` may contain only the placeholder `{diameterCm}`), `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`.
@@ -97,10 +97,10 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 - **Rule:**
   - **Facts are observations, never judgments.** `Facts = { diameterCm: number | null, diameterUncertain: bool | null, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent: bool | null }`. Only `true` derives a code; `null` means unknown.
   - **Facts accumulate in code.** The request carries `knownFacts` (merged so far, held by `web`). `api` merges the adapter's facts onto them: a known value never becomes null, a hazard `true` stays true, and a new diameter replaces the old one. Rules run on the merged facts, which the response returns.
-  - **Codes.** Hard Stops, in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`diameterCm ≥ 63`, or `visiblyHollow` and (`diameterCm ≥ 30` or unknown))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. `someonePresent` derives no code; it feeds the plan recap and the eval. The rules return **all** matching codes; the thresholds are constants only here, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
+  - **Codes.** Hard Stops, in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`diameterCm ≥ 63` or (`visiblyHollow` and (`diameterCm ≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. `someonePresent` derives no code; it feeds the plan recap and the eval. The rules return **all** matching codes; the thresholds are constants only here, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
   - **Pre-check.** Before any adapter call, the newest user text is normalized (NFKC, casefold, whitespace collapsed) and matched against `saw-running-phrases.json` as substrings; a hit returns `SAW_RUNNING` without calling the adapter. False positives are accepted ("sagen går ikke" still stops). Unit tests cover each phrase plus upper-case and NFD variants.
   - **Diameter first.** If merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, `api` discards the adapter's `reply` and `planRecap` and returns `ask-diameter.json` as the reply (keeping guarded `questions[]`). This is the interim rule for #13.
-  - Any Hard Stop: `reply`, `questions` and `planRecap` are empty.
+  - Any Hard Stop: `reply`, `questions`, `planRecap` and `photoObservations` are empty, so a guard hit can never turn a Hard Stop (S10) into `UNSAFE_REPLY` (S9). (`photoObservations` added 2026-12-13 after the PR #24 review.)
 
 ### AD-6 — Every AI-written string passes the guard
 
@@ -174,6 +174,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 | Tests | `web`: Vitest for the quiz engine and progress store; Playwright for the image re-encode (needs a real canvas), for UJ-1 in Demo Mode (SM-4) and for two demo scenarios in a row (gate shown twice). `api`: pytest for pre-check, merge, rules, guard, schemas, demo replay, content validation and the eval-report gate. The live eval is separate (AD-11). Both suites run locally before every push. |
 | Lint and format | `web`: ESLint with `eslint-config-next` as scaffolded by `create-next-app`, plus Prettier for formatting (`npm run lint`, `npm run format:check`). `api`: ruff for both lint and format (`uv run ruff check`, `uv run ruff format --check`). Set up in the scaffold story; they run before every push together with the tests. Generated files (`web/lib/api/schema.d.ts`) are excluded. Added 2026-12-13 after the IBE160 assessor guide (criterion 5). |
 | Errors in the UI | Every `api` failure maps to a UX state: S9 "Felthjelperen svarte ikke. Ingen bilder er lagret." No partial AI text is ever rendered. |
+| Shared code (DRY) | A feature folder (`web/features/<name>`, `api/app/advisor`, `api/app/quiz`) never imports from another feature. Code used by two or more features lives in `web/components/` (`ui`, `layout`, `stump`, `content`), `web/lib/`, `api/app/core/`, `api/app/ai/` or `api/app/safety/`; ESLint `no-restricted-imports` enforces this in `web`. Shared code is built in the first story that needs it and reused after that, never built ahead. There is one text normalizer (`core/text.py`, used by pre-check and guard), one OpenRouter model factory (`ai/`, used by rephrase and the Field Helper) and one guard (`safety/guard.py`, used by rephrase, Field Helper and eval). Added 2026-12-13 during epic design (epics AR27), so the vertical-slice epics reuse code instead of copying it. |
 
 ## Stack
 
@@ -229,15 +230,22 @@ G38-borojevic/
     about.md
   web/                 # create-next-app
     app/               # routes per UX surface
-    features/          # course/ quiz/ field-helper/
-    lib/               # progress/ quiz/ images/ api/ (generated schema.d.ts) content/
+    features/          # course/ quiz/ field-helper/ (never import each other)
+    components/        # shared UI (added 2026-12-13, see Shared code above)
+      ui/              # Button, Notice, IconBadge, LiveRegion, ConfirmDialog
+      layout/          # AppShell, Header, TopNav, Footer, BackLink, DemoBadge
+      stump/           # Stump (full and mini) with its text equivalent
+      content/         # SourceLink, KeyValue, Illustration, LockState
+    lib/               # progress/ quiz/ images/ api/ (generated schema.d.ts) content/ motion/
     scripts/           # prebuild: copy content/ to .content/ and images to public/content/
   api/                 # uv project
     app/
-      main.py          # routes, settings, mode selection, error handlers
+      main.py          # routes, mode selection
       schemas.py
+      core/            # settings, errors (ErrorCode + handlers), content loader, text.py
+      ai/              # the one OpenRouter model factory (ZDR, timeouts, max_tokens)
       advisor/         # port.py, openrouter.py, demo.py, prompts/
-      safety/          # precheck.py, facts.py (merge), rules.py, guard.py
+      safety/          # precheck.py, facts.py (merge), rules.py, guard.py (shared)
       quiz/            # rephrase.py
     evals/             # felleklar-eval runner
     tests/

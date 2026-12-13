@@ -12,7 +12,7 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 ## Status
 
-Planleggingen er ferdig: brief, domeneresearch, PRD, UX og arkitektur. Neste steg er epics og stories, deretter koden.
+Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Neste steg er sprintplanlegging, deretter koden, én story om gangen.
 
 ## Kjøre appen
 
@@ -34,6 +34,7 @@ Denne delen fylles ut med eksakte kommandoer, miljøvariabler og testkommandoer 
 | PRD (krav FR-1 til FR-18) | [docs/prd.md](docs/prd.md), [tillegg](docs/prd-addendum.md) |
 | UX | [docs/ux/DESIGN.md](docs/ux/DESIGN.md), [docs/ux/EXPERIENCE.md](docs/ux/EXPERIENCE.md), [konsepter](docs/ux-konsepter/) |
 | Arkitektur | [docs/architecture/ARCHITECTURE-SPINE.md](docs/architecture/ARCHITECTURE-SPINE.md), [forklart for sensor](docs/architecture/architecture-explained.md) |
+| Epics og stories (byggeplanen) | [docs/epics.md](docs/epics.md) |
 | Kvalitetssikring av fagstoff og KI-svar | [docs/kvalitetssikring.md](docs/kvalitetssikring.md) |
 | Beslutninger og gjennomganger | [docs/prosess/](docs/prosess/README.md) |
 | Leveransekrav for del 1 | [docs/leveransekrav.md](docs/leveransekrav.md) |
