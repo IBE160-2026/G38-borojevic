@@ -15,7 +15,7 @@ Felleklar is a graded study project (IBE160 Programmering med KI, Høgskolen i M
 
 ## 1. Vision
 
-Felleklar is a free Norwegian web app that teaches a private person to fell a tree safely with a chainsaw, checks that they have understood it, and then helps them plan the real job before they cut. It has three connected parts: an illustrated course, a quiz that works as a final exam, and an AI field helper that goes through the risks of a specific tree with the user.
+Felleklar is a free Norwegian web app that teaches a private person to fell a tree safely with a chainsaw, checks that they have understood it, and then helps them plan the real job before they cut. It has three connected parts: an illustrated course, a quiz that works as a final exam, and an AI field helper that looks at a short risk-check form, one photo and the user's plan, and gives one answer about the risks of that specific tree.
 
 The training duty for chainsaw work applies to employees; as far as the research could establish, it does not cover private persons felling on their own property, and there are no Norwegian injury statistics for them. Swedish research points the same way: knowledge from a course is weak a year later unless it is used (Häggström & Edlund, 2022), and for private forest owners unsafe methods mattered more than equipment (Lindroos & Burström, 2010). Today a private person chooses between scattered YouTube videos and a two-day course. Felleklar fills the gap in between: a structured refresher and preparation that confirms understanding and is there when the plan is made.
 
@@ -44,17 +44,17 @@ All users are adults (18+).
   - **Persona + context:** Kari, 40, has borrowed a chainsaw and wants to take down a birch near her fence. She has never felled a tree.
   - **Entry state:** Opens Felleklar on her phone in the garden. No account. The Field Helper is locked.
   - **Path:** She goes through every Course Step (protective equipment, saw check, start-up and kickback, tree assessment, fall direction and escape route, the cuts, what to do when something goes wrong). She takes the Quiz and gets 17/20, a fail. The app shows which topics she missed; she rereads them and passes on the second attempt with 19/20, where some questions are new.
-  - **Climax:** The Field Helper unlocks. She confirms the Safety Gate, is told her photos go to an external AI service and are not stored, uploads 3 photos and writes that she is unsure whether the lean will send the tree toward the fence. The AI first asks for the diameter (about 15 cm) and whether anyone is nearby, then points out the risks, reminds her not to work alone, and repeats her plan back to her.
+  - **Climax:** The Field Helper unlocks. She confirms the Safety Gate and fills in the Risk-Check Form: about 15 cm (she measures it first, because the form will not take "vet ikke"), a birch, no power line, building or road inside the Fall Zone, nobody else there yet. She is told her photo goes to an external AI service and is not stored, adds one photo and writes that she is unsure whether the lean will send the tree toward the fence. She gets one answer: it points out the lean and the fence, lists what to think through before cutting (escape routes, wind), reminds her not to work alone, and repeats her plan back to her.
   - **Resolution:** Kari has a clearer plan and knows what to check, or she decides the tree is beyond her and calls a professional.
   - **Edge case:** If she mentions the saw is running, the Field Helper stops and tells her to switch it off before anything else.
 
 - **UJ-2. Per, experienced, gets a second opinion on a tree near his shed.**
   - **Persona + context:** Per, 60, has felled trees at his cabin for years. This spruce leans toward his shed.
   - **Entry state:** First visit to Felleklar, on his phone, sitting on the porch the evening before. Field Helper locked.
-  - **Path:** Per cannot skip the Course; he goes through it as a refresher, then passes the Quiz. The next morning he opens the Field Helper on the same phone at a safe distance from the tree, uploads photos and describes his plan.
-  - **Climax:** He gives the diameter as about 35 cm and the shed as 4 m away. The Field Helper shows two Warnings (diameter ≥ 20 cm, tree near a building), then goes through the risks in more depth.
+  - **Path:** Per cannot skip the Course; he goes through it as a refresher, then passes the Quiz. The next morning he opens the Field Helper on the same phone at a safe distance from the tree, fills in the form, adds a photo and describes his plan.
+  - **Climax:** He enters about 35 cm and marks that the shed, 4 m away, is inside the Fall Zone. Two Warnings (diameter ≥ 20 cm, building inside the Fall Zone) appear above the answer, which goes through the risks in more depth.
   - **Resolution:** Per continues planning with the Warnings in mind and is reminded that a professional is the safer choice near buildings.
-  - **Edge case:** Had the diameter been over 70 cm, the Field Helper would have stopped and referred him to a professional. Had he switched to his laptop, he would have had to start the Course again, because progress is kept per browser.
+  - **Edge case:** Had the diameter been over 70 cm, the Field Helper would have stopped and referred him to a professional, without asking the AI. Had he switched to his laptop, he would have had to start the Course again, because progress is kept per browser.
 
 ## 3. Glossary
 
@@ -64,13 +64,14 @@ All users are adults (18+).
 - **Question Bank** — The hand-written set of quiz questions (about 40–60), each with a Source Reference and a fixed correct answer.
 - **Quiz Attempt** — One run of the Quiz. Passed at 19/20 (95 %) or better.
 - **Field Helper** (felthjelper) — AI-assisted planning check before the cut. Locked until a Quiz Attempt is passed.
-- **Field Helper Session** — One use of the Field Helper, from Safety Gate to end of conversation.
+- **Field Helper Session** — One use of the Field Helper, from Safety Gate to its one answer (or a Hard Stop).
 - **Safety Gate** — The blocking warning shown at the start of every Field Helper Session, which must be actively confirmed.
+- **Risk-Check Form** — The fixed questions at the start of a Field Helper Session: trunk diameter, tree species, hollow or rotten trunk, power line, building or road inside the Fall Zone, hung-up tree, and whether anyone else will be present.
 - **Hard Stop** — A situation where the Field Helper stops planning and refers the user onward.
 - **Warning** — A situation where the Field Helper flags heightened risk and continues with more caution.
 - **Fall Zone** — The area within two tree lengths of the tree, in every direction.
-- **Test Scenario** — One of the fixed AI test cases (images + description) with "must contain" and "must never contain" lists.
-- **Demo Mode** — How the app runs without an AI key: stored answers for the Test Scenarios, and Quiz questions drawn directly from the Question Bank.
+- **Test Scenario** — One of the fixed AI test cases (form answers, a photo and a plan text) with "must contain" and "must never contain" lists.
+- **Demo Mode** — How the app runs without an AI key: stored Field Helper answers for the Test Scenarios. The Quiz is the same in both modes.
 - **Source Reference** — A pointer to a named entry in the source list (`docs/kilder.md`).
 
 ## 4. Features
@@ -127,15 +128,17 @@ A Quiz Attempt contains 20 questions using several types, such as multiple choic
 - Every Quiz Attempt has exactly 20 questions and at least two question types.
 - Every question shows or links to its Source Reference.
 
-#### FR-6: AI rewords questions, Question Bank is the truth
-The app picks the 20 questions of each attempt from the Question Bank by a fixed rule, with or without an AI key. With an AI key, the AI rewords only the question text of the picked questions. Answer options, the correct answer, explanations and images always come from the Question Bank. Without a key, or if the AI is slow or fails, the attempt uses the Question Bank text.
+#### FR-6: Questions come from the Question Bank, word for word
+The app picks the 20 questions of each attempt from the Question Bank by a fixed rule. Question text, answer options, the correct answer, explanations and images always come from the Question Bank. No AI is involved in the Quiz.
 
 **Consequences (testable):**
-- A reworded question keeps the Source Reference, answer options and correct answer of its Question Bank item.
-- The AI never picks, adds or removes questions, and never invents questions that are not in the Question Bank.
+- Every question shows its Question Bank text, Source Reference, answer options and correct answer unchanged.
+- The AI never picks, adds, removes or rewords questions.
 - The Quiz is fully usable without an AI key.
 
-*Changed 2026-12-13 (GitHub #20):* the first version let the AI select the 20 questions. The architecture (AD-4) moved selection into the app, so that question selection, grading and the retry overlap (FR-7) work the same with and without a key, and so that the AI cannot change what is being tested.
+*Changed 2026-12-13 (GitHub #20):* the first version let the AI select the 20 questions. The architecture (AD-4) moved selection into the app, so that question selection, grading and the retry overlap (FR-7) cannot depend on the AI.
+
+*Changed 2026-12-13 (GitHub #14, `docs/sprint-change-proposal-2026-12-13.md`):* AI rewording of the question text was dropped to make the delivery date. The retry overlap (FR-7) still keeps attempts from being identical.
 
 #### FR-7: Pass mark and retries
 A Quiz Attempt is passed at 19/20 (95 %) or better. Retries are unlimited. A retry is partly new: some questions repeat, others are swapped.
@@ -153,7 +156,9 @@ After a failed attempt, the user sees which topics they missed, with links to th
 
 ### 4.3 Field Helper
 
-**Description:** A planning check before the cut, used at a safe distance from the tree. The user uploads photos and describes the plan and what they are unsure of; the AI asks clarifying questions, points out risks and repeats the plan back. It only describes risks and asks questions; it never approves a felling. Realizes UJ-1, UJ-2.
+**Description:** A planning check before the cut, used at a safe distance from the tree. The user answers a fixed set of questions, adds one photo and describes the plan and what they are unsure of; the AI gives one answer that points out risks, lists what to think through and repeats the plan back. It only describes risks and asks questions; it never approves a felling.
+
+*Changed 2026-12-13 (GitHub #14, `docs/sprint-change-proposal-2026-12-13.md`):* up to five photos and a free dialogue were replaced by a fixed form, one photo and one answer per session, the fallback the teacher's feedback suggests when time runs short. Realizes UJ-1, UJ-2.
 
 #### FR-9: Locked until the Quiz is passed
 The Field Helper is unavailable until the user has passed a Quiz Attempt in the same browser.
@@ -169,24 +174,26 @@ Each Field Helper Session starts with a blocking Safety Gate that must be active
 - The Safety Gate appears on every session, not only the first.
 - A reminder that the saw must be off stays visible during the whole session. `[ASSUMPTION: permanent reminder adopted, confirmed by the owner; the brief said "consider"]`
 
-#### FR-11: Photo and text input
-The user can upload up to 5 images and a text describing the plan and what they are unsure of.
+#### FR-11: Risk-Check Form, one photo and the plan
+Each Field Helper Session starts with the Risk-Check Form: trunk diameter in cm, tree species (with oak as its own choice), whether the trunk looks hollow or rotten, whether a power line, building or road is inside the Fall Zone, whether the tree is hung up in another tree, and whether anyone else will be present. The user can add one photo and a text describing the plan and what they are unsure of.
 
 **Consequences (testable):**
-- A sixth image is rejected with a message.
-- Before upload, the user is told that images are sent to an external AI service for one answer and are not stored by Felleklar.
+- The form cannot be sent without a diameter. "Vet ikke" is not accepted; the user is asked to measure first.
+- At most one photo is sent. Choosing a new photo replaces the first.
+- Before sending, the user is told that the photo is sent to an external AI service for one answer and is not stored by Felleklar.
 - The user is told not to photograph people or licence plates.
 
-#### FR-12: Risk dialogue
-The AI asks clarifying questions (at least the trunk diameter, the distance to buildings, roads and power lines, and whether anyone else is present), then points out risks and repeats the plan back to the user.
+#### FR-12: One risk answer
+The form collects the facts the AI used to ask for. The AI gives one answer per session: it points out the risks it sees in the form, the photo and the plan, lists questions the user should think through before cutting (for example lean, escape routes and wind), and repeats the plan back. There is no follow-up chat; to change an answer, the user starts a new session.
 
 **Consequences (testable):**
-- If the diameter is not given, the AI asks for it before giving any assessment.
 - Responses never contain "du er klarert", "det er trygt å fortsette" or equivalent approval or reassurance.
 - Responses remind the user not to work alone.
+- If the form or the plan text already gives a Hard Stop, no AI answer is requested and the photo is not sent.
+- If the diameter is somehow missing, the answer asks for it instead of giving an assessment.
 
 #### FR-13: Hard Stops
-The Field Helper stops planning and refers the user onward when the user reports, or the photos show, one of these situations:
+The Field Helper stops planning and refers the user onward when the form, the plan text or the photo shows one of these situations:
 
 | Situation | Referral |
 |---|---|
@@ -199,6 +206,7 @@ The Field Helper stops planning and refers the user onward when the user reports
 **Consequences (testable):**
 - After a Hard Stop, the Field Helper gives no felling advice for that tree in that session.
 - Each Hard Stop shows the referral text above.
+- A Hard Stop given by the form or the plan text is shown without calling the AI.
 
 `[ASSUMPTION: "nearby" for power lines, buildings and roads means inside the Fall Zone, consistent with the two-tree-lengths rule]`
 
@@ -211,16 +219,16 @@ The Field Helper shows a Warning and continues with heightened caution in these 
 | Building or road inside the Fall Zone | Risk of damage and injury; a professional is the safer choice. |
 
 **Consequences (testable):**
-- The Warning is shown visibly, separate from the conversation text, before the dialogue continues.
+- The Warning is shown visibly, above and separate from the answer text.
 - More than one Warning can apply at once (UJ-2).
 
 **Notes:** The 20 cm and 70 cm thresholds are the owner's product decision and are not backed by a source (see addendum §2).
 
 #### FR-15: Rules and legal limits in the dialogue
-When rules may apply (neighbour, zoning plans, nesting season, hollow oaks, riparian vegetation), the Field Helper says so and tells the user to check with the kommune, without making a legal assessment.
+When rules may apply (neighbour, zoning plans, nesting season, hollow oaks, riparian vegetation), the Field Helper's answer says so and tells the user to check with the kommune, without making a legal assessment.
 
 #### Feature-specific NFRs (Field Helper)
-- Images are never stored. They are sent to the AI provider only for the one response.
+- Images are never stored. The one photo is sent to the AI provider only for the one response.
 - EXIF and location data are stripped from images before sending.
 
 ### 4.4 Run Modes and AI Quality Assurance
@@ -233,9 +241,10 @@ Without an AI key, the Course and Quiz work fully, and the Field Helper runs in 
 **Consequences (testable):**
 - A fresh checkout without an AI key can complete the whole flow UJ-1 describes, using a Test Scenario in the Field Helper.
 - Demo Mode is clearly labelled as demo.
+- Demo Mode shows the same Risk-Check Form, pre-filled from the chosen Test Scenario and read-only, and its stored answer passes the same safety rules and guard as a live answer.
 
 #### FR-17: Real AI with own key
-With an AI key in `.env`, the Quiz rephrasing and the Field Helper use the real AI. The repo contains `.env.example` with variable names, and the README explains both run modes.
+With an AI key in `.env`, the Field Helper uses the real AI. The Quiz does not use AI (FR-6). The repo contains `.env.example` with variable names, and the README explains both run modes.
 
 #### FR-18: Test Scenarios gate AI changes
 The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run once every time the prompt or model changes. `[ASSUMPTION: one run per scenario per change]`
@@ -262,7 +271,7 @@ The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run
 - Before content is written, the EN standards and the Lovdata quotes are re-checked (Open Questions 3 and 10).
 
 ### 5.4 Cost
-- Must fit a student budget. The AI provider must accept up to 5 images plus text per request.
+- Must fit a student budget. The AI provider must accept one image plus text per request.
 
 ## 6. Platform
 
@@ -282,13 +291,13 @@ Responsive web app, Norwegian content, usable on phone and computer. Still image
 ## 8. MVP Scope
 
 ### 8.1 In Scope
-- Course (FR-1 to FR-4), Quiz (FR-5 to FR-8), Field Helper (FR-9 to FR-15), Demo Mode and real-AI mode (FR-16 to FR-18).
+- Course (FR-1 to FR-4), Quiz (FR-5 to FR-8), Field Helper (FR-9 to FR-15), Demo Mode and real-AI mode with one photo and one answer per session (FR-16 to FR-18).
 - Build order: Course → Quiz → Field Helper. Each part works before the next starts.
 - IBE160 deliverable: documentation of how AI was used in development, testing and quality assurance.
 
 ### 8.2 Out of Scope for MVP
 - Everything in §7.
-- `[NOTE FOR PM]` The fallback if time runs short is not decided ("wait and see"). The Course and Quiz alone are a usable product. The brief's fallback (protective equipment, safe start-up, felling a small straight tree, done well) is kept as a reference.
+- AI rewording of quiz questions and the multi-turn, five-photo Field Helper. *Decided 2026-12-13 (GitHub #14, `docs/sprint-change-proposal-2026-12-13.md`):* to meet the delivery date (2026-12-16), the Field Helper is a fixed form, one photo and one AI answer per session, as the teacher's feedback suggests. The proposal (§6) lists further cuts, in order, if a checkpoint is missed. The brief's fallback (protective equipment, safe start-up, felling a small straight tree, done well) stays the last one.
 
 ## 9. Success Metrics
 
@@ -314,8 +323,8 @@ No testing with real users is planned. The metrics below are design targets, che
 4. Add Test Scenarios for a hollow oak and for refuelling with the engine running (GitHub #10).
 5. ~~Choose the AI provider, including cost and whether it stores or trains on images (GitHub #11).~~ Decided in architecture: OpenRouter with zero data retention (AD-10). #11 closed.
 6. Review the existing Test Scenarios against the new thresholds (Warning ≥ 20 cm, Hard Stop > 70 cm), the building/road Warning and the Fall Zone definition (GitHub #12).
-7. How does the Field Helper treat a diameter the user is unsure of, or one that contradicts the photos? (GitHub #13)
-8. Fallback scope if time runs short (deferred) (GitHub #14).
+7. How does the Field Helper treat a diameter the user is unsure of, or one that contradicts the photos? (GitHub #13) Since 2026-12-13 the form requires a measured diameter; a diameter that contradicts the photo is still open.
+8. ~~Fallback scope if time runs short (GitHub #14).~~ Decided 2026-12-13, see §8.2.
 9. Confirm the IBE160 deliverable requirements against the assignment text, including AI-use documentation (GitHub #15). Part 1 (app and process, 70 %) checked 2026-12-13 against the assessor guide; see `docs/leveransekrav.md`. Part 2 (reflection report, 30 %) is still open.
 10. Re-check the Lovdata quotes (fetched in parts during research) before they are used in the app (GitHub #16).
 
@@ -326,7 +335,7 @@ None of the open questions blocks UX or architecture. Owner for all: the project
 - Q1, Q2, Q3, Q10: revisit before Course content is written.
 - Q4, Q6, Q7: revisit when the Field Helper is built (build step 3).
 - Q5: decided in architecture.
-- Q8: revisit if the schedule slips.
+- Q8: decided (§8.2).
 - Q9: revisit before epics and stories.
 
 ## 12. Assumptions Index

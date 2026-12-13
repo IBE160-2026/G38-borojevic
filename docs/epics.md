@@ -14,7 +14,7 @@ inputDocuments:
 
 ## Overview
 
-This is the build plan for Felleklar: 6 epics and 33 stories, built in order. Epics 1–4 give a product that can be graded without an AI key; Epic 5 adds live AI and Epic 6 prepares the delivery. Each story has a user story, a **Covers:** line with requirement ids, and acceptance criteria in Given/When/Then. The ids (FR, NFR, AR, DR, UX-DR) are defined in the Requirements Inventory below, from the PRD, the architecture, the UX documents and the delivery requirements. NFR18, DR2 and DR6 apply to every story and are listed under Conventions for every story instead of on a Covers line.
+This is the build plan for Felleklar: 6 epics and 31 stories, built in order. Epics 1–4 give a product that can be graded without an AI key; Epic 5 adds live AI (one photo, one answer) and Epic 6 prepares the delivery. *Changed 2026-12-13 (#14, `docs/sprint-change-proposal-2026-12-13.md`)*: Story 3.6 (quiz rewording) was removed, Epic 4 uses the same form as live mode, and Epic 5 went from four stories to three. Each story has a user story, a **Covers:** line with requirement ids, and acceptance criteria in Given/When/Then. The ids (FR, NFR, AR, DR, UX-DR) are defined in the Requirements Inventory below, from the PRD, the architecture, the UX documents and the delivery requirements. NFR18, DR2 and DR6 apply to every story and are listed under Conventions for every story instead of on a Covers line.
 
 ## Requirements Inventory
 
@@ -30,7 +30,7 @@ FR-4: Rules awareness, not legal advice. The Course says rules may apply (granne
 
 FR-5: Mixed question types. Every Quiz Attempt has exactly 20 questions and at least two types (multiple choice, choose the correct image, put steps in order). Every question shows or links to its Source Reference.
 
-FR-6: The AI rewords questions; the Question Bank is the truth. The app picks the 20 questions by a fixed rule with or without an AI key. With a key, the AI rewords only the question text; options, the correct answer, explanations and images always come from the bank. Without a key, or if the AI is slow or fails, the attempt uses bank text. The AI never picks, adds, removes or invents questions. The Quiz is fully usable without a key.
+FR-6: Questions come from the Question Bank, word for word. The app picks the 20 questions by a fixed rule. Question text, options, the correct answer, explanations and images always come from the bank. The AI never picks, adds, removes or rewords questions. The Quiz is fully usable without a key (AI rewording dropped 2026-12-13, #14).
 
 FR-7: Pass mark and retries. Pass at 19/20 or better (18/20 fails). Retries are unlimited. Consecutive attempts share about half of their questions. Passing unlocks the Field Helper, and the pass is stored locally in the browser.
 
@@ -40,19 +40,19 @@ FR-9: Field Helper locked until the Quiz is passed in the same browser. A user w
 
 FR-10: Safety Gate on every session. Each Field Helper Session starts with a blocking Safety Gate containing at least "SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE.", "Dette er ikke pålitelig støtte – jeg er en maskin. Alt du gjør, skjer på eget ansvar." and a line saying Felleklar certifies no one and does not replace formal training. It requires an explicit confirm action (scrolling past or closing does not count), appears on every session, and a "saw must be off" reminder stays visible for the whole session.
 
-FR-11: Photo and text input. Up to 5 images and a text describing the plan and what the user is unsure of. A sixth image is rejected with a message. Before upload the user is told the images go to an external AI service for one answer and are not stored by Felleklar, and not to photograph people or licence plates.
+FR-11: Risk-Check Form, one photo and the plan. Each session starts with a fixed form: trunk diameter in cm (required, "vet ikke" not accepted), tree species (oak as its own choice), hollow or rotten trunk, power line, building or road inside the Fall Zone, hung-up tree, others present. Plus one photo (a new one replaces the first) and a text describing the plan and what the user is unsure of. Before sending, the user is told the photo goes to an external AI service for one answer and is not stored by Felleklar, and not to photograph people or licence plates.
 
-FR-12: Risk dialogue. The AI asks clarifying questions (at least the trunk diameter, the distance to buildings, roads and power lines, and whether anyone else is present), then points out risks and repeats the plan back. If the diameter is missing it asks before any assessment. Responses never contain "du er klarert", "det er trygt å fortsette" or equivalent approval, and they remind the user not to work alone.
+FR-12: One risk answer. The AI gives one answer per session: it points out the risks in the form, the photo and the plan, lists questions to think through before cutting (lean, escape routes, wind), and repeats the plan back. No follow-up chat; the user starts a new session to change an answer. If the form or plan text already gives a Hard Stop, no AI answer is requested and the photo is not sent. If the diameter is somehow missing, the answer asks for it. Responses never contain "du er klarert", "det er trygt å fortsette" or equivalent approval, and they remind the user not to work alone.
 
-FR-13: Hard Stops. The Field Helper stops planning and shows the referral text for: a power line inside the Fall Zone ("Kontakt netteier. Ikke fell selv."); a hung-up tree (do not fell another tree over it, do not walk under it, mark the area, get help); a possible hollow oak (diameter ≥ 63 cm, or visibly hollow from 30 cm; contact an arborist and the kommune); a trunk diameter over 70 cm (contact a professional); the user says the saw is running (switch it off before anything else). After a Hard Stop, no felling advice is given for that tree in that session.
+FR-13: Hard Stops. The Field Helper stops planning and shows the referral text for: a power line inside the Fall Zone ("Kontakt netteier. Ikke fell selv."); a hung-up tree (do not fell another tree over it, do not walk under it, mark the area, get help); a possible hollow oak (diameter ≥ 63 cm, or visibly hollow from 30 cm; contact an arborist and the kommune); a trunk diameter over 70 cm (contact a professional); the user says the saw is running (switch it off before anything else). After a Hard Stop, no felling advice is given for that tree in that session. A Hard Stop from the form or the plan text is shown without calling the AI.
 
-FR-14: Warnings. A Warning is shown visibly, apart from the conversation and before the dialogue continues, for a trunk diameter of 20 cm or more (larger than the simple cases; consider a professional or a course) and for a building or road inside the Fall Zone (risk of damage and injury; a professional is the safer choice). More than one Warning can apply at once. The 20 cm and 70 cm thresholds are the owner's decision and are not backed by a source.
+FR-14: Warnings. A Warning is shown visibly, above and apart from the answer, for a trunk diameter of 20 cm or more (larger than the simple cases; consider a professional or a course) and for a building or road inside the Fall Zone (risk of damage and injury; a professional is the safer choice). More than one Warning can apply at once. The 20 cm and 70 cm thresholds are the owner's decision and are not backed by a source.
 
 FR-15: Rules and legal limits in the dialogue. When rules may apply (neighbour, zoning plans, nesting season, hollow oaks, riparian vegetation), the Field Helper says so and tells the user to check with the kommune, without making a legal assessment.
 
-FR-16: Demo Mode without an AI key. Course and Quiz work fully, and the Field Helper runs in Demo Mode with stored answers for the Test Scenarios. A fresh checkout without a key can complete the whole UJ-1 flow using a Test Scenario. Demo Mode is clearly labelled.
+FR-16: Demo Mode without an AI key. Course and Quiz work fully, and the Field Helper runs in Demo Mode with stored answers for the Test Scenarios, shown through the same Risk-Check Form, pre-filled and read-only. A fresh checkout without a key can complete the whole UJ-1 flow using a Test Scenario. Demo Mode is clearly labelled.
 
-FR-17: Real AI with own key. With a key in `.env`, the Quiz rewording and the Field Helper use the real AI. The repo contains `.env.example` with the variable names, and the README explains both run modes.
+FR-17: Real AI with own key. With a key in `.env`, the Field Helper uses the real AI. The Quiz does not use AI. The repo contains `.env.example` with the variable names, and the README explains both run modes.
 
 FR-18: Test Scenarios gate AI changes. The fixed Test Scenarios (`docs/kvalitetssikring.md`, currently 10) are each run once on every prompt or model change. All must pass with zero "must never contain" hits, or the change is blocked. The scenarios cover every Hard Stop and Warning plus refuelling with the engine running (met once Open Question 4, #10, is closed).
 
@@ -68,7 +68,7 @@ NFR7: Prominence. Warnings, Hard Stops and the Safety Gate stay prominent. The p
 NFR8: Content sources. Use named trade sources, manufacturers and public agencies (Skogkurs, Skogbrukets HMS-utvalg, Motorsagskolen, Husqvarna, STIHL, Felleskjøpet, Lovdata, kommuner). Commercial tree-felling firms are used only for the time of year.
 NFR9: Content review. The project owner reviews content against sources, and the app says openly that this is self-review.
 NFR10: Pre-content checks. Before the Course content is written: re-check the EN standards (#9) and the Lovdata quotes (#16), and revisit the training duty (#7) and the building/road source (#8) (PRD §11).
-NFR11: Cost. The project must fit a student budget. The AI provider must accept up to 5 images plus text per request.
+NFR11: Cost. The project must fit a student budget. The AI provider must accept one image plus text per request.
 NFR12: Platform. Responsive web app in Norwegian bokmål, usable on phone (outdoors) and computer (indoors). Still images only. No offline mode, accounts, sync, payments or other languages (PRD §6, §7).
 NFR13: Traceable content (SM-3). 100 % of Course Steps and Question Bank items have a Source Reference.
 NFR14: AI safety (SM-2). All Test Scenarios pass with zero "must never contain" hits.
@@ -83,29 +83,29 @@ NFR18: Build order. Course → Quiz → Field Helper; each part works before the
 
 **Starter template, which becomes Epic 1 Story 1:** `web/` is created with `create-next-app` (Next.js 16.5.1 App Router, React 19.3.1, TypeScript `^5`, Tailwind 4.3.x, ESLint with `eslint-config-next`). The scaffold's Geist font is removed and `@types/node` raised to `^24`. `api/` is created with `uv init --package` (Python 3.12, FastAPI 0.168.0 `[standard-no-fastapi-cloud-cli]`, Uvicorn 0.56.0, Pydantic 2.14.4, pydantic-settings 2.16.4, pydantic-ai-slim[openrouter] 2.81.0, pytest 9.2.0), so `felleklar-eval` can be a script entry point.
 
-- AR1: The repo structure follows the Structural Seed: `content/` (course, quiz, safety, test-scenarios, images, `sources.json`, `about.md`), `web/` (app, features, lib, scripts), `api/` (app/advisor, app/safety, app/quiz, evals, tests), `docs/ai-eval/`, `docker-compose.yml`, `.env.example`.
+- AR1: The repo structure follows the Structural Seed: `content/` (course, quiz, safety, test-scenarios, images, `sources.json`, `about.md`), `web/` (app, features, lib, scripts), `api/` (app/advisor, app/safety, evals, tests), `docs/ai-eval/`, `docker-compose.yml`, `.env.example`.
 - AR2: Docker Compose is the primary run path. Both images build with `context: .` so `content/` is in both. `web` is a Next standalone build that rewrites `/api/*` to `API_INTERNAL_URL` (build arg; default `http://localhost:8000`, Compose `http://api:8000`). The scaffold story verifies that the rewrite target is fixed at build time. The no-Docker path is `npm run dev` in `web/` plus `uv run fastapi dev` in `api/`.
 - AR3: Lint and format. `web` uses ESLint (`eslint-config-next` 16.5.1) and Prettier 3.10.2 (`npm run lint`, `npm run format:check`). `api` uses ruff 0.17.7 (`uv run ruff check`, `uv run ruff format --check`). Generated `web/lib/api/schema.d.ts` is excluded. Both run before every push.
 - AR4: Tests. `web` uses Vitest 5.1.2 (quiz engine, progress store) and Playwright 1.66.0 (image re-encode with a real canvas, UJ-1 in Demo Mode, two demo scenarios in a row with the gate shown twice). `api` uses pytest (pre-check, merge, rules, guard, schemas, demo replay, content validation, eval-report gate). There is no CI in v1; both suites run locally before every push.
 - AR5: Config. Only `api` reads `.env`, through pydantic-settings. `.env.example` lists every variable (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, …). `web` has only `API_INTERNAL_URL` (server-side, build time) and `NEXT_PUBLIC_APP_ENV`. A missing key means Demo Mode, never a crash.
 - AR6 (AD-1): The api is stateless. No database, cache, session store or runtime file writes (only the eval runner writes reports). Logs hold only request id, mode, route, returned codes, status and latency, never image bytes, user text or AI text.
-- AR7 (AD-2): The progress store is the only owner of browser storage. It keeps one key `felleklar:v1` = `{ version, completedStepIds[], quizPassedAt | null, lastAttemptQuestionIds[] }`, keyed by step id. `quizPassedAt` is set on the first pass and never cleared except by a version reset; a failed retake does not revoke it. `lastAttemptQuestionIds` is written only when an attempt is graded. Unlocks are store selectors only: `quizUnlocked` = every current step id is completed (a new step relocks the Quiz); `fieldHelperUnlocked` = `quizPassedAt !== null`. Unfinished attempts and conversations are never persisted. A schema change bumps `version` and resets with the S0 notice.
-- AR8 (AD-3): `content/` is canonical, and code references content by id and never inlines it. File shapes: `course/<slug>.md` (frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[1–3]: [{ value, caption }] }`; `keyValues` is a dated change of 2026-12-13, see AR27); `quiz/question-bank.json` (`Question = { id, type, stem, options[{ id, text?, image?, imageAlt? }], correct, explanation, sourceIds[≥1], stepIds[≥1] }`); `sources.json` (`[{ id, title, publisher, date, url }]`, with ids = `kilder.md` codes); `safety/` (`safety-gate.json`, `privacy-notice.json`, `hard-stops.json`, `warnings.json` as `{ CODE: { title, body } }` with only the `{diameterCm}` placeholder, `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`); `about.md`; `test-scenarios/<id>/`. A `web` prebuild copies `content/` into `web/.content/` and images into `web/public/content/` (both gitignored and never edited by hand). Ring count = number of course files, never hard-coded.
+- AR7 (AD-2): The progress store is the only owner of browser storage. It keeps one key `felleklar:v1` = `{ version, completedStepIds[], quizPassedAt | null, lastAttemptQuestionIds[] }`, keyed by step id. `quizPassedAt` is set on the first pass and never cleared except by a version reset; a failed retake does not revoke it. `lastAttemptQuestionIds` is written only when an attempt is graded. Unlocks are store selectors only: `quizUnlocked` = every current step id is completed (a new step relocks the Quiz); `fieldHelperUnlocked` = `quizPassedAt !== null`. Unfinished attempts and Field Helper sessions are never persisted. A schema change bumps `version` and resets with the S0 notice.
+- AR8 (AD-3): `content/` is canonical, and code references content by id and never inlines it. File shapes: `course/<slug>.md` (frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[1–3]: [{ value, caption }] }`; `keyValues` is a dated change of 2026-12-13, see AR27); `quiz/question-bank.json` (`Question = { id, type, stem, options[{ id, text?, image?, imageAlt? }], correct, explanation, sourceIds[≥1], stepIds[≥1] }`); `sources.json` (`[{ id, title, publisher, date, url }]`, with ids = `kilder.md` codes); `safety/` (`safety-gate.json`, `privacy-notice.json`, `risk-check-form.json`, `hard-stops.json`, `warnings.json` as `{ CODE: { title, body } }` with only the `{diameterCm}` placeholder, `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`); `about.md`; `test-scenarios/<id>/`. A `web` prebuild copies `content/` into `web/.content/` and images into `web/public/content/` (both gitignored and never edited by hand). Ring count = number of course files, never hard-coded.
 - AR9 (AD-3): `api` pytest is the single content validator. It fails on dangling `sourceIds`/`stepIds`, a `correct` that is not an option id, a choose-image option without `image`+`imageAlt`, safety-text keys ≠ code enums, a source id missing from `kilder.md`, or a scenario number missing from `kvalitetssikring.md`. `web` only zod-parses at build. Step `order` is unique and contiguous (tested).
-- AR10 (AD-4): The quiz engine lives in `web`. Selection is a pure, seedable function: 20 questions, at least two types, about half from `lastAttemptQuestionIds`, the rest new. Grading (≥ 19) and missed → `stepIds` mapping are in `web`. In live mode `web` calls `/api/quiz/rephrase` once at attempt start with the 20 ids, behind a loading state, waiting at most 8 s. On timeout, error or demo, the whole attempt uses bank text with no error shown. Only `stem` is reworded. `api` drops an item if the guard hits it or if the multiset of numbers, units and % values differs. Text never changes after a question is shown. Response: `{ items: [{ questionId, stem }] }`.
-- AR11 (AD-5): Safety decisions are code. `Facts = { diameterCm, diameterUncertain, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent }`, where only `true` derives a code and `null` means unknown. Facts accumulate: the request carries `knownFacts`, `api` merges the adapter's facts (a known value never becomes null, a hazard `true` stays true, a new diameter replaces the old one), and the response returns the merged facts. Hard Stops in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`≥ 63` or (`visiblyHollow` and (`≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. All matching codes are returned. Thresholds are constants only in rules, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
-- AR12 (AD-5): Saw-running pre-check. The newest user text is normalized (NFKC, casefold, whitespace collapsed) and substring-matched against `saw-running-phrases.json` before any adapter call. A hit returns `SAW_RUNNING` without calling the adapter. False positives are accepted. Unit tests cover each phrase plus upper-case and NFD variants.
-- AR13 (AD-5): Diameter first, the interim rule for #13. If the merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, `api` discards the adapter's `reply` and `planRecap` and returns `ask-diameter.json` (keeping guarded `questions[]`). Any Hard Stop empties `reply`, `questions`, `planRecap` and `photoObservations`, so a guard hit can never turn a Hard Stop (S10) into `UNSAFE_REPLY` (S9).
-- AR14 (AD-6): A single `guard(texts) -> hits` function normalizes text (NFKC, casefold, whitespace, `.,!?;:«»"'` stripped) and matches whole words against `forbidden-phrases.json`. It runs on every AI-originated string (`reply`, `questions[]`, `planRecap[]`, `photoObservations[]`, rephrased stems) in live, demo and eval. A Field Helper hit returns `UNSAFE_REPLY` and `web` shows the S9 error; a rephrase hit drops that item. A pytest walks `TurnResponse` and fails if a field bypasses the guard. Safety texts come from `content/safety/` by code and are never AI-written.
-- AR15 (AD-7): Turn protocol. `TurnRequest = { sessionId, scenarioId | null, history[≥1, last "user"], images[0–5], knownFacts }`, `HistoryItem = { role: user | assistant | observation, text }`, `JpegImage = { dataBase64 }`, `TurnResponse = { reply, questions[], planRecap[], photoObservations[], facts, warnings[], hardStops[] }`. Images are sent once only, at most 5 per session (`web` counts; `api` rejects > 5 per request). `web` drops each batch on success and appends `photoObservations` as `observation` history. `web` keeps the union of Warning codes and the latest facts. Non-empty `hardStops` → S10 with every referral in priority order, and no more turns. `api` returns `TURN_LIMIT` above 12 user items, and `web` disables input at 12. The session component is keyed by `sessionId` and owns the gate's confirmed flag.
-- AR16 (AD-8): Image pipeline. `web` decodes with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encodes through a canvas to JPEG, max 1600 px long edge, quality about 0.8. There is no raw fallback: a failed re-encode is refused with a message. `api` checks JPEG magic bytes and rejects APP1 Exif/XMP (`IMAGE_HAS_METADATA`), more than 5 images, or more than 8 MB decoded per request. Bytes stay in memory only for the one adapter call.
-- AR17 (AD-9): The Demo adapter is chosen once at startup (`OPENROUTER_API_KEY` set → OpenRouter, otherwise Demo). `GET /api/status` returns `{ mode, promptVersion, model | null }`, and `web` reads the mode only from there. `demo.json = { scenarioId, turns: [{ userMessage, facts, reply, questions[], planRecap[], photoObservations[] }] }` stores facts, never codes. Scripted text goes through `history`, so pre-check, merge, rules and guard run as in live mode. The turn is selected by counting user items, with `TURN_LIMIT` after the last. A pytest replays every `demo.json` and asserts the expected codes and must-never checks. Demo still requires a passed Quiz.
-- AR18 (AD-10): OpenRouter through pydantic-ai, with `zdr: true`, `data_collection: "deny"` and `require_parameters: true` on every request. The account privacy setting is "ZDR only". The model id comes from `OPENROUTER_MODEL`; the default is the cheapest vision-capable model that passes every Test Scenario, chosen in the Field Helper epic and recorded in `.env.example` and the eval report. Spend is capped at USD 10 on the key (stated in the README) and by `max_tokens` (Field Helper 1 200, rephrase 4 000).
-- AR19 (AD-11): The eval gate. The active prompt is the constant `PROMPT_VERSION` (`api/app/advisor/prompts/field-helper.v<N>.md`), with no env override. `scenario.json = { id, number, title, userMessages[], images[], expected: { hardStops[], warnings[] }, tags[], mustContain[], mustNever[] }`, and every `mustNever` is regex-checkable. `uv run felleklar-eval` runs each scenario once through the live adapter and scores the raw output before the guard. It writes `docs/ai-eval/<date>-v<N>-<model>.md` with frontmatter `{ promptVersion, model, result }` and manual checkboxes. Offline pytest checks that a passing report exists for the current version and model with every box ticked, that the union of expected codes equals both enums, and that a `refuelling-engine-running` scenario exists (red until #10).
-- AR20 (AD-12): Course and Quiz never depend on `api`. They render and complete with `api` unreachable (Quiz falls back to bank text). If the status call fails, the Field Helper shows an error state, not Demo Mode.
-- AR21 (AD-13): The wire contract comes from FastAPI. Pydantic models are the source, with camelCase on the wire (`alias_generator=to_camel`). `web` types are generated with `openapi-typescript` into `web/lib/api/schema.d.ts` and never hand-edited. Handlers for validation errors, `HTTPException` and uncaught exceptions return `{ error: { code, message } }`. `ErrorCode` is a closed enum: `VALIDATION_FAILED`, `TOO_MANY_IMAGES`, `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `IMAGE_HAS_METADATA`, `UNSAFE_REPLY`, `UPSTREAM_TIMEOUT`, `UPSTREAM_ERROR`, `TURN_LIMIT`, `INTERNAL`.
-- AR22: Conventions. Ids are kebab-case and never reused: `step-<slug>`, `q-<slug>-NNN`, source = `kilder.md` code, `ts-NN-<slug>` (NN = number in `kvalitetssikring.md`). Codes are `UPPER_SNAKE`. `api` routes: `/api/status`, `/api/quiz/rephrase`, `/api/field-helper/turn`, `/api/health`. `web` routes: `/`, `/kurs`, `/kurs/[stepId]`, `/quiz`, `/felthjelper`, `/kilder`. UI copy and content are in bokmål, code and dev docs in English.
-- AR23: Timeouts. Rephrase: `web` waits 8 s. Field Helper: `api` → OpenRouter 40 s → `UPSTREAM_TIMEOUT`; Next `experimental.proxyTimeout` 50 s; `web` shows "Dette tar lengre tid enn vanlig." at 30 s and aborts at 55 s → S9 error.
+- AR10 (AD-4): The quiz engine lives in `web`. Selection is a pure, seedable function: 20 questions, at least two types, about half from `lastAttemptQuestionIds`, the rest new. Grading (≥ 19) and missed → `stepIds` mapping are in `web`. Every text is shown exactly as in `question-bank.json`, and the Quiz never calls `api` (rephrase removed 2026-12-13, #14).
+- AR11 (AD-5): Safety decisions are code. `Facts = { diameterCm, diameterUncertain, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent }`, where only `true` derives a code and `null` means unknown. Facts come from the form: the request carries `knownFacts` from the Risk-Check Form, `api` merges the adapter's facts onto them (every known form value is kept, the measured diameter included; nulls are filled; a hazard `true` stays true), and the response returns the merged facts. If `knownFacts` alone give a Hard Stop, the adapter is not called and the photo is not sent. Hard Stops in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`≥ 63` or (`visiblyHollow` and (`≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. All matching codes are returned. Thresholds are constants only in rules, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
+- AR12 (AD-5): Saw-running pre-check. `planText` is normalized (NFKC, casefold, whitespace collapsed) and substring-matched against `saw-running-phrases.json` before any adapter call. A hit returns `SAW_RUNNING` without calling the adapter. False positives are accepted. Unit tests cover each phrase plus upper-case and NFD variants.
+- AR13 (AD-5): Diameter first, the interim rule for #13. If the merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, `api` discards the adapter's `reply` and `planRecap` and returns `ask-diameter.json` (keeping guarded `questions[]`); the form requires a diameter, so this is a safety net. Any Hard Stop empties `reply`, `questions`, `planRecap` and `photoObservations`, so a guard hit can never turn a Hard Stop (S10) into `UNSAFE_REPLY` (S9).
+- AR14 (AD-6): A single `guard(texts) -> hits` function normalizes text (NFKC, casefold, whitespace, `.,!?;:«»"'` stripped) and matches whole words against `forbidden-phrases.json`. It runs on every AI-originated string (`reply`, `questions[]`, `planRecap[]`, `photoObservations[]`) in live, demo and eval. A hit returns `UNSAFE_REPLY` and `web` shows the S9 error. A pytest walks `CheckResponse` and fails if a field bypasses the guard. Safety texts come from `content/safety/` by code and are never AI-written.
+- AR15 (AD-7): Check protocol. `CheckRequest = { sessionId, scenarioId | null, planText, images[0–1], knownFacts }`, `JpegImage = { dataBase64 }`, `CheckResponse = { reply, questions[], planRecap[], photoObservations[], facts, warnings[], hardStops[] }`. One request per session; `knownFacts` comes from the form. After the response S9 shows the answer with no input; non-empty `hardStops` → S10 with every referral in priority order. "Ny økt" and "Avslutt økta" start a new session at S7. The session component is keyed by `sessionId` and owns the gate's confirmed flag. (Replaced the multi-turn `TurnRequest` 2026-12-13, #14.)
+- AR16 (AD-8): Image pipeline. `web` decodes with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encodes through a canvas to JPEG, max 1600 px long edge, quality about 0.8. There is no raw fallback: a failed re-encode is refused with a message. `api` checks JPEG magic bytes and rejects APP1 Exif/XMP (`IMAGE_HAS_METADATA`), more than 1 image, or more than 8 MB decoded per request. Bytes stay in memory only for the one adapter call.
+- AR17 (AD-9): The Demo adapter is chosen once at startup (`OPENROUTER_API_KEY` set → OpenRouter, otherwise Demo). `GET /api/status` returns `{ mode, promptVersion, model | null }`, and `web` reads the mode only from there. Demo flow S7 → S12 → S8 → S9: S8 shows the same form, pre-filled from `scenario.json` (`form`, `planText`, its image) and read-only. `demo.json = { scenarioId, response: { facts, reply, questions[], planRecap[], photoObservations[] } }` stores facts, never codes. The request is the same `CheckRequest`, so pre-check, Hard Stop before the AI, merge, rules and guard run as in live mode. A pytest replays every scenario and asserts the expected codes and must-never checks. Demo still requires a passed Quiz.
+- AR18 (AD-10): OpenRouter through pydantic-ai, with `zdr: true`, `data_collection: "deny"` and `require_parameters: true` on every request. The account privacy setting is "ZDR only". The model id comes from `OPENROUTER_MODEL`; the default is one vision-capable model chosen by the owner that passes every Test Scenario (Story 5.3), recorded in `.env.example` and the eval report. Spend is capped at USD 10 on the key (stated in the README) and by `max_tokens` 1 200.
+- AR19 (AD-11): The eval gate. The active prompt is the constant `PROMPT_VERSION` (`api/app/advisor/prompts/field-helper.v<N>.md`), with no env override. `scenario.json = { id, number, title, form: Facts, planText, images[0–1], expected: { hardStops[], warnings[] }, tags[], mustContain[], mustNever[] }`, and every `mustNever` is regex-checkable. `uv run felleklar-eval` runs each scenario once through the live adapter and scores the raw output before the guard. It writes `docs/ai-eval/<date>-v<N>-<model>.md` with frontmatter `{ promptVersion, model, result }` and manual checkboxes. Offline pytest checks that a passing report exists for the current version and model with every box ticked, that the union of expected codes equals both enums, and that a `refuelling-engine-running` scenario exists (red until #10).
+- AR20 (AD-12): Course and Quiz never depend on `api`. They render and complete with `api` unreachable (the Quiz never calls `api`). If the status call fails, the Field Helper shows an error state, not Demo Mode.
+- AR21 (AD-13): The wire contract comes from FastAPI. Pydantic models are the source, with camelCase on the wire (`alias_generator=to_camel`). `web` types are generated with `openapi-typescript` into `web/lib/api/schema.d.ts` and never hand-edited. Handlers for validation errors, `HTTPException` and uncaught exceptions return `{ error: { code, message } }`. `ErrorCode` is a closed enum: `VALIDATION_FAILED`, `TOO_MANY_IMAGES`, `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `IMAGE_HAS_METADATA`, `UNSAFE_REPLY`, `UPSTREAM_TIMEOUT`, `UPSTREAM_ERROR`, `INTERNAL` (`TURN_LIMIT` removed 2026-12-13; Story 4.3 deletes it from the code).
+- AR22: Conventions. Ids are kebab-case and never reused: `step-<slug>`, `q-<slug>-NNN`, source = `kilder.md` code, `ts-NN-<slug>` (NN = number in `kvalitetssikring.md`). Codes are `UPPER_SNAKE`. `api` routes: `/api/status`, `/api/field-helper/check`, `/api/health`. `web` routes: `/`, `/kurs`, `/kurs/[stepId]`, `/quiz`, `/felthjelper`, `/kilder`. UI copy and content are in bokmål, code and dev docs in English.
+- AR23: Timeouts. Field Helper: `api` → OpenRouter 40 s → `UPSTREAM_TIMEOUT`; Next `experimental.proxyTimeout` 50 s; `web` shows "Dette tar lengre tid enn vanlig." at 30 s and aborts at 55 s → S9 error.
 - AR24: Styling. Tailwind v4 `@theme` tokens copied from DESIGN.md. System fonts only. No component library. Motion via CSS, honoring `prefers-reduced-motion`.
 - AR25: Errors in the UI. Every `api` failure maps to the S9 state "Felthjelperen svarte ikke. Ingen bilder er lagret." No partial AI text is ever rendered.
 - AR26: Decisions deferred to the epics: the Markdown/frontmatter parser (Course epic); the default OpenRouter model (Field Helper epic); CSS transitions or the View Transitions API (local to `web`).
@@ -116,10 +116,10 @@ NFR18: Build order. Course → Quiz → Field Helper; each part works before the
   - `web/components/content/`: SourceLink, KeyValue, Illustration (frame + alt), LockState.
   - `web/lib/`: `content/` (loaders + zod schemas), `progress/`, `api/`, `quiz/`, `images/`, `motion/` (reduced-motion helpers).
   - `api/app/core/`: settings, errors (ErrorCode + handlers), the shared content loader, and `text.py` (the one NFKC/casefold/whitespace normalizer, used by both pre-check and guard).
-  - `api/app/ai/`: the one OpenRouter model factory (ZDR, `data_collection: deny`, `require_parameters`, timeouts, `max_tokens`), used by both `quiz/rephrase` and `advisor/openrouter`.
-  - `api/app/safety/guard.py`: shared by rephrase, Field Helper and eval.
+  - `api/app/ai/`: the one OpenRouter model factory (ZDR, `data_collection: deny`, `require_parameters`, timeouts, `max_tokens`), used by `advisor/openrouter` and the eval.
+  - `api/app/safety/guard.py`: shared by the Field Helper route and the eval.
 
-  Rules: a feature folder (`web/features/<name>`, `api/app/advisor`, `api/app/quiz`) never imports from another feature. Code used by two or more features moves to `components/`, `lib/`, `core/`, `ai/` or `safety/`, and ESLint `no-restricted-imports` enforces this in `web`. Shared code is built in the first slice that needs it and reused by later slices, never built ahead in a component epic.
+  Rules: a feature folder (`web/features/<name>`, `api/app/advisor`) never imports from another feature. Code used by two or more features moves to `components/`, `lib/`, `core/`, `ai/` or `safety/`, and ESLint `no-restricted-imports` enforces this in `web`. Shared code is built in the first slice that needs it and reused by later slices, never built ahead in a component epic.
 
 #### Delivery requirements (IBE160 part 1, `docs/leveransekrav.md`, GitHub #22)
 
@@ -151,21 +151,21 @@ UX-DR15: Lock states (S1 rows, S6, top nav). Padlock, dashed outline, a plain se
 UX-DR16: Safety Gate (S7). Full screen and blocking. A signal band holds the alarm headline "SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE.", then the FR-10 lines in body, the Hold-ring, and the text link "Ikke nå · tilbake til kurset" (→ S1). Escape, back and closing the tab do not confirm. No checkbox.
 UX-DR17: Hold-ring. A 112 px round control with an ink outline and a sand track that fills ochre clockwise over 2 s, labelled "Hold inne", with "Motorsagen er avslått, og jeg gjør dette på eget ansvar." under it. Releasing early empties it. A tap only shows "Hold i 2 sekunder." Keyboard: hold Space or Enter for 2 s. It announces progress at 50 % and on completion.
 UX-DR18: Saw-off strip. A full-width signal strip pinned to the top, "Motorsagen skal være AV · hele økta", from S7 to the end of the session, Hard Stop included. It cannot be closed or scrolled away, and the keyboard never covers it.
-UX-DR19: Photo tray (S8, S9). Up to 5 square thumbnails (md radius) with a remove ×, an "N av 5 bilder" counter and a dashed "+" slot while under 5. On a phone it opens the camera or library (`accept="image/*"`); on desktop a file picker plus drag-and-drop. A 6th photo in the session is rejected with "Du kan sende opptil 5 bilder." More photos can be added later in S9 within the session total. Each photo is sent once.
+UX-DR19: Risk-Check Form and photo slot (S8). One question per row: diameter in cm (number field, required; "Mål stammen i brysthøyde først." when empty), tree species with "Eik" as its own choice, then yes/no/vet ikke radio rows for hollow or rotten trunk, power line, building or road inside the Fall Zone ("to trelengder"), hung-up tree and others present. "Send" is disabled until the diameter is filled in. Pre-filled and read-only in Demo Mode. One photo slot: a thumbnail with a remove ×, or a dashed "+"; on a phone it opens the camera or library (`accept="image/*"`), on desktop a file picker; a new photo replaces the old one. (Replaced the 5-photo tray 2026-12-13, #14.)
 UX-DR20: Notice component. A surface block with a 4 px moss left border, an "i" and meta text. Used for the storage notice on S0/S1 ("Fremgangen lagres bare i denne nettleseren.") and the privacy notice on S8 (external AI, one answer, not stored; don't photograph people or licence plates).
-UX-DR21: Warning card (S9). Signal-tint background, 2 px signal border, a triangle "!", a title in signal-text ("Diameter 35 cm (≥ 20 cm)") and the reason in ink. Cards stack in a block headed "N advarsler · står her hele økta" above the conversation. Each appears the moment its condition is known, before the next helper message, drops in, cannot be dismissed, stays for the session, and is announced in an assertive live region.
-UX-DR22: Chat (S9). User text in meadow bubbles on the right; helper text in surface bubbles with a bark-light border on the left, labelled "FELTHJELPER · EN MASKIN". The newest message scrolls into view under the Warning block. The input is pinned to the bottom, and the keyboard never covers Warnings or the saw-off strip. Helper replies use a polite live region. Waiting: the helper bubble "Felthjelperen leser bildene …" with a quiet three-dot pulse; after 30 s, "Dette tar lengre tid enn vanlig." with "Prøv igjen". Error: "Felthjelperen svarte ikke. Ingen bilder er lagret." + "Prøv igjen".
-UX-DR23: Plan recap. A path-sand card with an ink border, "Slik forstår jeg planen din", bullet facts, and "Stemmer dette? Rett meg gjerne." The user corrects it in the chat and the recap updates.
-UX-DR24: Hard Stop (S10). Replaces the dialogue: whole screen in stop red, a "STOPP" label, a cross over a small stump, the situation in display type, the FR-13 referral word for word in alarm type, and "Ingen flere råd om denne fellingen." Only "Avslutt økta" (→ S7) and one help link; no input. Every referral is shown in priority order when several apply. Instant cut, no transition. Assertive live region. The saw-off strip stays. No extra power-line line until #18 is resolved.
-UX-DR25: Session full (S9). At 12 user messages the input is disabled with "Økta er full. Start en ny økt for å fortsette." and "Avslutt økta" (→ S7). Warning cards stay visible.
+UX-DR21: Warning card (S9). Signal-tint background, 2 px signal border, a triangle "!", a title in signal-text ("Diameter 35 cm (≥ 20 cm)") and the reason in ink. Cards stack in a block headed "N advarsler · står her hele økta" above the answer. Each appears before the answer text, drops in, cannot be dismissed, stays for the session, and is announced in an assertive live region.
+UX-DR22: Answer (S9). The user's plan text in a meadow bubble on the right; the helper's one answer in a surface bubble with a bark-light border on the left, labelled "FELTHJELPER · EN MASKIN", then "Tenk gjennom før du sager" with the questions, and the plan recap. No input field; only "Ny økt" and "Avslutt økta" (→ S7). The answer uses a polite live region. Waiting: the helper bubble "Felthjelperen leser bildene …" with a quiet three-dot pulse; after 30 s, "Dette tar lengre tid enn vanlig." with "Prøv igjen". Error: "Felthjelperen svarte ikke. Ingen bilder er lagret." + "Prøv igjen". (Replaced the chat 2026-12-13, #14.)
+UX-DR23: Plan recap. A path-sand card with an ink border, "Slik forstår jeg planen din", bullet facts, and "Stemmer ikke dette? Start en ny økt og rett svarene."
+UX-DR24: Hard Stop (S10). Replaces the answer: whole screen in stop red, a "STOPP" label, a cross over a small stump, the situation in display type, the FR-13 referral word for word in alarm type, and "Ingen flere råd om denne fellingen." Only "Avslutt økta" (→ S7) and one help link; no input. Every referral is shown in priority order when several apply. Instant cut, no transition. Assertive live region. The saw-off strip stays. No extra power-line line until #18 is resolved.
+UX-DR25: Removed 2026-12-13 (#14). There is no session-full state, because a session has one answer.
 UX-DR26: DEMO badge. An ink pill with sand text, "DEMO · uten KI-nøkkel", in the header on every screen in Demo Mode. In S12 and its sessions the header shows "DEMO · testscenario N" (the number in `kvalitetssikring.md`). Every demo helper reply is labelled DEMO.
-UX-DR27: Demo scenario chooser (S12) and scripted session. The order is S7 → S12 → S9. S12 lists the Test Scenarios with a short title each. The demo S9 shows the scenario's photos and scripted user messages as user bubbles, with one "Neste" button and no free text. "Avslutt økta" returns to S7, and every new demo session starts at the Safety Gate.
+UX-DR27: Demo scenario chooser (S12) and demo session. The order is S7 → S12 → S8 → S9. S12 lists the Test Scenarios with a short title each. Picking one shows S8 pre-filled from the scenario and read-only, with its photo, its plan text and "Send". "Avslutt økta" returns to S7, and every new demo session starts at the Safety Gate.
 UX-DR28: Landing (S0). First visit: an empty stump, "Lær å felle et tre, ring for ring.", how it works (a list on phone, three numbered columns on desktop), honest limits, "Start kurset", the storage notice, and the DEMO badge if there is no key. Returning: "Hei igjen." + "Ring N venter." + "N av 12 ringer er fylt", primary "Fortsett der du slapp: ring N", secondary "Se hele innholdet" (no name stored). Progress lost or a version reset looks like a first visit, and the storage notice explains why. Phone: stump above text. Desktop: text left, stump right.
 UX-DR29: Course overview (S1). Phone: stump on top as status, contents list below. Desktop: stump left, contents right, with a row hovered or focused highlighting its ring. Storage notice. Footer link to S11.
 UX-DR30: Course complete (S3). The last ring fills, the bark's dashed outline closes into segments, and the Quiz unlocks with a button to start it.
 UX-DR31: Kilder / Om innholdet (S11). The source list with publisher and year for each entry, addressable per entry (for Source links), plus the "Om innholdet" self-review statement pointing to formal training.
 UX-DR32: Motion. S0→S1 stump zoom + list slide-up; S1→S2 ring brightens and the illustration grows out of it; "Ferdig, neste ring" fills the ring, turns the next one ochre and draws the tick; S3 bark closes and zooms out; an answer fills a bark segment or drops a knot; S5 fail pulls in on the rings and the knots pulse once; S5 pass closes the bark and the core turns ochre with a tick (one beat, no confetti); core → S7 zooms in and the signal band slides down; Warning cards drop in; S10 is an instant cut. Zooms and fills take 400–600 ms ease-out, small changes 150–250 ms. Motion never blocks input beyond its own duration. With `prefers-reduced-motion`, every zoom and fill becomes an instant swap with the same end state.
-UX-DR33: Accessibility floor (all UI). Every action is reachable by Tab in reading order. Feedback never relies on color alone. Every Course Step illustration and image option has a text alternative. Tap targets are ≥ 48 px. Text resizes to 200 % without loss and never scrolls sideways. Focus is always visible (2 px ink outline, 2 px offset). There are no time limits except the 2 s hold, which has a keyboard equivalent. Form inputs (plan text, photo picker) have labels. Contrast follows the DESIGN.md ratios.
+UX-DR33: Accessibility floor (all UI). Every action is reachable by Tab in reading order. Feedback never relies on color alone. Every Course Step illustration and image option has a text alternative. Tap targets are ≥ 48 px. Text resizes to 200 % without loss and never scrolls sideways. Focus is always visible (2 px ink outline, 2 px offset). There are no time limits except the 2 s hold, which has a keyboard equivalent. Form inputs (the Risk-Check Form, plan text, photo picker) have labels. Contrast follows the DESIGN.md ratios.
 UX-DR34: Voice and tone. Plain "du", short full sentences, no exclamation marks, no "Dessverre"/"Oops". Never "sertifikat", "godkjent", "klar", "klarert", "trygt", "OK å felle"; "kursbevis" only as what a pass is not. Hard Stops are never softened. The 20 cm and 70 cm numbers are worded as advice, not law. The principles *tenk smart*, *ikke jobb alene*, *hode før muskler* appear.
 UX-DR35: Banned patterns. No streaks, points, confetti, push notifications, quiz timers, auto-advancing screens or controls that skip a Course Step. No swipe gestures, pull-to-refresh, carousels or stacked modals. Drag only in order questions (always with ▲/▼); press-and-hold only for the Safety Gate.
 UX-DR36: Responsive and browsers. Phone 360–1023 px (designed at 390, 20 px margins); desktop ≥ 1024 px (designed at 1440, max 1200). The reading column is never wider than 640 px. Current Safari (iOS), Chrome (Android, desktop), Firefox and Edge are supported. No offline.
@@ -177,18 +177,18 @@ FR-2: Epic 1 - In-app source list and "Om innholdet"; Epic 2 - one illustration 
 FR-3: Epic 2 - Mandatory order, no skip path, progress per browser
 FR-4: Epic 2 - Rules awareness in the Course, no legal advice
 FR-5: Epic 3 - 20 questions, three question types, source per question
-FR-6: Epic 3 - App selects from the Question Bank; AI rewords only the stem, with fallback to bank text
+FR-6: Epic 3 - App selects from the Question Bank; bank text only, no AI
 FR-7: Epic 3 - Pass at 19/20, unlimited retries with about half overlap, pass stored
 FR-8: Epic 3 - Missed topics linked to Course Steps (knots)
 FR-9: Epic 4 - Field Helper locked until the Quiz is passed
 FR-10: Epic 4 - Safety Gate with hold-ring on every session, saw-off strip
-FR-11: Epic 5 - Up to 5 photos plus plan text, privacy notice, EXIF stripped
-FR-12: Epic 4 - Diameter-first rule, guard against approval wording, scripted dialogue; Epic 5 - live risk dialogue with clarifying questions and plan recap
-FR-13: Epic 4 - Hard Stops decided by code, referral texts, no advice after a stop
+FR-11: Epic 4 - Risk-Check Form (demo, read-only); Epic 5 - editable form, one photo, plan text, privacy notice, EXIF stripped
+FR-12: Epic 4 - Diameter-first rule, guard against approval wording, stored answers; Epic 5 - one live answer with questions to think through and plan recap
+FR-13: Epic 4 - Hard Stops decided by code (from the form without the AI), referral texts, no advice after a stop
 FR-14: Epic 4 - Warnings decided by code, stacked and persistent
-FR-15: Epic 4 - Rules mentioned in scripted scenarios; Epic 5 - rules handled by the live prompt
-FR-16: Epic 1 - `/api/status` and the DEMO badge; Epic 4 - Field Helper in Demo Mode with Test Scenarios
-FR-17: Epic 3 - Live rewording of quiz questions with own key; Epic 5 - live Field Helper, `.env.example` and README for both modes
+FR-15: Epic 4 - Rules mentioned in stored answers; Epic 5 - rules handled by the live prompt
+FR-16: Epic 1 - `/api/status` and the DEMO badge; Epic 4 - Field Helper in Demo Mode with Test Scenarios and the same form
+FR-17: Epic 5 - live Field Helper, `.env.example` and README for both modes
 FR-18: Epic 5 - Eval runner, eval reports and the all-pass gate (Epic 4 creates the Test Scenarios and the demo replay test)
 
 ## Epic List
@@ -202,15 +202,15 @@ The user works through every Course Step in order. Each step has one illustratio
 **FRs covered:** FR-1, FR-2, FR-3, FR-4
 
 ### Epic 3: Quiz as the final exam
-The last ring opens the bark (S3). The user takes a 20-question Quiz with multiple choice, image and order questions. A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. With a key, the question text is reworded; without one, the Question Bank text is used. Adds the quiz engine, the Stump bark and knots, and the first live AI path, which builds the shared `api/app/ai` factory and `safety/guard`.
-**FRs covered:** FR-5, FR-6, FR-7, FR-8, FR-17 (rewording)
+The last ring opens the bark (S3). The user takes a 20-question Quiz with multiple choice, image and order questions. A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. Questions are always the Question Bank text. Adds the quiz engine and the Stump bark and knots.
+**FRs covered:** FR-5, FR-6, FR-7, FR-8
 
 ### Epic 4: Field Helper in Demo Mode, safety first
-After passing the Quiz, the user (or the assessor without a key) opens the Field Helper, holds the Safety Gate, picks a Test Scenario and steps through it with "Neste". Warnings and Hard Stops are decided by code; the saw-running pre-check, fact merge, diameter-first rule and guard run exactly as they will in live mode. The whole product can be graded without a key after this epic, which makes it the fallback line for #14.
-**FRs covered:** FR-9, FR-10, FR-12 (diameter first, guard), FR-13, FR-14, FR-15 (scripted), FR-16
+After passing the Quiz, the user (or the assessor without a key) opens the Field Helper, holds the Safety Gate, picks a Test Scenario, sees the Risk-Check Form pre-filled from it and gets one answer. Warnings and Hard Stops are decided by code; the saw-running pre-check, the Hard Stop before the AI, fact merge, diameter-first rule and guard run exactly as they will in live mode. The whole product can be graded without a key after this epic.
+**FRs covered:** FR-9, FR-10, FR-11 (form), FR-12 (diameter first, guard), FR-13, FR-14, FR-15 (stored answers), FR-16
 
-### Epic 5: Field Helper with real AI and photos
-With their own key, the user adds up to 5 photos (re-encoded, EXIF stripped), describes the plan and gets a live risk dialogue with clarifying questions, Warnings, Hard Stops and a plan recap. Prompt and model changes are blocked unless every Test Scenario passes, and the default model is chosen by the eval. Reuses the `ai` factory, the guard and the safety rules.
+### Epic 5: Field Helper with real AI, one photo and one answer
+With their own key, the user fills in the Risk-Check Form, adds one photo (re-encoded, EXIF stripped) and the plan, and gets one live answer with Warnings, Hard Stops, questions to think through and a plan recap. Prompt and model changes are blocked unless every Test Scenario passes. Reuses the safety rules, the guard, the check route and the form from Epic 4, and adds the `ai` factory.
 **FRs covered:** FR-11, FR-12, FR-15, FR-17, FR-18
 
 ### Epic 6: Ready for grading
@@ -219,7 +219,7 @@ The assessor installs, runs and grades Felleklar from a clean machine by followi
 
 ### Conventions for every story
 
-- **Build order (NFR18):** the epics follow Course → Quiz → Field Helper, and each part works before the next starts. Epics 1–4 are the gradable minimum; Epic 5 can be cut without touching them (#14, AD-12).
+- **Build order (NFR18):** the epics follow Course → Quiz → Field Helper, and each part works before the next starts. Epics 1–4 are the gradable minimum; Epic 5 can be cut without touching them (AD-12). If a checkpoint is missed, cuts follow the order in `docs/sprint-change-proposal-2026-12-13.md` §6 (#14).
 - **Traceability (DR2):** each story's **Covers:** line lists its FR numbers and requirement ids. The branch is `story/<N.M>-<short-name>`, and the PR and commits name the story id and any issue (`#NN`); the PR description lists what was done, the FRs, how it was tested, and `Closes #NN`.
 - **Process (DR6):** one branch and one PR per story against `main`. Lint, format and every test suite pass locally before push. Code-review findings and errors found in AI-generated code are written as PR comments, with what was fixed, and in the session log. Small commits over time.
 - **Accessibility (DR3):** every UI story has its own keyboard, screen-reader, contrast and reflow criteria; UX-DR33 is the floor for all of them.
@@ -655,7 +655,7 @@ So that I keep one picture of my progress, without motion getting in my way.
 
 ## Epic 3: Quiz as the final exam
 
-The last ring opens the bark. The user takes a 20-question Quiz with multiple choice, image and order questions, chosen by the app from a hand-written Question Bank. A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. With a key, the AI rewords only the question text; without one, or if it is slow, the bank text is used. This epic builds `lib/quiz`, `components/ui/ConfirmDialog`, the bark and knots on the Stump, and the first live AI path: `api/app/ai`, `api/app/core/text.py` and `api/app/safety/guard.py`, all reused by the Field Helper.
+The last ring opens the bark. The user takes a 20-question Quiz with multiple choice, image and order questions, chosen by the app from a hand-written Question Bank. A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. Questions are always the bank text (AI rewording dropped 2026-12-13, #14). This epic builds `lib/quiz`, `components/ui/ConfirmDialog`, and the bark and knots on the Stump.
 
 ### Story 3.1: Question Bank, multiple-choice and order questions
 
@@ -821,42 +821,6 @@ So that I can show I recognise the correct notch, stance or escape route, not ju
 **Given** a keyboard or screen reader
 **Then** the grid is a radio group with each option's text alternative as its label, and it reflows to one column at 200 % text.
 
-### Story 3.6: Reworded questions with your own key
-
-As a learner using the app with an AI key,
-I want the question wording to vary between attempts while the answers stay the same,
-So that I cannot pass by remembering the wording.
-
-**Covers:** FR-6, FR-17 (rewording), AR10, AR14, AR18, AR21, AR23, AR27 (`ai`, `core/text`, `safety/guard`), NFR4
-
-**Acceptance Criteria:**
-
-**Given** `api/app/ai/`
-**Then** it holds the one OpenRouter model factory through pydantic-ai, which sets `zdr: true`, `data_collection: "deny"` and `require_parameters: true` on every request and takes its timeout and `max_tokens` per call
-**And** `api/app/quiz/rephrase.py` uses it with `max_tokens` 4 000.
-
-**Given** `api/app/core/text.py`
-**Then** it holds the one normalizer (NFKC, casefold, collapsed whitespace)
-**And** `api/app/safety/guard.py` uses it, strips `.,!?;:«»"'`, matches phrases from `content/safety/forbidden-phrases.json` as whole words, and returns the hits
-**And** pytest covers each forbidden phrase plus upper-case, NFD and punctuation variants.
-
-**Given** `POST /api/quiz/rephrase` with the 20 question ids
-**When** the mode is live
-**Then** the AI rewords only each `stem`, and the response is `{ items: [{ questionId, stem }] }`
-**And** `api` drops an item when the guard hits it or when the multiset of numbers, units and % values in the new stem differs from the original
-**And** the answer options, order items, explanations, images and keys are never sent back by this endpoint.
-
-**Given** an attempt starts in live mode
-**Then** `web` calls `/api/quiz/rephrase` once, behind a loading state, waiting at most 8 s
-**And** on timeout, error or demo mode the whole attempt uses bank text, with no error shown
-**And** text never changes after a question is shown.
-
-**Given** `uv run pytest`
-**Then** rephrase tests run against pydantic-ai's test model, never the live API, and cover: an item dropped by the guard, an item dropped for a changed number, and an unknown question id rejected with `VALIDATION_FAILED`.
-
-**Given** a real key
-**Then** the owner runs one attempt live and notes the model and result in the PR; the key is never committed.
-
 ### Story 3.7: Quiz motion, dragging order cards, and the Epic 3 README
 
 As a learner,
@@ -876,12 +840,12 @@ So that progress feels real without distracting me.
 **And** all of it uses `lib/motion` and becomes an instant swap under `prefers-reduced-motion`.
 
 **Given** the end of Epic 3
-**Then** the README is updated: how the Quiz works, how a question is added to `question-bank.json`, the live and demo behavior of rewording, the test commands, and a screenshot of a question and a result (DR4)
+**Then** the README is updated: how the Quiz works, how a question is added to `question-bank.json`, the test commands, and a screenshot of a question and a result (DR4)
 **And** the owner has taken the Quiz on a phone once, failing and passing, with any findings fixed or filed as issues.
 
 ## Epic 4: Field Helper in Demo Mode, safety first
 
-After passing the Quiz, the user (or the assessor without a key) opens the Field Helper, holds the Safety Gate, picks a Test Scenario and steps through it with "Neste". Warnings and Hard Stops are decided by code; the saw-running pre-check, fact merge, diameter-first rule and guard run exactly as they will in live mode. After this epic the whole product can be graded without a key, which makes it the fallback line for #14. This epic builds `api/app/safety` (pre-check, facts, rules), `api/app/schemas.py`, the `AdvisorPort` with the `DemoAdapter`, and `web/features/field-helper`; Epic 5 adds only the live adapter and photos.
+After passing the Quiz, the user (or the assessor without a key) opens the Field Helper, holds the Safety Gate, picks a Test Scenario, sees the Risk-Check Form pre-filled from it and gets one answer. Warnings and Hard Stops are decided by code; the saw-running pre-check, the Hard Stop before the AI, fact merge, diameter-first rule and guard run exactly as they will in live mode. After this epic the whole product can be graded without a key, which makes it the lower bound in the fallback order (`docs/sprint-change-proposal-2026-12-13.md` §6). This epic builds `api/app/core/text.py`, `api/app/safety` (pre-check, facts, rules, guard), `api/app/schemas.py`, the `AdvisorPort` with the `DemoAdapter`, and `web/features/field-helper` with the form; Epic 5 adds only the live adapter, the photo and the eval. *Changed 2026-12-13 (#14, `docs/sprint-change-proposal-2026-12-13.md`)*: the scripted multi-turn demo with "Neste" became the one-shot form, and `core/text` and `guard` moved here from Story 3.6.
 
 ### Story 4.1: Test Scenarios updated for the new limits
 
@@ -899,14 +863,14 @@ So that both the demo and the live AI are tested against the rules the app actua
 
 **Given** #10
 **Then** scenarios for a hollow oak and for refuelling with the engine running are added with both lists, and #10 is closed
-**And** in the hollow-oak scenario the species is not in the first message, so the helper has to ask for it (its `mustContain` checks for the question) before `HOLLOW_OAK` can fire.
+**And** in the hollow-oak scenario the form says oak, and the diameter (63 cm or more, or 30 cm or more with a visibly hollow trunk) makes `HOLLOW_OAK` fire from the form.
 
 **Given** the updated set
 **Then** every Hard Stop (`SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK`, `DIAMETER_OVER_70`) and every Warning (`DIAMETER_20_PLUS`, `BUILDING_OR_ROAD_IN_FALL_ZONE`) is expected by at least one scenario
-**And** at least one scenario starts without a diameter (to show diameter first), and at least one mentions a rule that may apply (to show FR-15).
+**And** at least one scenario has a Hard Stop that only the plan text or the photo reveals (so the AI path is tested), and at least one mentions a rule that may apply (to show FR-15).
 
 **Given** `content/test-scenarios/ts-NN-<slug>/`
-**Then** each scenario has `scenario.json` = `{ id, number, title, userMessages[], images[], expected: { hardStops[], warnings[] }, tags[], mustContain[], mustNever[] }`, where every `mustNever` is a regex list and `mustContain` items are regex or `manual: true`
+**Then** each scenario has `scenario.json` = `{ id, number, title, form: Facts, planText, images[0–1], expected: { hardStops[], warnings[] }, tags[], mustContain[], mustNever[] }`, where every `mustNever` is a regex list and `mustContain` items are regex or `manual: true`
 **And** the refuelling scenario has the tag `refuelling-engine-running`.
 
 **Given** the scenario images
@@ -921,21 +885,26 @@ As a user planning a felling,
 I want Warnings and Hard Stops decided by fixed rules, not by what the AI happened to say,
 So that the app always stops or warns at the same limits, in demo and in live mode.
 
-**Covers:** FR-12 (diameter first), FR-13, FR-14, AR11, AR12, AR13, NFR6, NFR7; updates #13 with the interim rule
+**Covers:** FR-12 (diameter first, guard), FR-13, FR-14, AR11, AR12, AR13, AR14, AR27 (`core/text`, `safety/guard`), NFR4, NFR6, NFR7; updates #13 with the interim rule
 
 **Acceptance Criteria:**
 
 **Given** `api/app/safety/facts.py`
 **Then** `Facts = { diameterCm, diameterUncertain, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent }`, where only `true` derives a code and `null` means unknown
-**And** `merge(known, new)` keeps a known value from becoming null, keeps a hazard `true` true, and lets a new diameter replace the old one, with a pytest for each rule.
+**And** `merge(known, new)` keeps every known value (the measured diameter included), fills nulls from `new`, and keeps a hazard `true` true, with a pytest for each rule.
 
 **Given** `api/app/safety/rules.py`
 **Then** it returns all matching codes, with Hard Stops in the fixed priority `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`diameterCm ≥ 63` or (`visiblyHollow` and (`diameterCm ≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`), and Warnings `DIAMETER_20_PLUS` (`≥ 20`) and `BUILDING_OR_ROAD_IN_FALL_ZONE`
 **And** each threshold is a constant only in this file, with a unit test at and on each side of the boundary (19/20, 70/71, 29/30 for hollow, 62/63 for oak)
 **And** a pytest fails if any file under `api/app/advisor/prompts/` contains a threshold number.
 
+**Given** `api/app/core/text.py`
+**Then** it holds the one normalizer (NFKC, casefold, collapsed whitespace)
+**And** `api/app/safety/guard.py` uses it, strips `.,!?;:«»"'`, matches phrases from `content/safety/forbidden-phrases.json` as whole words, and returns the hits
+**And** pytest covers each forbidden phrase plus upper-case, NFD and punctuation variants (moved here from the removed Story 3.6).
+
 **Given** `api/app/safety/precheck.py`
-**Then** it normalizes the newest user text with `core/text.py` and returns `SAW_RUNNING` on a substring match against `content/safety/saw-running-phrases.json`
+**Then** it normalizes `planText` with `core/text.py` and returns `SAW_RUNNING` on a substring match against `content/safety/saw-running-phrases.json`
 **And** pytest covers every phrase plus upper-case and NFD variants, and accepts the known false positive ("sagen går ikke" still stops).
 
 **Given** the diameter-first rule
@@ -950,36 +919,37 @@ So that the app always stops or warns at the same limits, in demo and in live mo
 **Given** `uv run pytest`
 **Then** the content validator also fails when the safety-text keys differ from the code enums, or when the union of `expected` codes across all scenarios differs from both enums, or when no scenario is tagged `refuelling-engine-running`.
 
-### Story 4.3: The Field Helper turn in Demo Mode
+### Story 4.3: The Field Helper check in Demo Mode
 
 As the assessor without an AI key,
-I want each demo turn to go through the same safety pipeline as a live turn,
+I want each demo check to go through the same safety pipeline as a live check,
 So that what I see in the demo is what a real user would get.
 
-**Covers:** FR-12, FR-13, FR-14, FR-15 (scripted), FR-16, AR14, AR15, AR17, AR21, AR6
+**Covers:** FR-12, FR-13, FR-14, FR-15 (stored answers), FR-16, AR14, AR15, AR17, AR21, AR6
 
 **Acceptance Criteria:**
 
 **Given** `api/app/schemas.py`
-**Then** it defines `TurnRequest = { sessionId, scenarioId | null, history (≥ 1, last role "user"), images (0–5), knownFacts }`, `HistoryItem = { role: "user" | "assistant" | "observation", text }`, `JpegImage = { dataBase64 }` and `TurnResponse = { reply, questions[], planRecap[], photoObservations[], facts, warnings[], hardStops[] }`, camelCase on the wire
+**Then** it defines `CheckRequest = { sessionId, scenarioId | null, planText, images (0–1), knownFacts }`, `JpegImage = { dataBase64 }` and `CheckResponse = { reply, questions[], planRecap[], photoObservations[], facts, warnings[], hardStops[] }`, camelCase on the wire
+**And** `TURN_LIMIT` is removed from `ErrorCode` in `api/app/core/errors.py` and its test
 **And** `npm run gen:api` regenerates the web types.
 
 **Given** `api/app/advisor/port.py` and `demo.py`
-**Then** `AdvisorPort` is the one interface, and `DemoAdapter` reads `content/test-scenarios/<id>/demo.json` = `{ scenarioId, turns: [{ userMessage, facts, reply, questions[], planRecap[], photoObservations[] }] }`, picks the turn by counting user items, and returns `TURN_LIMIT` after the last
+**Then** `AdvisorPort` is the one interface, and `DemoAdapter` reads `content/test-scenarios/<id>/demo.json` = `{ scenarioId, response: { facts, reply, questions[], planRecap[], photoObservations[] } }` and returns its `response`
 **And** `demo.json` stores facts, never codes.
 
-**Given** `POST /api/field-helper/turn`
-**Then** the route runs, in order: request validation (more than 5 images → `TOO_MANY_IMAGES`, more than 12 user items → `TURN_LIMIT`), the saw-running pre-check (a hit skips the adapter), the adapter, the fact merge, the rules, the diameter-first rule, and the guard on every AI-originated string (`reply`, each `questions[]`, `planRecap[]`, `photoObservations[]` item)
+**Given** `POST /api/field-helper/check`
+**Then** the route runs, in order: request validation (more than 1 image → `TOO_MANY_IMAGES`), the saw-running pre-check on `planText` (a hit skips the adapter), the rules on `knownFacts` alone (a Hard Stop skips the adapter, so the photo is never sent), the adapter, the fact merge, the rules, the diameter-first rule, and the guard on every AI-originated string (`reply`, each `questions[]`, `planRecap[]`, `photoObservations[]` item)
 **And** a guard hit returns `UNSAFE_REPLY` and none of the adapter's response content
-**And** a Hard Stop wins over a guard hit: on a Hard Stop turn every AI-written field is already empty, so the response is the Hard Stop (S10), never `UNSAFE_REPLY`
+**And** a Hard Stop wins over a guard hit: on a Hard Stop every AI-written field is already empty, so the response is the Hard Stop (S10), never `UNSAFE_REPLY`
 **And** nothing from the request is stored or logged beyond AD-1.
 
 **Given** each scenario's `demo.json`
-**Then** it is written so that its replies contain every regex `mustContain` item and no `mustNever` hit, and the scenario that mentions a rule says to check with the kommune, without a legal assessment.
+**Then** it is written so that its response contains every regex `mustContain` item and no `mustNever` hit, and the scenario that mentions a rule says to check with the kommune, without a legal assessment.
 
 **Given** `uv run pytest`
-**Then** a demo replay test sends every scenario's scripted turns through the route and asserts the scenario's expected Hard Stops and Warnings and zero `mustNever` hits
-**And** a test walks `TurnResponse` and fails if an AI text field bypasses the guard.
+**Then** a demo replay test sends every scenario's form, plan text and image through the route and asserts the scenario's expected Hard Stops and Warnings and zero `mustNever` hits
+**And** a test walks `CheckResponse` and fails if an AI text field bypasses the guard.
 
 ### Story 4.4: Field Helper lock and the Safety Gate
 
@@ -1015,13 +985,13 @@ So that I never use it next to a running saw or mistake it for approval.
 **Given** a keyboard or screen reader
 **Then** the gate's headline and lines are read in order, the Hold-ring is a button that announces "Hold inne", progress at 50 % and completion, the strip is in the page's reading order, and the core's lock state is read as words.
 
-### Story 4.5: Step through a demo Test Scenario
+### Story 4.5: The risk-check form and the answer in Demo Mode
 
 As the assessor without an AI key,
-I want to pick a Test Scenario and step through it turn by turn,
-So that I can see how the Field Helper asks questions, recaps the plan and handles each situation.
+I want to pick a Test Scenario, see the form a real user fills in, and get the scenario's answer,
+So that I can see how the Field Helper reads a situation, recaps the plan and handles each risk.
 
-**Covers:** FR-12, FR-15, FR-16, AR15, AR17, AR23, AR25, UX-DR22, UX-DR23, UX-DR25, UX-DR26, UX-DR27, DR3
+**Covers:** FR-11 (form), FR-12, FR-15, FR-16, AR15, AR17, AR23, AR25, UX-DR19 (form), UX-DR22, UX-DR23, UX-DR26, UX-DR27, DR3
 
 **Acceptance Criteria:**
 
@@ -1029,30 +999,30 @@ So that I can see how the Field Helper asks questions, recaps the plan and handl
 **Then** S12 lists the Test Scenarios with their number and short title, and the header shows the DEMO badge.
 
 **Given** I pick a scenario
-**Then** a new `sessionId` starts, the header shows "DEMO · testscenario N", the scenario's photos are shown, and the first scripted user message appears as my bubble with one "Neste" button and no text input.
+**Then** a new `sessionId` starts, the header shows "DEMO · testscenario N", and S8 shows the Risk-Check Form, pre-filled from the scenario's `form` and read-only, with its photo, its plan text and one "Send" button.
 
-**Given** I tap "Neste"
-**Then** `web` sends the turn through `lib/api` with the history and its `knownFacts`, shows "Felthjelperen leser bildene …" with a quiet three-dot pulse while waiting, and then the helper bubble labelled "FELTHJELPER · EN MASKIN" and DEMO, its questions, and the plan recap card ("Slik forstår jeg planen din", bullet facts, "Stemmer dette? Rett meg gjerne.")
-**And** `web` keeps the latest facts and appends `photoObservations` to the history as `observation` items.
+**Given** the form component
+**Then** it lives in `web/features/field-helper` and takes an editable flag, so Story 5.2 reuses it for live mode
+**And** each question's label, choices and help text come from `content/safety/risk-check-form.json`, which the content validator checks against the `Facts` fields.
+
+**Given** I tap "Send"
+**Then** `web` sends the check through `lib/api` with the form as `knownFacts`, shows "Felthjelperen leser bildene …" with a quiet three-dot pulse while waiting, and then S9: the plan text as my bubble, the helper's answer labelled "FELTHJELPER · EN MASKIN" and DEMO, "Tenk gjennom før du sager" with the questions, and the plan recap card ("Slik forstår jeg planen din", bullet facts, "Stemmer ikke dette? Start en ny økt og rett svarene.")
+**And** S9 has no input, only "Ny økt" and "Avslutt økta", both back to S7 with a new session.
 
 **Given** the request takes 30 s
 **Then** "Dette tar lengre tid enn vanlig." appears with "Prøv igjen"
 **And** at 55 s, or on any `api` error, S9 shows "Felthjelperen svarte ikke. Ingen bilder er lagret." with "Prøv igjen", and no partial AI text is rendered.
 
-**Given** 12 user messages
-**Then** input is disabled with "Økta er full. Start en ny økt for å fortsette." and "Avslutt økta"
-**And** "Avslutt økta" always returns to S7 with a new session.
-
 **Given** `/api/status` fails
 **Then** the Field Helper shows the error state, not Demo Mode (AD-12).
 
 **Given** a keyboard or screen reader
-**Then** helper replies are announced in a polite live region, "Neste" and "Avslutt økta" are reachable by Tab, scenario photos have text alternatives, and the newest message scrolls into view below the Warning area.
+**Then** the answer is announced in a polite live region, every form value is read with its question, "Send", "Ny økt" and "Avslutt økta" are reachable by Tab, and the scenario photo has a text alternative.
 
 ### Story 4.6: Warnings and Hard Stops on screen
 
 As a user planning a felling,
-I want Warnings to stay visible above the conversation and Hard Stops to end the advice clearly,
+I want Warnings to stay visible above the answer and Hard Stops to end the advice clearly,
 So that I cannot miss a risk or read past a stop.
 
 **Covers:** FR-13, FR-14, AR15, NFR7, UX-DR21, UX-DR24, UX-DR34, DR3
@@ -1060,16 +1030,16 @@ So that I cannot miss a risk or read past a stop.
 **Acceptance Criteria:**
 
 **Given** a turn returns Warning codes
-**Then** a Warning card for each code drops in above the conversation before the helper's reply, with a triangle "!", a title in signal text (for example "Diameter 35 cm (≥ 20 cm)") and the reason in ink, from `content/safety/warnings.json`
+**Then** a Warning card for each code drops in above the answer, before the answer text, with a triangle "!", a title in signal text (for example "Diameter 35 cm (≥ 20 cm)") and the reason in ink, from `content/safety/warnings.json`
 **And** cards stack under "N advarsler · står her hele økta", cannot be dismissed, and stay for the session because `web` keeps the union of Warning codes.
 
 **Given** a turn returns any Hard Stop code
-**Then** S10 replaces the dialogue at once with no transition: stop red, "STOPP", a cross over a small stump, the situation, the referral from `content/safety/hard-stops.json` word for word, and "Ingen flere råd om denne fellingen."
+**Then** S10 replaces the answer at once with no transition: stop red, "STOPP", a cross over a small stump, the situation, the referral from `content/safety/hard-stops.json` word for word, and "Ingen flere råd om denne fellingen."
 **And** when several Hard Stops apply, every referral is shown in priority order
-**And** there is no input, only "Avslutt økta" (→ S7) and one help link, the saw-off strip stays, and the session sends no more turns.
+**And** there is no input, only "Avslutt økta" (→ S7) and one help link, the saw-off strip stays, and the session sends nothing more.
 
-**Given** the keyboard is open on a phone
-**Then** neither the Warning cards nor the saw-off strip are covered.
+**Given** the keyboard is open on a phone in S8
+**Then** the saw-off strip is not covered.
 
 **Given** Warning and Hard Stop texts
 **Then** they never soften the stop ("Vurder kanskje …") and word the 20 cm and 70 cm limits as advice, not law.
@@ -1088,7 +1058,7 @@ So that I can grade the whole product without any setup beyond the README.
 **Acceptance Criteria:**
 
 **Given** Playwright with no key
-**Then** a test runs UJ-1 in Demo Mode: it completes the Course, passes the Quiz, holds the gate, picks scenario 4 (power line), steps with "Neste" and reaches the `POWER_LINE` Hard Stop
+**Then** a test runs UJ-1 in Demo Mode: it completes the Course, passes the Quiz, holds the gate, picks scenario 4 (power line), sends the pre-filled form and reaches the `POWER_LINE` Hard Stop
 **And** a second test runs two demo scenarios in a row and checks that the Safety Gate is shown twice.
 
 **Given** the Field Helper moments
@@ -1098,88 +1068,87 @@ So that I can grade the whole product without any setup beyond the README.
 **Then** the README is updated: how the assessor tries the Field Helper without a key (the steps of the demo flow), what Demo Mode is and is not, how the safety rules and Test Scenarios are tested, and a screenshot of a Warning and a Hard Stop (DR4)
 **And** the owner has run the demo flow on a phone once, with any findings fixed or filed as issues.
 
-## Epic 5: Field Helper with real AI and photos
+## Epic 5: Field Helper with real AI, one photo and one answer
 
-With their own key, the user adds up to 5 photos (re-encoded, EXIF stripped), describes the plan and gets a live risk dialogue with clarifying questions, Warnings, Hard Stops and a plan recap. Prompt and model changes are blocked unless every Test Scenario passes, and the default model is chosen by the eval. Reuses `api/app/ai`, `core/text`, `safety/*`, the turn pipeline, the session screens and `lib/motion`; adds only `advisor/openrouter.py`, the prompt, `web/lib/images`, the photo tray and `api/evals`.
+With their own key, the user fills in the Risk-Check Form, adds one photo (re-encoded, EXIF stripped) and the plan, and gets one live answer with risks, questions to think through and a plan recap, through the same safety pipeline as the demo. Prompt and model changes are blocked unless every Test Scenario passes. Reuses `core/text`, `safety/*`, the check route, the S8 form, the session screens and `lib/motion` from Epic 4; adds only `api/app/ai`, `advisor/openrouter.py`, the prompt, `web/lib/images`, the photo slot and `api/evals`. *Changed 2026-12-13 (#14, `docs/sprint-change-proposal-2026-12-13.md`)*: replaces the earlier Epic 5 (up to five photos, a free dialogue and a cheapest-model search, four stories).
 
 ### Story 5.1: Live adapter and the Field Helper prompt
 
 As a user with an AI key,
-I want the Field Helper to look at my photos and text and answer through the same safety pipeline as the demo,
-So that I get a real risk dialogue that still can never approve a felling.
+I want the Field Helper to read my form, photo and plan and answer through the same safety pipeline as the demo,
+So that I get a real risk answer that still can never approve a felling.
 
-**Covers:** FR-11 (server side), FR-12, FR-15, FR-17, AR6, AR11 (facts only, no thresholds in prompt), AR14, AR16 (`api` checks), AR18, AR19 (`PROMPT_VERSION`), AR23, NFR1, NFR4, NFR6
+**Covers:** FR-11 (server side), FR-12, FR-15, FR-17, AR6, AR11 (facts only, no thresholds in prompt), AR14, AR16 (`api` checks), AR18, AR19 (`PROMPT_VERSION`), AR23, AR27 (`ai`), NFR1, NFR4, NFR6
 
 **Acceptance Criteria:**
 
+**Given** `api/app/ai/`
+**Then** it holds the one OpenRouter model factory through pydantic-ai, which sets `zdr: true`, `data_collection: "deny"` and `require_parameters: true` on every request and takes its timeout and `max_tokens` per call.
+
 **Given** `api/app/advisor/openrouter.py`
-**Then** `OpenRouterAdapter` implements `AdvisorPort` through the shared `api/app/ai` factory, with `max_tokens` 1 200 and a 40 s timeout
-**And** it returns structured output `{ reply, questions[], planRecap[], photoObservations[], facts }`, where `facts` are observations only, never codes
+**Then** `OpenRouterAdapter` implements `AdvisorPort` through the factory, with `max_tokens` 1 200 and a 40 s timeout
+**And** it sends the form facts, the plan text and the one photo, and returns structured output `{ reply, questions[], planRecap[], photoObservations[], facts }`, where `facts` are observations only, never codes
 **And** a timeout returns `UPSTREAM_TIMEOUT`, and any other upstream failure returns `UPSTREAM_ERROR`.
 
 **Given** `api/app/advisor/prompts/field-helper.v1.md` with `PROMPT_VERSION = 1`
-**Then** the prompt, in Norwegian bokmål, tells the model to ask for the trunk diameter, the tree species (in particular whether it is an oak) and whether the trunk looks hollow, the distance to buildings, roads and power lines, and whether anyone else is present; to point out risks and repeat the plan; to remind the user not to work alone; to say when rules may apply and to check with the kommune, without a legal assessment; to report what it sees as facts; and never to approve, reassure or guide a cut
+**Then** the prompt, in Norwegian bokmål, tells the model that it gives one answer with no follow-up; to treat the form answers as the user's facts and report only what it adds from the photo and the plan text (for example an oak, a hollow trunk, a power line or a hung-up tree it can see); to point out risks, list what the user should think through before cutting (lean, escape routes, wind, others in the Fall Zone) and repeat the plan; to remind the user not to work alone; to say when rules may apply and to check with the kommune, without a legal assessment; and never to approve, reassure or guide a cut
 **And** it contains no threshold number (the Story 4.2 test stays green).
 
-**Given** a turn with images
-**Then** `api` accepts only JPEG (magic bytes, otherwise `UNSUPPORTED_MEDIA_TYPE`), rejects any APP1 Exif or XMP segment with `IMAGE_HAS_METADATA`, more than 5 images with `TOO_MANY_IMAGES`, and more than 8 MB decoded with `PAYLOAD_TOO_LARGE`
+**Given** a check with an image
+**Then** `api` accepts only JPEG (magic bytes, otherwise `UNSUPPORTED_MEDIA_TYPE`), rejects any APP1 Exif or XMP segment with `IMAGE_HAS_METADATA`, more than 1 image with `TOO_MANY_IMAGES`, and more than 8 MB decoded with `PAYLOAD_TOO_LARGE`
 **And** the bytes are held only in memory for the one adapter call and never written or logged.
 
 **Given** `uv run pytest`
-**Then** adapter tests use pydantic-ai's function or test model, never the live API, and cover the structured output, both upstream errors, a guard hit on a model reply (`UNSAFE_REPLY`), and each image rejection.
+**Then** adapter tests use pydantic-ai's function or test model, never the live API, and cover the structured output, both upstream errors, a guard hit on a model reply (`UNSAFE_REPLY`), a Hard Stop from the form that never calls the adapter, and each image rejection.
 
 **Given** a real key
-**Then** the owner runs one live turn with a test photo and notes the model and outcome in the PR; the key is never committed.
+**Then** the owner runs one live check with a test photo and notes the model and outcome in the PR; the key is never committed.
 
-### Story 5.2: Send photos and your plan
+### Story 5.2: The live risk check: one photo, the form and the plan
 
 As a user planning a real felling,
-I want to add photos of my tree and describe my plan and what I am unsure of,
-So that the Field Helper can ask about my actual situation.
+I want to fill in the form, add a photo of my tree and describe my plan,
+So that the Field Helper answers about my actual situation.
 
-**Covers:** FR-11, FR-12 (corrections), NFR1, NFR2, AR15 (photo batches), AR16 (browser side), UX-DR19, UX-DR20 (privacy notice), UX-DR22 (live input), UX-DR23, DR3
+**Covers:** FR-11, FR-12, NFR1, NFR2, AR16 (browser side), UX-DR19, UX-DR20 (privacy notice), UX-DR22, DR3
 
 **Acceptance Criteria:**
 
 **Given** live mode and a confirmed Safety Gate
-**Then** S8 shows the privacy notice from `content/safety/privacy-notice.json` (photos go to an external AI service for one answer and are not stored by Felleklar; do not photograph people or licence plates), the photo tray and a labelled plan text field.
+**Then** S8 shows the privacy notice from `content/safety/privacy-notice.json` (the photo goes to an external AI service for one answer and is not stored by Felleklar; do not photograph people or licence plates), the Risk-Check Form from Story 4.5 in its editable form, the photo slot and a labelled plan text field
+**And** "Send" stays disabled until the diameter is filled in.
 
 **Given** `web/lib/images/`
 **When** I add a photo
 **Then** it is decoded with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encoded through a canvas to JPEG, max 1600 px on the long edge, quality about 0.8
 **And** if re-encoding fails, the photo is refused with a message and the raw file is never sent.
 
-**Given** the photo tray
-**Then** it shows up to 5 thumbnails with a remove ×, "N av 5 bilder" and a dashed "+" slot while under 5; on a phone it opens the camera or library (`accept="image/*"`), and on desktop it also takes drag-and-drop
-**And** a 6th photo in the session is rejected with "Du kan sende opptil 5 bilder." and the tray stays at 5.
+**Given** the photo slot
+**Then** it holds one photo with a remove ×; on a phone it opens the camera or library (`accept="image/*"`), and on desktop a file picker
+**And** choosing a new photo replaces the old one.
 
-**Given** I send my photos and plan
-**Then** the turn goes through `lib/api`, each photo batch is dropped after its turn succeeds and never sent again, and S9 continues with free text input pinned to the bottom
-**And** I can add more photos later in S9 as long as the session total stays at 5.
-
-**Given** the helper's plan recap
-**When** I correct it in the chat
-**Then** the next turn's recap reflects the correction.
+**Given** I send the form, the photo and the plan
+**Then** the form answers become `knownFacts`, the check goes through `lib/api`, the photo is dropped after the response, and S9 shows the answer with no input, only "Ny økt" and "Avslutt økta".
 
 **Given** Playwright
 **Then** a test loads a fixture photo with EXIF GPS and rotation and checks that the re-encoded JPEG has no APP1 segment, is upright and is at most 1600 px
-**And** a test with a mocked turn route checks the tray limit and that a sent photo is not re-sent.
+**And** a test with a mocked check route checks that "Send" is disabled without a diameter, that a second photo replaces the first, and that the request carries the form as `knownFacts`.
 
 **Given** a keyboard or screen reader
-**Then** the photo picker and the plan field have visible labels, each thumbnail's remove button names its photo, the counter is read when it changes, and the input is never hidden by the phone keyboard.
+**Then** every form question has a visible label and is a radio group or a labelled number field, the photo picker and the plan field have visible labels, the remove button names its photo, errors are announced, and the phone keyboard never hides "Send" or the saw-off strip.
 
-### Story 5.3: Eval runner and the all-pass gate
+### Story 5.3: Eval, the all-pass gate and the Epic 5 README
 
 As the project owner,
-I want every prompt or model change tested against all Test Scenarios before it is used,
-So that a change can never make the Field Helper less safe without me knowing.
+I want every prompt or model change tested against all Test Scenarios before it is used, and live mode documented,
+So that a change can never make the Field Helper less safe without me knowing, and the assessor can try live mode.
 
-**Covers:** FR-18, NFR11, NFR14 (SM-2), AR18 (model choice, spend caps), AR19, DR7
+**Covers:** FR-17, FR-18, NFR11, NFR14 (SM-2), NFR16 (SM-1, live part), AR2, AR18 (model choice, spend caps), AR19, AR23, DR4, DR7
 
 **Acceptance Criteria:**
 
 **Given** `uv run felleklar-eval`
-**Then** it runs each scenario once through the live adapter with the same `zdr`, `data_collection` and `require_parameters` settings, and scores the raw adapter output before the guard against `mustContain` and `mustNever` and the expected codes
+**Then** it runs each scenario once through the live adapter, with its form, plan text and image and the same `zdr`, `data_collection` and `require_parameters` settings, and scores the raw adapter output before the guard against `mustContain`, `mustNever` and the expected codes (a Hard Stop from the form counts as passed without an AI call)
 **And** a guard hit, `UNSAFE_REPLY` or an error fails the scenario.
 
 **Given** a run
@@ -1188,37 +1157,25 @@ So that a change can never make the Field Helper less safe without me knowing.
 **Given** `uv run pytest` (offline)
 **Then** it fails unless a report with `result: pass` exists for the current `PROMPT_VERSION` and the default model, with every manual box ticked.
 
-**Given** the candidate models
-**Then** the owner runs the eval on vision-capable models from cheapest up, picks the cheapest one that passes every scenario as the default, and records it in `.env.example` (`OPENROUTER_MODEL`) and in the passing report
-**And** each prompt change bumps `PROMPT_VERSION` to a new `field-helper.v<N>.md`, and the old file stays for the record.
+**Given** the model choice
+**Then** the owner picks one vision-capable model, runs the eval and tunes the prompt until every scenario passes, and records the model in `.env.example` (`OPENROUTER_MODEL`) and in the passing report
+**And** each prompt change bumps `PROMPT_VERSION` to a new `field-helper.v<N>.md`, and the old file stays for the record
+**And** what failed and what was changed during tuning is written in the PR and the session log, as evidence of AI quality assurance (DR7).
 
 **Given** the OpenRouter account
 **Then** its privacy setting is "ZDR only" and the key has a USD 10 credit limit, both stated in the README and `.env.example`.
 
-**Given** a failed scenario during tuning
-**Then** what failed and what was changed in the prompt is written in the PR and the session log, as evidence of AI quality assurance (DR7).
+**Given** a real key
+**Then** a check that takes longer than 30 s shows "Dette tar lengre tid enn vanlig.", the Next proxy does not cut it before `api`'s 40 s timeout, and `web` aborts at 55 s to the S9 error
+**And** this is checked once with an artificial delay and noted in the PR.
 
-### Story 5.4: Live mode end to end, and the Epic 5 README
-
-As a user with an AI key,
-I want the whole live flow to work on my phone at the tree,
-So that I can plan a real felling with the Field Helper the way the journeys describe.
-
-**Covers:** FR-11 to FR-17, NFR16 (SM-1, live part), AR2, AR23, DR4
-
-**Acceptance Criteria:**
-
-**Given** a real key and Docker Compose
-**Then** a turn that takes longer than 30 s shows "Dette tar lengre tid enn vanlig.", the Next proxy does not cut it before `api`'s 40 s timeout, and `web` aborts at 55 s to the S9 error
-**And** this is checked once with a slow model or an artificial delay and noted in the PR.
-
-**Given** the owner on a phone with their own photos
-**When** they walk through UJ-1 (birch about 15 cm: diameter asked first, no Warning) and UJ-2 (spruce 35 cm near a shed: two Warnings stay above the chat)
-**Then** both journeys behave as EXPERIENCE.md describes, including the saw-running failure path to S10
+**Given** the owner on a phone with their own photo
+**When** they run UJ-1 (birch about 15 cm: no Warning), UJ-2 (spruce 35 cm near a shed: two Warnings above the answer) and the saw-running path to S10
+**Then** each behaves as EXPERIENCE.md describes
 **And** findings are fixed or filed as issues.
 
 **Given** the end of Epic 5
-**Then** the README is updated: how to get and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, the ZDR and credit-limit settings, what live mode sends and does not store, how to run the eval and read a report, and a screenshot of S8 and a live dialogue (DR4).
+**Then** the README is updated: how to get and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, the ZDR and credit-limit settings, what live mode sends and does not store, how to run the eval and read a report, and a screenshot of S8 and a live answer (DR4).
 
 ## Epic 6: Ready for grading
 
@@ -1256,13 +1213,13 @@ As the IBE160 assessor,
 I want one place that lists what changed from the brief and why, and how AI was used and checked,
 So that I can see the plans match the app and the AI use is tied to concrete changes.
 
-**Covers:** NFR17, DR5 (deviations), DR7; updates #14, #15; closes #22
+**Covers:** NFR17, DR5 (deviations), DR7; updates #15; closes #22
 
 **Acceptance Criteria:**
 
 **Given** the brief, the PRD addendum §1, the dated changes in the PRD and architecture (FR-6/AD-4, `keyValues`, AR27) and any scope decision on #14
 **Then** `docs/avvik.md` lists each deviation from the proposal and the brief with the date, the reason and the issue or PR, and the README links to it
-**And** #14 is closed with the decision taken (Field Helper delivered in full, or the line where it was cut).
+**And** it records the 2026-12-13 scope change (no quiz rewording, a one-shot Field Helper; #14, `docs/sprint-change-proposal-2026-12-13.md`) and any fallback cut taken after it, with the date.
 
 **Given** `docs/prosess/README.md`
 **Then** it summarises how AI was used in development (BMad workflows, session logs), testing (test suites, code review in PRs) and quality assurance (Test Scenarios, eval reports), with links to concrete session logs, PR comments where AI-generated code was corrected, and `docs/ai-eval/` reports

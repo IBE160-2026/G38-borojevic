@@ -273,11 +273,12 @@ Mostly flat: layers are told apart by tone (ground → surface) and 2 px outline
 - **Safety Gate** — full-screen. A signal band on top holds the alarm headline. Below it on surface: the FR-10 lines in body, then the Hold-ring, then "Ikke nå · tilbake til kurset" as a text link.
 - **Hold-ring** — 112 px round button with an ink outline and a sand track that fills ochre clockwise over 2 s. The label inside is "Hold inne". Under it: "Motorsagen er avslått, og jeg gjør dette på eget ansvar."
 - **Saw-off strip** — a full-width signal strip pinned to the top: "Motorsagen skal være AV · hele økta". Shown from the Safety Gate until the session ends, Hard Stop included.
-- **Warning card** — signal-tint card with a 2 px signal border, a triangle "!" and a title in signal text ("Diameter 35 cm (≥ 20 cm)"), with the reason in ink. Cards stack in a block above the conversation, headed "N advarsler · står her hele økta".
+- **Warning card** — signal-tint card with a 2 px signal border, a triangle "!" and a title in signal text ("Diameter 35 cm (≥ 20 cm)"), with the reason in ink. Cards stack in a block above the answer, headed "N advarsler · står her hele økta".
 - **Hard Stop** — the whole screen in stop red, a "STOPP" label, a cross over a small stump, the situation in display type, the referral in alarm type, and "Ingen flere råd om denne fellingen." Only "Avslutt økta" and one help link. No input field.
-- **Chat bubbles** — the user's text in meadow bubbles on the right, labelled with their name. The helper's text in surface bubbles with a light-bark border on the left, labelled "FELTHJELPER · EN MASKIN".
-- **Plan recap** — a path-sand card with an ink border, "Slik forstår jeg planen din", and bullet facts, ending with "Stemmer dette? Rett meg gjerne."
-- **Photo tray** — up to 5 square thumbnails at `{rounded.md}` with a remove ×, an "N av 5 bilder" counter and a dashed "+" slot while under 5.
+- **Answer bubble** — the helper's one answer in a surface bubble with a light-bark border, labelled "FELTHJELPER · EN MASKIN". The user's plan text is shown above it in a meadow bubble.
+- **Plan recap** — a path-sand card with an ink border, "Slik forstår jeg planen din", and bullet facts, ending with "Stemmer ikke dette? Start en ny økt og rett svarene."
+- **Risk-Check Form** — one question per row on surface, the label in label type, yes/no/vet ikke as segmented radio rows (ink border, moss fill when chosen), the diameter as a number field with "cm". Read-only in Demo Mode: same layout, values in ink, no borders on the inputs.
+- **Photo slot** — one square thumbnail at `{rounded.md}` with a remove ×, or a dashed "+" slot when empty.
 - **DEMO badge** — ink pill with sand text, "DEMO · uten KI-nøkkel", in the header on every screen while in Demo Mode.
 - **Notice** — a surface block with a 4 px moss left border, an "i" and meta text, for storage and privacy notes.
 - **Top nav (desktop)** — "Felleklar" wordmark, then Kurs · Quiz · Felthjelper · Kilder · Om innholdet. Locked parts show a small padlock.
