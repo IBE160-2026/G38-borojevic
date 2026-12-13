@@ -2,7 +2,7 @@
 title: Felleklar
 status: final
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # PRD: Felleklar
@@ -127,13 +127,15 @@ A Quiz Attempt contains 20 questions using several types, such as multiple choic
 - Every Quiz Attempt has exactly 20 questions and at least two question types.
 - Every question shows or links to its Source Reference.
 
-#### FR-6: AI varies questions, Question Bank is the truth
-With an AI key, the AI selects 20 questions from the Question Bank and rephrases them for each attempt. Without a key, 20 questions are drawn directly from the Question Bank.
+#### FR-6: AI rewords questions, Question Bank is the truth
+The app picks the 20 questions of each attempt from the Question Bank by a fixed rule, with or without an AI key. With an AI key, the AI rewords only the question text of the picked questions. Answer options, the correct answer, explanations and images always come from the Question Bank. Without a key, or if the AI is slow or fails, the attempt uses the Question Bank text.
 
 **Consequences (testable):**
-- A rephrased question keeps the Source Reference and correct answer of its Question Bank item.
-- The AI never invents questions that are not in the Question Bank.
+- A reworded question keeps the Source Reference, answer options and correct answer of its Question Bank item.
+- The AI never picks, adds or removes questions, and never invents questions that are not in the Question Bank.
 - The Quiz is fully usable without an AI key.
+
+*Changed 2026-12-13 (GitHub #20):* the first version let the AI select the 20 questions. The architecture (AD-4) moved selection into the app, so that question selection, grading and the retry overlap (FR-7) work the same with and without a key, and so that the AI cannot change what is being tested.
 
 #### FR-7: Pass mark and retries
 A Quiz Attempt is passed at 19/20 (95 %) or better. Retries are unlimited. A retry is partly new: some questions repeat, others are swapped.
@@ -273,7 +275,7 @@ Responsive web app, Norwegian content, usable on phone and computer. Still image
 - An AI tutor answering free questions in the Course (dropped; it would clutter the product).
 - Limbing, bucking and work after the tree is down.
 - Professional techniques: rigging, climbing, sectional felling, freeing hung-up trees.
-- Video, 3D or animation.
+- Video, 3D or animated content. Course illustrations and Quiz images are still images. Short UI transitions between screens are not content and are allowed (EXPERIENCE.md → Motion; GitHub #19).
 - Accounts, sync between devices, multiple languages, offline mode, payment.
 - Replacing formal chainsaw courses.
 
@@ -310,11 +312,11 @@ No testing with real users is planned. The metrics below are design targets, che
 2. Find a better source for the building/road rule (GitHub #8). Now a Warning, but the source is still weak.
 3. Check that the EN standards for protective equipment still apply (GitHub #9).
 4. Add Test Scenarios for a hollow oak and for refuelling with the engine running (GitHub #10).
-5. Choose the AI provider, including cost and whether it stores or trains on images (GitHub #11).
+5. ~~Choose the AI provider, including cost and whether it stores or trains on images (GitHub #11).~~ Decided in architecture: OpenRouter with zero data retention (AD-10). #11 closed.
 6. Review the existing Test Scenarios against the new thresholds (Warning ≥ 20 cm, Hard Stop > 70 cm), the building/road Warning and the Fall Zone definition (GitHub #12).
 7. How does the Field Helper treat a diameter the user is unsure of, or one that contradicts the photos? (GitHub #13)
 8. Fallback scope if time runs short (deferred) (GitHub #14).
-9. Confirm the IBE160 deliverable requirements against the assignment text, including AI-use documentation (GitHub #15).
+9. Confirm the IBE160 deliverable requirements against the assignment text, including AI-use documentation (GitHub #15). Part 1 (app and process, 70 %) checked 2026-12-13 against the assessor guide; see `docs/leveransekrav.md`. Part 2 (reflection report, 30 %) is still open.
 10. Re-check the Lovdata quotes (fetched in parts during research) before they are used in the app (GitHub #16).
 
 ## 11. Open Item Triage

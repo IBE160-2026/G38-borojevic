@@ -41,6 +41,13 @@ Hva brukeren ba om, med intensjonen bak — 1–3 setninger.
 - Finnes det et lagret plandokument (PLAN.md, .docs/plans/…, godkjent plan fra plan-modus
   skrevet til fil), lenk til det her — brukeren skal kunne spore nøyaktig hva planen var.
 
+### Prompts og KI-styring
+- De viktigste instruksene fra brukeren, **ordrett** som sitat (> …), ikke omskrevet. Ta med
+  den første bestillingen og hver instruks som endret retning. Utelat «ja», «ok» og lignende.
+- Hvor KI-forslag ble avvist, rettet eller presisert av brukeren eller av en gjennomgang:
+  hva KI foreslo, hva som ble valgt i stedet, og hvorfor.
+- Skriv «Ingen endringer av KI-forslag.» hvis brukeren godtok alt uten endringer.
+
 ### Resultat
 Hva som ble gjort: endrede filer/områder, commits (hash hvis committet), migrasjoner,
 testresultater, hva som ble verifisert. Konkret nok til at en fremtidig sesjon kan
@@ -51,7 +58,9 @@ bygge videre uten å gjette.
 - Skriv «Ingen.» hvis det ikke er noen.
 ```
 
-Dato-overskriften bærer klokkeslettet for når loggen skrives **og hvem som kjørte oppgaven**: `## yyyy-mm-dd kl. hh:mm — <utfører>` (24-timers; `date "+%F kl. %H:%M"` / `Get-Date -Format "yyyy-MM-dd 'kl.' HH:mm"`). Utføreren er git-brukeren: `git config user.name` (fall tilbake på `user.email`, eller utelat hvis begge mangler). Fortsettelser: legg `## <ny dato> kl. <tid> — <utfører>` **nederst** i den eksisterende fila, med de samme fire underseksjonene — slik ser man også hvem som kjørte hver økt.
+«Prompts og KI-styring» er sporet sensor ser etter i IBE160 (lagrede prompts og eksempler på at KI ble styrt, se `docs/leveransekrav.md`). Sitér brukeren ordrett, men aldri hemmeligheter, nøkler eller personopplysninger om andre.
+
+Dato-overskriften bærer klokkeslettet for når loggen skrives **og hvem som kjørte oppgaven**: `## yyyy-mm-dd kl. hh:mm — <utfører>` (24-timers; `date "+%F kl. %H:%M"` / `Get-Date -Format "yyyy-MM-dd 'kl.' HH:mm"`). Utføreren er git-brukeren: `git config user.name` (fall tilbake på `user.email`, eller utelat hvis begge mangler). Fortsettelser: legg `## <ny dato> kl. <tid> — <utfører>` **nederst** i den eksisterende fila, med de samme fem underseksjonene — slik ser man også hvem som kjørte hver økt.
 
 ## Commit loggfila (alltid)
 

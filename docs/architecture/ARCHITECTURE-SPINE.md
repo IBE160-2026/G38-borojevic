@@ -172,6 +172,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 | Timeouts | Rephrase: `web` waits 8 s. Field Helper: `api`→OpenRouter 40 s → `UPSTREAM_TIMEOUT`; the Next rewrite proxy timeout (`experimental.proxyTimeout`, default 30 s) is set to 50 s; `web` shows "Dette tar lengre tid enn vanlig." at 30 s and aborts at 55 s → S9. |
 | Styling | Tailwind v4 `@theme` tokens copied from `DESIGN.md`. System fonts only (remove the scaffold's Geist font). No component library. Motion via CSS, honoring `prefers-reduced-motion`. |
 | Tests | `web`: Vitest for the quiz engine and progress store; Playwright for the image re-encode (needs a real canvas), for UJ-1 in Demo Mode (SM-4) and for two demo scenarios in a row (gate shown twice). `api`: pytest for pre-check, merge, rules, guard, schemas, demo replay, content validation and the eval-report gate. The live eval is separate (AD-11). Both suites run locally before every push. |
+| Lint and format | `web`: ESLint with `eslint-config-next` as scaffolded by `create-next-app`, plus Prettier for formatting (`npm run lint`, `npm run format:check`). `api`: ruff for both lint and format (`uv run ruff check`, `uv run ruff format --check`). Set up in the scaffold story; they run before every push together with the tests. Generated files (`web/lib/api/schema.d.ts`) are excluded. Added 2026-12-13 after the IBE160 assessor guide (criterion 5). |
 | Errors in the UI | Every `api` failure maps to a UX state: S9 "Felthjelperen svarte ikke. Ingen bilder er lagret." No partial AI text is ever rendered. |
 
 ## Stack
@@ -188,6 +189,8 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 | openapi-typescript | 7.13.0 |
 | Vitest | 5.1.2 |
 | Playwright | 1.66.0 |
+| ESLint + eslint-config-next | as scaffolded (eslint-config-next 16.5.1) |
+| Prettier | 3.10.2 |
 | Python | 3.12 |
 | uv | 0.13 |
 | FastAPI (`[standard-no-fastapi-cloud-cli]`) | 0.168.0 |
@@ -196,6 +199,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 | pydantic-settings | 2.16.4 |
 | pydantic-ai-slim[openrouter] | 2.81.0 |
 | pytest | 9.2.0 |
+| ruff | 0.17.7 |
 | AI gateway | OpenRouter (model via `OPENROUTER_MODEL`) |
 | Local orchestration | Docker Compose |
 
