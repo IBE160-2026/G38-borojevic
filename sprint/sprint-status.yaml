@@ -37,7 +37,7 @@ story_location: sprint
 development_status:
   epic-1: in-progress
   1-1-start-felleklar-with-one-command: done
-  1-2-run-mode-and-the-wire-contract: backlog
+  1-2-run-mode-and-the-wire-contract: done
   1-3-design-tokens-shared-ui-and-the-app-shell: backlog
   1-4-content-pipeline-and-the-kilder-om-innholdet-page: backlog
   1-5-landing-page-what-felleklar-is-and-what-it-is-not: backlog
