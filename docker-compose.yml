@@ -1,0 +1,25 @@
+# One-command start: `docker compose up`, then http://localhost:3000.
+# Both images build from the repo root so later stories can copy content/.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    # .env is optional: without OPENROUTER_API_KEY the api runs in Demo Mode.
+    env_file:
+      - path: .env
+        required: false
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        # Baked into the /api rewrite at build time.
+        API_INTERNAL_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
