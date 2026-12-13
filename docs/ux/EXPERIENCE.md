@@ -78,12 +78,12 @@ Behavioral. Visual specs live in `DESIGN.md` → Components.
 | Safety Gate | S7 | Full screen and blocking. Escape, back and closing the tab do not confirm. "Ikke nå · tilbake til kurset" leaves without starting a session. |
 | Hold-ring | S7 ([mock](mockups/safety-gate.html)) | Press and hold for 2 s to confirm. Releasing early empties the ring. A tap does nothing except show "Hold i 2 sekunder." There is no checkbox. |
 | Saw-off strip | S7 to S10 | Pinned. It cannot be closed or scrolled away. |
-| Photo tray | S8 | Add up to 5 photos. A 6th is rejected with a message (FR-11). Remove with ×. EXIF and location are stripped before sending. |
+| Photo tray | S8, S9 | Add up to 5 photos per session (FR-11). More can be added later in the dialogue (S9), for example when the helper asks for more photos (Test Scenario 10), as long as the session total stays at 5. Each photo is sent once and never again. A 6th is rejected with a message. Remove with × before sending. EXIF and location are stripped before sending. |
 | Warning card | S9 | Appears above the conversation the moment a Warning condition is known, before the next helper message. Cards stack and stay for the whole session. They cannot be dismissed. |
 | Chat bubbles | S9 | The newest message scrolls into view under the Warning block. The input field is pinned to the bottom of the screen; Warning cards and the saw-off strip are never covered by the keyboard. |
 | Plan recap | S9 | The helper repeats the plan as bullet facts. The user can correct it in the chat; the recap updates. |
 | Hard Stop | S10 | Replaces the dialogue. No input. "Avslutt økta" ends the session; a new session starts at the Safety Gate. |
-| DEMO badge | header, all screens | Shown whenever no AI key is configured. In S12 and its sessions the header also shows the Test Scenario ("DEMO · testscenario 7"). |
+| DEMO badge | header, all screens | Shown whenever no AI key is configured. In S12 and its sessions the header also shows the Test Scenario ("DEMO · testscenario 4"), using its number in `docs/kvalitetssikring.md`. |
 | Notice | S0, S1, S8 | Static. Storage notice on S0/S1, privacy notice on S8. |
 | Top nav | desktop header | Kurs → S1, Quiz → S4 or its lock, Felthjelper → S7 or S6, Kilder / Om innholdet → S11. Locked items stay clickable and lead to their lock state. |
 
@@ -103,14 +103,15 @@ Behavioral. Visual specs live in `DESIGN.md` → Components.
 | Quiz pass | S5 | "19 av 20", "Quiz bestått.", the core opens, the not-a-certificate line, "Gå til Felthjelperen"; any knot offered as an optional reread. |
 | Field Helper locked | S6 | Padlock core, what opens it, "Fortsett: ring N". When there is no AI key, a meta line says the Field Helper will run in Demo Mode once opened. |
 | Safety Gate pending | S7 | Hold-ring empty. "Ikke nå" returns to S1. |
-| Upload limit | S8 | A 6th photo is rejected: "Du kan sende opptil 5 bilder." The tray stays at 5. |
+| Upload limit | S8, S9 | A 6th photo in the session is rejected: "Du kan sende opptil 5 bilder." The tray stays at 5. |
+| Session full | S9 | After 12 user messages the input is disabled: "Økta er full. Start en ny økt for å fortsette." with "Avslutt økta" (→ S7). Warning cards stay visible. |
 | Waiting for AI | S8 → S9 | A helper bubble "Felthjelperen leser bildene …" with a quiet three-dot pulse. The saw-off strip stays. `[ASSUMPTION]`: after 30 s, show "Dette tar lengre tid enn vanlig." with "Prøv igjen". |
 | AI error | S9 | "Felthjelperen svarte ikke. Ingen bilder er lagret." + "Prøv igjen". No felling advice is ever shown from a partial answer. |
-| No AI key | S7, S12 | Demo Mode. After the Safety Gate, S12 replaces S8. Every helper reply comes from a Test Scenario and is labelled DEMO. |
+| No AI key | S7, S12, S9 | Demo Mode. The order is S7 → S12 → S9: after the Safety Gate, S12 replaces S8. Demo is scripted, not free text: S9 shows the scenario's photos and the user's messages from the script, and one "Neste" button moves to the next turn. Every helper reply is labelled DEMO and passes the same safety rules as live replies. |
 | Warning(s) active | S9 | Stacked Warning cards above the chat for the rest of the session. |
 | Hard Stop | S10 | Full stop screen. The referral is the FR-13 text, word for word. No input. |
 | Session ended | S10 → S7 | Opening the Field Helper again starts at the Safety Gate. |
-| Diameter uncertain or contradicts photos | S9 | Open: PRD Open Question 7, GitHub #13. Decided when the Field Helper is built. |
+| Diameter uncertain or contradicts photos | S9 | Interim rule (architecture AD-5): an uncertain diameter counts as unknown, and the helper asks for the diameter with a fixed text before any assessment. Final behavior: PRD Open Question 7, GitHub #13. |
 
 ## Interaction Primitives
 
@@ -123,7 +124,7 @@ Behavioral. Visual specs live in `DESIGN.md` → Components.
 
 ## Motion
 
-The user chose to keep Ringboka's zooms. `[NOTE FOR PM]`: PRD §7 lists "Video, 3D or animation" as a non-goal. This spine reads that as **content** (course illustrations stay still images) and allows **UI transitions**. The PRD should say so.
+The user chose to keep Ringboka's zooms. PRD §7 (updated 2026-12-13, GitHub #19) excludes animated **content** (course illustrations stay still images) and allows **UI transitions**.
 
 | Moment | Motion |
 |---|---|
@@ -216,14 +217,13 @@ Failure paths: a diameter over 70 cm → S10 "Kontakt en fagperson." He opens Fe
 
 1. A fresh checkout with no key. The DEMO badge shows on S0.
 2. The assessor goes through the course and quiz (the quiz works fully without a key, FR-6).
-3. The core opens. After the Safety Gate (S7), S12 lists the Test Scenarios with a short title each.
-4. **Climax:** they pick "testscenario 7", hold the Safety Gate, and see the power-line Hard Stop exactly as a user would, labelled DEMO.
-5. "Avslutt økta" returns them to S12 to try another scenario.
+3. The core opens. The Safety Gate (S7) comes first. After they hold it, S12 lists the Test Scenarios with a short title each.
+4. **Climax:** they pick "testscenario 4" (power line). S9 shows the scenario's photos and the user's messages from the script. They step through with "Neste" (no free text) and see the power-line Hard Stop (S10) exactly as a user would, labelled DEMO.
+5. "Avslutt økta" returns them to the Safety Gate (S7). Every new demo session starts there, as in live mode. They hold it again and pick another scenario.
 
 Demo Mode follows FR-9: the assessor passes the course and quiz in that browser before the Field Helper opens, the same way users do (owner decision, 2026-12-13).
 
 ## Open Items
 
-- `[NOTE FOR PM]` Clarify PRD §7 "animation" to mean content, not UI transitions (Motion).
-- Field Helper behavior for an uncertain or contradictory diameter: PRD Open Question 7, GitHub #13.
+- Final Field Helper behavior for an uncertain or contradictory diameter: PRD Open Question 7, GitHub #13 (interim rule in State Patterns).
 - Hard Stop extra line about power lines: GitHub #18.
