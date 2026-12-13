@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felleklar · S7 Sikkerhetsport (key screen)</title>
+<style>
+/*
+  Key screen: S7 Safety Gate (FR-10), concept 11 Ringboka.
+  Governed by:
+    DESIGN.md     → Colors (signal, signal-text, ochre, ink), Typography (alarm, body, meta),
+                    Components: Safety Gate, Hold-ring, Saw-off strip, Stump (core icon)
+    EXPERIENCE.md → Component Patterns: Safety Gate, Hold-ring, Saw-off strip
+                    State Patterns: Safety Gate pending
+                    Safety Surfaces 1–2, Accessibility Floor (keyboard hold, live region)
+                    Key Flows: UJ-1 step 8, UJ-2 step 4
+  Spines win on conflict. Static mock: no JS; the three frames show three moments.
+*/
+:root{
+  --ground:#F6F1E4; --surface:#FCF9F1; --ink:#2B2118; --ink-2:#5A4636;
+  --moss:#4F6B3A; --moss-deep:#34482A; --sand:#F1DCA6; --ochre:#E2A93B;
+  --bark:#6B4A2F; --bark-light:#A57C55; --signal:#C4461A; --signal-tint:#F8DDCC;
+  --signal-text:#9C3410; --on:#FCF9F1;
+  --serif: Georgia,'Times New Roman',serif;
+  --sans: system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E2D0;font-family:var(--sans);color:var(--ink);padding:40px 24px 64px}
+h1.page{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+p.lead{color:var(--ink-2);font-size:15px;max-width:900px;margin-bottom:32px;line-height:1.5}
+.row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+figure{width:390px}
+figcaption{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.phone{width:390px;height:844px;border-radius:44px;background:var(--ground);border:10px solid var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.strip{background:var(--signal);color:var(--on);font-weight:700;font-size:15px;text-align:center;padding:10px 12px;letter-spacing:.02em}
+.band{background:var(--signal);color:var(--on);padding:20px 20px 22px;display:flex;gap:14px;align-items:flex-start}
+.tri{flex:none;width:40px;height:36px}
+.alarm{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:.02em}
+.band small{display:block;font-size:13px;font-weight:500;margin-top:6px;opacity:1}
+.body{flex:1;padding:20px 20px 0;display:flex;flex-direction:column}
+.body p{font-size:16px;line-height:1.5;margin-bottom:12px}
+.body p.strong{font-weight:600}
+.lockline{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.hold{display:flex;flex-direction:column;align-items:center;margin-top:auto;padding-bottom:18px}
+.hold svg{display:block}
+.holdlabel{font-size:15px;font-weight:600;text-align:center;max-width:290px;line-height:1.35;margin-top:12px}
+.hint{min-height:36px;font-size:13px;color:var(--ink-2);text-align:center;margin-top:8px;line-height:1.4}
+.hint.live{color:var(--ink);font-weight:600}
+.back{display:block;text-align:center;font-size:15px;color:var(--moss-deep);text-decoration:underline;padding:14px 0 26px;font-weight:600}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--bark-light)}
+.header .t{font-family:var(--serif);font-weight:700;font-size:18px}
+.notice{background:var(--surface);border-left:4px solid var(--moss);padding:12px 14px;font-size:13px;line-height:1.45;margin:16px 20px 0}
+.confirmed{padding:22px 20px 0}
+.confirmed h2{font-family:var(--serif);font-size:22px;margin:12px 0 8px}
+.confirmed p{font-size:16px;line-height:1.5;margin-bottom:12px}
+.btn{display:block;text-decoration:none;background:var(--moss);color:var(--on);font-weight:600;font-size:15px;text-align:center;border-radius:12px;padding:15px;margin:8px 20px 0}
+.focus{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
+</style>
+</head>
+<body>
+<h1 class="page">S7 · Sikkerhetsporten</h1>
+<p class="lead">Key screen for Felleklar (concept 11 Ringboka). It replaces the Safety Gate in <code>04-fieldhelper.svg</code>: there is no checkbox now, and a 2-second hold-ring is the only way to confirm (decision 2026-12-13). The three frames are three moments of the same session. DESIGN.md and EXPERIENCE.md win on any conflict.</p>
+
+<div class="row">
+
+<!-- 1. Pending (canonical state) -->
+<figure>
+<div class="phone">
+  <div class="status"><span>14:20</span><span>▮▮▮ ◔</span></div>
+  <div class="band" role="alert">
+    <svg class="tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2 L38 34 H2 Z" fill="#FCF9F1" stroke="#2B2118" stroke-width="2" stroke-linejoin="round"/><rect x="18.3" y="12" width="3.4" height="12" rx="1.5" fill="#2B2118"/><circle cx="20" cy="29" r="2" fill="#2B2118"/></svg>
+    <div><div class="alarm">SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE.</div><small>Gjelder hver gang du åpner Felthjelperen.</small></div>
+  </div>
+  <div class="body">
+    <div class="lockline">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F1DCA6" stroke="#2B2118" stroke-width="1.5"/><circle cx="11" cy="11" r="6" fill="#C9D6A3"/><circle cx="11" cy="11" r="3" fill="#6B4A2F"/></svg>
+      Kjernen er åpen · økta starter når du bekrefter
+    </div>
+    <p class="strong">Dette er ikke pålitelig støtte – jeg er en maskin. Alt du gjør, skjer på eget ansvar.</p>
+    <p>Felleklar godkjenner ingen og erstatter ikke opplæring. Jeg sier aldri at en felling er i orden.</p>
+    <div class="hold">
+      <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Hold inne i 2 sekunder for å bekrefte">
+        <circle cx="56" cy="56" r="52" fill="#FCF9F1" stroke="#2B2118" stroke-width="2"/>
+        <circle cx="56" cy="56" r="42" fill="none" stroke="#F1DCA6" stroke-width="12"/>
+        <text x="56" y="52" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#2B2118">Hold</text>
+        <text x="56" y="70" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#2B2118">inne</text>
+      </svg>
+      <div class="holdlabel">Motorsagen er avslått, og jeg gjør dette på eget ansvar.</div>
+      <div class="hint">Hold i 2 sekunder. Slipper du, tømmes ringen.<br>Å rulle forbi eller lukke teller ikke som svar.</div>
+    </div>
+  </div>
+  <a class="back" href="#">Ikke nå · tilbake til kurset</a>
+</div>
+<figcaption><b>1 · Venter.</b> Empty sand track. A tap only shows the hint text. Escape, back or closing does not confirm. Keyboard: focus the ring and hold Space or Enter.</figcaption>
+</figure>
+
+<!-- 2. Holding -->
+<figure>
+<div class="phone">
+  <div class="status"><span>14:20</span><span>▮▮▮ ◔</span></div>
+  <div class="band">
+    <svg class="tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2 L38 34 H2 Z" fill="#FCF9F1" stroke="#2B2118" stroke-width="2" stroke-linejoin="round"/><rect x="18.3" y="12" width="3.4" height="12" rx="1.5" fill="#2B2118"/><circle cx="20" cy="29" r="2" fill="#2B2118"/></svg>
+    <div><div class="alarm">SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE.</div><small>Gjelder hver gang du åpner Felthjelperen.</small></div>
+  </div>
+  <div class="body">
+    <div class="lockline">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F1DCA6" stroke="#2B2118" stroke-width="1.5"/><circle cx="11" cy="11" r="6" fill="#C9D6A3"/><circle cx="11" cy="11" r="3" fill="#6B4A2F"/></svg>
+      Kjernen er åpen · økta starter når du bekrefter
+    </div>
+    <p class="strong">Dette er ikke pålitelig støtte – jeg er en maskin. Alt du gjør, skjer på eget ansvar.</p>
+    <p>Felleklar godkjenner ingen og erstatter ikke opplæring. Jeg sier aldri at en felling er i orden.</p>
+    <div class="hold">
+      <svg class="focus" width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Holder: 60 prosent">
+        <circle cx="56" cy="56" r="52" fill="#FCF9F1" stroke="#2B2118" stroke-width="2"/>
+        <circle cx="56" cy="56" r="42" fill="none" stroke="#F1DCA6" stroke-width="12"/>
+        <!-- 60 % of circumference (2π·42 ≈ 263.9) -->
+        <circle cx="56" cy="56" r="42" fill="none" stroke="#E2A93B" stroke-width="12" stroke-dasharray="158.3 263.9" transform="rotate(-90 56 56)"/>
+        <circle cx="56" cy="56" r="48" fill="none" stroke="#2B2118" stroke-width="1"/>
+        <circle cx="56" cy="56" r="36" fill="none" stroke="#2B2118" stroke-width="1"/>
+        <text x="56" y="52" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#2B2118">Hold</text>
+        <text x="56" y="70" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#2B2118">inne</text>
+      </svg>
+      <div class="holdlabel">Motorsagen er avslått, og jeg gjør dette på eget ansvar.</div>
+      <div class="hint live" aria-live="polite">Hold videre … ringen fylles.</div>
+    </div>
+  </div>
+  <a class="back" href="#">Ikke nå · tilbake til kurset</a>
+</div>
+<figcaption><b>2 · Holder (1,2 s av 2).</b> The ochre fill grows clockwise like a growth ring. Thin ink lines on both sides keep the ochre readable on sand. Screen readers hear "halvveis" at 50 %. Letting go empties the ring.</figcaption>
+</figure>
+
+<!-- 3. Confirmed → S8 -->
+<figure>
+<div class="phone">
+  <div class="status"><span>14:20</span><span>▮▮▮ ◔</span></div>
+  <div class="strip" role="status">Motorsagen skal være AV · hele økta</div>
+  <div class="header"><span class="t">Felthjelper</span><span style="font-size:13px;color:#5A4636">0 av 5 bilder</span></div>
+  <div class="confirmed">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#F1DCA6" stroke="#2B2118" stroke-width="2"/>
+      <circle cx="32" cy="32" r="22" fill="#C9D6A3"/>
+      <circle cx="32" cy="32" r="14" fill="#E2A93B" stroke="#2B2118" stroke-width="2"/>
+      <path d="M25 32 l5 5 l9 -10" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Bekreftet. Fortell om treet.</h2>
+    <p>Send opptil 5 bilder og skriv hva du har tenkt, og hva du er usikker på.</p>
+  </div>
+  <div class="notice"><b>Om bildene:</b> De sendes til en ekstern KI-tjeneste for ett svar og lagres ikke av Felleklar. Posisjon og kameradata fjernes. Ikke ta med personer eller bilskilt.</div>
+  <a class="btn" href="#">Legg til bilder</a>
+</div>
+<figcaption><b>3 · Bekreftet → S8.</b> The saw-off strip is pinned from here to the end of the session, Hard Stop included. Focus moves to the heading "Bekreftet. Fortell om treet." This is the only celebration: the core ring with a tick.</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
