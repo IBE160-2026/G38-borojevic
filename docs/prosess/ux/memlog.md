@@ -1,0 +1,33 @@
+---
+topic: Felleklar UX: 10 design concepts
+updated: 2026-12-13T09:07
+---
+
+- (event) Source scan: PRD + addendum + brief used as sources (PRD wins on conflict).
+- (decision) User brief: overview of whole app with all pages and perspectives; 10 design concepts as SVG; launch/landing page important; varied quiz question types; distinct lecture images; minimalistic, plain earthy colours with a delightful tone; try simple cartoon-like illustrations; must feature a user (named protagonist); broad creativity but app dynamics most important; use impeccable skill; no further questions before seeing the 10 concepts; 10 parallel agents.
+- (decision) Working mode: concept exploration first (design directions as SVG), detail later. Stakes: graded study project, consumer-style safety app.
+- (assumption) Impeccable init interview skipped per user instruction ('dont ask more'); PRODUCT truth inferred from PRD.
+- (event) 10 design concepts produced in .working/concepts/ (01 Skogsstien, 02 Feltdagboka, 03 Arringer, 04 Stubben, 05 Sjekklista, 06 Kartet, 07 Arstidene, 08 Tresnitt, 09 Fortellingen, 10 Verkstedet), 5 SVGs + concept.md each; app-wide IA map in .working/00-app-overview.svg. Concepts 01/05/10 on Opus; rest finished on Sonnet after usage limit (user choice).
+- (event) Gallery .working/index.html published privately as artifact https://claude.ai/artifact/EdfGjAfTotwhFt23w9hqkH
+- (assumption) Facilitator recommendation (not yet user decision): base world 01 Skogsstien + hands-on posts and quiz manipulatives from 10 Verkstedet + plan sketch in Field Helper from 06 Kartet + plan-as-checklist from 05 Sjekklista + hold-to-confirm Safety Gate.
+- (change) Cross-concept fixes noted: remove 'sertifikat' wording (FR-4), avoid 'trygt' in promises, self-host or replace named web fonts.
+- (decision) User: new concept 11 combining the colours of 01 Skogsstien, the concept (growth-ring progress system) of 03 Arringer, and the course overview of 02 Feltdagboka (table-of-contents notebook page).
+- (event) Concept 11 Ringboka produced (01 colours + 03 rings + 02 table of contents), added to gallery. Open: unsourced Hard Stop line about live power lines.
+- (decision) User: design direction = concept 11 Ringboka as-is (01 Skogsstien palette, 03 growth-ring progression, 02 table-of-contents course overview). Supersedes facilitator's 01-base recommendation.
+- (decision) Working mode for the rest of the run: fast path (batch gaps, draft spines with [ASSUMPTION] tags).
+- (decision) Motion: full Ringboka zooms on the same stump between Landing, Course, Quiz and Field Helper are kept. Conflicts with PRD §7 non-goal 'Video, 3D or animation'; UX reads that non-goal as content animation (course images stay still), not UI transitions. [NOTE FOR PM] PRD §7 should be clarified. prefers-reduced-motion replaces all zooms/fills with instant colour swaps.
+- (decision) Quiz v1 question types (FR-5): three basics only: multiple choice (text), choose the correct image (2x2), put steps in order (drag with arrow-button alternative). Ringboka's slider-on-cross-section and scenario questions are not in v1.
+- (decision) Safety Gate confirm (FR-10): hold-ring only: one 2 s press-and-hold that fills a ring; releasing early empties it. No checkbox. Keyboard: hold Space/Enter for 2 s.
+- (decision) Course overview 'Innhold': keep dotted leader lines but lead to the ring/step number (e.g. 'Ring 8'), no page numbers.
+- (assumption) Hard Stop copy uses only the PRD FR-13 referral texts. The unsourced line 'ledninger kan ha strøm selv om de ser døde ut' is left out until a source is found (GitHub #18).
+- (assumption) No dark mode in v1 (not in PRD; outdoor sunlight readability prioritised). Bokmål only. No named web fonts: Georgia/serif headings, system-ui body, handwriting stack only for 'du er her'.
+- (assumption) Breakpoints: phone-first at 390 px, single tablet/desktop layout from ~1024 px (concept rendered 390 and 1440).
+- (event) Spines drafted from memlog + concept 11 Ringboka + PRD (fast path).
+- (decision) Reviewer Gate: user skipped validation lenses.
+- (decision) Demo Mode follows FR-9: the assessor must pass course and quiz in the browser before Demo Mode opens. No shortcut.
+- (decision) Mock coverage: one new key-screen HTML mock for S7 Safety Gate (hold-ring only). All other surfaces built from spine tables + Ringboka SVGs (spine wins). Spine-only: S3, S4 multiple choice/image option, S8, S11, S12.
+- (event) imports/ is empty: no user-supplied inputs to reconcile.
+- (change) Polish (bmad-review structure+prose, inline): Demo Mode entry moved from S6 to S7 to match the FR-9 decision; S6→S7 motion row renamed; US spelling.
+- (event) spines finalized
+- (change) 2026-12-13 update after architecture (#21): Demo flow is S7 → S12 → S9, scripted with one "Neste" button; "Avslutt økta" returns to S7; power-line scenario is nr. 4 (kvalitetssikring.md), not 7; new "Session full" state at 12 user messages; photos can be added later in S9 within 5 per session, each sent once; uncertain diameter uses AD-5 interim rule (#13).
+- (change) 2026-12-13: Motion note resolved, PRD §7 now says animated content is excluded and UI transitions allowed (#19). Open item removed.
