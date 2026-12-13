@@ -1,0 +1,19 @@
+# Build output
+.next/
+out/
+build/
+next-env.d.ts
+
+# Generated (openapi-typescript, Story 1.2)
+lib/api/schema.d.ts
+
+# Test reports
+test-results/
+playwright-report/
+coverage/
+
+# Lockfile
+package-lock.json
+
+# Written by `next dev` (see the file itself)
+AGENTS.md
