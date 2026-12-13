@@ -1,12 +1,12 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+
+import { sourceFiles, webDir } from "./source-files";
 
 // Story 1.3 (UX-DR1, AR24): every DESIGN.md token exists as a Tailwind @theme
 // token in globals.css with the same value.
 
-const webDir = fileURLToPath(new URL("..", import.meta.url));
 const designPath = path.join(webDir, "..", "docs", "ux", "DESIGN.md");
 const cssPath = path.join(webDir, "app", "globals.css");
 
@@ -198,22 +198,23 @@ function contrast(a: string, b: string): number {
 describe("contrast pairs (WCAG AA, 4.5:1)", () => {
   it.each([
     ["ink", "ground"],
+    ["ink", "surface"],
+    ["ink-secondary", "ground"],
     ["on-moss", "moss"],
     ["moss-deep", "ground"],
+    ["moss-deep", "surface"],
     ["path-sand", "ink"],
+    ["ink", "meadow"],
+    ["ink", "meadow-deep"],
+    ["ink", "path-sand"],
+    ["signal-text", "signal-tint"],
+    ["on-moss", "signal"],
+    ["on-stop", "stop"],
   ])("%s on %s", (fg, bg) => {
     const ratio = contrast(token(`--color-${fg}`), token(`--color-${bg}`));
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
-
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const full = path.join(dir, name);
-    if (statSync(full).isDirectory()) return sourceFiles(full);
-    return /\.(tsx?|css)$/.test(name) ? [full] : [];
-  });
-}
 
 describe("no web fonts, no dark mode", () => {
   it("globals.css loads no font and has no dark media query", () => {
@@ -225,11 +226,9 @@ describe("no web fonts, no dark mode", () => {
     expect(imports).toEqual(['"tailwindcss"']);
   });
 
-  it("app and components use no dark: styles and no next/font", () => {
-    const files = [
-      ...sourceFiles(path.join(webDir, "app")),
-      ...sourceFiles(path.join(webDir, "components")),
-    ];
+  it("app, components, lib and features use no dark: styles and no next/font", () => {
+    const files = sourceFiles();
+    expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const source = readFileSync(file, "utf8");
       expect(source, file).not.toMatch(/\bdark:/);

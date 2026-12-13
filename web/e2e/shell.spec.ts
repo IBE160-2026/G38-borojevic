@@ -28,14 +28,17 @@ async function mockStatus(page: Page, mode: Mode) {
   });
 }
 
-/** Load / and wait until the status call has been answered. */
-async function openStart(page: Page, mode: Mode) {
+/** Load a page and wait until the status call has been answered. */
+async function openPage(page: Page, mode: Mode, url: string) {
   await mockStatus(page, mode);
   const statusCall = page.waitForRequest("**/api/status");
-  await page.goto("/");
+  await page.goto(url);
   await statusCall;
   await page.waitForLoadState("networkidle");
 }
+
+const openStart = (page: Page, mode: Mode) => openPage(page, mode, "/");
+const NOT_FOUND_URL = "/finnes-ikke";
 
 test.describe("DEMO badge", () => {
   test("demo mode shows the badge in the header", async ({ page }) => {
@@ -43,6 +46,9 @@ test.describe("DEMO badge", () => {
     const badge = page.getByRole("banner").getByTestId("demo-badge");
     await expect(badge).toBeVisible();
     await expect(badge).toHaveText(BADGE_TEXT);
+    // Ink pill with path-sand text.
+    await expect(badge).toHaveCSS("background-color", "rgb(43, 33, 24)");
+    await expect(badge).toHaveCSS("color", "rgb(241, 220, 166)");
   });
 
   test("live mode shows no badge", async ({ page }) => {
@@ -96,24 +102,26 @@ for (const [name, viewport] of [
       await expect(footerLink).toHaveAttribute("href", "/kilder");
     });
 
-    test("every visible link or button is at least 48 px high", async ({
-      page,
-    }) => {
-      await openStart(page, "demo");
-      const targets = page.locator(
-        "header a, header button, main a, main button, footer a, footer button",
-      );
-      const count = await targets.count();
-      expect(count).toBeGreaterThan(0);
-      for (let i = 0; i < count; i++) {
-        const target = targets.nth(i);
-        if (!(await target.isVisible())) continue;
-        const box = await target.boundingBox();
-        expect(box?.height, await target.innerText()).toBeGreaterThanOrEqual(
-          48,
+    for (const url of ["/", NOT_FOUND_URL]) {
+      test(`every visible link or button on ${url} is at least 48 × 48 px`, async ({
+        page,
+      }) => {
+        await openPage(page, "demo", url);
+        const targets = page.locator(
+          "header a, header button, main a, main button, footer a, footer button",
         );
-      }
-    });
+        const count = await targets.count();
+        expect(count).toBeGreaterThan(0);
+        for (let i = 0; i < count; i++) {
+          const target = targets.nth(i);
+          if (!(await target.isVisible())) continue;
+          const box = await target.boundingBox();
+          const label = await target.innerText();
+          expect(box?.height, label).toBeGreaterThanOrEqual(48);
+          expect(box?.width, label).toBeGreaterThanOrEqual(48);
+        }
+      });
+    }
   });
 }
 
@@ -160,18 +168,9 @@ test.describe("keyboard", () => {
     });
   }
 
-  test("Tab order is skip link, wordmark, nav, main, footer with an ink outline", async ({
-    page,
-  }) => {
-    await openStart(page, "demo");
-    const expected = [
-      { text: "Hopp til innholdet", landmark: undefined },
-      { text: "Felleklar", landmark: "header" },
-      { text: "Kilder", landmark: "header" },
-      { text: "Om innholdet", landmark: "header" },
-      // The placeholder start page has nothing focusable in main yet.
-      { text: "Kilder og om innholdet", landmark: "footer" },
-    ];
+  type Step = { text: string; landmark: string | undefined };
+
+  async function expectTabOrder(page: Page, expected: Step[]) {
     for (const step of expected) {
       await page.keyboard.press("Tab");
       const state = await focused(page);
@@ -181,6 +180,36 @@ test.describe("keyboard", () => {
       expect(state.offset).toBe("2px");
       expect(state.height).toBeGreaterThanOrEqual(48);
     }
+  }
+
+  const headerSteps: Step[] = [
+    { text: "Hopp til innholdet", landmark: undefined },
+    { text: "Felleklar", landmark: "header" },
+    { text: "Kilder", landmark: "header" },
+    { text: "Om innholdet", landmark: "header" },
+  ];
+  const footerStep: Step = {
+    text: "Kilder og om innholdet",
+    landmark: "footer",
+  };
+
+  test("Tab order is skip link, wordmark, nav, main, footer with an ink outline", async ({
+    page,
+  }) => {
+    await openStart(page, "demo");
+    // The placeholder start page has nothing focusable in main yet.
+    await expectTabOrder(page, [...headerSteps, footerStep]);
+  });
+
+  test("Tab order reaches a link inside main on the not-found page", async ({
+    page,
+  }) => {
+    await openPage(page, "demo", NOT_FOUND_URL);
+    await expectTabOrder(page, [
+      ...headerSteps,
+      { text: "Til forsiden", landmark: "main" },
+      footerStep,
+    ]);
   });
 
   test("the skip link moves focus to main", async ({ page }) => {

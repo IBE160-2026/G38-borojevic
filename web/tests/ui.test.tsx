@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { BackLink } from "@/components/layout/BackLink";
+import { TopNav } from "@/components/layout/TopNav";
 import { Button, IconBadge, LiveRegion, Notice } from "@/components/ui";
 
 // Story 1.3 (UX-DR2, 3, 20, 33): the shared UI primitives render the markup
@@ -119,5 +121,46 @@ describe("LiveRegion", () => {
     expect(html).toContain('role="alert"');
     expect(html).toContain('aria-live="assertive"');
     expect(html).not.toContain("sr-only");
+  });
+});
+
+describe("BackLink", () => {
+  it("is a 48 px link with a ‹ before the label", () => {
+    const html = renderToStaticMarkup(
+      <BackLink href="/kurs" label="Innhold" />,
+    );
+    expect(html).toMatch(/^<a [^>]*href="\/kurs"/);
+    expect(html).toContain("min-h-tap-min");
+    expect(html).toMatch(/>‹ (?:<!-- -->)?Innhold<\/a>$/);
+  });
+});
+
+describe("TopNav", () => {
+  const html = renderToStaticMarkup(
+    <TopNav
+      items={[
+        { href: "/kurs", label: "Kurs" },
+        { href: "/quiz", label: "Quiz", locked: true },
+      ]}
+    />,
+  );
+  const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
+
+  it("is the Hovedmeny nav, hidden below lg", () => {
+    expect(html).toMatch(
+      /^<nav aria-label="Hovedmeny" class="hidden[^"]*lg:block/,
+    );
+    expect(links).toHaveLength(2);
+  });
+
+  it("puts a padlock named låst inside a locked item's link", () => {
+    const quiz = links.find((link) => link.includes('href="/quiz"'))!;
+    expect(quiz).toMatch(/<svg [^>]*role="img"[^>]*aria-label="låst"/);
+  });
+
+  it("gives an unlocked item no padlock", () => {
+    const kurs = links.find((link) => link.includes('href="/kurs"'))!;
+    expect(kurs).not.toContain("<svg");
+    expect(kurs).not.toContain("låst");
   });
 });

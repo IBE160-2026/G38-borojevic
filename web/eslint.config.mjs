@@ -6,23 +6,38 @@ import nextTs from "eslint-config-next/typescript";
 // gets regex patterns for the alias form (@/features/<other>), the sibling
 // form ((../)+<other>) and the long relative form ((../)+features/<other>),
 // each with an optional subpath. @/lib/* and @/components/* stay allowed.
+// no-restricted-imports does not see dynamic import(), so the same pattern is
+// also matched on ImportExpression through no-restricted-syntax.
 const features = ["course", "quiz", "field-helper"];
-const featureBoundaries = features.map((feature) => ({
-  files: [`features/${feature}/**`],
-  rules: {
-    "no-restricted-imports": [
-      "error",
-      {
-        patterns: features
-          .filter((other) => other !== feature)
-          .map((other) => ({
-            regex: `^(?:@/features/|(?:\\.\\./)+(?:features/)?)${other}(?:/.*)?$`,
-            message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
+const forbiddenImport = (other) =>
+  `^(?:@/features/|(?:\\.\\./)+(?:features/)?)${other}(?:/.*)?$`;
+const boundaryMessage = (feature, other) =>
+  `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`;
+const featureBoundaries = features.map((feature) => {
+  const others = features.filter((other) => other !== feature);
+  return {
+    files: [`features/${feature}/**`],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: others.map((other) => ({
+            regex: forbiddenImport(other),
+            message: boundaryMessage(feature, other),
           })),
-      },
-    ],
-  },
-}));
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...others.map((other) => ({
+          // esquery regex literals cannot contain "/", so it is written \x2F.
+          selector: `ImportExpression[source.value=/${forbiddenImport(other).replaceAll("/", "\\x2F")}/]`,
+          message: boundaryMessage(feature, other),
+        })),
+      ],
+    },
+  };
+});
 
 const eslintConfig = defineConfig([
   ...nextVitals,

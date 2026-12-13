@@ -6,7 +6,6 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
   },
   test: {
-    passWithNoTests: true,
     // Playwright owns e2e/.
     exclude: [...configDefaults.exclude, "e2e/**"],
   },

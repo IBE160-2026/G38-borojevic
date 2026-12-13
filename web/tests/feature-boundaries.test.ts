@@ -8,6 +8,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 const webDir = fileURLToPath(new URL("..", import.meta.url));
 const badFile = path.join(webDir, "features", "course", "Bad.ts");
+const boundaryRules = ["no-restricted-imports", "no-restricted-syntax"];
 
 let eslint: ESLint;
 
@@ -15,20 +16,28 @@ beforeAll(() => {
   eslint = new ESLint({ cwd: webDir });
 });
 
-async function boundaryErrors(specifier: string) {
-  const [result] = await eslint.lintText(
-    `import { y } from "${specifier}";\n\nexport const x = y;\n`,
-    { filePath: badFile },
+async function lintErrors(code: string) {
+  const [result] = await eslint.lintText(code, { filePath: badFile });
+  // A parse or config failure would make every "allowed" case pass vacuously.
+  expect(result.messages.filter((m) => m.fatal)).toEqual([]);
+  return result.messages.filter(
+    (m) => m.ruleId && boundaryRules.includes(m.ruleId),
   );
-  return result.messages.filter((m) => m.ruleId === "no-restricted-imports");
 }
 
-describe("feature boundaries (no-restricted-imports)", () => {
+const staticImport = (specifier: string) =>
+  lintErrors(`import { y } from "${specifier}";\n\nexport const x = y;\n`);
+
+const dynamicImport = (specifier: string) =>
+  lintErrors(`export const load = () => import("${specifier}");\n`);
+
+describe("feature boundaries", () => {
   it.each(["@/features/quiz/y", "../quiz/y", "../../features/quiz/y"])(
     "features/course may not import %s",
     async (specifier) => {
-      const errors = await boundaryErrors(specifier);
+      const errors = await staticImport(specifier);
       expect(errors).toHaveLength(1);
+      expect(errors[0].ruleId).toBe("no-restricted-imports");
       expect(errors[0].severity).toBe(2);
       expect(errors[0].message).toContain(
         "features/course may not import features/quiz",
@@ -44,7 +53,7 @@ describe("feature boundaries (no-restricted-imports)", () => {
   ])(
     "features/course may not import %s either",
     async (specifier) => {
-      expect(await boundaryErrors(specifier)).toHaveLength(1);
+      expect(await staticImport(specifier)).toHaveLength(1);
     },
     30_000,
   );
@@ -52,8 +61,22 @@ describe("feature boundaries (no-restricted-imports)", () => {
   it.each(["@/lib/quiz", "@/components/ui", "./steps", "../course/steps"])(
     "features/course may import %s",
     async (specifier) => {
-      expect(await boundaryErrors(specifier)).toHaveLength(0);
+      expect(await staticImport(specifier)).toHaveLength(0);
     },
     30_000,
   );
+
+  it("features/course may not dynamically import features/quiz", async () => {
+    const errors = await dynamicImport("@/features/quiz/y");
+    expect(errors).toHaveLength(1);
+    expect(errors[0].ruleId).toBe("no-restricted-syntax");
+    expect(errors[0].severity).toBe(2);
+    expect(errors[0].message).toContain(
+      "features/course may not import features/quiz",
+    );
+  }, 30_000);
+
+  it("features/course may dynamically import @/lib/quiz", async () => {
+    expect(await dynamicImport("@/lib/quiz")).toHaveLength(0);
+  }, 30_000);
 });

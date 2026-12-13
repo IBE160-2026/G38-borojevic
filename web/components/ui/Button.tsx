@@ -1,5 +1,4 @@
-import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 type Variant = "primary" | "secondary";
 
@@ -11,7 +10,7 @@ const variants: Record<Variant, string> = {
   secondary: "border-2 border-ink bg-transparent text-ink hover:bg-surface",
 };
 
-export function buttonClass(variant: Variant = "primary", extra = "") {
+function buttonClass(variant: Variant, extra: string) {
   return `${base} ${variants[variant]} ${extra}`.trim();
 }
 
@@ -30,26 +29,5 @@ export function Button({
       className={buttonClass(variant, className)}
       {...props}
     />
-  );
-}
-
-type ButtonLinkProps = {
-  href: string;
-  variant?: Variant;
-  className?: string;
-  children: ReactNode;
-};
-
-/** A link that looks like a Button. */
-export function ButtonLink({
-  href,
-  variant = "primary",
-  className = "",
-  children,
-}: ButtonLinkProps) {
-  return (
-    <Link href={href} className={buttonClass(variant, className)}>
-      {children}
-    </Link>
   );
 }

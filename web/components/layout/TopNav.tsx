@@ -10,7 +10,7 @@ export function TopNav({ items }: { items: NavItem[] }) {
     <nav aria-label="Hovedmeny" className="hidden lg:ml-auto lg:block">
       <ul className="flex flex-wrap items-center gap-1">
         {items.map((item) => (
-          <li key={item.href}>
+          <li key={`${item.href} ${item.label}`}>
             <Link
               href={item.href}
               className="inline-flex min-h-tap-min items-center gap-1 rounded-md px-3 text-label text-ink no-underline hover:bg-surface hover:underline"
