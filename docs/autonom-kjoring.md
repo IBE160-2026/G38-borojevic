@@ -22,6 +22,10 @@ Hvordan Felleklar bygges story for story uten menneske i loopen, og hva som må 
 
 ## Sjekkliste før start
 
+### Docker er ikke installert på utviklingsmaskina
+
+Maskina kjører macOS 12.7.6, og Docker Desktop krever macOS 14. Docker er derfor ikke et krav før kjøringen. Agentene bygger og tester uten Docker (`npm run dev` i `web/`, `uv run fastapi dev` i `api/`, AR2). De skriver `docker-compose.yml` og Dockerfilene, men kjører dem ikke. Kriterier som krever `docker compose up` føres i #29 og testes på en maskin med Docker før levering, sammen med testen på ren maskin i Story 6.3.
+
 ### Gjort (PR for `docs/autonom-kjoring`)
 
 - [x] uv 0.13.15 og Python 3.12.16 (`uv python install 3.12`)
@@ -33,8 +37,7 @@ Hvordan Felleklar bygges story for story uten menneske i loopen, og hva som må 
 
 ### Må gjøres av eieren
 
-- [ ] **Docker Desktop** installert og startet. Story 1.1 krever `docker compose up`.
-- [ ] **Merge PR-en** for `docs/autonom-kjoring`, og **start Claude Code i `G38-borojevic/`**, ikke i mappa over.
+- [ ] **Start Claude Code i `G38-borojevic/`**, ikke i mappa over. (PR #28 for `docs/autonom-kjoring` er merget.)
 - [ ] **Avklar innholdsissuene** som Story 2.1 og 4.1 bygger på: #7, #8, #9, #16 (kilder), #10, #12 (testscenarioer), #18 (kilde eller fjern) og #14 (er Epic 5 med?).
 - [ ] **Før Epic 5:** `OPENROUTER_API_KEY` i `.env` og OpenRouter-kontoen satt til «ZDR only» med kredittgrense USD 10. Skriptet stopper før Story 5.1 hvis nøkkelen mangler.
 - [ ] Sjekk at Claude-abonnementet tåler en lang kjøring: 33 stories × (1 implementering + 4 reviewere).
@@ -46,6 +49,7 @@ Kriterier bare eieren kan oppfylle stopper ikke kjøringen. Agenten lager en iss
 - Kurset og quizen gjennomgått på telefon (Story 2.7, 3.7), UJ-1 og UJ-2 og tilgjengelighetssjekk (6.1)
 - Innhold kontrollert mot kildene (NFR9), avkrysningene i eval-rapporten (5.3)
 - README testet på en ren maskin, skjermbilder eller video (6.3)
+- `docker compose up` testet på en maskin med Docker (Story 1.1, 5.4): samles i #29
 - Testscenario-bilder som ikke kan tegnes som SVG
 
 ## Kommandoen
