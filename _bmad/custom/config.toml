@@ -1,0 +1,18 @@
+# Team / enterprise overrides for _bmad/config.toml.
+# Committed to the repo — applies to every developer on the project.
+# Tables deep-merge over base config; keyed entries merge by key.
+# Example: override an agent descriptor, or add a new agent.
+#
+# [agents.bmad-agent-pm]
+# description = "Prefers short, bulleted PRDs over narrative drafts."
+
+# Repoet er prosjektroten for BMad (autonom kjøring, se docs/autonom-kjoring.md).
+# Planleggingsdokumentene er repokopiene i docs/. Story-spesifikasjoner, epic-kontekst
+# og sprint-status ligger i sprint/, slik at de committes på story-branchen.
+[core]
+output_folder = "{project-root}/docs"
+
+[modules.bmm]
+planning_artifacts = "{project-root}/docs"
+implementation_artifacts = "{project-root}/sprint"
+project_knowledge = "{project-root}/docs"
