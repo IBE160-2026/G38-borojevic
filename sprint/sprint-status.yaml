@@ -1,0 +1,87 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-13-2026 18:20
+last_updated: 12-13-2026 18:20
+project: Felleklar
+project_key: NOKEY
+tracking_system: file-system
+story_location: sprint
+development_status:
+  epic-1: backlog
+  1-1-start-felleklar-with-one-command: backlog
+  1-2-run-mode-and-the-wire-contract: backlog
+  1-3-design-tokens-shared-ui-and-the-app-shell: backlog
+  1-4-content-pipeline-and-the-kilder-om-innholdet-page: backlog
+  1-5-landing-page-what-felleklar-is-and-what-it-is-not: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-course-plan-checked-against-the-sources: backlog
+  2-2-read-a-course-step: backlog
+  2-3-finish-steps-in-order-and-reread-them: backlog
+  2-4-the-stump-and-starting-or-continuing-from-the-landing-page: backlog
+  2-5-course-content-rings-2-to-6: backlog
+  2-6-course-content-the-remaining-rings: backlog
+  2-7-moving-through-the-course-and-the-epic-2-readme: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-question-bank-multiple-choice-and-order-questions: backlog
+  3-2-course-complete-opens-the-bark: backlog
+  3-3-take-a-quiz-attempt: backlog
+  3-4-quiz-result-pass-knots-and-retry: backlog
+  3-5-choose-the-image-questions: backlog
+  3-6-reworded-questions-with-your-own-key: backlog
+  3-7-quiz-motion-dragging-order-cards-and-the-epic-3-readme: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-test-scenarios-updated-for-the-new-limits: backlog
+  4-2-safety-rules-decide-warnings-and-hard-stops: backlog
+  4-3-the-field-helper-turn-in-demo-mode: backlog
+  4-4-field-helper-lock-and-the-safety-gate: backlog
+  4-5-step-through-a-demo-test-scenario: backlog
+  4-6-warnings-and-hard-stops-on-screen: backlog
+  4-7-the-assessor-s-demo-flow-end-to-end-and-the-epic-4-readme: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-live-adapter-and-the-field-helper-prompt: backlog
+  5-2-send-photos-and-your-plan: backlog
+  5-3-eval-runner-and-the-all-pass-gate: backlog
+  5-4-live-mode-end-to-end-and-the-epic-5-readme: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-full-walkthrough-and-accessibility-check: backlog
+  6-2-deviations-and-the-ai-use-record: backlog
+  6-3-readme-tested-on-a-clean-machine-and-the-repo-cleaned-up: backlog
+  epic-6-retrospective: optional
