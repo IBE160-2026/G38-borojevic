@@ -1,7 +1,7 @@
 export type NavItem = {
   href: string;
   label: string;
-  /** Shown with a padlock and a visible "låst" word; still a link to the lock page. */
+  /** Shown with a padlock named "låst"; still a link to the lock page. */
   locked?: boolean;
 };
 

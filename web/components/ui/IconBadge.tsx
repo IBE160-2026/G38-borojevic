@@ -7,7 +7,11 @@ const defaultLabels: Record<Kind, string> = {
   lock: "Låst",
 };
 
-/** Small icon with an accessible name, so state is never color alone. */
+/**
+ * Small icon with an accessible name, so state is never color alone.
+ * Tick and cross sit on rounded squares (rounded.sm): circles are reserved
+ * for the stump, the DEMO pill and the hold-ring.
+ */
 export function IconBadge({
   kind,
   label,
@@ -29,12 +33,19 @@ export function IconBadge({
       viewBox="0 0 20 20"
       width={size}
       height={size}
-      className={`inline-block shrink-0 ${className}`}
+      className={`inline-block shrink-0 ${className}`.trim()}
       {...a11y}
     >
       {kind === "tick" && (
         <>
-          <circle cx="10" cy="10" r="9" className="fill-moss" />
+          <rect
+            x="1"
+            y="1"
+            width="18"
+            height="18"
+            rx="4"
+            className="fill-moss"
+          />
           <path
             d="M5.5 10.5l3 3 6-7"
             fill="none"
@@ -47,7 +58,14 @@ export function IconBadge({
       )}
       {kind === "cross" && (
         <>
-          <circle cx="10" cy="10" r="9" className="fill-bark" />
+          <rect
+            x="1"
+            y="1"
+            width="18"
+            height="18"
+            rx="4"
+            className="fill-bark"
+          />
           <path
             d="M6.5 6.5l7 7M13.5 6.5l-7 7"
             strokeWidth="2.2"
@@ -65,12 +83,11 @@ export function IconBadge({
             className="fill-signal stroke-signal-text"
           />
           <path
-            d="M10 7.5v5"
+            d="M10 7.5v4.5M10 14.9v.2"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="stroke-on-moss"
           />
-          <circle cx="10" cy="15.2" r="1.2" className="fill-on-moss" />
         </>
       )}
       {kind === "lock" && (

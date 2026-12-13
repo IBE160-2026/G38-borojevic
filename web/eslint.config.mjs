@@ -2,7 +2,10 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-// A feature folder never imports another feature (AR24).
+// A feature folder never imports another feature (AR24, AR27). Each feature
+// gets regex patterns for the alias form (@/features/<other>), the sibling
+// form ((../)+<other>) and the long relative form ((../)+features/<other>),
+// each with an optional subpath. @/lib/* and @/components/* stay allowed.
 const features = ["course", "quiz", "field-helper"];
 const featureBoundaries = features.map((feature) => ({
   files: [`features/${feature}/**`],
@@ -12,16 +15,10 @@ const featureBoundaries = features.map((feature) => ({
       {
         patterns: features
           .filter((other) => other !== feature)
-          .flatMap((other) => [
-            {
-              group: [`@/features/${other}`, `@/features/${other}/**`],
-              message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
-            },
-            {
-              group: [`../${other}`, `../${other}/**`, `**/features/${other}/**`],
-              message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
-            },
-          ]),
+          .map((other) => ({
+            regex: `^(?:@/features/|(?:\\.\\./)+(?:features/)?)${other}(?:/.*)?$`,
+            message: `features/${feature} may not import features/${other}. Move shared code to components/ or lib/.`,
+          })),
       },
     ],
   },

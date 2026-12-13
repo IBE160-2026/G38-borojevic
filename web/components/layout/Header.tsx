@@ -5,6 +5,7 @@ import { DemoBadge } from "./DemoBadge";
 import type { NavItem } from "./nav";
 import { TopNav } from "./TopNav";
 
+/** Back-link slot, wordmark, DEMO badge and the desktop TopNav. No hamburger. */
 export function Header({
   backLink,
   navItems,
@@ -18,14 +19,12 @@ export function Header({
         {backLink}
         <Link
           href="/"
-          className="inline-flex min-h-tap-min items-center font-serif text-h2 text-ink no-underline"
+          className="inline-flex min-h-tap-min items-center font-serif text-heading-2 text-ink no-underline"
         >
           Felleklar
         </Link>
         <DemoBadge />
-        <div className="ml-auto">
-          <TopNav items={navItems} />
-        </div>
+        <TopNav items={navItems} />
       </div>
     </header>
   );

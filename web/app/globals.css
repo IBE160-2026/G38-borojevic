@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-/* Every DESIGN.md token as a Tailwind v4 theme token (UX-DR1).
-   System font stacks only, no web fonts, light mode only. */
+/* Every DESIGN.md token as a Tailwind v4 theme token (UX-DR1). Names follow
+   the DESIGN.md keys. Type sizes are rem (DESIGN px at a 16 px root), so the
+   ramp follows the browser's text size. System font stacks only, no web
+   fonts, light mode only. */
 @theme {
+  /* Drop Tailwind's default palette: only DESIGN.md colors exist. */
   --color-*: initial;
   --color-ground: #f6f1e4;
   --color-surface: #fcf9f1;
@@ -23,42 +26,45 @@
   --color-on-moss: #fcf9f1;
   --color-on-stop: #f6f1e4;
   --color-skin-illustration: #e7be96;
-  --color-transparent: transparent;
-  --color-current: currentColor;
 
   --font-*: initial;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
 
+  /* Ramp: display 28 · heading-1 24 · heading-2 20 · number 22 · title 17 ·
+     body 16 · label 15 · meta 13 · alarm 20 · hand 15 (px at 16 px root). */
   --text-*: initial;
-  --text-display: 28px;
+  --text-display: 1.75rem;
   --text-display--line-height: 1.15;
   --text-display--font-weight: 700;
-  --text-h1: 24px;
-  --text-h1--line-height: 1.2;
-  --text-h1--font-weight: 700;
-  --text-h2: 20px;
-  --text-h2--line-height: 1.25;
-  --text-h2--font-weight: 700;
-  --text-number: 22px;
+  --text-heading-1: 1.5rem;
+  --text-heading-1--line-height: 1.2;
+  --text-heading-1--font-weight: 700;
+  --text-heading-2: 1.25rem;
+  --text-heading-2--line-height: 1.25;
+  --text-heading-2--font-weight: 700;
+  --text-number: 1.375rem;
   --text-number--line-height: 1.1;
   --text-number--font-weight: 700;
-  --text-title: 17px;
+  --text-title: 1.0625rem;
   --text-title--line-height: 1.3;
   --text-title--font-weight: 600;
-  --text-body: 16px;
+  --text-body: 1rem;
   --text-body--line-height: 1.5;
-  --text-label: 15px;
+  --text-body--font-weight: 400;
+  --text-label: 0.9375rem;
   --text-label--line-height: 1.2;
   --text-label--font-weight: 600;
-  --text-meta: 13px;
+  --text-meta: 0.8125rem;
   --text-meta--line-height: 1.4;
-  --text-alarm: 20px;
+  --text-meta--font-weight: 400;
+  --text-alarm: 1.25rem;
   --text-alarm--line-height: 1.2;
   --text-alarm--font-weight: 800;
   --text-alarm--letter-spacing: 0.02em;
-  --text-hand: 15px;
+  --text-hand: 0.9375rem;
+  --text-hand--font-weight: 400;
 
   --radius-*: initial;
   --radius-sm: 4px;
@@ -66,7 +72,8 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* 4 px base: 1=4 2=8 3=12 4=16 5=24 6=32 7=48 */
+  /* 4 px base: 1=4 2=8 3=12 4=16 5=24 6=32 7=48. Steps 5–7 are set
+     explicitly so p-5 means DESIGN spacing.5 (24 px), not 5 × 4 px. */
   --spacing: 4px;
   --spacing-5: 24px;
   --spacing-6: 32px;
@@ -76,44 +83,49 @@
   --spacing-page-max: 1200px;
   --spacing-tap-min: 48px;
 
-  --container-reading: 640px;
-  --container-page: 1200px;
+  /* max-w-reading / max-w-page */
+  --container-reading: var(--spacing-reading-width);
+  --container-page: var(--spacing-page-max);
 
+  /* Phone below 1024 px, desktop from 1024 px. */
   --breakpoint-*: initial;
   --breakpoint-lg: 1024px;
 }
 
-html {
-  background: var(--color-ground);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: 100%;
-  color-scheme: light;
-}
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    color-scheme: light;
+  }
 
-body {
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-}
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
 
-/* Visible focus everywhere: 2 px ink outline, 2 px offset (DR3). */
-:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
+  /* Visible focus everywhere: 2 px ink outline, 2 px offset (DR3). */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 
-a {
-  color: var(--color-moss-deep);
-  text-underline-offset: 3px;
-}
+  a {
+    color: var(--color-moss-deep);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
