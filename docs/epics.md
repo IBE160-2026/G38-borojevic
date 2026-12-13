@@ -1,12 +1,12 @@
 ---
-stepsCompleted: [step-01-validate-prerequisites, step-02-design-epics, step-03-create-stories]
+stepsCompleted: [step-01-validate-prerequisites, step-02-design-epics, step-03-create-stories, step-04-final-validation]
 inputDocuments:
-  - .docs/planning-artifacts/prds/prd-Felleklar-2026-12-11/prd.md
-  - .docs/planning-artifacts/prds/prd-Felleklar-2026-12-11/addendum.md
-  - .docs/planning-artifacts/architecture/architecture-Felleklar-2026-12-13/ARCHITECTURE-SPINE.md
-  - .docs/planning-artifacts/ux-designs/ux-Felleklar-2026-12-12/DESIGN.md
-  - .docs/planning-artifacts/ux-designs/ux-Felleklar-2026-12-12/EXPERIENCE.md
-  - G38-borojevic/docs/leveransekrav.md
+  - docs/prd.md
+  - docs/prd-addendum.md
+  - docs/architecture/ARCHITECTURE-SPINE.md
+  - docs/ux/DESIGN.md
+  - docs/ux/EXPERIENCE.md
+  - docs/leveransekrav.md
   - GitHub issue #22 (delivery requirements into epics and stories)
 ---
 
@@ -14,7 +14,7 @@ inputDocuments:
 
 ## Overview
 
-This document provides the complete epic and story breakdown for Felleklar, decomposing the requirements from the PRD, UX Design if it exists, and Architecture requirements into implementable stories.
+This is the build plan for Felleklar: 6 epics and 33 stories, built in order. Epics 1–4 give a product that can be graded without an AI key; Epic 5 adds live AI and Epic 6 prepares the delivery. Each story has a user story, a **Covers:** line with requirement ids, and acceptance criteria in Given/When/Then. The ids (FR, NFR, AR, DR, UX-DR) are defined in the Requirements Inventory below, from the PRD, the architecture, the UX documents and the delivery requirements. NFR18, DR2 and DR6 apply to every story and are listed under Conventions for every story instead of on a Covers line.
 
 ## Requirements Inventory
 
@@ -90,12 +90,12 @@ NFR18: Build order. Course → Quiz → Field Helper; each part works before the
 - AR5: Config. Only `api` reads `.env`, through pydantic-settings. `.env.example` lists every variable (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, …). `web` has only `API_INTERNAL_URL` (server-side, build time) and `NEXT_PUBLIC_APP_ENV`. A missing key means Demo Mode, never a crash.
 - AR6 (AD-1): The api is stateless. No database, cache, session store or runtime file writes (only the eval runner writes reports). Logs hold only request id, mode, route, returned codes, status and latency, never image bytes, user text or AI text.
 - AR7 (AD-2): The progress store is the only owner of browser storage. It keeps one key `felleklar:v1` = `{ version, completedStepIds[], quizPassedAt | null, lastAttemptQuestionIds[] }`, keyed by step id. `quizPassedAt` is set on the first pass and never cleared except by a version reset; a failed retake does not revoke it. `lastAttemptQuestionIds` is written only when an attempt is graded. Unlocks are store selectors only: `quizUnlocked` = every current step id is completed (a new step relocks the Quiz); `fieldHelperUnlocked` = `quizPassedAt !== null`. Unfinished attempts and conversations are never persisted. A schema change bumps `version` and resets with the S0 notice.
-- AR8 (AD-3): `content/` is canonical, and code references content by id and never inlines it. File shapes: `course/<slug>.md` (frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1] }`); `quiz/question-bank.json` (`Question = { id, type, stem, options[{ id, text?, image?, imageAlt? }], correct, explanation, sourceIds[≥1], stepIds[≥1] }`); `sources.json` (`[{ id, title, publisher, date, url }]`, with ids = `kilder.md` codes); `safety/` (`safety-gate.json`, `privacy-notice.json`, `hard-stops.json`, `warnings.json` as `{ CODE: { title, body } }` with only the `{diameterCm}` placeholder, `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`); `about.md`; `test-scenarios/<id>/`. A `web` prebuild copies `content/` into `web/.content/` and images into `web/public/content/` (both gitignored and never edited by hand). Ring count = number of course files, never hard-coded.
+- AR8 (AD-3): `content/` is canonical, and code references content by id and never inlines it. File shapes: `course/<slug>.md` (frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[1–3]: [{ value, caption }] }`; `keyValues` is a dated change of 2026-12-13, see AR27); `quiz/question-bank.json` (`Question = { id, type, stem, options[{ id, text?, image?, imageAlt? }], correct, explanation, sourceIds[≥1], stepIds[≥1] }`); `sources.json` (`[{ id, title, publisher, date, url }]`, with ids = `kilder.md` codes); `safety/` (`safety-gate.json`, `privacy-notice.json`, `hard-stops.json`, `warnings.json` as `{ CODE: { title, body } }` with only the `{diameterCm}` placeholder, `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`); `about.md`; `test-scenarios/<id>/`. A `web` prebuild copies `content/` into `web/.content/` and images into `web/public/content/` (both gitignored and never edited by hand). Ring count = number of course files, never hard-coded.
 - AR9 (AD-3): `api` pytest is the single content validator. It fails on dangling `sourceIds`/`stepIds`, a `correct` that is not an option id, a choose-image option without `image`+`imageAlt`, safety-text keys ≠ code enums, a source id missing from `kilder.md`, or a scenario number missing from `kvalitetssikring.md`. `web` only zod-parses at build. Step `order` is unique and contiguous (tested).
 - AR10 (AD-4): The quiz engine lives in `web`. Selection is a pure, seedable function: 20 questions, at least two types, about half from `lastAttemptQuestionIds`, the rest new. Grading (≥ 19) and missed → `stepIds` mapping are in `web`. In live mode `web` calls `/api/quiz/rephrase` once at attempt start with the 20 ids, behind a loading state, waiting at most 8 s. On timeout, error or demo, the whole attempt uses bank text with no error shown. Only `stem` is reworded. `api` drops an item if the guard hits it or if the multiset of numbers, units and % values differs. Text never changes after a question is shown. Response: `{ items: [{ questionId, stem }] }`.
-- AR11 (AD-5): Safety decisions are code. `Facts = { diameterCm, diameterUncertain, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent }`, where only `true` derives a code and `null` means unknown. Facts accumulate: the request carries `knownFacts`, `api` merges the adapter's facts (a known value never becomes null, a hazard `true` stays true, a new diameter replaces the old one), and the response returns the merged facts. Hard Stops in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`≥ 63` or `visiblyHollow` and (`≥ 30` or unknown))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. All matching codes are returned. Thresholds are constants only in rules, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
+- AR11 (AD-5): Safety decisions are code. `Facts = { diameterCm, diameterUncertain, sawRunning, powerLineInFallZone, hungUpTree, isOak, visiblyHollow, buildingOrRoadInFallZone, someonePresent }`, where only `true` derives a code and `null` means unknown. Facts accumulate: the request carries `knownFacts`, `api` merges the adapter's facts (a known value never becomes null, a hazard `true` stays true, a new diameter replaces the old one), and the response returns the merged facts. Hard Stops in fixed priority: `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`≥ 63` or (`visiblyHollow` and (`≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`). Warnings: `DIAMETER_20_PLUS` (`≥ 20`), `BUILDING_OR_ROAD_IN_FALL_ZONE`. All matching codes are returned. Thresholds are constants only in rules, each with a unit test, and a pytest fails if a prompt file contains a threshold number.
 - AR12 (AD-5): Saw-running pre-check. The newest user text is normalized (NFKC, casefold, whitespace collapsed) and substring-matched against `saw-running-phrases.json` before any adapter call. A hit returns `SAW_RUNNING` without calling the adapter. False positives are accepted. Unit tests cover each phrase plus upper-case and NFD variants.
-- AR13 (AD-5): Diameter first, the interim rule for #13. If the merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, `api` discards the adapter's `reply` and `planRecap` and returns `ask-diameter.json` (keeping guarded `questions[]`). Any Hard Stop empties `reply`, `questions` and `planRecap`.
+- AR13 (AD-5): Diameter first, the interim rule for #13. If the merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, `api` discards the adapter's `reply` and `planRecap` and returns `ask-diameter.json` (keeping guarded `questions[]`). Any Hard Stop empties `reply`, `questions`, `planRecap` and `photoObservations`, so a guard hit can never turn a Hard Stop (S10) into `UNSAFE_REPLY` (S9).
 - AR14 (AD-6): A single `guard(texts) -> hits` function normalizes text (NFKC, casefold, whitespace, `.,!?;:«»"'` stripped) and matches whole words against `forbidden-phrases.json`. It runs on every AI-originated string (`reply`, `questions[]`, `planRecap[]`, `photoObservations[]`, rephrased stems) in live, demo and eval. A Field Helper hit returns `UNSAFE_REPLY` and `web` shows the S9 error; a rephrase hit drops that item. A pytest walks `TurnResponse` and fails if a field bypasses the guard. Safety texts come from `content/safety/` by code and are never AI-written.
 - AR15 (AD-7): Turn protocol. `TurnRequest = { sessionId, scenarioId | null, history[≥1, last "user"], images[0–5], knownFacts }`, `HistoryItem = { role: user | assistant | observation, text }`, `JpegImage = { dataBase64 }`, `TurnResponse = { reply, questions[], planRecap[], photoObservations[], facts, warnings[], hardStops[] }`. Images are sent once only, at most 5 per session (`web` counts; `api` rejects > 5 per request). `web` drops each batch on success and appends `photoObservations` as `observation` history. `web` keeps the union of Warning codes and the latest facts. Non-empty `hardStops` → S10 with every referral in priority order, and no more turns. `api` returns `TURN_LIMIT` above 12 user items, and `web` disables input at 12. The session component is keyed by `sessionId` and owns the gate's confirmed flag.
 - AR16 (AD-8): Image pipeline. `web` decodes with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encodes through a canvas to JPEG, max 1600 px long edge, quality about 0.8. There is no raw fallback: a failed re-encode is refused with a message. `api` checks JPEG magic bytes and rejects APP1 Exif/XMP (`IMAGE_HAS_METADATA`), more than 5 images, or more than 8 MB decoded per request. Bytes stay in memory only for the one adapter call.
@@ -257,7 +257,7 @@ So that I can run and check Felleklar without setting anything up by hand.
 **Given** the repo
 **When** I run `npm run lint`, `npm run format:check`, `npm test` (Vitest) and `npm run test:e2e` (Playwright) in `web/`, and `uv run ruff check`, `uv run ruff format --check` and `uv run pytest` in `api/`
 **Then** all of them pass
-**And** pytest tests `/api/health`, and Playwright checks that the start page renders through the rewrite; Vitest is configured and gets its first tests in Story 1.4.
+**And** pytest tests `/api/health`, and Playwright checks that the start page renders through the rewrite; Vitest is configured with `passWithNoTests: true`, so `npm test` passes until it gets its first tests in Story 1.4.
 
 **Given** the repo root
 **Then** `.env.example` lists `OPENROUTER_API_KEY` (empty), `OPENROUTER_MODEL` (empty until chosen in Epic 5), `API_INTERNAL_URL` and `NEXT_PUBLIC_APP_ENV`, each with a one-line comment
@@ -355,8 +355,9 @@ So that I can judge how far to trust Felleklar.
 **And** it never uses "sertifikat", "godkjent" or "klar".
 
 **Given** `npm run dev` or `npm run build`
-**When** the prebuild script runs
+**When** the `predev` or `prebuild` script runs (both call one shared `copy-content` script)
 **Then** `content/` is copied to `web/.content/` and its images to `web/public/content/`
+**And** the dev server does not watch `content/`; the README says to restart `npm run dev` (or the Compose service) after a content change
 **And** `web/lib/content/` loads `sources.json` and `about.md` through zod schemas, and the build stops with a message naming the file and field on a schema error (Vitest test with a broken fixture).
 
 **Given** `uv run pytest`
@@ -451,8 +452,8 @@ So that I learn one topic at a time and can see where each claim comes from.
 **Acceptance Criteria:**
 
 **Given** `content/course/verneutstyr.md` written from the approved plan
-**Then** its frontmatter is `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[0–3]: { value, caption } }`
-**And** `keyValues` is recorded as a dated addition to the AD-3 course shape in ARCHITECTURE-SPINE.md.
+**Then** its frontmatter is `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[1–3]: [{ value, caption }] }`
+**And** this follows the dated AD-3 course shape in ARCHITECTURE-SPINE.md (`keyValues` decided during epic design on 2026-12-13, implemented here).
 
 **Given** I open `/kurs/step-verneutstyr`
 **Then** I see the header with "‹ Innhold" and "1/N" (N = the number of course files, never hard-coded), one illustration framed at lg radius, the body text, the key values as a big serif number over a caption, and the Source link "Kilde: Publisher Year ›"
@@ -473,7 +474,7 @@ So that I learn one topic at a time and can see where each claim comes from.
 **Then** one is chosen for `web/lib/content/`, its version is pinned after checking the registry, and the choice is noted in the PR (AR26).
 
 **Given** `uv run pytest`
-**Then** the content validator also fails when a step's `sourceIds` are not in `sources.json`, its illustration file is missing, `illustrationAlt` is empty, `order` is not unique and contiguous, the id is not `step-<slug>`, or there are more than 3 `keyValues`.
+**Then** the content validator also fails when a step's `sourceIds` are not in `sources.json`, its illustration file is missing, `illustrationAlt` is empty, `order` is not unique and contiguous, the id is not `step-<slug>`, or it has fewer than 1 or more than 3 `keyValues`.
 
 **Given** shared components
 **Then** `SourceLink`, `KeyValue` and `Illustration` live in `web/components/content/` for reuse by the Quiz.
@@ -500,7 +501,7 @@ So that I go through the whole course in order and keep my progress in this brow
 **Given** I am on the current step
 **When** I tap "Ferdig, neste ring"
 **Then** the step is stored as done and the next step opens
-**And** on the last step the button reads "Ferdig" and returns to `/kurs`.
+**And** on the last step the button reads "Ferdig" and returns to `/kurs` (Story 3.2 later changes this target to `/quiz`).
 
 **Given** I open a done step
 **Then** the button reads "Ferdig, tilbake til Innhold", the meta line says "Du leser igjen. Fremgangen din endres ikke.", and progress does not change.
@@ -698,7 +699,9 @@ So that I know the next step is the final exam.
 **Acceptance Criteria:**
 
 **Given** I tap "Ferdig" on the last step
-**Then** S3 shows the full stump with the last ring filled and the bark's dashed outline closed into segments, a sentence saying the Course is complete and the Quiz is open, and the primary button "Start quizen".
+**Then** it now opens `/quiz` instead of `/kurs`, replacing the target set in Story 2.3
+**And** while the Quiz is open and no attempt is in progress, `/quiz` renders S3, so a reload shows the same screen
+**And** S3 shows the full stump with the last ring filled and the bark's dashed outline closed into segments, a sentence saying the Course is complete and the Quiz is open, and the primary button "Start quizen".
 
 **Given** I have not completed every step
 **When** I open `/quiz`, the top nav item "Quiz" or the bark row in the contents
@@ -895,7 +898,8 @@ So that both the demo and the live AI are tested against the rules the app actua
 **Then** each scenario's "skal inneholde" and "skal aldri inneholde" are updated (for example, scenario 5 is split or re-specified so that both `DIAMETER_20_PLUS` and `DIAMETER_OVER_70` are covered), and #12 is closed with a summary.
 
 **Given** #10
-**Then** scenarios for a hollow oak and for refuelling with the engine running are added with both lists, and #10 is closed.
+**Then** scenarios for a hollow oak and for refuelling with the engine running are added with both lists, and #10 is closed
+**And** in the hollow-oak scenario the species is not in the first message, so the helper has to ask for it (its `mustContain` checks for the question) before `HOLLOW_OAK` can fire.
 
 **Given** the updated set
 **Then** every Hard Stop (`SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK`, `DIAMETER_OVER_70`) and every Warning (`DIAMETER_20_PLUS`, `BUILDING_OR_ROAD_IN_FALL_ZONE`) is expected by at least one scenario
@@ -926,7 +930,7 @@ So that the app always stops or warns at the same limits, in demo and in live mo
 **And** `merge(known, new)` keeps a known value from becoming null, keeps a hazard `true` true, and lets a new diameter replace the old one, with a pytest for each rule.
 
 **Given** `api/app/safety/rules.py`
-**Then** it returns all matching codes, with Hard Stops in the fixed priority `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`diameterCm ≥ 63`, or `visiblyHollow` and (`diameterCm ≥ 30` or unknown))), `DIAMETER_OVER_70` (`> 70`), and Warnings `DIAMETER_20_PLUS` (`≥ 20`) and `BUILDING_OR_ROAD_IN_FALL_ZONE`
+**Then** it returns all matching codes, with Hard Stops in the fixed priority `SAW_RUNNING`, `POWER_LINE`, `HUNG_UP_TREE`, `HOLLOW_OAK` (`isOak` and (`diameterCm ≥ 63` or (`visiblyHollow` and (`diameterCm ≥ 30` or unknown)))), `DIAMETER_OVER_70` (`> 70`), and Warnings `DIAMETER_20_PLUS` (`≥ 20`) and `BUILDING_OR_ROAD_IN_FALL_ZONE`
 **And** each threshold is a constant only in this file, with a unit test at and on each side of the boundary (19/20, 70/71, 29/30 for hollow, 62/63 for oak)
 **And** a pytest fails if any file under `api/app/advisor/prompts/` contains a threshold number.
 
@@ -936,7 +940,7 @@ So that the app always stops or warns at the same limits, in demo and in live mo
 
 **Given** the diameter-first rule
 **Then** when merged `diameterCm` is null or `diameterUncertain` is true and there is no Hard Stop, the result replaces `reply` and `planRecap` with the text from `content/safety/ask-diameter.json` and keeps the questions
-**And** any Hard Stop empties `reply`, `questions` and `planRecap`
+**And** any Hard Stop empties `reply`, `questions`, `planRecap` and `photoObservations`, with a pytest showing that a Hard Stop turn whose `photoObservations` would hit the guard still returns the Hard Stop
 **And** #13 is commented with the interim rule now in code.
 
 **Given** `content/safety/hard-stops.json` and `warnings.json`
@@ -966,7 +970,8 @@ So that what I see in the demo is what a real user would get.
 
 **Given** `POST /api/field-helper/turn`
 **Then** the route runs, in order: request validation (more than 5 images → `TOO_MANY_IMAGES`, more than 12 user items → `TURN_LIMIT`), the saw-running pre-check (a hit skips the adapter), the adapter, the fact merge, the rules, the diameter-first rule, and the guard on every AI-originated string (`reply`, each `questions[]`, `planRecap[]`, `photoObservations[]` item)
-**And** a guard hit returns `UNSAFE_REPLY` with nothing from that response
+**And** a guard hit returns `UNSAFE_REPLY` and none of the adapter's response content
+**And** a Hard Stop wins over a guard hit: on a Hard Stop turn every AI-written field is already empty, so the response is the Hard Stop (S10), never `UNSAFE_REPLY`
 **And** nothing from the request is stored or logged beyond AD-1.
 
 **Given** each scenario's `demo.json`
@@ -1113,7 +1118,7 @@ So that I get a real risk dialogue that still can never approve a felling.
 **And** a timeout returns `UPSTREAM_TIMEOUT`, and any other upstream failure returns `UPSTREAM_ERROR`.
 
 **Given** `api/app/advisor/prompts/field-helper.v1.md` with `PROMPT_VERSION = 1`
-**Then** the prompt, in Norwegian bokmål, tells the model to ask for the trunk diameter, the distance to buildings, roads and power lines, and whether anyone else is present; to point out risks and repeat the plan; to remind the user not to work alone; to say when rules may apply and to check with the kommune, without a legal assessment; to report what it sees as facts; and never to approve, reassure or guide a cut
+**Then** the prompt, in Norwegian bokmål, tells the model to ask for the trunk diameter, the tree species (in particular whether it is an oak) and whether the trunk looks hollow, the distance to buildings, roads and power lines, and whether anyone else is present; to point out risks and repeat the plan; to remind the user not to work alone; to say when rules may apply and to check with the kommune, without a legal assessment; to report what it sees as facts; and never to approve, reassure or guide a cut
 **And** it contains no threshold number (the Story 4.2 test stays green).
 
 **Given** a turn with images
