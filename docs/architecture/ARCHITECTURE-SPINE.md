@@ -74,7 +74,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 - **Binds:** `content/`, `web`, `api`, FR-1, FR-2, FR-4, FR-5, FR-8, FR-10, FR-11, FR-13, FR-14, FR-16, FR-18
 - **Prevents:** text, questions, referrals, thresholds or images copied into components or prompts, two shapes for the same file, or `docs/` and `content/` disagreeing.
 - **Rule:** Code references content by id and never inlines it. The files and their shapes:
-  - `course/<slug>.md` — frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1] }` + Markdown body. Ring count = number of files; never hard-coded. Exactly one illustration per step (FR-2).
+  - `course/<slug>.md` — frontmatter `{ id, order, title, illustration, illustrationAlt, sourceIds[≥1], keyValues[0–3]: [{ value, caption }] }` + Markdown body. Ring count = number of files; never hard-coded. Exactly one illustration per step (FR-2). `keyValues` added 2026-12-13 during epic design (Story 2.2): the 0–3 numbers a step highlights (the KeyValue component, UX-DR) come from content, never from the component; the validator fails on more than 3.
   - `quiz/question-bank.json` — `{ version, questions: Question[] }`, `Question = { id, type: "multiple-choice" | "choose-image" | "order", stem, options: [{ id, text?, image?, imageAlt? }], correct: optionId | optionId[] (order: full sequence), explanation, sourceIds[≥1], stepIds[≥1] }`.
   - `sources.json` — `[{ id, title, publisher, date, url }]`; `id` is the source's code in `docs/kilder.md` (`MSK`, `HQ-STYR`, …); the app shows publisher and year (FR-2).
   - `safety/` — `safety-gate.json`, `privacy-notice.json` (S8, incl. "don't photograph people or licence plates", FR-11), `hard-stops.json` and `warnings.json` as `{ "<CODE>": { title, body } }` (`body` may contain only the placeholder `{diameterCm}`), `ask-diameter.json`, `forbidden-phrases.json`, `saw-running-phrases.json`.
@@ -174,6 +174,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 | Tests | `web`: Vitest for the quiz engine and progress store; Playwright for the image re-encode (needs a real canvas), for UJ-1 in Demo Mode (SM-4) and for two demo scenarios in a row (gate shown twice). `api`: pytest for pre-check, merge, rules, guard, schemas, demo replay, content validation and the eval-report gate. The live eval is separate (AD-11). Both suites run locally before every push. |
 | Lint and format | `web`: ESLint with `eslint-config-next` as scaffolded by `create-next-app`, plus Prettier for formatting (`npm run lint`, `npm run format:check`). `api`: ruff for both lint and format (`uv run ruff check`, `uv run ruff format --check`). Set up in the scaffold story; they run before every push together with the tests. Generated files (`web/lib/api/schema.d.ts`) are excluded. Added 2026-12-13 after the IBE160 assessor guide (criterion 5). |
 | Errors in the UI | Every `api` failure maps to a UX state: S9 "Felthjelperen svarte ikke. Ingen bilder er lagret." No partial AI text is ever rendered. |
+| Shared code (DRY) | A feature folder (`web/features/<name>`, `api/app/advisor`, `api/app/quiz`) never imports from another feature. Code used by two or more features lives in `web/components/` (`ui`, `layout`, `stump`, `content`), `web/lib/`, `api/app/core/`, `api/app/ai/` or `api/app/safety/`; ESLint `no-restricted-imports` enforces this in `web`. Shared code is built in the first story that needs it and reused after that, never built ahead. There is one text normalizer (`core/text.py`, used by pre-check and guard), one OpenRouter model factory (`ai/`, used by rephrase and the Field Helper) and one guard (`safety/guard.py`, used by rephrase, Field Helper and eval). Added 2026-12-13 during epic design (epics AR27), so the vertical-slice epics reuse code instead of copying it. |
 
 ## Stack
 
@@ -229,15 +230,22 @@ G38-borojevic/
     about.md
   web/                 # create-next-app
     app/               # routes per UX surface
-    features/          # course/ quiz/ field-helper/
-    lib/               # progress/ quiz/ images/ api/ (generated schema.d.ts) content/
+    features/          # course/ quiz/ field-helper/ (never import each other)
+    components/        # shared UI (added 2026-12-13, see Shared code above)
+      ui/              # Button, Notice, IconBadge, LiveRegion, ConfirmDialog
+      layout/          # AppShell, Header, TopNav, Footer, BackLink, DemoBadge
+      stump/           # Stump (full and mini) with its text equivalent
+      content/         # SourceLink, KeyValue, Illustration, LockState
+    lib/               # progress/ quiz/ images/ api/ (generated schema.d.ts) content/ motion/
     scripts/           # prebuild: copy content/ to .content/ and images to public/content/
   api/                 # uv project
     app/
-      main.py          # routes, settings, mode selection, error handlers
+      main.py          # routes, mode selection
       schemas.py
+      core/            # settings, errors (ErrorCode + handlers), content loader, text.py
+      ai/              # the one OpenRouter model factory (ZDR, timeouts, max_tokens)
       advisor/         # port.py, openrouter.py, demo.py, prompts/
-      safety/          # precheck.py, facts.py (merge), rules.py, guard.py
+      safety/          # precheck.py, facts.py (merge), rules.py, guard.py (shared)
       quiz/            # rephrase.py
     evals/             # felleklar-eval runner
     tests/
