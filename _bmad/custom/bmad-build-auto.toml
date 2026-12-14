@@ -33,8 +33,19 @@ If the final status is `done`:
 3. Write the session log with the `sesjonslogg` skill in `.logs/markob03/` (Norwegian bokmål): Oppgave = the story, Plan = the spec's approach, Prompts og KI-styring = the invocation and any spec changes made during review, Resultat = what was built, checks run and their results, Åpne punkter = issue numbers created in this run. Commit it on this branch.
 4. Push with `git push -u origin HEAD`.
 5. Create the PR with `gh pr create --base main`, title `Story <X.Y>: <story title>`, body in Norwegian bokmål with the sections `## Endringer` (what was done, FR numbers and the story), `## Testing` (the commands and their results), `## Kodegjennomgang` (one line pointing to the PR comment) and `Closes #NN` for each issue the story resolves, ending with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-6. Post the review as a PR comment with `gh pr comment`: the four review layers, every finding with its triage (patch, bad_spec, defer, reject) and what was fixed, and every error found in the AI-generated code. Take it from the spec's triage log and `## Auto Run Result`.
+6. Post the review as a PR comment with `gh pr comment`: the review layers that ran (Blind Hunter and Edge Case Hunter; the other two are switched off for time), every finding with its triage (patch, bad_spec, defer, reject) and what was fixed, and every error found in the AI-generated code. Take it from the spec's triage log and `## Auto Run Result`.
 7. Print `AUTONOM-RESULTAT: done <PR URL>` as the last line.
 
 If the final status is `blocked`: commit the spec file (and nothing else that is half done: stash or revert unfinished code first, so the branch builds), push the branch, create an issue titled `Story <X.Y> blokkert: <blocking condition>` with the label `autonom-blokkert` (`gh label create autonom-blokkert --color B60205` once if missing) and a body with the blocking condition and what is needed to unblock it, then print `AUTONOM-RESULTAT: blocked <blocking condition>` as the last line.
 """
+
+# Time (owner's decision 2026-12-14, deadline Tuesday 15:00): two review layers
+# instead of four. Blind Hunter and Edge Case Hunter stay; lint, tests and the
+# spec's Verification section still run on every story.
+[[workflow.review_layers]]
+id = "verification-gap"
+instruction = ""
+
+[[workflow.review_layers]]
+id = "intent-alignment"
+instruction = ""
