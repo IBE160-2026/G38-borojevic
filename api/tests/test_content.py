@@ -850,6 +850,134 @@ COURSE_SAYS = [
     ("step-vurder-treet", "rot", r"\bråte\b"),
     ("step-vurder-treet", "wind", r"\bvind\b"),
     ("step-vurder-treet", "obstacles", r"\bhindringer\b"),
+    # Story 2.6, rings 7–13.
+    (
+        "step-fallsone-og-fluktvei",
+        "two escape routes about 45° diagonally backward",
+        r"to fluktveier, ca\. 45° skrått bakover",
+    ),
+    (
+        "step-fallsone-og-fluktvei",
+        "nobody else closer than 2 tree lengths",
+        r"ingen andre skal være nærmere enn 2 trelengder",
+    ),
+    (
+        "step-fallsone-og-fluktvei",
+        "2 tree lengths in every case",
+        r"2 trelengder i alle tilfeller",
+    ),
+    ("step-fallsone-og-fluktvei", "never straight back", r"aldri rett bakover"),
+    ("step-felleskar", "about 70–80° open", r"ca\. 70–80° åpent"),
+    (
+        "step-felleskar",
+        "about 20–25 % of the diameter deep",
+        r"ca\. 20–25 % av diameteren dypt",
+    ),
+    (
+        "step-felleskar",
+        "at least 2/3 of the diameter wide",
+        r"minst 2/3 av diameteren bredt",
+    ),
+    (
+        "step-brytekant-og-hovedskjaer",
+        "hinge at least 10 %, preferably not over 15 %",
+        r"minst 10 % og helst ikke over 15 % av diameteren",
+    ),
+    (
+        "step-brytekant-og-hovedskjaer",
+        "back cut parallel, level with or slightly above the notch floor",
+        (
+            r"hovedskjæret skal være parallelt med felleskåret, "
+            r"i høyde med eller litt over underskjæret"
+        ),
+    ),
+    (
+        "step-brytekant-og-hovedskjaer",
+        "wedge or felling lever before the tree settles",
+        r"kile eller fellespett før treet kan sette seg",
+    ),
+    ("step-nar-noe-gar-galt", "the 4 never rules", r"4 ting du aldri gjør"),
+    (
+        "step-nar-noe-gar-galt",
+        "the 4 never rules in one list",
+        (
+            r"4 ting du aldri gjør: fell et annet tre over det, prøv å felle et tre "
+            r"som allerede er felt, arbeid i faresonen under det, eller gå fra det "
+            r"uten å merke området"
+        ),
+    ),
+    (
+        "step-nar-noe-gar-galt",
+        "never fell another tree over it",
+        r"fell et annet tre over det",
+    ),
+    (
+        "step-nar-noe-gar-galt",
+        "never work in the danger zone under it",
+        r"arbeid i faresonen under det",
+    ),
+    ("step-nar-noe-gar-galt", "never leave without marking", r"uten å merke området"),
+    (
+        "step-nar-noe-gar-galt",
+        "mark the area and ask for help",
+        r"merk området og be om hjelp",
+    ),
+    (
+        "step-nar-noe-gar-galt",
+        "if unsure, ask an expert",
+        r"er du usikker, rådfør deg med en ekspert",
+    ),
+    (
+        "step-nar-du-ikke-skal-felle-selv",
+        "near a power line: do not do it yourself, contact the grid owner",
+        r"strømledning, skal du ikke gjøre jobben selv\. kontakt netteieren",
+    ),
+    ("step-nar-du-ikke-skal-felle-selv", "40 m only as Elvia's", r"elvia[^.]*40 m"),
+    (
+        "step-nar-du-ikke-skal-felle-selv",
+        "the hollow-oak quote",
+        r"«ikke uten videre»",
+    ),
+    (
+        "step-regler",
+        "rules may apply, check with the kommune",
+        r"regler kan gjelde[^.]*sjekke med kommunen",
+    ),
+    ("step-regler", "grannelova § 3", r"grannelova § 3"),
+    ("step-regler", "grannelova § 12", r"grannelova § 12"),
+    ("step-regler", "zoning plans", r"reguleringsplanen"),
+    ("step-regler", "naturmangfoldloven § 6", r"naturmangfoldloven § 6"),
+    (
+        "step-regler",
+        "naturmangfoldloven § 15 as avoid needless harm",
+        r"naturmangfoldloven § 15: unngå unødig skade på reir",
+    ),
+    ("step-regler", "no national nesting period", r"ingen nasjonal hekketid"),
+    (
+        "step-regler",
+        "Bærum's nesting period",
+        r"bærum[^.]*1\. april–1\. august",
+    ),
+    ("step-regler", "as a local example", r"lokalt eksempel"),
+    ("step-regler", "riparian vegetation", r"vegetasjonsbelte"),
+    ("step-regler", "hollow oaks", r"hule eiker"),
+    ("step-regler", "skogbrukslova", r"skogbrukslova"),
+    ("step-regler", "check with the kommune", r"sjekk med kommunen før du feller"),
+    ("step-ikke-alene-og-veien-videre", "ikke jobb alene", r"ikke jobb alene"),
+    ("step-ikke-alene-og-veien-videre", "tenk smart", r"tenk smart"),
+    ("step-ikke-alene-og-veien-videre", "hode før muskler", r"hode før muskler"),
+    ("step-ikke-alene-og-veien-videre", "take a course", r"ta kurs"),
+    ("step-ikke-alene-og-veien-videre", "kursbevis", r"du får kursbevis"),
+    (
+        "step-ikke-alene-og-veien-videre",
+        "the training duty applies to employees",
+        r"kravet gjelder arbeidstakere",
+    ),
+    (
+        "step-ikke-alene-og-veien-videre",
+        "Felleklar is not a course",
+        r"felleklar er ikke et kurs",
+    ),
 ]
 
 
@@ -873,6 +1001,30 @@ COURSE_NEVER_SAYS = [
     ),
     ("step-oppstart-og-kast", "a percentage", r"\d\s*%|\bprosent\b"),
     ("step-oppstart-og-kast", "the author's note on injury figures", r"skadetall"),
+    # Story 2.6: no way to free a hung-up tree, no exemption for private
+    # persons and no national nesting period. Injury figures are checked in
+    # every step by test_course_gives_no_injury_figures.
+    (
+        "step-nar-noe-gar-galt",
+        "a freeing technique",
+        (
+            r"\bvendekrok|\bvendehake|\bvinsj|\btalje|\bklatr|\btau\b"
+            r"|\bkapp\w* (?:det|stammen|støttetreet)"
+        ),
+    ),
+    (
+        "step-ikke-alene-og-veien-videre",
+        "private persons exempt",
+        r"privatperson|unnta\w*|unntak\w*",
+    ),
+    (
+        "step-regler",
+        "a national nesting period",
+        (
+            r"nasjonal hekketid (?:er|gjelder|varer)"
+            r"|hekketiden (?:er|varer|gjelder)[^.]*\d|hekketid[^.]*hele landet"
+        ),
+    ),
 ]
 
 
@@ -884,6 +1036,18 @@ def test_course_step_never_says(
     assert step is not None, f"{step_id} has no course file"
     found = re.search(pattern, normalise(step.body))
     assert found is None, f"{step.slug}.md: has {what}: {found.group(0)!r}"
+
+
+# The course gives no injury statistics in any step (docs/kursplan.md, FR-4).
+_INJURY_FIGURES = re.compile(
+    r"skadetall|\d+\s*(?:\w+\s+)?(?:døds\w*|ulykke\w*|skade\w*|skadd\w*|omkom\w*)"
+)
+
+
+@pytest.mark.parametrize("step", load_course(), ids=lambda step: step.id)
+def test_course_gives_no_injury_figures(step: CourseStep) -> None:
+    found = _INJURY_FIGURES.search(normalise(step.body))
+    assert found is None, f"{step.slug}.md: has injury figures: {found.group(0)!r}"
 
 
 def _svg_drawing(text: str) -> str:
@@ -908,6 +1072,49 @@ def test_course_follows_the_plan_order(
     ids = [step.id for step in sorted(course, key=lambda step: step.order)]
 
     assert ids == [step.id for step in plan.steps[: len(ids)]]
+
+
+def _unwritten_plan_steps(course: list[CourseStep], plan: Kursplan) -> list[str]:
+    """Plan step ids with no course file (Story 2.6: the whole plan is written)."""
+    written = {step.id for step in course}
+    return [step.id for step in plan.steps if step.id not in written]
+
+
+def _unwritten_coverage(course: list[CourseStep], plan: Kursplan) -> list[str]:
+    """Coverage rows that point to a step with no course file, as 'row -> id'."""
+    written = {step.id for step in course}
+    return [
+        f"{label!r} -> {sid}"
+        for label, ids in plan.coverage
+        for sid in ids
+        if sid not in written
+    ]
+
+
+def test_the_whole_plan_is_written(course: list[CourseStep], plan: Kursplan) -> None:
+    missing = _unwritten_plan_steps(course, plan)
+    assert missing == [], f"plan steps with no course file: {missing}"
+
+    written = [step.id for step in sorted(course, key=lambda step: step.order)]
+    assert written == [step.id for step in plan.steps]
+
+
+def test_coverage_points_to_written_steps(
+    course: list[CourseStep], plan: Kursplan
+) -> None:
+    unwritten = _unwritten_coverage(course, plan)
+    assert unwritten == [], f"coverage rows point to unwritten steps: {unwritten}"
+
+
+def test_a_plan_ring_with_no_course_file_is_named(
+    course: list[CourseStep], plan: Kursplan
+) -> None:
+    without = [step for step in course if step.id != "step-regler"]
+
+    assert _unwritten_plan_steps(without, plan) == ["step-regler"]
+    unwritten = _unwritten_coverage(without, plan)
+    assert "'FR-4: grannelova § 3' -> step-regler" in unwritten
+    assert all(row.endswith("-> step-regler") for row in unwritten)
 
 
 def test_course_loader_reads_ring_1(

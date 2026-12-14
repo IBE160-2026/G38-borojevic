@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 8 · Felleskår. Nærbilde: a trunk section seen from the side
+       fills the left two thirds. The felling notch is cut into the right
+       (fall) side: the sloped upper cut and the level floor meet at the
+       back of the notch. The notch is 75° open (inside 70–80°) and 22 %
+       of the diameter deep (inside 20–25 %). Thin ink-secondary lines
+       mark the angle and the depth. An inset on the right shows the trunk
+       from above: bark ring, wood face and the notch as a chord, with the
+       width line (83 % of the diameter, over 2/3). Flat, DESIGN.md palette
+       only (no signal or stop colors). The ground has no outline; the
+       trunk, the inset and the tags have a 2 px ink outline. -->
+
+  <!-- Background and ground (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 446 C160 438 340 444 470 440 C560 438 610 440 640 442 L640 480 L0 480 Z" fill="#afc385"/>
+
+  <!-- Trunk with the notch on the fall side (diameter 280, notch back at x 278) -->
+  <path d="M60 0 L340 0 L340 159 L278 390 L340 390 L340 450 Q352 458 362 462 L40 462 Q52 456 60 448 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M104 20 Q98 90 106 160 Q112 230 102 300 Q96 360 104 430 M168 10 Q174 80 166 150 Q160 220 170 290 Q176 360 168 440 M232 30 Q226 100 234 170 Q240 230 232 290 Q226 350 236 430 M290 10 Q296 60 292 110" fill="none" stroke="#a57c55" stroke-width="2" stroke-linecap="round"/>
+  <!-- Fresh wood along the two cuts -->
+  <path d="M335 164 L273 395 L338 395" fill="none" stroke="#f1dca6" stroke-width="6" stroke-linejoin="miter"/>
+  <path d="M340 159 L278 390 L340 390" fill="none" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Angle of the opening: arc from the floor to the upper cut -->
+  <path d="M348 390 A70 70 0 0 0 296.1 322.4" fill="none" stroke="#5a4636" stroke-width="2"/>
+  <path d="M333.5 347.4 L362 290" fill="none" stroke="#5a4636" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="352" y="258" width="88" height="32" rx="8" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <text x="396" y="281" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#2b2118">70–80°</text>
+
+  <!-- Depth of the notch: from the bark to the back of the notch -->
+  <path d="M283 378 L339 378 M283 370 L283 386 M339 370 L339 386" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round"/>
+  <path d="M340 382 L356 404" fill="none" stroke="#5a4636" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="352" y="404" width="96" height="32" rx="8" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <text x="400" y="427" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#2b2118">20–25 %</text>
+
+  <!-- Inset: the trunk from above, notch on the right as a chord -->
+  <rect x="460" y="96" width="168" height="208" rx="12" fill="#fcf9f1" stroke="#5a4636" stroke-width="2"/>
+  <circle cx="544" cy="200" r="70" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="544" cy="200" r="60" fill="#f1dca6"/>
+  <circle cx="544" cy="200" r="42" fill="none" stroke="#a57c55" stroke-width="1.5"/>
+  <circle cx="544" cy="200" r="24" fill="none" stroke="#a57c55" stroke-width="1.5"/>
+  <circle cx="544" cy="200" r="3" fill="#a57c55"/>
+  <path d="M583 141.9 A70 70 0 0 1 583 258.1 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Width of the notch -->
+  <path d="M570 142 L570 258 M563 142 L577 142 M563 258 L577 258" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round"/>
+  <path d="M554 200 L570 200" fill="none" stroke="#5a4636" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="506" y="184" width="48" height="32" rx="8" fill="#fcf9f1" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <text x="530" y="207" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#2b2118">2/3</text>
+</svg>
