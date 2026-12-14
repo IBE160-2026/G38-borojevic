@@ -16,7 +16,9 @@ import {
   StorageNotice,
 } from "@/components/content";
 import { BackLink } from "@/components/layout/BackLink";
-import { baseNavItems } from "@/components/layout/nav";
+import { baseNavItems, withQuizItem } from "@/components/layout/nav";
+import { QuizNavLinkView } from "@/components/layout/QuizNavLink";
+import { QuizEntryView } from "@/features/quiz/QuizEntry";
 import { ProgressStumpView, Stump } from "@/components/stump";
 import {
   ContentsListView,
@@ -389,15 +391,43 @@ describe("ContentsListView", () => {
       <ContentsListView steps={STEPS} progress={null} noteFor={null} />,
     );
     expect(html).toMatch(/^<ol role="list"/);
-    expect(rows(html)).toHaveLength(3);
+    expect(rows(html)).toHaveLength(4);
     expect(html).not.toContain("<a ");
     expect(html).not.toContain("<button");
-    expect(html).not.toMatch(/ferdig|du er her|låst|Les igjen/);
+    expect(html).not.toMatch(/ferdig|du er her|låst|Les igjen|åpen/);
     expect(rows(html).map(accessibleText)).toEqual([
       "Alfa Ring 1",
       "Beta Ring 2",
       "Gamma Ring 3",
+      "Barken: quizen",
     ]);
+  });
+
+  describe("the bark row (Story 3.2)", () => {
+    const last = (progress: Progress) =>
+      rows(
+        renderToStaticMarkup(
+          <ContentsListView steps={STEPS} progress={progress} noteFor={null} />,
+        ),
+      ).at(-1)!;
+
+    it("is last, a link to /quiz, and locked in words with a padlock", () => {
+      const row = last(withDone(["step-a"]));
+      expect(row).toContain('href="/quiz"');
+      expect(accessibleText(row)).toBe("låst Barken: quizen Låst");
+    });
+
+    it("is open once every step is done", () => {
+      const row = last(withDone(["step-a", "step-b", "step-c"]));
+      expect(row).toContain('href="/quiz"');
+      expect(row).not.toContain("Låst");
+      expect(accessibleText(row)).toBe("Barken: quizen åpen");
+    });
+
+    it("locks again when a step is added", () => {
+      const row = last(withDone(["step-a", "step-b"]));
+      expect(accessibleText(row)).toContain("Låst");
+    });
   });
 
   describe("with step 1 done", () => {
@@ -535,7 +565,7 @@ describe("StepFinishView", () => {
   it('"Ferdig" opens the next step, and /kurs after the last one', () => {
     expect(finishHref(STEP_IDS, 0)).toBe("/kurs/step-b");
     expect(finishHref(STEP_IDS, 1)).toBe("/kurs/step-c");
-    expect(finishHref(STEP_IDS, 2)).toBe("/kurs");
+    expect(finishHref(STEP_IDS, 2)).toBe("/quiz");
   });
 });
 
@@ -1154,5 +1184,111 @@ describe("baseNavItems", () => {
       "Om innholdet",
     ]);
     expect(baseNavItems[0].href).toBe("/kurs");
+  });
+
+  it("withQuizItem puts Quiz right after Kurs", () => {
+    const items = withQuizItem(baseNavItems, ["step-a", "step-b"]);
+    expect(items.map((item) => item.label)).toEqual([
+      "Kurs",
+      "Quiz",
+      "Kilder",
+      "Om innholdet",
+    ]);
+    expect(items[1]).toMatchObject({
+      href: "/quiz",
+      quizStepIds: ["step-a", "step-b"],
+    });
+  });
+});
+
+describe("QuizNavLinkView", () => {
+  const nav = (progress: Progress | null) =>
+    renderToStaticMarkup(
+      <QuizNavLinkView
+        label="Quiz"
+        href="/quiz"
+        stepIds={["step-a", "step-b"]}
+        progress={progress}
+      />,
+    );
+
+  it("shows a named padlock while locked, and is still a link", () => {
+    const html = nav(withDone(["step-a"]));
+    expect(html).toContain('href="/quiz"');
+    expect(html).toMatch(/aria-label="låst"/);
+  });
+
+  it("has no padlock when open or before storage is read", () => {
+    expect(nav(withDone(["step-a", "step-b"]))).not.toContain("låst");
+    expect(nav(null)).not.toContain("låst");
+  });
+});
+
+describe("QuizEntryView", () => {
+  const ids = ["step-a", "step-b", "step-c"];
+  const view = (progress: Progress | null) =>
+    renderToStaticMarkup(<QuizEntryView progress={progress} stepIds={ids} />);
+
+  it("shows nothing before storage is read", () => {
+    expect(view(null)).toBe("");
+  });
+
+  it("locked: words, a way to the current ring, no start button", () => {
+    const html = view(withDone(["step-a"]));
+    expect(html).toContain("Låst til ring 3 er fylt.");
+    expect(html).toMatch(
+      /<a [^>]*href="\/kurs\/step-b"[^>]*>Fortsett: ring 2</,
+    );
+    expect(html).not.toContain("Start quizen");
+    expect(html).not.toContain("<button");
+  });
+
+  it("open (S3): complete sentence, closed bark and a Start quizen button", () => {
+    const html = view(withDone(ids));
+    expect(html).toContain("Quizen er åpen.");
+    expect(html).toMatch(/<button[^>]*>Start quizen<\/button>/);
+    expect(html).not.toContain("Låst til ring");
+    expect(html).not.toContain("!");
+  });
+
+  it("relocks when a step is added after the course was completed", () => {
+    const html = renderToStaticMarkup(
+      <QuizEntryView progress={withDone(ids)} stepIds={[...ids, "step-d"]} />,
+    );
+    expect(html).toContain("Låst til ring 4 er fylt.");
+    expect(html).toContain("Fortsett: ring 4");
+  });
+});
+
+describe("Stump with the bark open (Story 3.2)", () => {
+  const html = renderToStaticMarkup(
+    <Stump rings={["done", "done"]} quiz={{ status: "open" }} />,
+  );
+
+  it("draws the bark as 20 segments instead of the dashed circle", () => {
+    expect(html.match(/data-segment="/g)).toHaveLength(20);
+    expect(html).not.toMatch(/<circle[^>]*data-part="bark"/);
+  });
+
+  it("says in words that the Quiz is open", () => {
+    expect(html).toContain("Quiz åpen.");
+    expect(html).not.toContain("Quiz låst.");
+  });
+
+  it("a locked bark keeps the dashed circle and no segments", () => {
+    const locked = renderToStaticMarkup(<Stump rings={["done", "open"]} />);
+    expect(locked).toMatch(/<circle[^>]*data-part="bark"/);
+    expect(locked).not.toContain("data-segment");
+  });
+
+  it("ProgressStumpView opens the bark when every step is done", () => {
+    const view = renderToStaticMarkup(
+      <ProgressStumpView
+        progress={withDone(["step-a", "step-b"])}
+        stepIds={["step-a", "step-b"]}
+        size="full"
+      />,
+    );
+    expect(view).toContain("2 av 2 ringer er fylt. Quiz åpen.");
   });
 });

@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+
+import { AppShell, BackLink } from "@/components/layout";
+import { QuizEntry } from "@/features/quiz/QuizEntry";
+import { loadCourse } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Quiz – Felleklar",
+};
+
+// Static: the step ids are read at build time. Whether the Quiz is open or
+// locked comes from this browser's progress after load (Story 3.2).
+export default function QuizPage() {
+  const stepIds = loadCourse().map((step) => step.id);
+
+  return (
+    <AppShell backLink={<BackLink href="/kurs" label="Innhold" />}>
+      <div className="mx-auto flex w-full max-w-page flex-col gap-5 px-margin-mobile py-7 wrap-break-word lg:px-6">
+        <h1 className="font-serif text-heading-1 text-ink">Quiz</h1>
+        <QuizEntry stepIds={stepIds} />
+      </div>
+    </AppShell>
+  );
+}

@@ -5,8 +5,8 @@ import type { RingState } from "@/lib/progress";
 // focus, no role, no handlers, no link. The drawing is aria-hidden; one text
 // element says the same thing in words.
 
-/** The Quiz layer (the bark). Epic 3 adds its states here. */
-export type StumpQuiz = { status: "locked" };
+/** The Quiz layer (the bark): locked, or open as 20 segments (Story 3.2). */
+export type StumpQuiz = { status: "locked" | "open" };
 /** The Field Helper layer (the core). Epic 4 adds its states here. */
 export type StumpFieldHelper = { status: "locked" };
 
@@ -30,6 +30,7 @@ const LOCKED = { status: "locked" } as const;
 
 const quizText: Record<StumpQuiz["status"], string> = {
   locked: "Quiz låst.",
+  open: "Quiz åpen.",
 };
 const fieldHelperText: Record<StumpFieldHelper["status"], string> = {
   locked: "Felthjelper låst.",
@@ -41,6 +42,9 @@ const CORE_R = 22;
 const RINGS_IN = 24;
 const RINGS_OUT = 84;
 const BARK_R = 92;
+/** An open bark is this many segments, one per quiz question. */
+export const BARK_SEGMENTS = 20;
+const SEGMENT_GAP_DEG = 4;
 
 /** Done rings alternate so neighbours stay distinct (DESIGN.md stump). */
 const DONE_FILLS = ["fill-meadow", "fill-meadow-deep", "fill-path-sand"];
@@ -55,6 +59,20 @@ function circlePath(r: number) {
 
 function annulus(inner: number, outer: number) {
   return `${circlePath(outer)}${circlePath(inner)}`;
+}
+
+/** The bark's circle as BARK_SEGMENTS arcs with a small gap between them. */
+function barkSegmentPaths(): string[] {
+  const step = 360 / BARK_SEGMENTS;
+  const point = (deg: number) => {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    return `${round(C + BARK_R * Math.cos(rad))} ${round(C + BARK_R * Math.sin(rad))}`;
+  };
+  return Array.from({ length: BARK_SEGMENTS }, (_, i) => {
+    const from = i * step + SEGMENT_GAP_DEG / 2;
+    const to = (i + 1) * step - SEGMENT_GAP_DEG / 2;
+    return `M${point(from)}A${BARK_R} ${BARK_R} 0 0 1 ${point(to)}`;
+  });
 }
 
 /** Draw order: open, done, current, so outlines that matter sit on top. */
@@ -136,7 +154,21 @@ export function Stump({
         className={mini ? "block size-8" : "block aspect-square w-full"}
         {...(mini ? { width: 32, height: 32 } : {})}
       >
-        {!mini && (
+        {!mini && quiz.status === "open" && (
+          <g data-part="bark" data-state="open">
+            {barkSegmentPaths().map((d, i) => (
+              <path
+                key={i}
+                data-segment={i + 1}
+                d={d}
+                fill="none"
+                className="stroke-bark-light"
+                strokeWidth={4}
+              />
+            ))}
+          </g>
+        )}
+        {!mini && quiz.status === "locked" && (
           <circle
             data-part="bark"
             cx={C}

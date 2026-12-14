@@ -6,6 +6,7 @@ import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 import { IconBadge } from "@/components/ui";
 import { useRecentlyFinished } from "@/lib/motion";
 import {
+  quizUnlocked,
   stepStatus,
   useProgress,
   type Progress,
@@ -148,7 +149,47 @@ export function ContentsListView({
           </li>
         );
       })}
+      <BarkRow
+        state={
+          progress ? (quizUnlocked(progress, ids) ? "open" : "locked") : null
+        }
+      />
     </ol>
+  );
+}
+
+/**
+ * The last row (Story 3.2): the bark, "Barken: quizen". Locked or open from
+ * `quizUnlocked`; both open /quiz, which shows the lock state when locked.
+ */
+function BarkRow({ state }: { state: "open" | "locked" | null }) {
+  const content = (
+    <>
+      <span className="flex w-5 shrink-0 self-center justify-center">
+        {state === "locked" && <IconBadge kind="lock" label="låst" />}
+      </span>
+      <span aria-hidden="true" className="w-6 shrink-0" />
+      <span className="min-w-0 text-title">Barken: quizen</span>
+      <span
+        aria-hidden="true"
+        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+      />
+      {state === "open" && (
+        <span className="font-hand text-hand text-moss-deep">åpen</span>
+      )}
+      {state === "locked" && <span className="text-meta">Låst</span>}
+    </>
+  );
+  return (
+    <li>
+      {state === null ? (
+        <div className={rowClass}>{content}</div>
+      ) : (
+        <Link href="/quiz" className={rowClass}>
+          {content}
+        </Link>
+      )}
+    </li>
   );
 }
 

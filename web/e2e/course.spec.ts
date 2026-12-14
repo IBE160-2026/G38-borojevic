@@ -180,14 +180,17 @@ test("/kurs lists the steps in order in an <ol>, and the current row opens ring 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Innhold");
   // A fresh context: ring 1 is the current row, every later row is locked.
   const items = page.getByRole("main").locator("ol > li");
-  await expect(items).toHaveCount(N);
+  // N steps, then the bark row (Story 3.2).
+  await expect(items).toHaveCount(N + 1);
   for (const [index, step] of steps.entries()) {
     await expect(items.nth(index)).toContainText(step.title);
   }
+  await expect(items.nth(N)).toContainText("Barken: quizen");
+  await expect(items.nth(N).getByRole("link")).toHaveAttribute("href", "/quiz");
   const first = items.first().getByRole("link");
   await expect(first).toHaveAttribute("href", `/kurs/${steps[0].id}`);
   await expect(first).toContainText("du er her");
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(1);
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(2);
 
   await first.click();
   await expect(page).toHaveURL(new RegExp(`/kurs/${steps[0].id}$`));
