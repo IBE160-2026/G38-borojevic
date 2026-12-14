@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 import { ProgressStump } from "@/components/stump";
 import { Button, ButtonLink } from "@/components/ui";
@@ -30,6 +31,11 @@ export function QuizResult({ grade, steps, onRetry, onDone }: Props) {
   const knotIndexes = [...new Set(rows.map((row) => row.ring - 1))];
   const first = rows[0];
   const passed = grade.passed;
+  // Focus the score once, when the result opens (not on every re-render).
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <div className="flex flex-col items-start gap-5" data-testid="quiz-result">
@@ -39,7 +45,7 @@ export function QuizResult({ grade, steps, onRetry, onDone }: Props) {
           className="font-serif text-display text-ink"
           tabIndex={-1}
           aria-describedby="quiz-result-verdict"
-          ref={(el) => el?.focus({ preventScroll: true })}
+          ref={heading}
         >
           {grade.score} av {grade.total}
         </h2>
@@ -91,7 +97,12 @@ export function QuizResult({ grade, steps, onRetry, onDone }: Props) {
       )}
 
       {passed ? (
-        <Button onClick={onDone}>Tilbake til Innhold</Button>
+        <div className="flex flex-col items-start gap-3">
+          <Button onClick={onDone}>Tilbake til Innhold</Button>
+          <Button variant="secondary" onClick={onRetry}>
+            Ta quizen på nytt
+          </Button>
+        </div>
       ) : (
         <div className="flex flex-col items-start gap-3">
           <div className="flex flex-col items-start gap-1">

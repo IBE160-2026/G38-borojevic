@@ -60,7 +60,7 @@ export function knotRows(
 ): KnotRow[] {
   const rows: KnotRow[] = [];
   for (const missed of grade.missed) {
-    for (const stepId of missed.stepIds) {
+    for (const stepId of new Set(missed.stepIds)) {
       const index = steps.findIndex((step) => step.id === stepId);
       if (index === -1) continue;
       rows.push({

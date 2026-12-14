@@ -144,11 +144,15 @@ export function Stump({
   const knotRings = [...new Set(knots)]
     .filter((index) => index >= 0 && index < total)
     .sort((a, b) => a - b);
-  const answered = quiz.segments?.length ?? 0;
-  const right = quiz.segments?.filter((s) => s === "right").length ?? 0;
+  // An attempt shows only on the open bark, one segment per question.
+  const segments =
+    quiz.status === "open" ? (quiz.segments ?? []).slice(0, BARK_SEGMENTS) : [];
+  const passed = quiz.status === "open" && quiz.passed === true;
+  const answered = segments.length;
+  const right = segments.filter((s) => s === "right").length;
   const count = `${filled} av ${total} ringer er fylt`;
   const layers = [
-    quiz.passed ? "Quiz bestått." : quizText[quiz.status],
+    passed ? "Quiz bestått." : quizText[quiz.status],
     fieldHelperText[fieldHelper.status],
     answered > 0 ? `${right} av ${answered} svar var riktige.` : "",
     knotRings.length > 0
@@ -180,7 +184,7 @@ export function Stump({
         {!mini && quiz.status === "open" && (
           <g data-part="bark" data-state="open">
             {barkSegmentPaths().map((d, i) => {
-              const result = quiz.segments?.[i];
+              const result = segments[i];
               return (
                 <path
                   key={i}
@@ -246,7 +250,7 @@ export function Stump({
               data-ring={index + 1}
               cx={round(C + r * Math.cos(rad))}
               cy={round(C + r * Math.sin(rad))}
-              r={3.5}
+              r={Math.min(3.5, Math.max(2, width * 0.75))}
               className="fill-bark stroke-path-sand"
               strokeWidth={1.5}
               {...stroke}
@@ -265,14 +269,14 @@ export function Stump({
         )}
         <circle
           data-part="core"
-          data-passed={quiz.passed ? "true" : undefined}
+          data-passed={passed ? "true" : undefined}
           cx={C}
           cy={C}
           r={CORE_R}
-          className={quiz.passed ? "fill-ochre stroke-ink" : "fill-bark"}
-          {...(quiz.passed ? { strokeWidth: 1.5, ...stroke } : {})}
+          className={passed ? "fill-ochre stroke-ink" : "fill-bark"}
+          {...(passed ? { strokeWidth: 1.5, ...stroke } : {})}
         />
-        {!mini && (quiz.passed ? <CoreTick /> : <CorePadlock />)}
+        {!mini && (passed ? <CoreTick /> : <CorePadlock />)}
       </svg>
       {pending ? (
         // Keeps the caption line's height so nothing jumps once it is read. A

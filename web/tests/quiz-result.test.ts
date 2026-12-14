@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { knotRows, resultMemory } from "@/lib/quiz";
 
@@ -35,6 +35,8 @@ describe("knotRows", () => {
 });
 
 describe("resultMemory", () => {
+  afterEach(() => resultMemory.forget());
+
   it("keeps the result and the reread marker, then forgets them", () => {
     resultMemory.remember(grade);
     expect(resultMemory.getSnapshot()?.rereadStepId).toBeNull();

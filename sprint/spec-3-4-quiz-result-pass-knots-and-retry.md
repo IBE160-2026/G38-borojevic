@@ -2,7 +2,7 @@
 title: 'Story 3.4: Quiz result: pass, knots and retry'
 type: 'feature'
 created: '2026-12-14'
-status: 'in-review'
+status: 'done'
 baseline_revision: '8e3a41fd0d797dba2df933b5a9e0aeb2a6bd94d9'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -78,6 +78,48 @@ deferred:
 ## Spec Change Log
 
 ## Review Triage Log
+
+### 2026-12-15 — Review pass
+- verdicts: 17 grouped entries from 28 raw findings (Blind Hunter 15, Edge Case Hunter 13) — high 0, medium 1, low 10, false 6, maybe-false 0
+- findings:
+  - `[medium]` `patch` BH, EC: a pass left `/quiz` with no way to start again when the result is shown from memory — pass screen gets a secondary "Ta quizen på nytt".
+  - `[low]` `patch` EC: the same step id twice in `stepIds` gives duplicate rows and React keys — `knotRows` uses a `Set`.
+  - `[low]` `patch` EC: the result heading refocuses on every re-render (inline ref) — focus once in `useEffect`.
+  - `[low]` `patch` BH, EC: `segments`/`passed` on a locked bark gave a tick and "N av M" text, and more than 20 segments disagreed with the drawing — Stump ignores them unless open and slices to 20.
+  - `[low]` `patch` BH, EC: knot radius 3.5 exceeds a thin ring — radius is limited by ring width (2 to 3.5).
+  - `[low]` `patch` BH, EC: no unit tests for the Stump props, the result copy, 19/20 pass with knots or the reread button — `tests/quiz-result-ui.test.tsx` added.
+  - `[low]` `patch` BH: `resultMemory` unit tests shared state — each test forgets the result it made.
+  - `[low]` `reject` BH, EC: reread marker stays set when the learner leaves by nav or Ctrl-click — it only shows an extra, working "Tilbake til resultatet" on that step until used; a fix needs route listeners.
+  - `[low]` `reject` BH, EC: the result is hidden but kept when the Quiz relocks — it shows again only if it unlocks again, and the result is still true.
+  - `[low]` `reject` EC: a fail with no known step ids shows no rows — the bank validator requires at least one valid `stepIds` per question.
+  - `[low]` `reject` BH: e2e regex `klar` is broad — it guards the banned words on purpose.
+  - `[false]` `reject` EC: retry may reuse stale `lastAttemptQuestionIds` — `recordAttempt` writes synchronously before the result shows.
+  - `[false]` `reject` BH: `...attempt` could override `status` — `attempt` is typed to `segments` and `passed` only.
+  - `[false]` `reject` BH: `onGraded` may not fire — it runs in the same handler as the last answer.
+  - `[false]` `reject` BH: dead `index === total` state in `QuizAttempt` — removed with the stub; `grade` still hides "Avslutt".
+  - `[false]` `reject` EC: step in another state than done shows no way back — knot rows only exist while all steps are done.
+  - `[false]` `reject` BH: missing FR traceability in the diff — the spec and PR carry it.
+
+## Auto Run Result
+
+Status: done
+
+**Summary.** After question 20 the learner sees S5. Fail: "N av 20", "Ikke bestått. Kravet er 19 av 20.", a Stump with bark segments (moss right, dashed bark wrong) and knots on the missed rings, one Knot row per missed question and step, "Prøv igjen" with its meta line, and "Les ring N først". Pass: "Quiz bestått.", ochre core with a tick, the not-a-certificate line, optional rows, "Tilbake til Innhold" and a secondary "Ta quizen på nytt". A Knot row opens the step in reread with "Tilbake til resultatet". The result is in memory only.
+
+**Files changed.**
+- `web/lib/quiz/result.ts`, `index.ts` -- `resultMemory`, `knotRows`.
+- `web/components/stump/{Stump,ProgressStump}.tsx` -- optional segments, knots, passed core.
+- `web/features/quiz/{QuizResult,QuizEntry,QuizAttempt}.tsx`, `web/app/quiz/page.tsx` -- S5 and retry; stub removed.
+- `web/features/course/StepFinish.tsx` -- "Tilbake til resultatet".
+- `web/tests/quiz-result.test.ts`, `quiz-result-ui.test.tsx`, `web/e2e/quiz.spec.ts` -- tests.
+
+**Review.** 2 layers (Blind Hunter, Edge Case Hunter; the other two are off for time). Patches: 7 (1 medium, 6 low). Deferred: none. Rejected: 10 with reasons in the log. Errors in AI-written code: a pass left no way to start a new attempt from the remembered result; the result heading refocused on every render; the Stump showed a tick and "N av M" text on a locked bark; knots could be wider than their ring; duplicate step ids gave duplicate rows. One AI-written unit test also assumed 19/20 fails.
+
+**Process note.** Implementation was done in the main session, not by a separate implementation subagent; both review layers ran as subagents. The result Stump is the full one at about 200 px, since knots are unreadable at 32 px.
+
+**Verification.** `web`: `npm run lint`, `format:check`, `tsc --noEmit`, `npm test` (287 passed), `npx playwright test` (quiz, stump and course specs 65 passed after the patches; the full suite passed before them apart from one selector in the new pass test, since fixed). `api`: `uv run ruff check`, `ruff format --check`, `uv run pytest` (364 passed). Docker not used.
+
+**Residual risks.** Owner-only: screen reader test of the result and Knot rows (needs-owner issue). The reread marker can stay set when the learner leaves a reread by another route (rejected as low). Follow-up review recommended: false (patched: high 0, medium 1).
 
 ## Design Notes
 
