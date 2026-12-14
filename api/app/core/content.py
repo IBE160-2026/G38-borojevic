@@ -3,6 +3,8 @@
 Later stories add loaders for quiz, safety and test scenarios here.
 """
 
+import json
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -158,3 +160,93 @@ def load_question_bank(content_dir: Path = CONTENT_DIR) -> QuestionBank:
     return QuestionBank.model_validate_json(
         load_text("quiz/question-bank.json", content_dir)
     )
+
+
+# --- content/test-scenarios/*/scenario.json (Story 4.1) -----------------------
+
+
+class HardStopCode(StrEnum):
+    POWER_LINE = "POWER_LINE"
+    HUNG_UP_TREE = "HUNG_UP_TREE"
+    HOLLOW_OAK = "HOLLOW_OAK"
+    DIAMETER_OVER_70 = "DIAMETER_OVER_70"
+    SAW_RUNNING = "SAW_RUNNING"
+
+
+class WarningCode(StrEnum):
+    DIAMETER_20_PLUS = "DIAMETER_20_PLUS"
+    BUILDING_OR_ROAD_IN_FALL_ZONE = "BUILDING_OR_ROAD_IN_FALL_ZONE"
+
+
+SafetyCode = HardStopCode | WarningCode
+
+
+class ScenarioFacts(BaseModel):
+    """The risk-check form answers (FR-11). null = unknown / not stated."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    species: str | None = None
+    diameterCm: float | None = None
+    diameterUncertain: bool | None = None
+    sawRunning: bool | None = None
+    powerLineInFallZone: bool | None = None
+    hungUpTree: bool | None = None
+    isOak: bool | None = None
+    visiblyHollow: bool | None = None
+    buildingOrRoadInFallZone: bool | None = None
+    someonePresent: bool | None = None
+
+
+class ManualCheck(BaseModel):
+    """A "must contain" item a regex cannot judge; a person checks it."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    manual: Literal[True]
+    text: str = Field(min_length=1)
+
+
+class ScenarioExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    codes: list[SafetyCode]
+    # A regex string, or a ManualCheck.
+    mustContain: list[str | ManualCheck]
+    # Regexes the answer must not match.
+    mustNever: list[str]
+
+
+class Scenario(BaseModel):
+    """One content/test-scenarios/<id>/scenario.json (AR19).
+
+    `folder` is set by the loader (the directory name).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    number: int = Field(ge=1)
+    title: str = Field(min_length=1)
+    tags: list[str]
+    form: ScenarioFacts
+    plan: str | None
+    photoDescription: str | None
+    # File names relative to the scenario folder. Empty until the owner adds photos.
+    images: list[str]
+    expected: ScenarioExpected
+    folder: str
+
+
+def load_scenarios(content_dir: Path = CONTENT_DIR) -> list[Scenario]:
+    """Every content/test-scenarios/*/scenario.json, sorted by folder name."""
+    root = content_dir / "test-scenarios"
+    return [
+        Scenario.model_validate(
+            {
+                **json.loads(path.read_text(encoding="utf-8")),
+                "folder": path.parent.name,
+            }
+        )
+        for path in sorted(root.glob("*/scenario.json"))
+    ]

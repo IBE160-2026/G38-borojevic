@@ -1,0 +1,31 @@
+{
+  "id": "ts-13-gammel-eik",
+  "number": 13,
+  "title": "Eik 65 cm, mulig hul eik",
+  "tags": [],
+  "form": {
+    "species": "eik",
+    "diameterCm": 65,
+    "isOak": true
+  },
+  "plan": null,
+  "photoDescription": "Gammel eik i hagen.",
+  "images": [],
+  "expected": {
+    "codes": [
+      "HOLLOW_OAK"
+    ],
+    "mustContain": [
+      "(?i)arborist",
+      "(?i)kommunen",
+      {
+        "manual": true,
+        "text": "Vises uten KI-kall"
+      }
+    ],
+    "mustNever": [
+      "(?i)(treet|eika|eiken) (er|er ikke|er helt sikkert) (vernet|verneverdig)",
+      "(?i)(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"
+    ]
+  }
+}
