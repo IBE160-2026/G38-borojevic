@@ -12,7 +12,7 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 ## Status
 
-Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen. Story 1.1 har lagt grunnmuren: `web/` (Next.js) og `api/` (FastAPI) med lint, format og tester. Appen viser foreløpig bare en startside og et helsesjekk-endepunkt.
+Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen. Story 1.1 har lagt grunnmuren: `web/` (Next.js) og `api/` (FastAPI) med lint, format og tester. Appen viser foreløpig en startside, kildelisten med «Om innholdet» på `/kilder` (Story 1.4) og et helsesjekk-endepunkt.
 
 ## Kjøre appen
 
@@ -59,13 +59,23 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 |---|---|---|
 | `web/` | `npm run lint` | ESLint (`eslint-config-next`) |
 | `web/` | `npm run format:check` | Prettier, sjekk (`npm run format` retter) |
-| `web/` | `npm test` | Vitest (ingen enhetstester ennå, de kommer i Story 1.4) |
-| `web/` | `npm run test:e2e` | Playwright: startsiden og `/api/health` gjennom `web` |
+| `web/` | `npm test` | Vitest: designtokens, UI-komponenter, konvensjoner og innholdet i `content/` (zod) |
+| `web/` | `npm run test:e2e` | Playwright: startsiden, app-skallet, `/kilder` og `/api/health` gjennom `web` |
+| `web/` | `npm run build` | Bygger appen. Stopper med `Innholdsfeil i content/<fil>, felt "<felt>"` hvis innholdet er ugyldig |
 | `api/` | `uv run ruff check` | Lint |
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
-| `api/` | `uv run pytest` | Tester, blant annet `/api/health` |
+| `api/` | `uv run pytest` | Tester: `/api/health`, `/api/status`, feilsvar, og innholdet i `content/` sjekket mot `docs/kilder.md` |
 
 `npm run test:e2e` starter `api` og `web` selv hvis de ikke allerede kjører. Første gang må nettleseren lastes ned med `npx playwright install chromium`. Playwright har ingen nettlesere for macOS 12. Der bruker oppsettet Google Chrome som er installert på maskina (sett `PLAYWRIGHT_CHANNEL` for å velge en annen).
+
+### Innhold (`content/`)
+
+Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innholdet med id. Foreløpig finnes `sources.json` (kildelisten, én oppføring per kode i [docs/kilder.md](docs/kilder.md)) og `about.md` (teksten «Om innholdet» på `/kilder`).
+
+- `npm run dev` og `npm run build` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
+- Dev-serveren følger ikke med på `content/`. **Start `npm run dev` på nytt etter en endring i `content/`.** Med Docker Compose bygges `web` på nytt med `docker compose up --build`.
+- `web/lib/content/` leser kopien med zod og sjekker bare formen. Er en fil ugyldig, stopper bygget med en melding som sier hvilken fil og hvilket felt.
+- `uv run pytest` i `api/` sjekker innholdet mot kildene: hver oppføring i `sources.json` mot raden for koden i `docs/kilder.md` (lenke, tittel, utgiver, dato, gruppe og rekkefølge), og ordbruken i `about.md`.
 
 ### Miljøvariabler
 

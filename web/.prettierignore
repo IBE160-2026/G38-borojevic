@@ -7,6 +7,10 @@ next-env.d.ts
 # Generated (openapi-typescript, Story 1.2)
 lib/api/schema.d.ts
 
+# Copies of ../content made by copy-content (Story 1.4)
+.content/
+public/content/
+
 # Test reports
 test-results/
 playwright-report/
