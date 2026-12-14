@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { parse } from "yaml";
 
 // Story 2.2 (FR-1, FR-2, UX-DR8, DR9, AR8): reading one Course Step, and the
-// plain /kurs list it links back to. N is the number of content/course files,
+// /kurs list it links back to (rows and progress: progress.spec.ts). N is the number of content/course files,
 // never a fixed number. /api/status is mocked so the badge does not matter.
 
 type Step = {
@@ -170,19 +170,24 @@ test("back from a source link keeps the scroll position", async ({ page }) => {
   );
 });
 
-test("/kurs lists the steps in order as links in an <ol>, each opening its step", async ({
+test("/kurs lists the steps in order in an <ol>, and the current row opens ring 1", async ({
   page,
 }) => {
   await openPage(page, "demo", "/kurs");
   await expect(page).toHaveTitle("Innhold – Felleklar");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Innhold");
-  const links = page.locator("main ol > li > a");
-  await expect(links).toHaveText(steps.map((step) => step.title));
+  // A fresh context: ring 1 is the current row, every later row is locked.
+  const items = page.getByRole("main").locator("ol > li");
+  await expect(items).toHaveCount(N);
   for (const [index, step] of steps.entries()) {
-    await expect(links.nth(index)).toHaveAttribute("href", `/kurs/${step.id}`);
+    await expect(items.nth(index)).toContainText(step.title);
   }
+  const first = items.first().getByRole("link");
+  await expect(first).toHaveAttribute("href", `/kurs/${steps[0].id}`);
+  await expect(first).toContainText("du er her");
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(1);
 
-  await links.first().click();
+  await first.click();
   await expect(page).toHaveURL(new RegExp(`/kurs/${steps[0].id}$`));
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText(steps[0].title);
@@ -220,7 +225,7 @@ test("the step page reflows at 360 px with 200 % text", async ({ page }) => {
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 });
 
-test("Tab from the top reaches the skip link, ‹ Innhold and the source links in order", async ({
+test("Tab from the top reaches the skip link, ‹ Innhold, the source links and the finish button in order", async ({
   page,
 }) => {
   await page.setViewportSize(DESKTOP);
@@ -257,8 +262,11 @@ test("Tab from the top reaches the skip link, ‹ Innhold and the source links i
   expect(hrefs.filter((href) => href?.startsWith("/kilder#kilde-"))).toEqual(
     sourceHrefs,
   );
-  // Reading order: the source links come after everything in the header.
-  expect(hrefs.slice(-sourceHrefs.length)).toEqual(sourceHrefs);
+  // Reading order: the source links come after everything in the header,
+  // then the step's one primary action ends the step.
+  expect(hrefs.slice(-sourceHrefs.length - 1, -1)).toEqual(sourceHrefs);
+  expect(reached.at(-1)!.text).toBe(N === 1 ? "Ferdig" : "Ferdig, neste ring");
+  expect(reached.at(-1)!.href).toBeNull();
   for (const state of reached)
     expect(state.outline, state.text).toBe("2px solid");
 });

@@ -1,0 +1,180 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useLayoutEffect, useState, type ReactNode } from "react";
+
+import { IconBadge } from "@/components/ui";
+import {
+  stepStatus,
+  useProgress,
+  type Progress,
+  type StepStatus,
+} from "@/lib/progress";
+
+export type ContentsStep = { id: string; title: string };
+
+const LOCKED_NOTE = "Ta stegene i rekkefølge.";
+
+/**
+ * The Contents list on /kurs (S1, UX-DR6): one row per step, in order. Done
+ * and current rows open their step; a locked row opens nothing and shows
+ * "Ta stegene i rekkefølge." under itself.
+ */
+export function ContentsList({ steps }: { steps: ContentsStep[] }) {
+  const progress = useProgress();
+  const [noteFor, setNoteFor] = useState<string | null>(null);
+  // Counts taps, so a repeat tap on the same row replaces the note's text
+  // node and screen readers announce it again.
+  const [noteKey, setNoteKey] = useState(0);
+
+  // The route stays mounted but hidden after navigation (Activity), so clear
+  // the note when it is hidden: coming back shows a clean list.
+  useLayoutEffect(() => () => setNoteFor(null), []);
+
+  return (
+    <ContentsListView
+      steps={steps}
+      progress={progress}
+      noteFor={noteFor}
+      noteKey={noteKey}
+      onLockedTap={(id) => {
+        setNoteFor(id);
+        setNoteKey((key) => key + 1);
+      }}
+    />
+  );
+}
+
+export function ContentsListView({
+  steps,
+  progress,
+  noteFor,
+  noteKey = 0,
+  onLockedTap,
+}: {
+  steps: ContentsStep[];
+  /** null until storage is read: rows without state, not interactive. */
+  progress: Progress | null;
+  /** The locked row that was tapped last. */
+  noteFor: string | null;
+  /** Changes on every tap; keys the note's text so a repeat is announced. */
+  noteKey?: number;
+  onLockedTap?: (id: string) => void;
+}) {
+  const ids = steps.map((step) => step.id);
+  const noteIdBase = useId();
+
+  return (
+    // role="list": Safari drops list semantics when list-style is none.
+    <ol role="list" className="flex flex-col">
+      {steps.map((step, index) => {
+        const status = progress && stepStatus(progress, ids, step.id);
+        const content = (
+          <RowContent n={index + 1} title={step.title} status={status} />
+        );
+
+        if (status === "locked") {
+          const noteId = `${noteIdBase}-${index}`;
+          return (
+            <li key={step.id}>
+              <button
+                type="button"
+                aria-describedby={noteId}
+                onClick={() => onLockedTap?.(step.id)}
+                className={`${rowClass} cursor-pointer`}
+              >
+                {content}
+              </button>
+              <p
+                id={noteId}
+                aria-live="polite"
+                className="pl-8 text-meta text-ink"
+              >
+                {noteFor === step.id && (
+                  <span key={noteKey}>{LOCKED_NOTE}</span>
+                )}
+              </p>
+            </li>
+          );
+        }
+
+        return (
+          <li key={step.id}>
+            {status === null ? (
+              <div className={rowClass}>{content}</div>
+            ) : (
+              <Link href={`/kurs/${step.id}`} className={rowClass}>
+                {content}
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+const rowClass =
+  "flex min-h-tap-min w-full flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md py-2 text-left text-ink no-underline";
+
+function RowContent({
+  n,
+  title,
+  status,
+}: {
+  n: number;
+  title: string;
+  status: StepStatus | null;
+}) {
+  return (
+    <>
+      <span className="flex w-5 shrink-0 self-center justify-center">
+        <Gutter status={status} />
+      </span>
+      <span aria-hidden="true" className="w-6 shrink-0 font-serif text-number">
+        {n}
+      </span>
+      <span className="min-w-0 text-title">{title}</span>
+      <span
+        aria-hidden="true"
+        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+      />
+      <span className="text-label">Ring {n}</span>
+      <StateWord status={status} />
+    </>
+  );
+}
+
+function Gutter({ status }: { status: StepStatus | null }): ReactNode {
+  if (status === "done") return <IconBadge kind="tick" label="ferdig" />;
+  if (status === "current") return <Bookmark />;
+  if (status === "locked") return <IconBadge kind="lock" label="låst" />;
+  return null;
+}
+
+function StateWord({ status }: { status: StepStatus | null }): ReactNode {
+  if (status === "done") {
+    return <span className="text-meta text-moss-deep">Les igjen</span>;
+  }
+  if (status === "current") {
+    return (
+      <span className="font-hand text-hand text-moss-deep">du er her</span>
+    );
+  }
+  return null;
+}
+
+/** The moss bookmark ribbon on the current row. "du er her" says it in words. */
+function Bookmark() {
+  return (
+    <svg
+      viewBox="0 0 14 20"
+      width={14}
+      height={20}
+      aria-hidden="true"
+      className="inline-block shrink-0"
+    >
+      <path d="M1 0h12v19l-6-4.5L1 19z" className="fill-moss" />
+    </svg>
+  );
+}

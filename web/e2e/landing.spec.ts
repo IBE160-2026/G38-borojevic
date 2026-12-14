@@ -319,6 +319,7 @@ test.describe("structure and keyboard", () => {
     const expected = [
       { text: "Hopp til innholdet", landmark: undefined },
       { text: "Felleklar", landmark: "header" },
+      { text: "Kurs", landmark: "header" },
       { text: "Kilder", landmark: "header" },
       { text: "Om innholdet", landmark: "header" },
       { text: "Kilder og om innholdet", landmark: "footer" },

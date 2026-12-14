@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 
 import { AppShell, BackLink } from "@/components/layout";
 import { CourseStep } from "@/features/course/CourseStep";
+import { StepFinish } from "@/features/course/StepFinish";
+import { StepGate } from "@/features/course/StepGate";
 import {
   ContentError,
   loadCourse,
@@ -16,7 +18,8 @@ type Props = { params: Promise<{ stepId: string }> };
 
 // Static: one page per content/course file, read at build time (AR8). With
 // cacheComponents, dynamicParams is not available, so an unknown id calls
-// notFound() instead.
+// notFound() instead. The step itself shows once this browser's progress is
+// read: open, or the LockState when an earlier step is not done (Story 2.3).
 export function generateStaticParams() {
   return loadCourse().map((step) => ({ stepId: step.id }));
 }
@@ -48,6 +51,7 @@ export default async function CourseStepPage({ params }: Props) {
   const index = course.findIndex((s) => s.id === stepId);
   if (index === -1) notFound();
   const step = course[index];
+  const stepIds = course.map((s) => s.id);
   const n = index + 1;
   const total = course.length;
 
@@ -67,7 +71,11 @@ export default async function CourseStepPage({ params }: Props) {
         </>
       }
     >
-      <CourseStep step={step} sources={stepSources(step, loadSources())} />
+      <StepGate stepIds={stepIds} index={index} title={step.title}>
+        <CourseStep step={step} sources={stepSources(step, loadSources())}>
+          <StepFinish stepIds={stepIds} index={index} />
+        </CourseStep>
+      </StepGate>
     </AppShell>
   );
 }

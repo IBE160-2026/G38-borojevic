@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 type Variant = "primary" | "secondary";
@@ -30,4 +31,15 @@ export function Button({
       {...props}
     />
   );
+}
+
+type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant };
+
+/** A link that looks like Button, for actions that open another page. */
+export function ButtonLink({
+  variant = "primary",
+  className = "",
+  ...props
+}: ButtonLinkProps) {
+  return <Link className={buttonClass(variant, className)} {...props} />;
 }
