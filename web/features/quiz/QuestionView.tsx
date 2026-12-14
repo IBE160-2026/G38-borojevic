@@ -125,7 +125,7 @@ function ChoiceQuestion({
   return (
     <>
       <fieldset className="flex flex-col gap-3" disabled={committed}>
-        <legend className="sr-only">{question.stem}</legend>
+        <legend className="sr-only">Svaralternativer</legend>
         {question.options.map((option, i) => {
           const isCorrectOption = option.id === question.correct;
           const isWrongPick = committed && selected === option.id && !right;
@@ -236,7 +236,9 @@ function OrderQuestion({
         ? "up"
         : "down";
     focusTarget.current = `${next[target]}-${direction}`;
-    setMoved(`Flyttet til plass ${target + 1} av ${order.length}.`);
+    setMoved(
+      `${text(next[target])}: flyttet til plass ${target + 1} av ${order.length}.`,
+    );
     setOrder(next);
   }
 
@@ -252,7 +254,6 @@ function OrderQuestion({
       <ol ref={list} className="flex flex-col gap-3">
         {order.map((id, i) => {
           const rowRight = committed && id === question.correct[i];
-          const rowWrong = committed && !rowRight;
           return (
             <li
               key={id}
@@ -274,7 +275,7 @@ function OrderQuestion({
                   className={`flex items-center gap-1 text-label ${rowRight ? "text-moss-deep" : "text-bark"}`}
                 >
                   <IconBadge kind={rowRight ? "tick" : "cross"} label="" />
-                  {rowRight ? "Riktig plass" : rowWrong ? "Feil plass" : ""}
+                  {rowRight ? "Riktig plass" : "Feil plass"}
                 </span>
               ) : (
                 <span className="flex gap-1">

@@ -2,14 +2,16 @@
 title: 'Story 3.3: Take a quiz attempt'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/sprint/epic-3-context.md'
 warnings: []
+baseline_revision: '49de6f9'
 deferred:
   - 'The full result screen (knots, "Prøv igjen", pass text) is Story 3.4; the attempt ends on a plain "N av 20" with a link back to Innhold.'
+  - 'Owner-only: screen reader test of the attempt, tracked in issue #65 (needs-owner).'
 ---
 
 <intent-contract>
@@ -71,6 +73,46 @@ deferred:
 ## Spec Change Log
 
 ## Review Triage Log
+
+### 2026-12-15 — Review pass
+- verdicts: 23 findings (Blind Hunter 8 groups, Edge Case Hunter 12) — high 0, medium 1, low 8, false 6, maybe-false 0 (grouped below)
+- findings:
+  - `[medium]` `patch` BH, EC: "‹ Avslutt" stays visible after question 20, but the attempt is already stored — hidden once graded.
+  - `[low]` `patch` EC: fast double tap on "Svar" could append a second answer — `onAnswer` ignores an answer when one exists for the question.
+  - `[low]` `patch` BH, EC: build does not check the bank has 20 questions — `page.tsx` throws a ContentError.
+  - `[low]` `patch` EC: `ensureEveryType` indexes an empty `victims` list — guarded with `continue`.
+  - `[low]` `patch` EC, BH: the order live message repeats for equal moves — now names the moved item.
+  - `[low]` `patch` BH: `legend` repeats the stem and the dead branch "Feil plass" : "" — legend is "Svaralternativer", branch removed.
+  - `[low]` `reject` EC: attempt state is kept when the Quiz relocks mid-attempt in another tab — rare, fix adds a guard and state reset.
+  - `[low]` `reject` BH, EC: more than 6 options or a `correct` not among options — the bank validator (zod, pytest) rejects it and the bank has 4 options.
+  - `[low]` `reject` BH, EC: ConfirmDialog has no `aria-describedby`, fixed id, no `inert` background, Escape only inside — a fixed overlay covers the page, focus starts inside, one dialog exists.
+  - `[low]` `reject` EC: ensureEveryType may drift the overlap — one swap with two types, tolerance ±2, 40 seeded runs pass.
+  - `[low]` `reject` BH: e2e selectors are brittle, `skipTo` returns silently, no 19/20 e2e — unit tests cover 19/20; selectors match existing e2e style.
+  - `[low]` `reject` BH, EC: storage failure in `recordAttempt`, other-tab overwrite, extra answers in `gradeAttempt`, `⠿` glyph, tap size of segments — store falls back to memory like `completeStep`; the rest has no named harm.
+  - `[false]` `reject` EC: order question with 0 or 1 options crashes — the schema requires at least two options.
+  - `[false]` `reject` EC: result screen is lost on reload — Story 3.4 owns the result; progress is stored.
+  - `[false]` `reject` BH: Svar is clickable without an answer in order questions — the order always has an answer.
+
+## Auto Run Result
+
+Status: done
+
+**Summary.** "Start quizen" starts an attempt: 20 questions chosen by a seeded rule (about half from the previous attempt, at least two types, order items shuffled), one at a time. Multiple choice can change until "Svar", then locks with tick/cross and word, explanation, source link and "Neste spørsmål". Order questions use ▲/▼ buttons that name their card. Question 20 grades the attempt in `web`, stores `lastAttemptQuestionIds` and `quizPassedAt` on a first pass (never cleared). "‹ Avslutt" opens a ConfirmDialog. No api or network is used.
+
+**Files changed.**
+- `web/lib/quiz/{select,grade,index}.ts` -- engine.
+- `web/lib/progress/{progress,store,index}.ts` -- `withAttemptRecorded`, `recordAttempt`.
+- `web/components/ui/{ConfirmDialog,index}.tsx` -- dialog.
+- `web/features/quiz/{QuizEntry,QuizAttempt,QuestionView}.tsx`, `web/app/quiz/page.tsx` -- UI and build-time checks.
+- `web/tests/quiz.test.ts`, `web/e2e/quiz.spec.ts` -- tests.
+
+**Review.** 2 layers (Blind Hunter, Edge Case Hunter). Patches: 6 (1 medium, 5 low). Deferred: none. Rejected: 9 with reasons in the log. Errors in AI-written code: "Avslutt" claimed answers are not saved after question 20 was already stored; a double tap could append two answers; an unguarded empty list in type balancing; a build check for the bank size was missing.
+
+**Process note.** Implementation was done in the main session, not by a separate implementation subagent; both review layers ran as subagents. The result screen is a stub (Story 3.4).
+
+**Verification.** `web`: `npm run lint`, `format:check`, `tsc --noEmit`, `npm test` (272 passed), `npx playwright test` (120 passed, 4 skipped). `api`: `uv run ruff check`, `uv run pytest` (364 passed); `ruff format --check` not run (api unchanged). Docker not used.
+
+**Residual risks.** Owner-only: screen reader test (#65). Follow-up review recommended: false (patched: high 0, medium 1).
 
 ## Verification
 

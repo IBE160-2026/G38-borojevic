@@ -67,6 +67,7 @@ function ensureEveryType(
     const victims = result
       .map((q, i) => ({ q, i }))
       .filter(({ q }) => (counts.get(q.type) ?? 0) > 1);
+    if (victims.length === 0) continue;
     result[victims[Math.floor(random() * victims.length)].i] = pick;
   }
   return result;

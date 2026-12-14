@@ -33,6 +33,8 @@ export function QuizAttempt({ questions, sources, onGraded, onExit }: Props) {
   const question = questions[index];
 
   function onAnswer(answer: Answer) {
+    // One answer per question, even on a fast double tap.
+    if (answers.length > index) return;
     const all = [...answers, answer];
     setAnswers(all);
     if (all.length === total) {
@@ -61,13 +63,18 @@ export function QuizAttempt({ questions, sources, onGraded, onExit }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          className="inline-flex min-h-tap-min items-center text-label text-ink underline"
-        >
-          ‹ Avslutt
-        </button>
+        {/* After question 20 the attempt is graded and stored: nothing to drop. */}
+        {grade === null ? (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="inline-flex min-h-tap-min items-center text-label text-ink underline"
+          >
+            ‹ Avslutt
+          </button>
+        ) : (
+          <span />
+        )}
         <ol
           className="flex flex-1 justify-end gap-[3px]"
           aria-label="Fremdrift"

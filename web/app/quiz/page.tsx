@@ -8,6 +8,7 @@ import {
   loadQuestionBank,
   loadSources,
 } from "@/lib/content";
+import { QUESTION_COUNT } from "@/lib/quiz";
 
 export const metadata: Metadata = {
   title: "Quiz – Felleklar",
@@ -19,6 +20,13 @@ export default function QuizPage() {
   const stepIds = loadCourse().map((step) => step.id);
   const { questions } = loadQuestionBank();
   const sources = loadSources();
+  if (questions.length < QUESTION_COUNT) {
+    throw new ContentError(
+      "quiz/question-bank.json",
+      "questions",
+      `banken har ${questions.length} spørsmål, men et forsøk trenger ${QUESTION_COUNT}`,
+    );
+  }
   // An unknown source id stops the build, like on a course step.
   for (const question of questions) {
     for (const id of question.sourceIds) {
