@@ -6,10 +6,22 @@ safety and test-scenario content, with their rules in content_rules.py.
 
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from content_rules import KilderRow, parse_kilder, source_problems
+from content_rules import (
+    KeyValue,
+    KilderRow,
+    Kursplan,
+    PlanStep,
+    forbidden_words,
+    kursplan_problems,
+    normalise,
+    parse_kilder,
+    parse_kursplan,
+    source_problems,
+)
 from pydantic import ValidationError
 
 from app.core.content import Source, load_sources, load_text
@@ -32,11 +44,12 @@ def _replace(sources: list[Source], sid: str, **update: object) -> list[Source]:
 # --- docs/kilder.md parser ---------------------------------------------------
 
 
-def test_kilder_md_has_30_codes_in_five_groups(rows: list[KilderRow]) -> None:
-    assert len(rows) == 30
-    assert len({row.code for row in rows}) == 30
+def test_kilder_md_has_39_codes_in_six_groups(rows: list[KilderRow]) -> None:
+    assert len(rows) == 39
+    assert len({row.code for row in rows}) == 39
     assert list(dict.fromkeys(row.group for row in rows)) == [
         "Fagkilder og produsenter (teknikk og sikkerhet)",
+        "Drivstoff",
         "Årstid og når man bør bruke fagfolk (kommersielle)",
         "Strøm og vei",
         "Standarder for verneutstyr",
@@ -49,6 +62,14 @@ def test_kilder_md_row_keeps_cells_and_links(rows: list[KilderRow]) -> None:
     assert len(std.links) == 2
     assert std.links[0][1].startswith("https://www.dinmedia.de/")
     assert "Hva den viser" in std.cells
+
+
+def test_sf_points_to_the_live_page(rows: list[KilderRow]) -> None:
+    sf = next(row for row in rows if row.code == "SF")
+    assert sf.links[0][1] == (
+        "https://www.statsforvalteren.no/innlandet/nyheter/2026/05/hule-eiker/"
+    )
+    assert sf.group == "Regler"
 
 
 # --- sources.json ------------------------------------------------------------
@@ -202,26 +223,8 @@ def test_title_and_publisher_not_from_the_row_are_reported(
 
 # --- about.md ----------------------------------------------------------------
 
-# Whole words, with inflections. "Felleklar" and "utrygt" are fine.
-FORBIDDEN = [
-    r"\bsertifikat\w*",
-    r"\bgodkjen\w*",
-    r"\bklar(?:e|t)?\b",
-    r"\bklarert\b",
-    r"\b(?:trygg|trygge|trygt)\b",
-    r"\bok å felle\b",
-]
-
-
-def _normalise(text: str) -> str:
-    """One space for any whitespace run, so a phrase may wrap across lines."""
-    return re.sub(r"\s+", " ", text).casefold()
-
-
-def forbidden_words(text: str) -> list[str]:
-    normal = _normalise(text)
-    return [pattern for pattern in FORBIDDEN if re.search(pattern, normal)]
-
+# The forbidden words (FORBIDDEN, forbidden_words) live in content_rules.py,
+# so the kursplan rules below use the same list.
 
 # (what it says, a pattern that must match the text)
 REQUIRED = [
@@ -260,10 +263,469 @@ def test_forbidden_word_check(text: str, caught: bool) -> None:
 
 @pytest.mark.parametrize(("what", "pattern"), REQUIRED)
 def test_about_says(about: str, what: str, pattern: str) -> None:
-    assert re.search(pattern, _normalise(about)), what
+    assert re.search(pattern, normalise(about)), what
 
 
 def test_about_is_plain_paragraphs(about: str) -> None:
     block = re.compile(r"^\s*(#|>|[-*+]\s|\d+[.)]\s)")
     for line in about.splitlines():
         assert not block.match(line), line
+
+
+# --- docs/kursplan.md (Story 2.1) --------------------------------------------
+
+# The FR-1 topics a step's "Tema (FR-1)" may name (PRD FR-1).
+FR1_TOPICS = [
+    "verneutstyr",
+    "sagas sikkerhetsutstyr og kontroll før bruk",
+    "sikker oppstart og kast",
+    "drivstoff",
+    "årstid",
+    "vurdering av treet",
+    "fallretning, fallsone og fluktvei",
+    "felleskår, brytekant, hovedskjær og kiler",
+    "når noe går galt, og når du skal stoppe og hente hjelp",
+    "regler som kan gjelde",
+]
+
+# Every item the coverage table must map to a step (PRD FR-1 and FR-4). The
+# labels must match the table's first column exactly.
+REQUIRED_ITEMS = [
+    *(f"Tema: {topic}" for topic in FR1_TOPICS),
+    "Treet: helling",
+    "Treet: råte",
+    "Treet: vind",
+    "Treet: hindringer",
+    (
+        "Sag: ikke bruk sagen hvis kjedebrems, gassperre, kjedefanger, "
+        "høyrehåndsvern eller stoppkontroll mangler eller ikke virker"
+    ),
+    "Sag: test kjedebremsen før hver bruk",
+    "Sag: start med kjedebremsen på, på bakken eller mellom bena",
+    "Sag: kastsektoren er den øvre delen av sverdspissen",
+    "Sag: aldri sag med spissen og aldri over skulderhøyde",
+    "Drivstoff: stopp motoren og la den kjøle seg før fylling",
+    "Drivstoff: gode kanner og ingen åpen ild",
+    "Drivstoff: følg bruksanvisningen for blandingen",
+    "Drivstoff: flytt sagen bort fra fyllestedet før start, som råd og uten fast avstand",
+    "Årstid: sen høst og vinter er praktisk",
+    "Årstid: sommer betyr hekketid og løv som skjuler råte",
+    "Årstid: et farlig tre venter ikke på riktig årstid",
+    "Verdi: felleskår ca. 70–80° åpent",
+    "Verdi: felleskår ca. 20–25 % av diameteren dypt",
+    "Verdi: felleskår minst 2/3 av diameteren bredt",
+    "Verdi: brytekant minst 10 %, helst ikke over 15 %",
+    (
+        "Verdi: hovedskjær parallelt med felleskåret, i høyde med eller litt over "
+        "underskjæret"
+    ),
+    "Verdi: kile eller fellespett før treet setter seg",
+    "Verdi: to fluktveier ca. 45° skrått bakover",
+    "Verdi: ingen andre i fallsonen (to trelengder)",
+    "Prinsipp: ikke jobb alene",
+    "Prinsipp: tenk smart",
+    "Prinsipp: hode før muskler",
+    "Formell opplæring: kurset viser til kurs med kursbevis",
+    "FR-4: grannelova § 3",
+    "FR-4: grannelova § 12",
+    "FR-4: reguleringsplaner i kommunen",
+    "FR-4: naturmangfoldloven § 6",
+    "FR-4: naturmangfoldloven § 15 og hekketid",
+    "FR-4: hule eiker",
+    "FR-4: kantvegetasjon langs vassdrag",
+    "FR-4: skogbrukslova",
+    "FR-4: sjekk med kommunen",
+    "FR-4: aldri lovlig, tillatt eller forbudt",
+    "FR-4: opplæringsplikten gjelder arbeidstakere",
+    "FR-4: kursbevis, aldri sertifikat",
+    "FR-4: hekketid bare som lokalt eksempel",
+    "FR-4: ingen norske skadetall",
+]
+
+
+@pytest.fixture(scope="module")
+def plan() -> Kursplan:
+    return parse_kursplan()
+
+
+@pytest.fixture(scope="module")
+def codes(rows: list[KilderRow]) -> set[str]:
+    return {row.code for row in rows}
+
+
+def _check(plan: Kursplan, codes: set[str]) -> list[str]:
+    return kursplan_problems(plan, codes, REQUIRED_ITEMS, FR1_TOPICS)
+
+
+def _with_step(plan: Kursplan, sid: str, **update: object) -> Kursplan:
+    steps = tuple(replace(s, **update) if s.id == sid else s for s in plan.steps)
+    return replace(plan, steps=steps)
+
+
+def _mentions(problems: list[str], *parts: str) -> bool:
+    return any(all(part in p for part in parts) for p in problems)
+
+
+def test_kursplan_has_no_problems(plan: Kursplan, codes: set[str]) -> None:
+    assert _check(plan, codes) == []
+
+
+def test_kursplan_parser_reads_steps_and_coverage(plan: Kursplan) -> None:
+    assert len(plan.steps) == 13
+    first = plan.steps[0]
+    assert (first.order, first.id, first.title) == (
+        1,
+        "step-verneutstyr",
+        "Verneutstyr",
+    )
+    assert first.topics == ("verneutstyr",)
+    assert first.key_values[0] == KeyValue("CE", "merket på alt verneutstyret")
+    assert first.source_ids == ("SK", "FK", "STIHL")
+    assert first.distance == "Figur"
+    assert first.illustration and first.alt and first.content
+    assert plan.steps[7].topics == (
+        "felleskår, brytekant, hovedskjær og kiler",
+        "fallretning, fallsone og fluktvei",
+    )
+    assert dict(plan.coverage)["Tema: drivstoff"] == ("step-drivstoff",)
+
+
+def test_kursplan_unknown_source_names_step_and_code(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    first = plan.steps[0]
+    broken = _with_step(plan, first.id, source_ids=(*first.source_ids, "XYZ"))
+
+    assert _mentions(_check(broken, codes), "step-verneutstyr", "XYZ")
+
+
+def test_kursplan_gap_in_order_is_reported(plan: Kursplan, codes: set[str]) -> None:
+    steps = list(plan.steps)
+    steps[2] = replace(steps[2], order=4)
+    problems = _check(replace(plan, steps=tuple(steps)), codes)
+
+    assert _mentions(problems, "not contiguous")
+
+
+@pytest.mark.parametrize("bad", ["Step_1", "step-", "steg-verneutstyr", ""])
+def test_kursplan_bad_id_is_reported(plan: Kursplan, codes: set[str], bad: str) -> None:
+    broken = _with_step(plan, "step-verneutstyr", id=bad)
+
+    assert _mentions(_check(broken, codes), "ring 1", f"{bad!r}", "step-<slug>")
+
+
+def test_kursplan_duplicate_id_is_reported(plan: Kursplan, codes: set[str]) -> None:
+    broken = _with_step(plan, "step-arstid-og-vaer", id="step-drivstoff")
+
+    assert _mentions(_check(broken, codes), "step-drivstoff", "more than one step")
+
+
+@pytest.mark.parametrize("count", [0, 4])
+def test_kursplan_key_value_count_is_reported(
+    plan: Kursplan, codes: set[str], count: int
+) -> None:
+    values = tuple(KeyValue(f"{i}", "en bildetekst") for i in range(count))
+    broken = _with_step(plan, "step-drivstoff", key_values=values)
+
+    assert _mentions(_check(broken, codes), "step-drivstoff", f"has {count} key values")
+
+
+def test_kursplan_bad_distance_is_reported(plan: Kursplan, codes: set[str]) -> None:
+    broken = _with_step(plan, "step-drivstoff", distance="Oversikt")
+
+    assert _mentions(_check(broken, codes), "step-drivstoff", "'Oversikt'")
+
+
+def test_kursplan_same_distance_twice_in_a_row_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    broken = _with_step(plan, "step-sagas-sikkerhetsutstyr", distance="Figur")
+
+    assert _mentions(
+        _check(broken, codes), "step-sagas-sikkerhetsutstyr", "same distance"
+    )
+
+
+def test_kursplan_missing_coverage_row_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    item = "Prinsipp: tenk smart"
+    broken = replace(plan, coverage=tuple(r for r in plan.coverage if r[0] != item))
+
+    assert _check(broken, codes) == [f"coverage: {item!r} has no row"]
+
+
+def test_kursplan_coverage_to_a_missing_step_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    item = "Tema: drivstoff"
+    coverage = tuple(
+        (label, ("step-finnes-ikke",)) if label == item else (label, ids)
+        for label, ids in plan.coverage
+    )
+    problems = _check(replace(plan, coverage=coverage), codes)
+
+    assert problems == [
+        f"coverage: {item!r} points to step-finnes-ikke, which is not a step"
+    ]
+
+
+def test_kursplan_coverage_row_without_steps_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    item = "FR-4: skogbrukslova"
+    coverage = tuple(
+        (label, ()) if label == item else (label, ids) for label, ids in plan.coverage
+    )
+
+    assert _mentions(_check(replace(plan, coverage=coverage), codes), item, "no step")
+
+
+@pytest.mark.parametrize("count", [9, 15])
+def test_kursplan_step_count_outside_10_to_14_fails(
+    plan: Kursplan, codes: set[str], count: int
+) -> None:
+    steps = list(plan.steps[:count])
+    while len(steps) < count:
+        n = len(steps) + 1
+        steps.append(replace(plan.steps[0], order=n, id=f"step-ekstra-{n}"))
+
+    problems = _check(replace(plan, steps=tuple(steps)), codes)
+
+    assert _mentions(problems, f"has {count} steps", "10–14")
+
+
+@pytest.mark.parametrize(
+    ("update", "field"),
+    [
+        ({"key_values": (KeyValue("CE", "det er trygt"),)}, "key value 1 caption"),
+        ({"title": "Du er klar"}, "title"),
+        ({"alt": "Godkjent utstyr"}, "alt idea"),
+        ({"illustration": "Kari med sertifikat"}, "illustration"),
+    ],
+)
+def test_kursplan_forbidden_word_names_the_field(
+    plan: Kursplan, codes: set[str], update: dict[str, object], field: str
+) -> None:
+    broken = _with_step(plan, "step-verneutstyr", **update)
+
+    assert _mentions(_check(broken, codes), "step-verneutstyr", field, "forbidden")
+
+
+def test_kursplan_exclamation_mark_is_reported(plan: Kursplan, codes: set[str]) -> None:
+    broken = _with_step(plan, "step-verneutstyr", title="Verneutstyr!")
+
+    assert _mentions(_check(broken, codes), "title", "exclamation mark")
+
+
+@pytest.mark.parametrize("text", ["Gå 3 m unna før du starter.", "Gå 3 meter unna."])
+def test_kursplan_3_m_is_reported(plan: Kursplan, codes: set[str], text: str) -> None:
+    step = next(s for s in plan.steps if s.id == "step-drivstoff")
+    broken = _with_step(plan, step.id, content=(*step.content, f"{text} (HQ-440)"))
+
+    assert _mentions(_check(broken, codes), "step-drivstoff", "3 m distance")
+
+
+@pytest.mark.parametrize("title", ["Målt 1,3 m over bakken", "3 cm", "13 m", "3 timer"])
+def test_kursplan_other_numbers_are_not_3_m(title: str) -> None:
+    alone = Kursplan(steps=(PlanStep(order=1, title=title),))
+    problems = kursplan_problems(alone, set(), [], FR1_TOPICS)
+
+    assert not _mentions(problems, "3 m distance")
+
+
+def test_kursplan_40_m_without_elvia_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-nar-du-ikke-skal-felle-selv")
+    values = (KeyValue("40 m", "hold avstand fra strømledninger"), step.key_values[1])
+    broken = _with_step(plan, step.id, key_values=values)
+
+    assert _mentions(
+        _check(broken, codes), step.id, "key value 1", "40 m without Elvia"
+    )
+
+
+def test_kursplan_content_without_codes_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-drivstoff")
+    broken = _with_step(plan, step.id, content=(*step.content, "Fyll i skyggen."))
+
+    assert _mentions(_check(broken, codes), "step-drivstoff", "does not end with")
+
+
+def test_kursplan_content_code_outside_sourceids_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-drivstoff")
+    broken = _with_step(plan, step.id, content=(*step.content, "Noe nytt. (GRL)"))
+
+    assert _mentions(_check(broken, codes), "cites GRL", "not in its sourceIds")
+
+
+def test_kursplan_unused_sourceid_is_reported(plan: Kursplan, codes: set[str]) -> None:
+    step = next(s for s in plan.steps if s.id == "step-drivstoff")
+    broken = _with_step(plan, step.id, source_ids=(*step.source_ids, "GRL"))
+
+    assert _mentions(_check(broken, codes), "sourceId GRL is not cited")
+
+
+@pytest.mark.parametrize(
+    ("update", "message"),
+    [
+        ({"title": ""}, "title is empty"),
+        ({"topics": ()}, "has no FR-1 topic"),
+        ({"topics": ("sagkunnskap",)}, "'sagkunnskap' is not an FR-1 topic"),
+        ({"key_values": (KeyValue("", "en bildetekst"),)}, "key value 1 needs"),
+        ({"key_values": (KeyValue("CE", ""),)}, "key value 1 needs"),
+        ({"illustration": ""}, "has no illustration line"),
+        ({"alt": ""}, "has no text alternative idea"),
+        ({"content": ()}, "has no content"),
+    ],
+)
+def test_kursplan_missing_or_bad_step_field_is_reported(
+    plan: Kursplan, codes: set[str], update: dict[str, object], message: str
+) -> None:
+    broken = _with_step(plan, "step-verneutstyr", **update)
+
+    assert _mentions(_check(broken, codes), "step-verneutstyr", message)
+
+
+def test_kursplan_citation_that_is_not_a_code_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-felleskar")
+    broken = _with_step(plan, step.id, content=(*step.content, "Noe. (HQ-STRY)"))
+
+    assert _mentions(
+        _check(broken, codes), "step-felleskar", "'HQ-STRY'", "not a kilder.md code"
+    )
+
+
+def test_kursplan_prd_citation_is_accepted(plan: Kursplan, codes: set[str]) -> None:
+    step = next(s for s in plan.steps if s.id == "step-felleskar")
+    broken = _with_step(plan, step.id, content=(*step.content, "Noe. (PRD FR-4)"))
+
+    assert _check(broken, codes) == []
+
+
+@pytest.mark.parametrize(
+    "text", ["Fellingen er lovlig.", "Det er ulovlig.", "Det er tillatt.", "Forbudt."]
+)
+def test_kursplan_legal_word_is_reported(
+    plan: Kursplan, codes: set[str], text: str
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-regler")
+    broken = _with_step(plan, step.id, content=(*step.content, f"{text} (GRL)"))
+
+    assert _mentions(_check(broken, codes), "step-regler", "legal word", "FR-4")
+
+
+def test_kursplan_duplicate_coverage_row_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    broken = replace(plan, coverage=(*plan.coverage, plan.coverage[0]))
+
+    assert _check(broken, codes) == [
+        f"coverage: {plan.coverage[0][0]!r} has more than one row"
+    ]
+
+
+def test_kursplan_coverage_label_not_required_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    extra = ("Ekstra punkt", ("step-drivstoff",))
+    broken = replace(plan, coverage=(*plan.coverage, extra))
+
+    assert _check(broken, codes) == ["coverage: 'Ekstra punkt' is not a required item"]
+
+
+def test_kursplan_tema_row_to_a_step_without_the_topic_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    item = "Tema: drivstoff"
+    coverage = tuple(
+        (label, ("step-verneutstyr",)) if label == item else (label, ids)
+        for label, ids in plan.coverage
+    )
+
+    assert _check(replace(plan, coverage=coverage), codes) == [
+        f"coverage: {item!r} points to step-verneutstyr, whose Tema leaves it out"
+    ]
+
+
+# A minimal, well-formed ring for the parser tests below.
+_RING_MD = """## Kursstegene
+
+### Ring 1 · Verneutstyr
+- **id:** `step-verneutstyr`
+- **Tema (FR-1):** verneutstyr
+- **Nøkkelverdier:**
+  - `CE`: merket på alt verneutstyret
+- **sourceIds:** `SK`
+- **Avstand:** Figur
+- **Illustrasjon:** Kari i verneutstyr.
+- **Tekstalternativ (idé):** Kari i verneutstyr.
+- **Innhold:**
+  - Alt verneutstyret skal være CE-merket. (SK)
+"""
+
+
+def _parse(tmp_path: Path, text: str) -> Kursplan:
+    path = tmp_path / "kursplan.md"
+    path.write_text(text, encoding="utf-8")
+    return parse_kursplan(path)
+
+
+def test_kursplan_parser_well_formed_ring_has_nothing_unparsed(tmp_path: Path) -> None:
+    plan = _parse(tmp_path, _RING_MD)
+
+    assert plan.unparsed == ()
+    assert len(plan.steps) == 1
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (
+            lambda t: t + "\n### Ring 2 Verneutstyr igjen\n- **Avstand:** Kart\n",
+            "is not '### Ring N · Title'",
+        ),
+        (lambda t: t + "- **Farge:** grønn\n", "unknown field 'Farge'"),
+        (lambda t: t + "- **Avstand:** Kart\n", "field 'Avstand' appears twice"),
+        (lambda t: t + "Løs tekst i ringen.\n", "not a field or a sub-bullet"),
+        (
+            lambda t: t.replace(
+                "- **Avstand:** Figur\n", "- **Avstand:** Figur\n  - Kart\n"
+            ),
+            "sub-bullet under 'Avstand', which takes no list",
+        ),
+    ],
+)
+def test_kursplan_parser_reports_malformed_lines(
+    tmp_path: Path, codes: set[str], change, message: str
+) -> None:
+    plan = _parse(tmp_path, change(_RING_MD))
+
+    assert _mentions(list(plan.unparsed), message)
+    assert _mentions(_check(plan, codes), message)
+
+
+def test_kursplan_parser_bad_heading_does_not_overwrite_the_ring_before(
+    tmp_path: Path,
+) -> None:
+    plan = _parse(
+        tmp_path, _RING_MD + "\n### Ring 2 uten skille\n- **Avstand:** Kart\n"
+    )
+
+    assert plan.steps[0].distance == "Figur"
+
+
+def test_kursplan_parser_repeated_field_keeps_the_first(tmp_path: Path) -> None:
+    plan = _parse(tmp_path, _RING_MD + "- **Innhold:**\n  - Mer. (SK)\n")
+
+    assert plan.steps[0].content == (
+        "Alt verneutstyret skal være CE-merket. (SK)",
+        "Mer. (SK)",
+    )
