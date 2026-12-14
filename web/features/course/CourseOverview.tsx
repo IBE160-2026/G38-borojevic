@@ -20,7 +20,7 @@ export function CourseOverview({ steps }: { steps: ContentsStep[] }) {
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-7">
-      <div className="flex w-full max-w-[320px] justify-center self-center lg:shrink-0 lg:self-start">
+      <div className="motion-zoom-in flex w-full max-w-[320px] justify-center self-center lg:shrink-0 lg:self-start">
         <ProgressStump
           stepIds={steps.map((step) => step.id)}
           size="full"
@@ -28,7 +28,7 @@ export function CourseOverview({ steps }: { steps: ContentsStep[] }) {
           highlightedRing={highlighted}
         />
       </div>
-      <div className="w-full min-w-0 max-w-reading lg:flex-1">
+      <div className="motion-slide-up w-full min-w-0 max-w-reading lg:flex-1">
         <ContentsList steps={steps} onHighlight={setHighlighted} />
       </div>
     </div>

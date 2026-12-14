@@ -61,6 +61,8 @@ const ringName = (n: number) => new RegExp(`Ring ${n}(?!\\d)`);
 test("a fresh context works through every step in order with api down", async ({
   page,
 }) => {
+  // Walks all N steps (13 since Story 2.6), each a dev-server page load.
+  test.setTimeout(90_000);
   await openPage(page, "/kurs");
   expect(await stored(page)).toBeNull();
   await contents(page)

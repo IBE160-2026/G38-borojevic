@@ -39,3 +39,53 @@ test.describe("README screenshots", () => {
     });
   }
 });
+
+// Story 2.7 (DR4): the contents list and a step, for the Epic 2 README. Three
+// steps are done, so the list shows ticks, the current row and locked rows.
+test.describe("README course screenshots", () => {
+  test.skip(process.env.SCREENSHOT !== "1", "set SCREENSHOT=1 to write them");
+
+  const pages = [
+    { file: "kurs-innhold.png", path: "/kurs" },
+    { file: "kurs-steg.png", path: "/kurs/step-drivstoff" },
+  ];
+
+  for (const { file, path } of pages) {
+    test(`writes docs/skjermbilder/${file}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.route("**/api/status", (route) =>
+        route.fulfill({
+          json: { mode: "demo", promptVersion: 1, model: null },
+        }),
+      );
+      await page.goto("/");
+      await page.evaluate(() =>
+        localStorage.setItem(
+          "felleklar:v1",
+          JSON.stringify({
+            version: 1,
+            completedStepIds: [
+              "step-verneutstyr",
+              "step-sagas-sikkerhetsutstyr",
+              "step-oppstart-og-kast",
+            ],
+            quizPassedAt: null,
+            lastAttemptQuestionIds: [],
+          }),
+        ),
+      );
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      await page.addStyleTag({
+        content: "nextjs-portal { display: none !important; }",
+      });
+      await page.waitForTimeout(800);
+      await page.screenshot({
+        path: fileURLToPath(
+          new URL(`../../docs/skjermbilder/${file}`, import.meta.url),
+        ),
+        fullPage: true,
+      });
+    });
+  }
+});

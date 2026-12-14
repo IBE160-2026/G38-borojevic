@@ -93,6 +93,14 @@
 }
 
 @layer base {
+  /* Motion values (Story 2.7). Must match web/lib/motion; a test checks it. */
+  :root {
+    --motion-zoom: 500ms;
+    --motion-grow: 500ms;
+    --motion-small: 200ms;
+    --motion-ease: ease-out;
+  }
+
   html {
     background: var(--color-ground);
     color: var(--color-ink);
@@ -127,5 +135,93 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Course motion (Story 2.7, UX-DR32, UX-DR33). CSS only. Nothing here blocks
+   input: no pointer-events lock, no waiting before a link or button acts. */
+@keyframes motion-zoom-in {
+  from {
+    transform: scale(0.82);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes motion-slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes motion-grow {
+  from {
+    transform: scale(0.88);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes motion-brighten {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes motion-draw {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.motion-zoom-in {
+  animation: motion-zoom-in var(--motion-zoom) var(--motion-ease) backwards;
+}
+.motion-slide-up {
+  animation: motion-slide-up var(--motion-small) var(--motion-ease) backwards;
+}
+.motion-grow {
+  transform-origin: 50% 0;
+  animation: motion-grow var(--motion-grow) var(--motion-ease) backwards;
+}
+.motion-brighten {
+  animation: motion-brighten var(--motion-small) var(--motion-ease) both;
+}
+.motion-fill {
+  transition: fill var(--motion-zoom) var(--motion-ease);
+}
+.motion-tick {
+  stroke-dasharray: 14;
+  animation: motion-draw var(--motion-small) var(--motion-ease) both;
+}
+
+/* Reduced motion: every zoom and fill is an instant swap with the same end
+   state. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-zoom-in,
+  .motion-slide-up,
+  .motion-grow,
+  .motion-brighten,
+  .motion-tick {
+    animation: none !important;
+  }
+  .motion-fill {
+    transition: none !important;
+  }
+  .motion-tick {
+    stroke-dasharray: none;
   }
 }
