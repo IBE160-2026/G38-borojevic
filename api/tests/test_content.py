@@ -24,6 +24,8 @@ from content_rules import (
     normalise,
     parse_kilder,
     parse_kursplan,
+    question_bank_problems,
+    question_coverage,
     source_problems,
     svg_problems,
 )
@@ -33,8 +35,11 @@ from app.core.content import (
     CONTENT_DIR,
     CourseFileError,
     CourseStep,
+    Question,
+    QuestionBank,
     Source,
     load_course,
+    load_question_bank,
     load_sources,
     load_text,
     parse_course_file,
@@ -1593,3 +1598,248 @@ def test_illustration_colors_are_design_md_without_the_safety_colors() -> None:
     }
 
     assert ILLUSTRATION_COLORS == expected
+
+
+# --- content/quiz/question-bank.json (Story 3.1) -----------------------------
+
+
+@pytest.fixture(scope="module")
+def bank() -> QuestionBank:
+    return load_question_bank()
+
+
+@pytest.fixture(scope="module")
+def step_sources(course: list[CourseStep]) -> dict[str, list[str]]:
+    return {step.id: list(step.sourceIds) for step in course}
+
+
+def _bank_check(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> list[str]:
+    return question_bank_problems(bank, codes, step_sources)
+
+
+def _with_question(bank: QuestionBank, index: int, **update: object) -> QuestionBank:
+    questions = list(bank.questions)
+    questions[index] = questions[index].model_copy(update=update)
+    return bank.model_copy(update={"questions": questions})
+
+
+def _first(bank: QuestionBank, kind: str) -> int:
+    return next(i for i, q in enumerate(bank.questions) if q.type == kind)
+
+
+def test_question_bank_has_no_problems(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    assert _bank_check(bank, codes, step_sources) == []
+
+
+def test_question_bank_has_the_shape_of_ar8(bank: QuestionBank) -> None:
+    raw = json.loads(load_text("quiz/question-bank.json"))
+    assert set(raw) == {"version", "questions"}
+    assert 40 <= len(bank.questions) <= 60
+    assert {q.type for q in bank.questions} == {"multiple-choice", "order"}
+    for question in bank.questions:
+        assert re.fullmatch(r"q-[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}", question.id)
+        assert all(option.text for option in question.options)
+
+
+def test_question_bank_uses_a_mix_of_answer_positions(bank: QuestionBank) -> None:
+    letters = {q.correct for q in bank.questions if q.type == "multiple-choice"}
+    assert letters == {"a", "b", "c", "d"}
+
+
+def test_every_step_has_two_questions_and_the_plan_table_matches(
+    bank: QuestionBank, plan: Kursplan
+) -> None:
+    ids = [step.id for step in plan.steps]
+    coverage = question_coverage(bank, ids)
+    assert all(sum(counts) >= 2 for counts in coverage.values())
+
+    text = KURSPLAN_TEXT.read_text(encoding="utf-8")
+    section = text.split("## Spørsmål per steg", 1)[1].split("\n## ", 1)[0]
+    rows = {}
+    for line in section.splitlines():
+        match = re.match(
+            r"\|[^|]*\(`(step-[^`]+)`\)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|",
+            line,
+        )
+        if match:
+            rows[match[1]] = tuple(int(match[i]) for i in (2, 3, 4))
+    expected = {sid: (m, o, m + o) for sid, (m, o) in coverage.items()}
+    assert rows == expected
+
+
+KURSPLAN_TEXT = DOCS / "kursplan.md"
+KVALITET_TEXT = DOCS / "kvalitetssikring.md"
+
+
+def test_every_question_is_in_the_owner_check_list(bank: QuestionBank) -> None:
+    text = KVALITET_TEXT.read_text(encoding="utf-8")
+    section = text.split("## Gjennomgang av spørsmålsbanken", 1)[1].split("\n## ", 1)[0]
+    listed = re.findall(r"^\| `(q-[^`]+)`", section, flags=re.MULTILINE)
+    assert sorted(listed) == sorted(q.id for q in bank.questions)
+
+
+def test_question_bank_dangling_source_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    broken = _with_question(bank, 0, sourceIds=["XYZ"])
+    problems = _bank_check(broken, codes, step_sources)
+    assert _mentions(problems, bank.questions[0].id, "XYZ")
+
+
+def test_question_bank_dangling_step_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    broken = _with_question(bank, 0, stepIds=["step-finnes-ikke"])
+    assert _mentions(_bank_check(broken, codes, step_sources), "step-finnes-ikke")
+
+
+def test_question_bank_source_outside_its_steps_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    broken = _with_question(bank, 0, sourceIds=["UNT"])  # verneutstyr has no UNT
+    assert _mentions(
+        _bank_check(broken, codes, step_sources), "UNT", "not a source of its steps"
+    )
+
+
+@pytest.mark.parametrize("correct", ["z", "", ["a", "b"]])
+def test_multiple_choice_correct_must_be_one_option_id(
+    bank: QuestionBank,
+    codes: set[str],
+    step_sources: dict[str, list[str]],
+    correct: object,
+) -> None:
+    index = _first(bank, "multiple-choice")
+    broken = _with_question(bank, index, correct=correct)
+    assert _mentions(_bank_check(broken, codes, step_sources), bank.questions[index].id)
+
+
+def _order_correct(question: Question) -> list[str]:
+    assert isinstance(question.correct, list)
+    return question.correct
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda c: c[:-1],  # a missing id
+        lambda c: [*c[:-1], c[0]],  # a repeated id
+        lambda c: [*c[:-1], "zz"],  # a foreign id
+        lambda c: c[0],  # one id instead of the sequence
+    ],
+    ids=["missing", "repeated", "foreign", "not-a-list"],
+)
+def test_order_correct_must_be_a_full_permutation(
+    bank: QuestionBank,
+    codes: set[str],
+    step_sources: dict[str, list[str]],
+    mutate: object,
+) -> None:
+    index = _first(bank, "order")
+    question = bank.questions[index]
+    broken = _with_question(bank, index, correct=mutate(_order_correct(question)))  # type: ignore[operator]
+    assert _mentions(_bank_check(broken, codes, step_sources), question.id)
+
+
+def test_question_bank_duplicate_id_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    broken = _with_question(bank, 1, id=bank.questions[0].id)
+    assert _mentions(
+        _bank_check(broken, codes, step_sources),
+        bank.questions[0].id,
+        "more than one question",
+    )
+
+
+@pytest.mark.parametrize("bad", ["Q1", "q-verneutstyr-1", "q--001", "q-Foo-001", ""])
+def test_question_bank_bad_id_is_reported(
+    bank: QuestionBank,
+    codes: set[str],
+    step_sources: dict[str, list[str]],
+    bad: str,
+) -> None:
+    broken = _with_question(bank, 0, id=bad)
+    assert _mentions(_bank_check(broken, codes, step_sources), "q-<slug>-NNN")
+
+
+def test_question_bank_step_with_one_question_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    step_id = "step-nar-noe-gar-galt"
+    kept = [q for q in bank.questions if step_id not in q.stepIds]
+    kept += [q for q in bank.questions if step_id in q.stepIds][:1]
+    broken = bank.model_copy(update={"questions": kept})
+    assert _mentions(
+        _bank_check(broken, codes, step_sources), step_id, "needs at least"
+    )
+
+
+def test_question_bank_size_and_types_are_checked(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    few = bank.model_copy(update={"questions": bank.questions[:10]})
+    assert _mentions(_bank_check(few, codes, step_sources), "must have 40-60")
+    only_mc = bank.model_copy(
+        update={"questions": [q for q in bank.questions if q.type == "multiple-choice"]}
+    )
+    assert _mentions(_bank_check(only_mc, codes, step_sources), "needs both")
+
+
+@pytest.mark.parametrize(
+    ("field", "text"),
+    [
+        ("stem", "Er det trygt å felle treet nå?"),
+        ("explanation", "Du er klar til å felle."),
+        ("explanation", "Dette er godkjent."),
+        ("stem", "Dette er et sertifikat!"),
+        ("stem", "Gå 3 m unna."),
+        ("stem", "Hold deg 40 m unna."),
+    ],
+)
+def test_question_bank_forbidden_text_is_reported(
+    bank: QuestionBank,
+    codes: set[str],
+    step_sources: dict[str, list[str]],
+    field: str,
+    text: str,
+) -> None:
+    broken = _with_question(bank, 0, **{field: text})
+    assert _mentions(
+        _bank_check(broken, codes, step_sources), bank.questions[0].id, field
+    )
+
+
+def test_question_bank_forbidden_word_in_an_option_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    question = bank.questions[0]
+    options = [question.options[0].model_copy(update={"text": "Det er trygt"})]
+    options += question.options[1:]
+    broken = _with_question(bank, 0, options=options)
+    assert _mentions(
+        _bank_check(broken, codes, step_sources),
+        question.id,
+        f"option {question.options[0].id}",
+    )
+
+
+def test_question_bank_40_m_next_to_elvia_is_allowed(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    index = next(i for i, q in enumerate(bank.questions) if "ELVIA" in q.sourceIds)
+    text = "Elvia sier at ledningen er farlig innen 40 m."
+    broken = _with_question(bank, index, stem=text)
+    assert not _mentions(_bank_check(broken, codes, step_sources), "40 m")
+
+
+def test_question_bank_json_with_a_bad_shape_fails(tmp_path: Path) -> None:
+    (tmp_path / "quiz").mkdir()
+    bad = {"version": 1, "questions": [{"id": "q-x-001", "extra": 1}]}
+    (tmp_path / "quiz" / "question-bank.json").write_text(json.dumps(bad))
+    with pytest.raises(ValidationError):
+        load_question_bank(tmp_path)

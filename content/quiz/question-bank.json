@@ -1,0 +1,1843 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q-verneutstyr-001",
+      "type": "multiple-choice",
+      "stem": "Du kjøper vernebukse og vernestøvler til motorsagen. Hva må du se etter på plaggene?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At de er signalfargede"
+        },
+        {
+          "id": "b",
+          "text": "CE-merke, og sagbeskyttelse"
+        },
+        {
+          "id": "c",
+          "text": "At de er vanntette"
+        },
+        {
+          "id": "d",
+          "text": "At selgeren har gitt deg et kursbevis"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Vernebukse og vernestøvler skal være CE-merket, med sagbeskyttelse. Merket står på plagget.",
+      "sourceIds": [
+        "SK"
+      ],
+      "stepIds": [
+        "step-verneutstyr"
+      ]
+    },
+    {
+      "id": "q-verneutstyr-002",
+      "type": "multiple-choice",
+      "stem": "Marte bytter fra bensinsag til batterisag. Hva endrer seg i verneutstyret hennes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hun kan droppe hørselvernet, men må fortsatt alltid ha visir eller vernebriller"
+        },
+        {
+          "id": "b",
+          "text": "Ingenting endres"
+        },
+        {
+          "id": "c",
+          "text": "Hun kan droppe visiret, men må ha hørselvern"
+        },
+        {
+          "id": "d",
+          "text": "Hun kan droppe hjelmen"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Med batterisag kan du droppe hørselvernet. Visir eller vernebriller skal du alltid bruke.",
+      "sourceIds": [
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-verneutstyr"
+      ]
+    },
+    {
+      "id": "q-verneutstyr-003",
+      "type": "multiple-choice",
+      "stem": "Du skal sage i hagen. Hva skal ligge på arbeidsstedet før du starter sagen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Et målebånd"
+        },
+        {
+          "id": "b",
+          "text": "En ekstra jakke"
+        },
+        {
+          "id": "c",
+          "text": "Et lite verktøysett"
+        },
+        {
+          "id": "d",
+          "text": "En enkeltmannspakke eller et førstehjelpsskrin"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Kurset sier at du skal ha enkeltmannspakke eller førstehjelpsskrin på arbeidsstedet.",
+      "sourceIds": [
+        "SK"
+      ],
+      "stepIds": [
+        "step-verneutstyr"
+      ]
+    },
+    {
+      "id": "q-verneutstyr-004",
+      "type": "multiple-choice",
+      "stem": "Du kler deg for dagens felling. Hvilken kombinasjon av hansker og jakke følger kurset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tynne hansker og en mørk jakke"
+        },
+        {
+          "id": "b",
+          "text": "Ingen hansker, så du kjenner grepet, og en signalfarget jakke"
+        },
+        {
+          "id": "c",
+          "text": "Hansker med godt grep og en signalfarget jakke"
+        },
+        {
+          "id": "d",
+          "text": "Hansker med godt grep og en jakke i dempet jordfarge"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Bruk hansker med godt grep og en signalfarget jakke.",
+      "sourceIds": [
+        "SK",
+        "FK",
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-verneutstyr"
+      ]
+    },
+    {
+      "id": "q-sag-001",
+      "type": "multiple-choice",
+      "stem": "Du har lånt en sag og ser at høyrehåndsvernet mangler. Hva gjør du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du bruker den bare til kvisting"
+        },
+        {
+          "id": "b",
+          "text": "Du bruker ikke sagen før det som mangler er på plass og virker"
+        },
+        {
+          "id": "c",
+          "text": "Du bruker den, men sager sakte"
+        },
+        {
+          "id": "d",
+          "text": "Du bruker den bare på små trær"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Sagen har 5 sikkerhetsdeler. Ikke bruk sagen hvis noe av dette mangler eller ikke virker.",
+      "sourceIds": [
+        "HQ"
+      ],
+      "stepIds": [
+        "step-sagas-sikkerhetsutstyr"
+      ]
+    },
+    {
+      "id": "q-sag-002",
+      "type": "multiple-choice",
+      "stem": "Sagen slår bakover og oppover mot deg. Hvilken sikkerhetsdel skal stoppe kjedet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kjedebremsen"
+        },
+        {
+          "id": "b",
+          "text": "Kjedefangeren"
+        },
+        {
+          "id": "c",
+          "text": "Gassperren"
+        },
+        {
+          "id": "d",
+          "text": "Stoppkontrollen"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kjedebremsen stopper kjedet ved kast. Gassperren hindrer ufrivillig gass, og kjedefangeren fanger kjedet hvis det ryker eller hopper av.",
+      "sourceIds": [
+        "HQ",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-sagas-sikkerhetsutstyr"
+      ]
+    },
+    {
+      "id": "q-sag-003",
+      "type": "order",
+      "stem": "Sett de tre kontrollene før bruk i riktig rekkefølge, fra kontroll 1 til kontroll 3.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kjedebremsen utløses av seg selv: motor av, sverdet over en stubbe, slipp det fremre håndtaket og la sagen falle"
+        },
+        {
+          "id": "b",
+          "text": "Kjedesmøringen: hold sverdet over en stubbe, gi gass og se etter en oljestripe"
+        },
+        {
+          "id": "c",
+          "text": "Kjedebremsen virker: start sagen, gi gass og vri venstre håndledd mot kastvernet"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "b"
+      ],
+      "explanation": "Kontroll 1 gjør du med motoren av. Kontroll 2 og 3 gjør du med sagen i gang. Består sagen ikke alle kontrollene, skal du ikke bruke den.",
+      "sourceIds": [
+        "HQ-START"
+      ],
+      "stepIds": [
+        "step-sagas-sikkerhetsutstyr"
+      ]
+    },
+    {
+      "id": "q-sag-004",
+      "type": "multiple-choice",
+      "stem": "Du gir gass med sverdet over en stubbe, og det kommer ingen oljestripe. Hva betyr det?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alt er normalt, oljen kommer etter noen minutter"
+        },
+        {
+          "id": "b",
+          "text": "Kjedet er for skarpt"
+        },
+        {
+          "id": "c",
+          "text": "Kjedesmøringen består ikke kontrollen, så du skal ikke bruke sagen"
+        },
+        {
+          "id": "d",
+          "text": "Kjedebremsen har slått inn"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Det skal komme en oljestripe ved kontroll 3. Består sagen ikke alle kontrollene, skal du ikke bruke den.",
+      "sourceIds": [
+        "HQ-START"
+      ],
+      "stepIds": [
+        "step-sagas-sikkerhetsutstyr"
+      ]
+    },
+    {
+      "id": "q-start-001",
+      "type": "order",
+      "stem": "Du kaldstarter sagen. Sett handlingene i riktig rekkefølge.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sett på kjedebremsen"
+        },
+        {
+          "id": "b",
+          "text": "Sett på choken"
+        },
+        {
+          "id": "c",
+          "text": "Slå av kjedebremsen"
+        },
+        {
+          "id": "d",
+          "text": "Skyv inn choken og dra igjen"
+        },
+        {
+          "id": "e",
+          "text": "Dra til motoren tenner"
+        },
+        {
+          "id": "f",
+          "text": "Gi gass til tomgang"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "e",
+        "d",
+        "f",
+        "c"
+      ],
+      "explanation": "Kaldstart: kjedebrems på, choke på, dra til motoren tenner, skyv inn choken og dra igjen. Gi gass til tomgang, og slå så av kjedebremsen.",
+      "sourceIds": [
+        "HQ-START"
+      ],
+      "stepIds": [
+        "step-oppstart-og-kast"
+      ]
+    },
+    {
+      "id": "q-start-002",
+      "type": "multiple-choice",
+      "stem": "Hvilken del av sverdet gir kast hvis den får tak i virket?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Den øvre delen av sverdspissen"
+        },
+        {
+          "id": "b",
+          "text": "Roten av sverdet ved motoren"
+        },
+        {
+          "id": "c",
+          "text": "Midten av sverdet"
+        },
+        {
+          "id": "d",
+          "text": "Undersiden av sverdet"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kastsektoren er den øvre delen av sverdspissen. Får den tak i virket, slår sagen bakover og oppover.",
+      "sourceIds": [
+        "HQ",
+        "FK2",
+        "MSK"
+      ],
+      "stepIds": [
+        "step-oppstart-og-kast"
+      ]
+    },
+    {
+      "id": "q-start-003",
+      "type": "multiple-choice",
+      "stem": "Du vil kappe en grein som sitter høyt, og vurderer å ta en stige. Hva sier kurset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Det går bra hvis noen holder stigen"
+        },
+        {
+          "id": "b",
+          "text": "Det går bra med batterisag"
+        },
+        {
+          "id": "c",
+          "text": "Det går bra hvis kjedebremsen er på"
+        },
+        {
+          "id": "d",
+          "text": "Sag aldri i stige eller over skulderhøyde"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Sag aldri over skulderhøyde, i stige eller i utrygg høyde.",
+      "sourceIds": [
+        "HQ",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-oppstart-og-kast"
+      ]
+    },
+    {
+      "id": "q-start-004",
+      "type": "multiple-choice",
+      "stem": "Du må flytte deg to skritt til et nytt snitt, og motoren går fortsatt. Hva gjør du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Løfter sverdet over skulderen"
+        },
+        {
+          "id": "b",
+          "text": "Bærer sagen med kjedet i gang og sverdet rett frem"
+        },
+        {
+          "id": "c",
+          "text": "Setter på kjedebremsen eller slår av motoren"
+        },
+        {
+          "id": "d",
+          "text": "Holder gassen inne og går raskt"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Kjedet skal ikke gå rundt når du flytter deg. Sett på kjedebremsen eller slå av motoren.",
+      "sourceIds": [
+        "HQ",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-oppstart-og-kast"
+      ]
+    },
+    {
+      "id": "q-drivstoff-001",
+      "type": "multiple-choice",
+      "stem": "Du har slått av sagen midt i arbeidet, og tanken er nesten tom. Hva gjør du før du fyller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Starter sagen igjen for å se hvor mye som er igjen"
+        },
+        {
+          "id": "b",
+          "text": "Lar motoren kjøle seg noen minutter"
+        },
+        {
+          "id": "c",
+          "text": "Fyller med en gang for å spare tid"
+        },
+        {
+          "id": "d",
+          "text": "Fyller mens motoren går på tomgang"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Stopp motoren og la den kjøle seg noen minutter før du fyller.",
+      "sourceIds": [
+        "HQ-440"
+      ],
+      "stepIds": [
+        "step-drivstoff"
+      ]
+    },
+    {
+      "id": "q-drivstoff-002",
+      "type": "multiple-choice",
+      "stem": "Du har fylt tanken. Hva gjør du før du starter sagen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flytter sagen bort fra stedet der du fylte"
+        },
+        {
+          "id": "b",
+          "text": "Fyller på mer drivstoff for å være sikker"
+        },
+        {
+          "id": "c",
+          "text": "Heller litt bensin på kjedet"
+        },
+        {
+          "id": "d",
+          "text": "Starter den der du sto"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Flytt sagen bort fra stedet der du fylte, før du starter den.",
+      "sourceIds": [
+        "HQ-440"
+      ],
+      "stepIds": [
+        "step-drivstoff"
+      ]
+    },
+    {
+      "id": "q-drivstoff-003",
+      "type": "multiple-choice",
+      "stem": "Du skal blande drivstoff til en Husqvarna-sag. Hva er blandingen, og hvor mye bør du blande?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10:1, og bare nok til én dag"
+        },
+        {
+          "id": "b",
+          "text": "25:1, og nok til hele sesongen"
+        },
+        {
+          "id": "c",
+          "text": "50:1, og nok til ett år"
+        },
+        {
+          "id": "d",
+          "text": "50:1, og bare nok til ca. én måneds bruk"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Husqvarna bruker blandingen 50:1, det vil si 2 % totaktsolje. Bland bare nok til ca. én måneds bruk, og følg bruksanvisningen for din sag.",
+      "sourceIds": [
+        "HQ-MIX",
+        "HQ-START"
+      ],
+      "stepIds": [
+        "step-drivstoff"
+      ]
+    },
+    {
+      "id": "q-drivstoff-004",
+      "type": "multiple-choice",
+      "stem": "Du vil lagre bensin hjemme. Hvor mye sier DSB at du kan ha i boligen, og hvor mye mer i en utebod eller garasje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingen grense hvis kannene er av god kvalitet"
+        },
+        {
+          "id": "b",
+          "text": "Inntil 10 l til sammen, uansett sted"
+        },
+        {
+          "id": "c",
+          "text": "Inntil 10 l i boligen, og 50 l til i en utebod eller garasje"
+        },
+        {
+          "id": "d",
+          "text": "Inntil 50 l i boligen, og 10 l til i garasjen"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Du kan lagre inntil 10 l bensin i boligen, og 50 l til i en utebod eller garasje. Bruk kanner av god kvalitet.",
+      "sourceIds": [
+        "DSB"
+      ],
+      "stepIds": [
+        "step-drivstoff"
+      ]
+    },
+    {
+      "id": "q-drivstoff-005",
+      "type": "order",
+      "stem": "Du skal fylle drivstoff og starte på nytt. Sett handlingene i riktig rekkefølge.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flytt sagen bort fra stedet der du fylte"
+        },
+        {
+          "id": "b",
+          "text": "Start sagen"
+        },
+        {
+          "id": "c",
+          "text": "Fyll drivstoff, uten røyk og uten varme ting i nærheten"
+        },
+        {
+          "id": "d",
+          "text": "Stopp motoren og la den kjøle seg noen minutter"
+        }
+      ],
+      "correct": [
+        "d",
+        "c",
+        "a",
+        "b"
+      ],
+      "explanation": "Motoren skal kjøle seg før du fyller, og sagen skal flyttes bort fra stedet der du fylte før du starter den.",
+      "sourceIds": [
+        "HQ-440"
+      ],
+      "stepIds": [
+        "step-drivstoff"
+      ]
+    },
+    {
+      "id": "q-arstid-001",
+      "type": "multiple-choice",
+      "stem": "Det er juli, og du vil felle et tre fordi det gir litt skygge. Det haster ikke. Hva er et godt råd?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vent til sen høst eller vinter, utenfor hekketiden"
+        },
+        {
+          "id": "b",
+          "text": "Fell det i juni, da hekker ingen fugler"
+        },
+        {
+          "id": "c",
+          "text": "Fell det nå, løvet beskytter deg"
+        },
+        {
+          "id": "d",
+          "text": "Fell det om natten, da er det kjøligere"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Sen høst og vinter er mest praktisk. Vår og sommer hekker mange fugler, og felling som ikke haster bør legges utenfor hekketiden.",
+      "sourceIds": [
+        "HL",
+        "LIEN",
+        "JHS"
+      ],
+      "stepIds": [
+        "step-arstid-og-vaer"
+      ]
+    },
+    {
+      "id": "q-arstid-002",
+      "type": "multiple-choice",
+      "stem": "Hvorfor er det vanskeligere å vurdere et tre om sommeren?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kronen er lett å se gjennom"
+        },
+        {
+          "id": "b",
+          "text": "Treet er lettere"
+        },
+        {
+          "id": "c",
+          "text": "Bakken er frossen"
+        },
+        {
+          "id": "d",
+          "text": "Løvet kan skjule råte"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Om sommeren kan løvet skjule råte. Et løvfritt tre gir bedre oversikt.",
+      "sourceIds": [
+        "HL",
+        "LIEN",
+        "JHS"
+      ],
+      "stepIds": [
+        "step-arstid-og-vaer"
+      ]
+    },
+    {
+      "id": "q-arstid-003",
+      "type": "multiple-choice",
+      "stem": "Det er desember. Et tre har fått en stor sprekk og heller litt mer for hver uke. Hva legger du til grunn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du venter til det blåser, så du ser hvordan det beveger seg"
+        },
+        {
+          "id": "b",
+          "text": "Du venter til løvet har kommet"
+        },
+        {
+          "id": "c",
+          "text": "Treet er farlig nå, og venter ikke på riktig årstid"
+        },
+        {
+          "id": "d",
+          "text": "Du venter til våren, da er treet lettere"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Et farlig tre, med sprekker, økende helning eller stormskade, venter ikke på riktig årstid.",
+      "sourceIds": [
+        "HL",
+        "JHS"
+      ],
+      "stepIds": [
+        "step-arstid-og-vaer"
+      ]
+    },
+    {
+      "id": "q-arstid-004",
+      "type": "multiple-choice",
+      "stem": "Hvilken av disse situasjonene betyr at du ikke feller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treet har ingen blader"
+        },
+        {
+          "id": "b",
+          "text": "Det blåser sterkt og bakken er glatt"
+        },
+        {
+          "id": "c",
+          "text": "Det er kaldt og bakken er frossen"
+        },
+        {
+          "id": "d",
+          "text": "Det er tidlig morgen og tørt"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Ikke fell i sterk vind, i dårlig sikt eller på glatt bakke.",
+      "sourceIds": [
+        "STIHL",
+        "HL"
+      ],
+      "stepIds": [
+        "step-arstid-og-vaer"
+      ]
+    },
+    {
+      "id": "q-vurder-001",
+      "type": "multiple-choice",
+      "stem": "Hvordan kan du måle hvor mye et tre heller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Med et lodd, for eksempel en mutter i en snor"
+        },
+        {
+          "id": "b",
+          "text": "Ved å stå rett under kronen og se opp"
+        },
+        {
+          "id": "c",
+          "text": "Ved å måle omkretsen"
+        },
+        {
+          "id": "d",
+          "text": "Ved å dra i en grein"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Mål hellingen med et lodd, for eksempel en mutter i en snor.",
+      "sourceIds": [
+        "HQ-FORB",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-vurder-treet"
+      ]
+    },
+    {
+      "id": "q-vurder-002",
+      "type": "multiple-choice",
+      "stem": "Et tre er bare 10 cm tykt, og du tenker at du kan hoppe over felleskåret. Hva sier kurset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Små trær trenger ikke felleskår"
+        },
+        {
+          "id": "b",
+          "text": "Felleskår er bare for trær som heller"
+        },
+        {
+          "id": "c",
+          "text": "Det gjelder bare trær over 30 cm"
+        },
+        {
+          "id": "d",
+          "text": "Intet tre er for lite til felleskår, og uhell skjer ofte på små trær"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Intet tre er for lite til felleskår. Uhell skjer ofte på små trær.",
+      "sourceIds": [
+        "MSK"
+      ],
+      "stepIds": [
+        "step-vurder-treet"
+      ]
+    },
+    {
+      "id": "q-vurder-003",
+      "type": "multiple-choice",
+      "stem": "Du ser opp i et tre og ser tørre greiner. Hva skal du særlig se etter før du feller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bare fargen på løvet"
+        },
+        {
+          "id": "b",
+          "text": "Bare avstanden til veien"
+        },
+        {
+          "id": "c",
+          "text": "Råte, sprekker og skader, og om tørre eller brukne greiner kan falle ned fra treet eller nabotrærne"
+        },
+        {
+          "id": "d",
+          "text": "Bare hvor tykk stammen er"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Se etter råte, sprekker og andre skader, og om tørre eller brukne greiner kan falle ned fra treet eller nabotrærne.",
+      "sourceIds": [
+        "HQ-FORB",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-vurder-treet"
+      ]
+    },
+    {
+      "id": "q-vurder-004",
+      "type": "multiple-choice",
+      "stem": "Du skal kviste lave greiner på et felt tre. Hvor står du, og hvilken del av sverdet bruker du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bak sagen, og oversiden av sverdet"
+        },
+        {
+          "id": "b",
+          "text": "Med stammen mellom deg og sagen, og undersiden av sverdet"
+        },
+        {
+          "id": "c",
+          "text": "Foran treet, og sverdspissen"
+        },
+        {
+          "id": "d",
+          "text": "Ved siden av stammen, og oversiden av sverdet"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Kvist lave greiner med undersiden av sverdet, med stammen mellom deg og sagen.",
+      "sourceIds": [
+        "HQ-FORB",
+        "FK"
+      ],
+      "stepIds": [
+        "step-vurder-treet"
+      ]
+    },
+    {
+      "id": "q-fallsone-001",
+      "type": "multiple-choice",
+      "stem": "Treet er 18 m høyt. Hvor nær kan andre komme når du feller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingen nærmere enn 36 m, altså 2 trelengder"
+        },
+        {
+          "id": "b",
+          "text": "Ingen nærmere enn 5 m"
+        },
+        {
+          "id": "c",
+          "text": "Ingen nærmere enn 18 m, altså 1 trelengde"
+        },
+        {
+          "id": "d",
+          "text": "Ingen nærmere enn 9 m"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Ingen andre skal være nærmere enn 2 trelengder når du feller. Én kilde sier at én trelengde holder hvis du er alene, men kurset bruker 2 trelengder i alle tilfeller.",
+      "sourceIds": [
+        "HQ-FORB"
+      ],
+      "stepIds": [
+        "step-fallsone-og-fluktvei"
+      ]
+    },
+    {
+      "id": "q-fallsone-002",
+      "type": "multiple-choice",
+      "stem": "Hvordan måler du høyden på treet med en pinne?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold pinnen inntil stammen og mål hvor høyt du rekker"
+        },
+        {
+          "id": "b",
+          "text": "Mål skyggen til treet ved middagstid"
+        },
+        {
+          "id": "c",
+          "text": "Tell skritt rundt stammen"
+        },
+        {
+          "id": "d",
+          "text": "Hold pinnen med strak arm og gå bakover til den ser like lang ut som treet. Da er avstanden til treet lik høyden"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Når pinnen med strak arm ser like lang ut som treet, er avstanden til treet lik høyden. Legg på god margin.",
+      "sourceIds": [
+        "HQ-FORB",
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-fallsone-og-fluktvei"
+      ]
+    },
+    {
+      "id": "q-fallsone-003",
+      "type": "multiple-choice",
+      "stem": "Treet begynner å falle. Hvordan går du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ut til siden"
+        },
+        {
+          "id": "b",
+          "text": "Du blir stående og følger med"
+        },
+        {
+          "id": "c",
+          "text": "Skrått bakover langs fluktveien"
+        },
+        {
+          "id": "d",
+          "text": "Rett bakover"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Gå skrått bakover langs fluktveien, aldri rett bakover og aldri ut til siden. Rota kan slå opp.",
+      "sourceIds": [
+        "MSK",
+        "HQ-FORB"
+      ],
+      "stepIds": [
+        "step-fallsone-og-fluktvei"
+      ]
+    },
+    {
+      "id": "q-fallsone-004",
+      "type": "multiple-choice",
+      "stem": "Hvor mange fluktveier rydder du, og i hvilken retning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To, rett ut til hver side"
+        },
+        {
+          "id": "b",
+          "text": "To, ca. 45° skrått bakover på hver side av fallretningen"
+        },
+        {
+          "id": "c",
+          "text": "Én, rett bakover"
+        },
+        {
+          "id": "d",
+          "text": "Én, rett frem under treet"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Rydd to fluktveier, ca. 45° skrått bakover på hver side av fallretningen.",
+      "sourceIds": [
+        "HQ-FORB",
+        "MSK",
+        "FK"
+      ],
+      "stepIds": [
+        "step-fallsone-og-fluktvei"
+      ]
+    },
+    {
+      "id": "q-felleskar-001",
+      "type": "multiple-choice",
+      "stem": "Stammen er 30 cm tykk. Omtrent hvor dypt skal felleskåret være?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 til 7,5 cm"
+        },
+        {
+          "id": "b",
+          "text": "20 cm"
+        },
+        {
+          "id": "c",
+          "text": "1 til 2 cm"
+        },
+        {
+          "id": "d",
+          "text": "15 cm"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Felleskåret skal være ca. 20–25 % av diameteren dypt, altså en femdel til en firedel.",
+      "sourceIds": [
+        "HQ-STYR"
+      ],
+      "stepIds": [
+        "step-felleskar"
+      ]
+    },
+    {
+      "id": "q-felleskar-002",
+      "type": "multiple-choice",
+      "stem": "Omtrent hvor åpent skal felleskåret være?",
+      "options": [
+        {
+          "id": "a",
+          "text": "120°"
+        },
+        {
+          "id": "b",
+          "text": "45°"
+        },
+        {
+          "id": "c",
+          "text": "20–30°"
+        },
+        {
+          "id": "d",
+          "text": "70–80°"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Felleskåret skal være ca. 70–80° åpent.",
+      "sourceIds": [
+        "HQ-STYR",
+        "MSK",
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-felleskar"
+      ]
+    },
+    {
+      "id": "q-felleskar-003",
+      "type": "multiple-choice",
+      "stem": "Hvilket snitt skjærer du først i felleskåret?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Det du selv foretrekker"
+        },
+        {
+          "id": "b",
+          "text": "Begge samtidig"
+        },
+        {
+          "id": "c",
+          "text": "Det skrå snittet ovenfra, så det vannrette"
+        },
+        {
+          "id": "d",
+          "text": "Det vannrette snittet, så det skrå nedenfra"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Skjær først skrått ovenfra, så det vannrette snittet. Snittene skal møtes nøyaktig, og underskjæret må ikke gå for dypt.",
+      "sourceIds": [
+        "HQ-STYR",
+        "MSK"
+      ],
+      "stepIds": [
+        "step-felleskar"
+      ]
+    },
+    {
+      "id": "q-felleskar-004",
+      "type": "multiple-choice",
+      "stem": "Hvor bredt skal felleskåret være innerst, og hvor måles diameteren?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Minst 2/3 av diameteren, målt ved bakken"
+        },
+        {
+          "id": "b",
+          "text": "Minst 2/3 av diameteren, målt i brysthøyde"
+        },
+        {
+          "id": "c",
+          "text": "Høyst 1/3 av diameteren, målt ved bakken"
+        },
+        {
+          "id": "d",
+          "text": "Høyst 1/3 av diameteren, målt i brysthøyde"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Innerst skal felleskåret være minst 2/3 av diameteren bredt, målt i brysthøyde.",
+      "sourceIds": [
+        "MSK"
+      ],
+      "stepIds": [
+        "step-felleskar"
+      ]
+    },
+    {
+      "id": "q-felleskar-005",
+      "type": "multiple-choice",
+      "stem": "STIHL sier maks 20 % dybde for små trær, mens kurset sier ca. 20–25 %. Hva gjør du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Følger bruksanvisningen til sagen, og tar kurs"
+        },
+        {
+          "id": "b",
+          "text": "Velger alltid det største tallet"
+        },
+        {
+          "id": "c",
+          "text": "Velger alltid det minste tallet"
+        },
+        {
+          "id": "d",
+          "text": "Gjetter ut fra hvordan treet ser ut"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kildene oppgir litt ulike tall. Kurset ber deg følge bruksanvisningen til sagen og ta kurs.",
+      "sourceIds": [
+        "HQ-STYR",
+        "MSK",
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-felleskar"
+      ]
+    },
+    {
+      "id": "q-brytekant-001",
+      "type": "multiple-choice",
+      "stem": "Treet er 30 cm tykt i brysthøyde. Hvor tykk bør brytekanten være?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ca. 10 cm"
+        },
+        {
+          "id": "b",
+          "text": "Ca. 0,5 cm"
+        },
+        {
+          "id": "c",
+          "text": "Ingen, du sager helt gjennom"
+        },
+        {
+          "id": "d",
+          "text": "Minst 3 cm (10 %), og helst ikke over 4,5 cm (15 %)"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Brytekanten skal være minst 10 % og helst ikke over 15 % av diameteren i brysthøyde. Et tre på 30 cm gir 3 cm.",
+      "sourceIds": [
+        "MSK",
+        "STIHL",
+        "FK"
+      ],
+      "stepIds": [
+        "step-brytekant-og-hovedskjaer"
+      ]
+    },
+    {
+      "id": "q-brytekant-002",
+      "type": "multiple-choice",
+      "stem": "Du er nær ved å skjære ferdig hovedskjæret. Hva gjør du med brytekanten?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du fjerner den med øks"
+        },
+        {
+          "id": "b",
+          "text": "Du stikker tuppen inn for å få den jevn"
+        },
+        {
+          "id": "c",
+          "text": "Du sager ikke gjennom den og stikker ikke tuppen inn"
+        },
+        {
+          "id": "d",
+          "text": "Du sager gjennom den så treet faller raskere"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Brytekanten skal være jevn. Ikke sag gjennom den, og ikke stikk tuppen inn.",
+      "sourceIds": [
+        "HQ-HOV",
+        "MSK"
+      ],
+      "stepIds": [
+        "step-brytekant-og-hovedskjaer"
+      ]
+    },
+    {
+      "id": "q-brytekant-003",
+      "type": "multiple-choice",
+      "stem": "Når setter du inn kile eller fellespett?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aldri, det er bare for fagfolk"
+        },
+        {
+          "id": "b",
+          "text": "Før treet kan sette seg, så sagen ikke kiler seg fast"
+        },
+        {
+          "id": "c",
+          "text": "Når du har gått til fluktveien"
+        },
+        {
+          "id": "d",
+          "text": "Etter at treet har falt"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Sett inn kile eller fellespett før treet kan sette seg, så sagen ikke kiler seg fast og treet ikke faller bakover. Ha med fellespett eller fellekile.",
+      "sourceIds": [
+        "HQ-HOV",
+        "MSK",
+        "FK"
+      ],
+      "stepIds": [
+        "step-brytekant-og-hovedskjaer"
+      ]
+    },
+    {
+      "id": "q-brytekant-004",
+      "type": "multiple-choice",
+      "stem": "Treet lener kraftig fremover, og du tenker å sage rett bakfra. Hva sier kurset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treet kan kløyve seg. Det krever en annen teknikk, som kurset ikke lærer bort"
+        },
+        {
+          "id": "b",
+          "text": "Det går fint hvis brytekanten er 10 %"
+        },
+        {
+          "id": "c",
+          "text": "Det går fint hvis du bruker kile"
+        },
+        {
+          "id": "d",
+          "text": "Det går fint med batterisag"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Luter treet kraftig fremover, kan det kløyve seg hvis du sager rett bakfra.",
+      "sourceIds": [
+        "HQ-HOV"
+      ],
+      "stepIds": [
+        "step-brytekant-og-hovedskjaer"
+      ]
+    },
+    {
+      "id": "q-brytekant-005",
+      "type": "multiple-choice",
+      "stem": "Du leser om «innstikk» og «sikre hjørnet». Hva sier kurset om dem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De erstatter felleskåret"
+        },
+        {
+          "id": "b",
+          "text": "De gjelder bare for små trær"
+        },
+        {
+          "id": "c",
+          "text": "De er enkle teknikker alle bør bruke"
+        },
+        {
+          "id": "d",
+          "text": "De er mer avanserte teknikker der feil gir stor fare for kast. Kurset nevner dem, men lærer dem ikke bort"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Innstikk og sikre hjørnet er mer avanserte teknikker, og feil gir stor fare for kast.",
+      "sourceIds": [
+        "HQ-HOV"
+      ],
+      "stepIds": [
+        "step-brytekant-og-hovedskjaer"
+      ]
+    },
+    {
+      "id": "q-galt-001",
+      "type": "multiple-choice",
+      "stem": "Et felt tre har satt seg fast i et annet tre. Hva er det, og hva gjør du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Et hengetre. Du feller et annet tre over det"
+        },
+        {
+          "id": "b",
+          "text": "Et hengetre. Du arbeider under det for å få det løs"
+        },
+        {
+          "id": "c",
+          "text": "Et hengetre. Du merker området med varselteip og ber om hjelp"
+        },
+        {
+          "id": "d",
+          "text": "Et gammelt tre. Du kapper det ved roten"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Et hengetre er alltid farlig, og det er ingen grunn til å skynde seg. Merk området og be om hjelp.",
+      "sourceIds": [
+        "HQ-HENG"
+      ],
+      "stepIds": [
+        "step-nar-noe-gar-galt"
+      ]
+    },
+    {
+      "id": "q-galt-002",
+      "type": "multiple-choice",
+      "stem": "Hvilken av disse gjør du aldri ved et hengetre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ber om hjelp"
+        },
+        {
+          "id": "b",
+          "text": "Prøver å felle et tre som allerede er felt"
+        },
+        {
+          "id": "c",
+          "text": "Rådfører deg med en ekspert"
+        },
+        {
+          "id": "d",
+          "text": "Merker området med varselteip"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Du skal aldri felle et annet tre over det, prøve å felle et tre som allerede er felt, arbeide i faresonen under det eller gå fra det uten å merke området med varselteip.",
+      "sourceIds": [
+        "HQ-HENG"
+      ],
+      "stepIds": [
+        "step-nar-noe-gar-galt"
+      ]
+    },
+    {
+      "id": "q-galt-003",
+      "type": "multiple-choice",
+      "stem": "Hva hindrer en kile eller et fellespett som er satt inn i tide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At sagen kiler seg fast, og at treet faller bakover"
+        },
+        {
+          "id": "b",
+          "text": "At brytekanten blir for tykk"
+        },
+        {
+          "id": "c",
+          "text": "At treet faller for sakte"
+        },
+        {
+          "id": "d",
+          "text": "At felleskåret blir for stort"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kile eller fellespett i tide hindrer at sagen kiler seg fast og at treet faller bakover.",
+      "sourceIds": [
+        "HQ-HOV",
+        "MSK"
+      ],
+      "stepIds": [
+        "step-nar-noe-gar-galt"
+      ]
+    },
+    {
+      "id": "q-ikkeselv-001",
+      "type": "multiple-choice",
+      "stem": "Greinene på treet du skal beskjære, står tett på en strømledning. Hva gjør du?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du kapper greinene forsiktig med batterisag"
+        },
+        {
+          "id": "b",
+          "text": "Du slår av sikringen hjemme og kapper dem"
+        },
+        {
+          "id": "c",
+          "text": "Du kapper dem med isolerte hansker"
+        },
+        {
+          "id": "d",
+          "text": "Du gjør ikke jobben selv, og kontakter netteieren"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Står treet eller greinene tett på en strømledning, skal du ikke gjøre jobben selv. Kontakt netteieren.",
+      "sourceIds": [
+        "ELVIA"
+      ],
+      "stepIds": [
+        "step-nar-du-ikke-skal-felle-selv"
+      ]
+    },
+    {
+      "id": "q-ikkeselv-002",
+      "type": "order",
+      "stem": "Et tre har falt på en strømledning. Elvia sier at ledningen er farlig for alle innen 40 m. Sett det du gjør i riktig rekkefølge.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold avstand"
+        },
+        {
+          "id": "b",
+          "text": "Ring netteierens driftssentral"
+        },
+        {
+          "id": "c",
+          "text": "Gå unna"
+        }
+      ],
+      "correct": [
+        "c",
+        "a",
+        "b"
+      ],
+      "explanation": "Har et tre falt på en strømledning, er ledningen strømførende og farlig for alle innen 40 m. Gå unna, hold avstand og ring netteierens driftssentral.",
+      "sourceIds": [
+        "ELVIA",
+        "ELVIA-T"
+      ],
+      "stepIds": [
+        "step-nar-du-ikke-skal-felle-selv"
+      ]
+    },
+    {
+      "id": "q-ikkeselv-003",
+      "type": "multiple-choice",
+      "stem": "Treet du vil felle, kan falle ut i en riksvei. Hva stemmer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du trenger ingenting, siden arbeidet ikke er lønnet"
+        },
+        {
+          "id": "b",
+          "text": "Du må ha opplæring i arbeidsvarsling, arbeidet må varsles før det starter, og et råd er å ikke gjøre jobben alene"
+        },
+        {
+          "id": "c",
+          "text": "Du må ha skriftlig tillatelse fra naboen"
+        },
+        {
+          "id": "d",
+          "text": "Du trenger bare opplæring hvis du er lønnet"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Alle som skal arbeide på riks- eller fylkesvei, må ha opplæring i arbeidsvarsling, også når arbeidet ikke er lønnet.",
+      "sourceIds": [
+        "SVV"
+      ],
+      "stepIds": [
+        "step-nar-du-ikke-skal-felle-selv"
+      ]
+    },
+    {
+      "id": "q-ikkeselv-004",
+      "type": "multiple-choice",
+      "stem": "En eik i hagen din er synlig hul, og diameteren i brysthøyde er 35 cm. Hva er riktig?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Den regnes som en utvalgt naturtype, fordi synlig hule eiker regnes med fra 30 cm"
+        },
+        {
+          "id": "b",
+          "text": "Den regnes med bare hvis den står i produktiv skog"
+        },
+        {
+          "id": "c",
+          "text": "Den regnes ikke med, fordi grensen er 63 cm for alle eiker"
+        },
+        {
+          "id": "d",
+          "text": "Den regnes med bare hvis den er over 90 cm"
+        }
+      ],
+      "correct": "a",
+      "explanation": "En eik på minst 63 cm, eller synlig hul og minst 30 cm, regnes som en utvalgt naturtype. Diameteren måles i brysthøyde, 1,3 m over bakken. Eiker i produktiv skog er unntatt.",
+      "sourceIds": [
+        "UNT",
+        "SF"
+      ],
+      "stepIds": [
+        "step-nar-du-ikke-skal-felle-selv"
+      ]
+    },
+    {
+      "id": "q-ikkeselv-005",
+      "type": "multiple-choice",
+      "stem": "Du har fulgt en veiledning som gjelder trær opptil 15 cm. Treet i hagen din er 40 cm tykt. Hva er rådet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fell i to omganger"
+        },
+        {
+          "id": "b",
+          "text": "Bruk samme veiledning med en lengre sag"
+        },
+        {
+          "id": "c",
+          "text": "Bruk samme veiledning, men sag langsommere"
+        },
+        {
+          "id": "d",
+          "text": "Vurder fagfolk eller kurs"
+        }
+      ],
+      "correct": "d",
+      "explanation": "STIHL-veiledningen gjelder bare trær opptil 15 cm. Er treet større, bør du vurdere fagfolk eller kurs.",
+      "sourceIds": [
+        "STIHL"
+      ],
+      "stepIds": [
+        "step-nar-du-ikke-skal-felle-selv"
+      ]
+    },
+    {
+      "id": "q-regler-001",
+      "type": "multiple-choice",
+      "stem": "Treet ditt er 15 m høyt og står 4 m fra naboens hus. Hva sier grannelova § 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Naboen kan felle treet selv uten varsel"
+        },
+        {
+          "id": "b",
+          "text": "Ingenting, avstanden er over 1 m"
+        },
+        {
+          "id": "c",
+          "text": "Naboen kan i noen tilfeller kreve treet fjernet, fordi det står nærmere enn 1/3 av trehøyden"
+        },
+        {
+          "id": "d",
+          "text": "Treet må alltid felles av kommunen"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Naboen kan kreve et tre fjernet hvis det står nærmere naboens hus, hage, tun eller dyrka jord enn 1/3 av trehøyden. Det gjelder bare hvis treet er til skade eller særlig ulempe.",
+      "sourceIds": [
+        "GRL"
+      ],
+      "stepIds": [
+        "step-regler"
+      ]
+    },
+    {
+      "id": "q-regler-002",
+      "type": "multiple-choice",
+      "stem": "Greiner fra treet ditt stikker inn over naboens hage og er til nevneverdig skade. Hva må naboen gjøre før han kapper dem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingenting, han kan kappe med en gang"
+        },
+        {
+          "id": "b",
+          "text": "Varsle deg og gi rimelig tid"
+        },
+        {
+          "id": "c",
+          "text": "Kjøpe treet av deg"
+        },
+        {
+          "id": "d",
+          "text": "Søke kommunen om tillatelse"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Naboen kan kappe greiner og røtter som stikker inn over grensen og er til nevneverdig skade eller ulempe. For trær og greiner må naboen først varsle og gi rimelig tid.",
+      "sourceIds": [
+        "GRL"
+      ],
+      "stepIds": [
+        "step-regler"
+      ]
+    },
+    {
+      "id": "q-regler-003",
+      "type": "multiple-choice",
+      "stem": "Du vil felle et tre på egen tomt i Oslo. Hva er riktig?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Det krever i utgangspunktet ikke søknad, men treet kan være vernet i reguleringsplanen eller kommuneplanen"
+        },
+        {
+          "id": "b",
+          "text": "Det er bare regler for trær ved bekker"
+        },
+        {
+          "id": "c",
+          "text": "Det er aldri regler for trær på egen tomt"
+        },
+        {
+          "id": "d",
+          "text": "Det krever alltid søknad"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Oslo kommune skriver at felling på egen tomt i utgangspunktet ikke krever søknad, men at treet kan være vernet. Sjekk med kommunen før du feller.",
+      "sourceIds": [
+        "OSLO"
+      ],
+      "stepIds": [
+        "step-regler"
+      ]
+    },
+    {
+      "id": "q-regler-004",
+      "type": "multiple-choice",
+      "stem": "Finnes det en nasjonal hekketid som forbyr felling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, 1. mai–1. september over hele landet"
+        },
+        {
+          "id": "b",
+          "text": "Nei, og reir har ingen betydning"
+        },
+        {
+          "id": "c",
+          "text": "Ja, 1. april–1. august over hele landet"
+        },
+        {
+          "id": "d",
+          "text": "Nei. Bærum kommune ber folk unngå felling 1. april–1. august, et lokalt eksempel"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Det finnes ingen nasjonal hekketid. Naturmangfoldloven § 15 sier likevel at du skal unngå unødig skade på reir.",
+      "sourceIds": [
+        "BAERUM",
+        "NML"
+      ],
+      "stepIds": [
+        "step-regler",
+        "step-arstid-og-vaer"
+      ]
+    },
+    {
+      "id": "q-regler-005",
+      "type": "multiple-choice",
+      "stem": "Et tre står på naboens eiendom og tar sol fra deg. Hva er det å felle det selv?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Allemannsrett"
+        },
+        {
+          "id": "b",
+          "text": "Greit hvis du varsler etterpå"
+        },
+        {
+          "id": "c",
+          "text": "Selvtekt"
+        },
+        {
+          "id": "d",
+          "text": "Greit i vinterhalvåret"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Huseierne skriver at det er selvtekt å felle trær på en annen persons eiendom.",
+      "sourceIds": [
+        "HUS"
+      ],
+      "stepIds": [
+        "step-regler"
+      ]
+    },
+    {
+      "id": "q-alene-001",
+      "type": "multiple-choice",
+      "stem": "Du må jobbe alene. Hva sier kurset at du gjør?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Har kontakt hver dag"
+        },
+        {
+          "id": "b",
+          "text": "Sier fra til noen hvor du er, har mobiltelefon eller radio, og går aldri mer enn 3 timer uten kontakt"
+        },
+        {
+          "id": "c",
+          "text": "Sier fra til noen etterpå, og har mobilen i bilen"
+        },
+        {
+          "id": "d",
+          "text": "Jobber uten å si fra, så ingen blir urolige"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Ikke jobb alene. Jobber du likevel alene, si fra til noen om hvor du er, og ha mobiltelefon eller radio. Gå aldri mer enn 3 timer uten kontakt med noen.",
+      "sourceIds": [
+        "SK",
+        "HQ",
+        "FK2"
+      ],
+      "stepIds": [
+        "step-ikke-alene-og-veien-videre"
+      ]
+    },
+    {
+      "id": "q-alene-002",
+      "type": "multiple-choice",
+      "stem": "Du har brukt motorsag i 20 år. Hva sier kurset om å ta kurs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ta kurs, også om du har erfaring"
+        },
+        {
+          "id": "b",
+          "text": "Kurs trengs bare om du felles trær over 30 cm"
+        },
+        {
+          "id": "c",
+          "text": "Kurs er bare for nybegynnere"
+        },
+        {
+          "id": "d",
+          "text": "Kurs trengs bare for batterisager"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Ta kurs, også om du har erfaring.",
+      "sourceIds": [
+        "MSK",
+        "HQ"
+      ],
+      "stepIds": [
+        "step-ikke-alene-og-veien-videre"
+      ]
+    },
+    {
+      "id": "q-alene-003",
+      "type": "multiple-choice",
+      "stem": "Hva stemmer om Skogkurs-kurset «Bruk og vedlikehold av motorsag»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Det varer 15 timer, og Felleklar gir deg kursbevis"
+        },
+        {
+          "id": "b",
+          "text": "Det er bare for arbeidstakere"
+        },
+        {
+          "id": "c",
+          "text": "Det varer 3 timer, og du får kursbevis"
+        },
+        {
+          "id": "d",
+          "text": "Det varer 15 timer, fordelt på to arbeidsdager, og du får kursbevis"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Kurset varer 15 timer, fordelt på to arbeidsdager, og er for alle som bruker motorsag. Du får kursbevis. Felleklar er ikke et kurs og gir ikke kursbevis.",
+      "sourceIds": [
+        "SKOGKURS"
+      ],
+      "stepIds": [
+        "step-ikke-alene-og-veien-videre"
+      ]
+    },
+    {
+      "id": "q-alene-004",
+      "type": "multiple-choice",
+      "stem": "Hvem har ansvar for dokumentert sikkerhetsopplæring når en arbeidstaker bruker bærbar kjedesag på jobb?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Selgeren av sagen"
+        },
+        {
+          "id": "b",
+          "text": "Arbeidstakeren alene"
+        },
+        {
+          "id": "c",
+          "text": "Arbeidsgiveren, og kravet gjelder arbeidstakere"
+        },
+        {
+          "id": "d",
+          "text": "Alle private som eier en sag"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Arbeidsgiver har ansvar for at arbeidstaker får dokumentert sikkerhetsopplæring. Kravet gjelder arbeidstakere.",
+      "sourceIds": [
+        "ARBT",
+        "AML"
+      ],
+      "stepIds": [
+        "step-ikke-alene-og-veien-videre"
+      ]
+    },
+    {
+      "id": "q-felling-001",
+      "type": "order",
+      "stem": "Sett stegene i en felling i den rekkefølgen kurset tar dem.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skjær felleskåret"
+        },
+        {
+          "id": "b",
+          "text": "Vurder treet: råte, sprekker, helling og hindringer"
+        },
+        {
+          "id": "c",
+          "text": "Mål fallsonen og rydd to fluktveier"
+        },
+        {
+          "id": "d",
+          "text": "Skjær hovedskjæret og sett inn kile før treet kan sette seg"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "a",
+        "d"
+      ],
+      "explanation": "Kurset tar dem i denne rekkefølgen: først vurderer du treet, så fallsone og fluktvei, så felleskåret og til slutt brytekant, hovedskjær og kile.",
+      "sourceIds": [
+        "HQ-FORB",
+        "HQ-STYR",
+        "HQ-HOV",
+        "MSK"
+      ],
+      "stepIds": [
+        "step-vurder-treet",
+        "step-fallsone-og-fluktvei",
+        "step-felleskar",
+        "step-brytekant-og-hovedskjaer"
+      ]
+    }
+  ]
+}

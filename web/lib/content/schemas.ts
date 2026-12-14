@@ -73,3 +73,47 @@ export type CourseStep = z.infer<typeof courseStepSchema> & {
   slug: string;
   body: string;
 };
+
+const QUESTION_ID = /^q-[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}$/;
+
+/** One answer option; the text is always the bank's (no image questions). */
+export const questionOptionSchema = z.strictObject({
+  id: z.string().min(1),
+  text: z.string().trim().min(1),
+});
+
+const questionBase = {
+  id: z.string().regex(QUESTION_ID, "må være q-<slug>-NNN"),
+  stem: z.string().trim().min(1),
+  options: z.array(questionOptionSchema).min(2),
+  explanation: z.string().trim().min(1),
+  sourceIds: z.array(z.string().min(1)).min(1, "minst én kilde"),
+  stepIds: z.array(z.string().min(1)).min(1, "minst ett steg"),
+};
+
+/**
+ * One question in content/quiz/question-bank.json (AR8). A multiple-choice
+ * `correct` is one option id; an order `correct` is the full sequence of
+ * option ids. api pytest is the full validator; this stops a malformed file.
+ */
+export const questionSchema = z.discriminatedUnion("type", [
+  z.strictObject({
+    ...questionBase,
+    type: z.literal("multiple-choice"),
+    correct: z.string().min(1),
+  }),
+  z.strictObject({
+    ...questionBase,
+    type: z.literal("order"),
+    correct: z.array(z.string().min(1)).min(2),
+  }),
+]);
+
+export const questionBankSchema = z.strictObject({
+  version: z.number().int().min(1),
+  questions: z.array(questionSchema).min(1),
+});
+
+export type QuestionOption = z.infer<typeof questionOptionSchema>;
+export type Question = z.infer<typeof questionSchema>;
+export type QuestionBank = z.infer<typeof questionBankSchema>;

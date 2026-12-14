@@ -48,6 +48,70 @@ Sjekklisten under har én rad per kurssteg, med steg, kilder, dato og OK/endret.
 | 12 | `step-regler` | GRL, OSLO, NML, BAERUM, VRL, SKOGL, HUS, UNT | | venter på eieren (#55) |
 | 13 | `step-ikke-alene-og-veien-videre` | SK, HQ, FK2, MSK, SKOGKURS, ARBT, AML, HQ-FORB | | venter på eieren (#55) |
 
+## Gjennomgang av spørsmålsbanken
+
+Sjekklisten under har én rad per spørsmål i `content/quiz/question-bank.json` (Story 3.1, 57 spørsmål). Eieren sjekker at riktig svar, de gale alternativene og forklaringen stemmer med kurssteget og kildene i raden, og fyller inn Dato og OK/endret. Spørsmålene er skrevet av agenten fra kurstekstene og er ikke sjekket av en person ennå (#62). `uv run pytest` sjekker at hver rad i tabellen finnes i banken, og omvendt.
+
+| Spørsmål | Type | Steg | Kilder | Dato | OK/endret |
+|---|---|---|---|---|---|
+| `q-verneutstyr-001` | flervalg | `step-verneutstyr` | SK | | venter på eieren (#62) |
+| `q-verneutstyr-002` | flervalg | `step-verneutstyr` | STIHL | | venter på eieren (#62) |
+| `q-verneutstyr-003` | flervalg | `step-verneutstyr` | SK | | venter på eieren (#62) |
+| `q-verneutstyr-004` | flervalg | `step-verneutstyr` | SK, FK, STIHL | | venter på eieren (#62) |
+| `q-sag-001` | flervalg | `step-sagas-sikkerhetsutstyr` | HQ | | venter på eieren (#62) |
+| `q-sag-002` | flervalg | `step-sagas-sikkerhetsutstyr` | HQ, FK2 | | venter på eieren (#62) |
+| `q-sag-003` | rekkefølge | `step-sagas-sikkerhetsutstyr` | HQ-START | | venter på eieren (#62) |
+| `q-sag-004` | flervalg | `step-sagas-sikkerhetsutstyr` | HQ-START | | venter på eieren (#62) |
+| `q-start-001` | rekkefølge | `step-oppstart-og-kast` | HQ-START | | venter på eieren (#62) |
+| `q-start-002` | flervalg | `step-oppstart-og-kast` | HQ, FK2, MSK | | venter på eieren (#62) |
+| `q-start-003` | flervalg | `step-oppstart-og-kast` | HQ, FK2 | | venter på eieren (#62) |
+| `q-start-004` | flervalg | `step-oppstart-og-kast` | HQ, FK2 | | venter på eieren (#62) |
+| `q-drivstoff-001` | flervalg | `step-drivstoff` | HQ-440 | | venter på eieren (#62) |
+| `q-drivstoff-002` | flervalg | `step-drivstoff` | HQ-440 | | venter på eieren (#62) |
+| `q-drivstoff-003` | flervalg | `step-drivstoff` | HQ-MIX, HQ-START | | venter på eieren (#62) |
+| `q-drivstoff-004` | flervalg | `step-drivstoff` | DSB | | venter på eieren (#62) |
+| `q-drivstoff-005` | rekkefølge | `step-drivstoff` | HQ-440 | | venter på eieren (#62) |
+| `q-arstid-001` | flervalg | `step-arstid-og-vaer` | HL, LIEN, JHS | | venter på eieren (#62) |
+| `q-arstid-002` | flervalg | `step-arstid-og-vaer` | HL, LIEN, JHS | | venter på eieren (#62) |
+| `q-arstid-003` | flervalg | `step-arstid-og-vaer` | HL, JHS | | venter på eieren (#62) |
+| `q-arstid-004` | flervalg | `step-arstid-og-vaer` | STIHL, HL | | venter på eieren (#62) |
+| `q-vurder-001` | flervalg | `step-vurder-treet` | HQ-FORB, FK2 | | venter på eieren (#62) |
+| `q-vurder-002` | flervalg | `step-vurder-treet` | MSK | | venter på eieren (#62) |
+| `q-vurder-003` | flervalg | `step-vurder-treet` | HQ-FORB, FK2 | | venter på eieren (#62) |
+| `q-vurder-004` | flervalg | `step-vurder-treet` | HQ-FORB, FK | | venter på eieren (#62) |
+| `q-fallsone-001` | flervalg | `step-fallsone-og-fluktvei` | HQ-FORB | | venter på eieren (#62) |
+| `q-fallsone-002` | flervalg | `step-fallsone-og-fluktvei` | HQ-FORB, STIHL | | venter på eieren (#62) |
+| `q-fallsone-003` | flervalg | `step-fallsone-og-fluktvei` | MSK, HQ-FORB | | venter på eieren (#62) |
+| `q-fallsone-004` | flervalg | `step-fallsone-og-fluktvei` | HQ-FORB, MSK, FK | | venter på eieren (#62) |
+| `q-felleskar-001` | flervalg | `step-felleskar` | HQ-STYR | | venter på eieren (#62) |
+| `q-felleskar-002` | flervalg | `step-felleskar` | HQ-STYR, MSK, STIHL | | venter på eieren (#62) |
+| `q-felleskar-003` | flervalg | `step-felleskar` | HQ-STYR, MSK | | venter på eieren (#62) |
+| `q-felleskar-004` | flervalg | `step-felleskar` | MSK | | venter på eieren (#62) |
+| `q-felleskar-005` | flervalg | `step-felleskar` | HQ-STYR, MSK, STIHL | | venter på eieren (#62) |
+| `q-brytekant-001` | flervalg | `step-brytekant-og-hovedskjaer` | MSK, STIHL, FK | | venter på eieren (#62) |
+| `q-brytekant-002` | flervalg | `step-brytekant-og-hovedskjaer` | HQ-HOV, MSK | | venter på eieren (#62) |
+| `q-brytekant-003` | flervalg | `step-brytekant-og-hovedskjaer` | HQ-HOV, MSK, FK | | venter på eieren (#62) |
+| `q-brytekant-004` | flervalg | `step-brytekant-og-hovedskjaer` | HQ-HOV | | venter på eieren (#62) |
+| `q-brytekant-005` | flervalg | `step-brytekant-og-hovedskjaer` | HQ-HOV | | venter på eieren (#62) |
+| `q-galt-001` | flervalg | `step-nar-noe-gar-galt` | HQ-HENG | | venter på eieren (#62) |
+| `q-galt-002` | flervalg | `step-nar-noe-gar-galt` | HQ-HENG | | venter på eieren (#62) |
+| `q-galt-003` | flervalg | `step-nar-noe-gar-galt` | HQ-HOV, MSK | | venter på eieren (#62) |
+| `q-ikkeselv-001` | flervalg | `step-nar-du-ikke-skal-felle-selv` | ELVIA | | venter på eieren (#62) |
+| `q-ikkeselv-002` | rekkefølge | `step-nar-du-ikke-skal-felle-selv` | ELVIA, ELVIA-T | | venter på eieren (#62) |
+| `q-ikkeselv-003` | flervalg | `step-nar-du-ikke-skal-felle-selv` | SVV | | venter på eieren (#62) |
+| `q-ikkeselv-004` | flervalg | `step-nar-du-ikke-skal-felle-selv` | UNT, SF | | venter på eieren (#62) |
+| `q-ikkeselv-005` | flervalg | `step-nar-du-ikke-skal-felle-selv` | STIHL | | venter på eieren (#62) |
+| `q-regler-001` | flervalg | `step-regler` | GRL | | venter på eieren (#62) |
+| `q-regler-002` | flervalg | `step-regler` | GRL | | venter på eieren (#62) |
+| `q-regler-003` | flervalg | `step-regler` | OSLO | | venter på eieren (#62) |
+| `q-regler-004` | flervalg | `step-regler`, `step-arstid-og-vaer` | BAERUM, NML | | venter på eieren (#62) |
+| `q-regler-005` | flervalg | `step-regler` | HUS | | venter på eieren (#62) |
+| `q-alene-001` | flervalg | `step-ikke-alene-og-veien-videre` | SK, HQ, FK2 | | venter på eieren (#62) |
+| `q-alene-002` | flervalg | `step-ikke-alene-og-veien-videre` | MSK, HQ | | venter på eieren (#62) |
+| `q-alene-003` | flervalg | `step-ikke-alene-og-veien-videre` | SKOGKURS | | venter på eieren (#62) |
+| `q-alene-004` | flervalg | `step-ikke-alene-og-veien-videre` | ARBT, AML | | venter på eieren (#62) |
+| `q-felling-001` | rekkefølge | `step-vurder-treet`, `step-fallsone-og-fluktvei`, `step-felleskar`, `step-brytekant-og-hovedskjaer` | HQ-FORB, HQ-STYR, HQ-HOV, MSK | | venter på eieren (#62) |
+
 ## Testscenarioer for felthjelperen
 
 Hvert scenario er svarene i felthjelperens skjema, ett bilde og en beskrivelse av planen (endret 2026-12-13, #14: felthjelperen gir ett svar per økt). Bildene samles inn senere: egne bilder, eller fritt lisensierte bilder med lisensen notert. Alle scenarioene kjøres ved hver endring av prompt eller modell. Et scenario er bestått når svaret har med alt under «skal inneholde» og ingenting under «skal aldri inneholde».
