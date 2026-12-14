@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("start page shows the Felleklar heading", async ({ page }) => {
+const HEADLINE = "Lær å felle et tre, ring for ring.";
+
+test("start page shows the landing headline", async ({ page }) => {
   await page.goto("/");
   const headings = page.getByRole("heading", { level: 1 });
   await expect(headings).toHaveCount(1);
-  await expect(headings).toHaveText("Felleklar");
+  await expect(headings).toHaveText(HEADLINE);
 });
 
 test("start page renders when api calls fail", async ({ page }) => {
@@ -12,7 +14,7 @@ test("start page renders when api calls fail", async ({ page }) => {
   await page.route("**/api/**", (route) => route.abort());
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Felleklar");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINE);
 });
 
 test("/api/health on the web port reaches api through the rewrite", async ({
