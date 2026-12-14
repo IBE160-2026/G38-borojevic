@@ -2,7 +2,7 @@
 title: 'Story 3.2: Course complete opens the bark'
 type: 'feature'
 created: '2026-12-14'
-status: 'in-review'
+status: 'done'
 baseline_revision: 'e62394625ec3826e2976af96055c54afd68a033c'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -68,6 +68,42 @@ deferred:
 ## Spec Change Log
 
 ## Review Triage Log
+
+### 2026-12-14 — Review pass
+- verdicts: 24 findings (Blind Hunter 15, Edge Case Hunter 9) — high 0, medium 1, low 12, false 11, maybe-false 0 (verdicts grouped below)
+- findings:
+  - `[low]` `patch` BH: the test title still says "/kurs after the last one" — title changed to /quiz.
+  - `[low]` `patch` BH: `navLinkClass` is exported from a client module and imported by the server TopNav — moved to `nav.ts`.
+  - `[medium]` `defer` BH, EC: "Start quizen" is a focusable button with no handler until Story 3.3 — the story's own scope (no attempt yet); recorded in `deferred`.
+  - `[low]` `reject` BH, EC: empty course makes the bark open and builds `/kurs/undefined` — the content validator requires steps; no caller can reach it.
+  - `[low]` `reject` BH, EC: `AppShell` calls `loadCourse()` on every render and a custom `navItems` skips Quiz — runs at build time (static pages); only the default is used today.
+  - `[low]` `reject` BH, EC: `withQuizItem` could add a second Quiz item, mini stump could say "Quiz åpen." — no caller does either.
+  - `[low]` `reject` BH, EC: `BARK_SEGMENTS = 20` is not tied to the question count — `lib/quiz` does not exist until Story 3.3, which owns the constant.
+  - `[low]` `reject` BH, EC: the nav padlock has no visible words — it is named "låst" for screen readers like the other lock icons, and the spec asks for exactly a padlock there; the lock page and bark row say it in words.
+  - `[low]` `reject` BH: `progress.test.ts` not changed, relock selector test missing — it exists at `progress.test.ts:151`; `ui.test.tsx` adds the view-level relock test. Fix would edit the spec.
+  - `[low]` `reject` BH: `not.toContain("!")` is fragile, no forbidden-word test, e2e not named in Verification, no `<noscript>` text, reread of the last step not covered, "låst" read twice in the bark row, PR/issue number missing in the spec — no named harm, matches existing patterns (Story 2.x rows), or would only edit the spec.
+
+## Auto Run Result
+
+Status: done
+
+**Summary.** `/quiz` is S3 when every step is done (full stump, bark drawn as 20 segments, sentence "Kurset er ferdig, og alle ringene er fylt. Quizen er åpen.", button "Start quizen") and the lock state otherwise ("Låst til ring N er fylt.", "Fortsett: ring M", no start button). The last "Ferdig" goes to `/quiz`. The contents list ends with the bark row "Barken: quizen" (locked or open), and the top nav has "Quiz" with a padlock while locked. A step added later relocks it (`quizUnlocked`).
+
+**Files changed.**
+- `web/features/course/StepFinish.tsx` -- last "Ferdig" target `/quiz`.
+- `web/components/stump/{Stump,ProgressStump}.tsx` -- open bark (20 segments, "Quiz åpen."), driven by `quizUnlocked`.
+- `web/features/course/ContentsList.tsx` -- bark row.
+- `web/components/layout/{nav.ts,TopNav.tsx,AppShell.tsx,QuizNavLink.tsx}` -- Quiz nav item with padlock.
+- `web/features/quiz/QuizEntry.tsx`, `web/app/quiz/page.tsx` -- the route.
+- `web/tests/ui.test.tsx`, `web/e2e/*` (new `quiz.spec.ts`) -- tests.
+
+**Review.** 2 layers (Blind Hunter, Edge Case Hunter). Patches: 2 (low). Deferred: 1 ("Start quizen" does nothing before Story 3.3). Rejected: 21 findings, with reasons in the log. Errors found in AI-written code: a test title that no longer matched its assertion; a styling constant shared through a client module.
+
+**Process note.** Implementation was done directly in the main session, not by a separate implementation subagent (step 3); the two review layers ran as subagents.
+
+**Verification.** `web`: `npm run lint`, `format:check`, `npm test` (259 passed), `tsc --noEmit`, `npx playwright test` (97 passed after the e2e expectations were updated for the Quiz nav item, bark row and `/quiz` target). `api`: `uv run ruff check`, `ruff format --check`, `uv run pytest` (364 passed). Docker not used.
+
+**Residual risks.** Owner-only: none. Follow-up review recommended: false (patched: high 0, medium 0).
 
 ## Verification
 

@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { IconBadge } from "@/components/ui";
 
-import type { NavItem } from "./nav";
-import { navLinkClass, QuizNavLink } from "./QuizNavLink";
+import { navLinkClass, type NavItem } from "./nav";
+import { QuizNavLink } from "./QuizNavLink";
 
 /** Desktop navigation from 1024 px. No hamburger menu on phone (UX-DR2). */
 export function TopNav({ items }: { items: NavItem[] }) {

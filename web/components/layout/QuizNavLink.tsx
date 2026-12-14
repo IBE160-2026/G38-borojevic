@@ -5,8 +5,7 @@ import Link from "next/link";
 import { IconBadge } from "@/components/ui";
 import { quizUnlocked, useProgress, type Progress } from "@/lib/progress";
 
-export const navLinkClass =
-  "inline-flex min-h-tap-min items-center gap-1 rounded-md px-3 text-label text-ink no-underline hover:bg-surface hover:underline";
+import { navLinkClass } from "./nav";
 
 /** The top nav "Quiz": a padlock while locked, still a link to the lock state. */
 export function QuizNavLink({

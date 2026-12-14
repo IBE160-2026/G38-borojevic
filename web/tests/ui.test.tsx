@@ -562,7 +562,7 @@ describe("StepFinishView", () => {
     expect(render("locked")).toBe("");
   });
 
-  it('"Ferdig" opens the next step, and /kurs after the last one', () => {
+  it('"Ferdig" opens the next step, and /quiz after the last one', () => {
     expect(finishHref(STEP_IDS, 0)).toBe("/kurs/step-b");
     expect(finishHref(STEP_IDS, 1)).toBe("/kurs/step-c");
     expect(finishHref(STEP_IDS, 2)).toBe("/quiz");

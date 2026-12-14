@@ -10,6 +10,10 @@ export type NavItem = {
   quizStepIds?: string[];
 };
 
+/** Shared by every TopNav link, so the Quiz link looks like the others. */
+export const navLinkClass =
+  "inline-flex min-h-tap-min items-center gap-1 rounded-md px-3 text-label text-ink no-underline hover:bg-surface hover:underline";
+
 /** TopNav items as data. AppShell adds Quiz after Kurs; Epic 4 adds Felthjelper. */
 export const baseNavItems: NavItem[] = [
   { href: "/kurs", label: "Kurs" },
