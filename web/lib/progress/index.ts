@@ -11,6 +11,7 @@ export {
   ringStates,
   STORAGE_KEY,
   stepStatus,
+  withAttemptRecorded,
   withStepCompleted,
   type Progress,
   type RingState,

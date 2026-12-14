@@ -60,6 +60,24 @@ export function withStepCompleted(
 }
 
 /**
+ * Progress after a graded attempt (Story 3.3): the attempt's question ids are
+ * kept for the next selection, and a pass sets `quizPassedAt` when it was
+ * null. A later fail never clears it.
+ */
+export function withAttemptRecorded(
+  progress: Progress,
+  questionIds: readonly string[],
+  passed: boolean,
+  now: string,
+): Progress {
+  return {
+    ...progress,
+    lastAttemptQuestionIds: [...questionIds],
+    quizPassedAt: progress.quizPassedAt ?? (passed ? now : null),
+  };
+}
+
+/**
  * `ids` are the course step ids in `order`. A step is locked while any earlier
  * step is not done (order wins over what is stored), else done or current.
  * An id that is not in the course is locked.

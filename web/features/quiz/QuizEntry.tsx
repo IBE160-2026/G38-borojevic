@@ -1,14 +1,22 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
 import { LockState } from "@/components/content";
 import { ProgressStump } from "@/components/stump";
 import { Button } from "@/components/ui";
+import type { Question, Source } from "@/lib/content/schemas";
 import {
   currentStepId,
+  progressStore,
   quizUnlocked,
   useProgress,
   type Progress,
 } from "@/lib/progress";
+import { selectAttempt } from "@/lib/quiz";
+
+import { QuizAttempt } from "./QuizAttempt";
 
 type EntryProps = {
   /** Course step ids in `order`. */
@@ -19,10 +27,58 @@ type EntryProps = {
  * /quiz (S3 and its lock state, Story 3.2). Open: the Course is complete and
  * "Start quizen" is offered. Locked: the way back to the current ring. Until
  * progress is read it shows nothing, so a reload never flashes a wrong state.
- * The attempt itself arrives with Story 3.3 (`onStart`).
+ * "Start quizen" selects 20 questions from the bank and runs the attempt
+ * (Story 3.3). The attempt lives in memory only: leaving it or reloading drops
+ * it, and `/quiz` then starts a new one.
  */
-export function QuizEntry(props: EntryProps & { onStart?: () => void }) {
-  return <QuizEntryView progress={useProgress()} {...props} />;
+export function QuizEntry({
+  stepIds,
+  questions,
+  sources,
+}: EntryProps & {
+  /** The whole Question Bank. */
+  questions: Question[];
+  sources: Source[];
+}) {
+  const router = useRouter();
+  const progress = useProgress();
+  const [attempt, setAttempt] = useState<Question[] | null>(null);
+
+  if (
+    attempt !== null &&
+    progress !== null &&
+    quizUnlocked(progress, stepIds)
+  ) {
+    return (
+      <QuizAttempt
+        questions={attempt}
+        sources={sources}
+        onGraded={(asked, grade) =>
+          progressStore.recordAttempt(
+            asked.map((q) => q.id),
+            grade.passed,
+          )
+        }
+        onExit={() => router.push("/kurs")}
+      />
+    );
+  }
+
+  return (
+    <QuizEntryView
+      progress={progress}
+      stepIds={stepIds}
+      onStart={() =>
+        setAttempt(
+          selectAttempt(
+            questions,
+            progress?.lastAttemptQuestionIds ?? [],
+            Math.floor(Math.random() * 2 ** 32),
+          ),
+        )
+      }
+    />
+  );
 }
 
 export function QuizEntryView({
