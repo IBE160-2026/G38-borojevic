@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import Markdown from "react-markdown";
 
 import { Illustration, KeyValue, SourceLink } from "@/components/content";
 import type { CourseStep as Step, Source } from "@/lib/content/schemas";
 
+import { stepFrameClass } from "./frame";
 import { StepHeading } from "./StepHeading";
 
 // The body is plain prose. No raw HTML (react-markdown escapes it, and there
@@ -11,19 +13,21 @@ const BODY_ELEMENTS = ["p", "strong", "em", "ul", "ol", "li"];
 
 /**
  * One Course Step (S2): title, illustration, body, key values and sources.
- * The "Ferdig" button and progress come in Story 2.3.
+ * `children` (the finish action) comes last, after the sources.
  */
 export function CourseStep({
   step,
   sources,
+  children,
 }: {
   step: Step;
   sources: Source[];
+  children?: ReactNode;
 }) {
   // The step sits on surface (DESIGN.md course-step), so the key values on
   // ground stand out from it.
   return (
-    <article className="mx-auto my-5 flex w-full max-w-reading flex-col gap-5 bg-surface px-margin-mobile py-6 wrap-break-word lg:my-7 lg:rounded-lg lg:px-6">
+    <article className={stepFrameClass}>
       <StepHeading>{step.title}</StepHeading>
 
       <Illustration
@@ -53,6 +57,8 @@ export function CourseStep({
           </li>
         ))}
       </ul>
+
+      {children}
     </article>
   );
 }

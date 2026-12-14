@@ -68,6 +68,29 @@ describe("no Tailwind defaults that the theme reset removed", () => {
   });
 });
 
+// Story 2.3 (AR7): lib/progress is the only code that touches browser storage.
+describe("browser storage is only used in lib/progress", () => {
+  const storageApi = /\b(?:localStorage|sessionStorage|indexedDB)\b/;
+  const progressDir = path.join(webDir, "lib", "progress") + path.sep;
+
+  it.each(["window.localStorage", "sessionStorage.setItem", "indexedDB.open"])(
+    "the scan catches %s",
+    (sample) => {
+      expect(sample).toMatch(storageApi);
+    },
+  );
+
+  it("lib/progress uses it, and no other source file does", () => {
+    const users = scanned
+      .filter((file) => storageApi.test(readFileSync(file, "utf8")))
+      .map((file) => path.relative(webDir, file));
+    expect(users.length).toBeGreaterThan(0);
+    expect(
+      users.filter((file) => !path.join(webDir, file).startsWith(progressDir)),
+    ).toEqual([]);
+  });
+});
+
 describe("every screen has the app shell", () => {
   const screens = sourceFiles([path.join(webDir, "app")]).filter((file) =>
     /(?:^|[/\\])(?:page|not-found)\.tsx$/.test(file),

@@ -5,8 +5,9 @@ export type NavItem = {
   locked?: boolean;
 };
 
-/** TopNav items as data. Later epics prepend Kurs, Quiz and Felthjelper. */
+/** TopNav items as data. Epic 3 adds Quiz and Felthjelper after Kurs. */
 export const baseNavItems: NavItem[] = [
+  { href: "/kurs", label: "Kurs" },
   { href: "/kilder", label: "Kilder" },
   { href: "/kilder#om-innholdet", label: "Om innholdet" },
 ];

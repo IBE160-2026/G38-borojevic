@@ -1,0 +1,98 @@
+import { z } from "zod";
+
+// Story 2.3 (FR-3, AR7): the progress value and every selector that derives a
+// step state or an unlock from it. Pages and features never compute these.
+
+/** The one browser-storage key. Bump the suffix with PROGRESS_VERSION. */
+export const STORAGE_KEY = "felleklar:v1";
+export const PROGRESS_VERSION = 1;
+
+const progressSchema = z.object({
+  version: z.literal(PROGRESS_VERSION),
+  completedStepIds: z.array(z.string()),
+  quizPassedAt: z.string().nullable(),
+  lastAttemptQuestionIds: z.array(z.string()),
+});
+
+/** Keyed by step id, never by ring number, so new steps keep old progress. */
+export type Progress = z.infer<typeof progressSchema>;
+
+export type StepStatus = "done" | "current" | "locked";
+
+/** Read-only by convention: every change builds a new object. */
+export const emptyProgress: Progress = {
+  version: PROGRESS_VERSION,
+  completedStepIds: [],
+  quizPassedAt: null,
+  lastAttemptQuestionIds: [],
+};
+
+/**
+ * The stored string as progress. A missing key, corrupt JSON, a wrong shape
+ * or another version all read as the empty value. Never throws.
+ */
+export function parseProgress(raw: string | null): Progress {
+  if (raw === null) return emptyProgress;
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return emptyProgress;
+  }
+  const result = progressSchema.safeParse(data);
+  return result.success ? result.data : emptyProgress;
+}
+
+/**
+ * Progress with `stepId` done. Returns the same object when it is already
+ * done, so completing a done step changes nothing. Other fields and unknown
+ * ids (removed steps) are kept as read.
+ */
+export function withStepCompleted(
+  progress: Progress,
+  stepId: string,
+): Progress {
+  if (progress.completedStepIds.includes(stepId)) return progress;
+  return {
+    ...progress,
+    completedStepIds: [...progress.completedStepIds, stepId],
+  };
+}
+
+/**
+ * `ids` are the course step ids in `order`. A step is locked while any earlier
+ * step is not done (order wins over what is stored), else done or current.
+ * An id that is not in the course is locked.
+ */
+export function stepStatus(
+  progress: Progress,
+  ids: readonly string[],
+  id: string,
+): StepStatus {
+  const index = ids.indexOf(id);
+  if (index === -1) return "locked";
+  const done = (stepId: string) => progress.completedStepIds.includes(stepId);
+  if (!ids.slice(0, index).every(done)) return "locked";
+  return done(id) ? "done" : "current";
+}
+
+/** The first step that is not done, or null when the course is complete. */
+export function currentStepId(
+  progress: Progress,
+  ids: readonly string[],
+): string | null {
+  return ids.find((id) => !progress.completedStepIds.includes(id)) ?? null;
+}
+
+/** Every current course step is done. A new step relocks the Quiz. */
+export function quizUnlocked(
+  progress: Progress,
+  ids: readonly string[],
+): boolean {
+  return ids.every((id) => progress.completedStepIds.includes(id));
+}
+
+/** The Field Helper opens once the Quiz is passed. */
+export function fieldHelperUnlocked(progress: Progress): boolean {
+  return progress.quizPassedAt !== null;
+}
