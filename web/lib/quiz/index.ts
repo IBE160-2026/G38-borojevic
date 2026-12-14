@@ -8,6 +8,12 @@ export {
   type MissedQuestion,
 } from "./grade";
 export {
+  knotRows,
+  resultMemory,
+  type AttemptResult,
+  type KnotRow,
+} from "./result";
+export {
   KEPT_COUNT,
   OVERLAP_TOLERANCE,
   QUESTION_COUNT,

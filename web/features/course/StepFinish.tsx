@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui";
 import { markJustFinished } from "@/lib/motion";
@@ -11,6 +11,7 @@ import {
   useProgress,
   type StepStatus,
 } from "@/lib/progress";
+import { resultMemory } from "@/lib/quiz";
 
 /**
  * The step's one primary action, at the end (UX-DR7). The current step is
@@ -27,6 +28,12 @@ export function StepFinish({
 }) {
   const router = useRouter();
   const progress = useProgress();
+  // A reread opened from a Knot row on the quiz result (Story 3.4).
+  const memory = useSyncExternalStore(
+    resultMemory.subscribe,
+    resultMemory.getSnapshot,
+    resultMemory.getServerSnapshot,
+  );
   // Set on the first "Ferdig" click until the route changes: completeStep
   // re-renders this step as done before the next page opens, so keep the
   // current-step button (and focus) and ignore a second click.
@@ -50,6 +57,7 @@ export function StepFinish({
     <StepFinishView
       status={status}
       isLast={isLast}
+      fromResult={memory?.rereadStepId === id}
       onFinish={() => {
         if (leavingRef.current) return;
         leavingRef.current = true;
@@ -59,6 +67,10 @@ export function StepFinish({
         router.push(finishHref(stepIds, index));
       }}
       onBack={() => router.push("/kurs")}
+      onBackToResult={() => {
+        resultMemory.endReread();
+        router.push("/quiz");
+      }}
     />
   );
 }
@@ -71,13 +83,18 @@ export function finishHref(stepIds: readonly string[], index: number) {
 export function StepFinishView({
   status,
   isLast,
+  fromResult = false,
   onFinish,
   onBack,
+  onBackToResult,
 }: {
   status: StepStatus | null;
   isLast: boolean;
+  /** Reread from a Knot row: the way back is the quiz result. */
+  fromResult?: boolean;
   onFinish?: () => void;
   onBack?: () => void;
+  onBackToResult?: () => void;
 }) {
   if (status === "current") {
     return (
@@ -85,6 +102,16 @@ export function StepFinishView({
         <Button onClick={onFinish}>
           {isLast ? "Ferdig" : "Ferdig, neste ring"}
         </Button>
+      </div>
+    );
+  }
+  if (status === "done" && fromResult) {
+    return (
+      <div className="flex flex-col items-start gap-3 pt-2">
+        <p className="text-meta text-ink-secondary">
+          Du leser igjen. Fremgangen din endres ikke.
+        </p>
+        <Button onClick={onBackToResult}>Tilbake til resultatet</Button>
       </div>
     );
   }

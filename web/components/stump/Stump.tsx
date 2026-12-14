@@ -6,7 +6,13 @@ import type { RingState } from "@/lib/progress";
 // element says the same thing in words.
 
 /** The Quiz layer (the bark): locked, or open as 20 segments (Story 3.2). */
-export type StumpQuiz = { status: "locked" | "open" };
+export type StumpQuiz = {
+  status: "locked" | "open";
+  /** An attempt's answers, one per segment of the open bark (Story 3.4). */
+  segments?: readonly ("right" | "wrong")[];
+  /** The Quiz is passed: the core is ochre with a tick instead of a padlock. */
+  passed?: boolean;
+};
 /** The Field Helper layer (the core). Epic 4 adds its states here. */
 export type StumpFieldHelper = { status: "locked" };
 
@@ -18,6 +24,8 @@ export type StumpProps = {
   size?: "full" | "mini";
   /** "hidden": the text equivalent is screen-reader only. Mini is always hidden. */
   caption?: "visible" | "hidden";
+  /** 0-based ring indices that carry a knot (a missed topic, Story 3.4). */
+  knots?: readonly number[];
   /** 0-based ring index to outline, or null. */
   highlightedRing?: number | null;
   /** Progress is not read yet: every ring open, no current ring, no text. */
@@ -85,6 +93,7 @@ export function Stump({
   size = "full",
   caption = "hidden",
   highlightedRing = null,
+  knots = [],
   pending = false,
   brightenCurrent = false,
 }: StumpProps) {
@@ -132,8 +141,22 @@ export function Stump({
         };
   }
 
+  const knotRings = [...new Set(knots)]
+    .filter((index) => index >= 0 && index < total)
+    .sort((a, b) => a - b);
+  const answered = quiz.segments?.length ?? 0;
+  const right = quiz.segments?.filter((s) => s === "right").length ?? 0;
   const count = `${filled} av ${total} ringer er fylt`;
-  const layers = `${quizText[quiz.status]} ${fieldHelperText[fieldHelper.status]}`;
+  const layers = [
+    quiz.passed ? "Quiz bestått." : quizText[quiz.status],
+    fieldHelperText[fieldHelper.status],
+    answered > 0 ? `${right} av ${answered} svar var riktige.` : "",
+    knotRings.length > 0
+      ? `Knuter på ${knotRings.length === 1 ? "ring" : "ringene"} ${knotRings.map((i) => i + 1).join(", ")}.`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const showCaption = !mini && caption === "visible";
 
   return (
@@ -156,16 +179,27 @@ export function Stump({
       >
         {!mini && quiz.status === "open" && (
           <g data-part="bark" data-state="open">
-            {barkSegmentPaths().map((d, i) => (
-              <path
-                key={i}
-                data-segment={i + 1}
-                d={d}
-                fill="none"
-                className="stroke-bark-light"
-                strokeWidth={4}
-              />
-            ))}
+            {barkSegmentPaths().map((d, i) => {
+              const result = quiz.segments?.[i];
+              return (
+                <path
+                  key={i}
+                  data-segment={i + 1}
+                  data-result={result}
+                  d={d}
+                  fill="none"
+                  className={
+                    result === "right"
+                      ? "stroke-moss"
+                      : result === "wrong"
+                        ? "stroke-bark"
+                        : "stroke-bark-light"
+                  }
+                  strokeWidth={4}
+                  {...(result === "wrong" ? { strokeDasharray: "3 2" } : {})}
+                />
+              );
+            })}
           </g>
         )}
         {!mini && quiz.status === "locked" && (
@@ -202,6 +236,23 @@ export function Stump({
             {...stroke}
           />
         )}
+        {knotRings.map((index, n) => {
+          const r = RINGS_IN + (index + 0.5) * width;
+          const rad = ((n * 137.5 + index * 40 - 90) * Math.PI) / 180;
+          return (
+            <circle
+              key={index}
+              data-part="knot"
+              data-ring={index + 1}
+              cx={round(C + r * Math.cos(rad))}
+              cy={round(C + r * Math.sin(rad))}
+              r={3.5}
+              className="fill-bark stroke-path-sand"
+              strokeWidth={1.5}
+              {...stroke}
+            />
+          );
+        })}
         {highlighted !== null && (
           <path
             data-part="highlight"
@@ -214,12 +265,14 @@ export function Stump({
         )}
         <circle
           data-part="core"
+          data-passed={quiz.passed ? "true" : undefined}
           cx={C}
           cy={C}
           r={CORE_R}
-          className="fill-bark"
+          className={quiz.passed ? "fill-ochre stroke-ink" : "fill-bark"}
+          {...(quiz.passed ? { strokeWidth: 1.5, ...stroke } : {})}
         />
-        {!mini && <CorePadlock />}
+        {!mini && (quiz.passed ? <CoreTick /> : <CorePadlock />)}
       </svg>
       {pending ? (
         // Keeps the caption line's height so nothing jumps once it is read. A
@@ -263,5 +316,20 @@ function CorePadlock() {
         className="fill-ochre stroke-ink"
       />
     </g>
+  );
+}
+
+/** A tick in the core once the Quiz is passed. */
+function CoreTick() {
+  return (
+    <path
+      data-part="tick"
+      d="M89 101l8 8 15-17"
+      fill="none"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="stroke-ink"
+    />
   );
 }

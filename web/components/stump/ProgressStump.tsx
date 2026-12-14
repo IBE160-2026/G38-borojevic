@@ -21,6 +21,10 @@ type ProgressStumpProps = {
   highlightedRing?: number | null;
   /** The current ring fades in (a step has just opened). */
   brightenCurrent?: boolean;
+  /** 0-based rings with a knot (Story 3.4). */
+  knots?: StumpProps["knots"];
+  /** An attempt's result on the bark and core (Story 3.4). */
+  attempt?: Pick<NonNullable<StumpProps["quiz"]>, "segments" | "passed">;
 };
 
 /**
@@ -64,6 +68,7 @@ export function ProgressStumpView({
   progress,
   stepIds,
   enterFrom = null,
+  attempt,
   ...rest
 }: ProgressStumpProps & {
   progress: Progress | null;
@@ -82,7 +87,10 @@ export function ProgressStumpView({
   return (
     <Stump
       rings={rings}
-      quiz={{ status: quizUnlocked(progress, stepIds) ? "open" : "locked" }}
+      quiz={{
+        status: quizUnlocked(progress, stepIds) ? "open" : "locked",
+        ...attempt,
+      }}
       fieldHelper={{ status: "locked" }}
       {...rest}
     />

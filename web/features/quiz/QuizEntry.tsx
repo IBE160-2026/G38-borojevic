@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { LockState } from "@/components/content";
 import { ProgressStump } from "@/components/stump";
@@ -14,9 +14,10 @@ import {
   useProgress,
   type Progress,
 } from "@/lib/progress";
-import { selectAttempt } from "@/lib/quiz";
+import { resultMemory, selectAttempt } from "@/lib/quiz";
 
 import { QuizAttempt } from "./QuizAttempt";
+import { QuizResult } from "./QuizResult";
 
 type EntryProps = {
   /** Course step ids in `order`. */
@@ -33,9 +34,12 @@ type EntryProps = {
  */
 export function QuizEntry({
   stepIds,
+  stepTitles,
   questions,
   sources,
 }: EntryProps & {
+  /** Course step titles, in the same order as `stepIds`. */
+  stepTitles: string[];
   /** The whole Question Bank. */
   questions: Question[];
   sources: Source[];
@@ -43,6 +47,23 @@ export function QuizEntry({
   const router = useRouter();
   const progress = useProgress();
   const [attempt, setAttempt] = useState<Question[] | null>(null);
+  // The result of the last attempt, in memory only (Story 3.4).
+  const result = useSyncExternalStore(
+    resultMemory.subscribe,
+    resultMemory.getSnapshot,
+    resultMemory.getServerSnapshot,
+  );
+
+  function start() {
+    resultMemory.forget();
+    setAttempt(
+      selectAttempt(
+        questions,
+        progress?.lastAttemptQuestionIds ?? [],
+        Math.floor(Math.random() * 2 ** 32),
+      ),
+    );
+  }
 
   if (
     attempt !== null &&
@@ -53,31 +74,35 @@ export function QuizEntry({
       <QuizAttempt
         questions={attempt}
         sources={sources}
-        onGraded={(asked, grade) =>
+        onGraded={(asked, grade) => {
           progressStore.recordAttempt(
             asked.map((q) => q.id),
             grade.passed,
-          )
-        }
+          );
+          resultMemory.remember(grade);
+        }}
+        onDone={() => setAttempt(null)}
         onExit={() => router.push("/kurs")}
       />
     );
   }
 
+  if (result !== null && progress !== null && quizUnlocked(progress, stepIds)) {
+    return (
+      <QuizResult
+        grade={result.grade}
+        steps={stepIds.map((id, i) => ({ id, title: stepTitles[i] }))}
+        onRetry={start}
+        onDone={() => {
+          resultMemory.forget();
+          router.push("/kurs");
+        }}
+      />
+    );
+  }
+
   return (
-    <QuizEntryView
-      progress={progress}
-      stepIds={stepIds}
-      onStart={() =>
-        setAttempt(
-          selectAttempt(
-            questions,
-            progress?.lastAttemptQuestionIds ?? [],
-            Math.floor(Math.random() * 2 ** 32),
-          ),
-        )
-      }
-    />
+    <QuizEntryView progress={progress} stepIds={stepIds} onStart={start} />
   );
 }
 

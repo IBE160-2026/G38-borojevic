@@ -320,3 +320,87 @@ test("the attempt needs no api and shows no error", async ({ page }) => {
     0,
   );
 });
+
+// Story 3.4 (FR-7, FR-8, UX-DR5, UX-DR14): the result, knots and retry.
+
+/** Finishes an attempt with the first `wrong` answers wrong. */
+async function finishAttempt(page: Page, wrong: number) {
+  await startAttempt(page);
+  for (let i = 1; i <= 20; i++) {
+    await answer(page, i > wrong);
+    const label = i === 20 ? "Se resultatet" : "Neste spørsmål";
+    await mainOf(page).getByRole("button", { name: label }).click();
+  }
+}
+
+const KNOT_ROW = /^Ring \d+ · .+ · Spørsmål \d+/;
+
+test("a fail shows the score, knots, rows and the way to try again", async ({
+  page,
+}) => {
+  await finishAttempt(page, 3);
+  const main = mainOf(page);
+  const score = main.getByRole("heading", { level: 2 });
+  await expect(score).toHaveText("17 av 20");
+  await expect(score).toBeFocused();
+  await expect(
+    main.getByText("Ikke bestått. Kravet er 19 av 20."),
+  ).toBeVisible();
+  await expect(main.locator('[data-part="knot"]').first()).toBeAttached();
+  expect(
+    await main.getByRole("link", { name: KNOT_ROW }).count(),
+  ).toBeGreaterThanOrEqual(3);
+  await expect(main.getByRole("button", { name: "Prøv igjen" })).toBeVisible();
+  await expect(
+    main.getByText("Ca. halvparten av spørsmålene byttes ut."),
+  ).toBeVisible();
+  await expect(
+    main.getByRole("link", { name: /^Les ring \d+ først$/ }),
+  ).toBeVisible();
+  expect(await main.innerText()).not.toMatch(/!|Dessverre|Du feilet|klar/i);
+});
+
+test("a Knot row opens a reread that returns to the same result", async ({
+  page,
+}) => {
+  await finishAttempt(page, 3);
+  await mainOf(page).getByRole("link", { name: KNOT_ROW }).first().click();
+  await expect(page).toHaveURL(/\/kurs\/.+/);
+  await page.getByRole("button", { name: "Tilbake til resultatet" }).click();
+  await expect(page).toHaveURL(/\/quiz$/);
+  await expect(mainOf(page).getByRole("heading", { level: 2 })).toHaveText(
+    "17 av 20",
+  );
+  // Not stored: a reload brings back the entry screen.
+  await page.reload();
+  await expect(
+    mainOf(page).getByRole("button", { name: "Start quizen" }),
+  ).toBeVisible();
+});
+
+test("Prøv igjen starts a new attempt", async ({ page }) => {
+  await finishAttempt(page, 3);
+  await mainOf(page).getByRole("button", { name: "Prøv igjen" }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(
+    "Spørsmål 1 av 20",
+  );
+});
+
+test("a pass says so, and that it is no certificate", async ({ page }) => {
+  await finishAttempt(page, 0);
+  const main = mainOf(page);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText("20 av 20");
+  await expect(main.locator("#quiz-result-verdict")).toHaveText(
+    "Quiz bestått.",
+  );
+  await expect(
+    main.getByText("Bestått quiz er ikke et kursbevis og ingen godkjenning."),
+  ).toBeVisible();
+  await expect(
+    main.locator('[data-part="core"][data-passed="true"]'),
+  ).toBeAttached();
+  await expect(main.locator('[data-part="tick"]')).toBeAttached();
+  await expect(main.getByRole("link", { name: KNOT_ROW })).toHaveCount(0);
+  await main.getByRole("button", { name: "Tilbake til Innhold" }).click();
+  await expect(page).toHaveURL(/\/kurs$/);
+});
