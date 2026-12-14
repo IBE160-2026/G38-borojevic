@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "screenshot": "SCREENSHOT=1 playwright test e2e/screenshot.spec.ts",
     "gen:api": "bash scripts/gen-api.sh",
     "copy-content": "node scripts/copy-content.mjs",
     "predev": "npm run copy-content",

@@ -64,7 +64,7 @@ test.describe("DEMO badge", () => {
       page.on("pageerror", (error) => errors.push(error));
       await openStart(page, mode);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        "Felleklar",
+        "Lær å felle et tre, ring for ring.",
       );
       await expect(page.getByText(BADGE_TEXT)).toHaveCount(0);
       expect(errors).toEqual([]);
@@ -197,7 +197,7 @@ test.describe("keyboard", () => {
     page,
   }) => {
     await openStart(page, "demo");
-    // The placeholder start page has nothing focusable in main yet.
+    // The landing has nothing focusable in main until "Start kurset" (Story 2.4).
     await expectTabOrder(page, [...headerSteps, footerStep]);
   });
 

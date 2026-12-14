@@ -12,7 +12,20 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 ## Status
 
-Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen. Story 1.1 har lagt grunnmuren: `web/` (Next.js) og `api/` (FastAPI) med lint, format og tester. Appen viser foreløpig en startside, kildelisten med «Om innholdet» på `/kilder` (Story 1.4) og et helsesjekk-endepunkt.
+Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen.
+
+Epic 1 er ferdig. Appen har:
+
+- **Startsiden (`/`):** hva Felleklar er, hvordan det virker (kurs, quiz, felthjelper), ærlig om grensene, og at fremgangen bare lagres i denne nettleseren (Story 1.5).
+- **Kilder og om innholdet (`/kilder`):** kildelisten fra `content/` og teksten «Om innholdet» (Story 1.4).
+- **App-skallet:** header, footer, toppmeny på PC og DEMO-merket når det ikke finnes KI-nøkkel (Story 1.3).
+- **`api`:** `/api/health` og `/api/status` (modus `demo` eller `live`) (Story 1.1 og 1.2).
+
+Kurset, quizen og felthjelperen kommer i Epic 2–4.
+
+![Startsiden på PC i Demo-modus](docs/skjermbilder/startside-pc.png)
+
+Mobilversjonen: [docs/skjermbilder/startside-mobil.png](docs/skjermbilder/startside-mobil.png).
 
 ## Kjøre appen
 
@@ -60,7 +73,8 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 | `web/` | `npm run lint` | ESLint (`eslint-config-next`) |
 | `web/` | `npm run format:check` | Prettier, sjekk (`npm run format` retter) |
 | `web/` | `npm test` | Vitest: designtokens, UI-komponenter, konvensjoner og innholdet i `content/` (zod) |
-| `web/` | `npm run test:e2e` | Playwright: startsiden, app-skallet, `/kilder` og `/api/health` gjennom `web` |
+| `web/` | `npm run test:e2e` | Playwright: startsiden (innhold, Demo/live, `api` nede, mobil og PC, ordbruk, tastatur, 200 % tekst), app-skallet, `/kilder` og `/api/health` gjennom `web` |
+| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
 | `web/` | `npm run build` | Bygger appen. Stopper med `Innholdsfeil i content/<fil>, felt "<felt>"` hvis innholdet er ugyldig |
 | `api/` | `uv run ruff check` | Lint |
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
@@ -91,6 +105,39 @@ Alle står i [`.env.example`](.env.example) med en kommentar. Bare `api` leser `
 4. Kontroll: ny build uten variabelen (standard `http://localhost:8000`). Da svarte `http://localhost:3100/api/health` 200 `{"status":"ok"}`.
 
 Vil du bytte mål, må du bygge `web` på nytt.
+
+## Mappestruktur
+
+Slik ser repoet ut etter Epic 1. Mappene vokser med hver epic.
+
+```text
+.
+├── api/                    FastAPI (Python 3.12, uv)
+│   ├── app/
+│   │   ├── main.py         appen og rutene /api/health og /api/status
+│   │   ├── schemas.py      Pydantic-modellene (camelCase på wire)
+│   │   ├── core/           innstillinger, feilsvar, logging, innhold
+│   │   └── advisor/prompts/ PROMPT_VERSION
+│   └── tests/              pytest, også innholdssjekken mot docs/kilder.md
+├── web/                    Next.js (App Router, TypeScript, Tailwind)
+│   ├── app/                sidene: / (startsiden), /kilder, ikke-funnet-siden
+│   ├── components/
+│   │   ├── ui/             Button, Notice, IconBadge, LiveRegion
+│   │   └── layout/         AppShell, Header, TopNav, Footer, DemoBadge
+│   ├── lib/
+│   │   ├── api/            det eneste stedet som kaller api (schema.d.ts er generert)
+│   │   └── content/        leser content/ med zod
+│   ├── scripts/            copy-content og gen-api
+│   ├── tests/              Vitest
+│   └── e2e/                Playwright
+├── content/                fagstoffet: sources.json og about.md
+├── docs/                   planlegging, UX, arkitektur, kilder og skjermbilder
+├── sprint/                 sprintstatus og story-spesifikasjoner
+├── scripts/autonom/        kjor-story.sh: kjører en story uten tilsyn
+├── .logs/                  sesjonslogger, én mappe per bruker
+├── docker-compose.yml
+└── .env.example
+```
 
 ## Dokumentasjon
 
