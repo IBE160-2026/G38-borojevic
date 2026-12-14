@@ -30,10 +30,12 @@ export function CourseStep({
     <article className={stepFrameClass}>
       <StepHeading>{step.title}</StepHeading>
 
-      <Illustration
-        illustration={step.illustration}
-        alt={step.illustrationAlt}
-      />
+      <div className="motion-grow">
+        <Illustration
+          illustration={step.illustration}
+          alt={step.illustrationAlt}
+        />
+      </div>
 
       <div className="flex flex-col gap-4">
         <Markdown allowedElements={BODY_ELEMENTS} unwrapDisallowed>

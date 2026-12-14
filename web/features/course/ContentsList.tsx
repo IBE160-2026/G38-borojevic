@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 
 import { IconBadge } from "@/components/ui";
+import { useRecentlyFinished } from "@/lib/motion";
 import {
   stepStatus,
   useProgress,
@@ -28,6 +29,7 @@ export function ContentsList({
   onHighlight?: (index: number | null) => void;
 }) {
   const progress = useProgress();
+  const finished = useRecentlyFinished();
   const [noteFor, setNoteFor] = useState<string | null>(null);
   // Counts taps, so a repeat tap on the same row replaces the note's text
   // node and screen readers announce it again.
@@ -41,6 +43,7 @@ export function ContentsList({
     <ContentsListView
       steps={steps}
       progress={progress}
+      finishedId={finished}
       noteFor={noteFor}
       noteKey={noteKey}
       onLockedTap={(id) => {
@@ -57,6 +60,7 @@ export function ContentsListView({
   progress,
   noteFor,
   noteKey = 0,
+  finishedId = null,
   onLockedTap,
   onHighlight,
 }: {
@@ -67,6 +71,8 @@ export function ContentsListView({
   noteFor: string | null;
   /** Changes on every tap; keys the note's text so a repeat is announced. */
   noteKey?: number;
+  /** The step finished a moment ago: its tick draws in (Story 2.7). */
+  finishedId?: string | null;
   onLockedTap?: (id: string) => void;
   /**
    * Pointer over or focus on row `index` (0-based), and null when it leaves,
@@ -92,7 +98,12 @@ export function ContentsListView({
       {steps.map((step, index) => {
         const status = progress && stepStatus(progress, ids, step.id);
         const content = (
-          <RowContent n={index + 1} title={step.title} status={status} />
+          <RowContent
+            n={index + 1}
+            title={step.title}
+            status={status}
+            drawTick={step.id === finishedId}
+          />
         );
 
         if (status === "locked") {
@@ -148,15 +159,17 @@ function RowContent({
   n,
   title,
   status,
+  drawTick,
 }: {
   n: number;
   title: string;
   status: StepStatus | null;
+  drawTick: boolean;
 }) {
   return (
     <>
       <span className="flex w-5 shrink-0 self-center justify-center">
-        <Gutter status={status} />
+        <Gutter status={status} drawTick={drawTick} />
       </span>
       <span aria-hidden="true" className="w-6 shrink-0 font-serif text-number">
         {n}
@@ -172,8 +185,15 @@ function RowContent({
   );
 }
 
-function Gutter({ status }: { status: StepStatus | null }): ReactNode {
-  if (status === "done") return <IconBadge kind="tick" label="ferdig" />;
+function Gutter({
+  status,
+  drawTick,
+}: {
+  status: StepStatus | null;
+  drawTick: boolean;
+}): ReactNode {
+  if (status === "done")
+    return <IconBadge kind="tick" label="ferdig" draw={drawTick} />;
   if (status === "current") return <Bookmark />;
   if (status === "locked") return <IconBadge kind="lock" label="låst" />;
   return null;

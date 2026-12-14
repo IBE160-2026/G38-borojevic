@@ -70,7 +70,7 @@ export default async function CourseStepPage({ params }: Props) {
               Steg {n} av {total}
             </span>
           </span>
-          <ProgressStump stepIds={stepIds} size="mini" />
+          <ProgressStump stepIds={stepIds} size="mini" brightenCurrent />
         </>
       }
     >

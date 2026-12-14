@@ -14,14 +14,15 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen.
 
-Epic 1 er ferdig. Appen har:
+Epic 1 og Epic 2 er ferdige. Appen har:
 
-- **Startsiden (`/`):** hva Felleklar er, hvordan det virker (kurs, quiz, felthjelper), ærlig om grensene, og at fremgangen bare lagres i denne nettleseren (Story 1.5).
+- **Kurset (`/kurs`):** 13 ringer, tatt i rekkefølge (Epic 2, se [Kurset](#kurset)).
+- **Startsiden (`/`):** hva Felleklar er, hvordan det virker (kurs, quiz, felthjelper), ærlig om grensene, og at fremgangen bare lagres i denne nettleseren. Nye brukere får «Start kurset», de som kommer tilbake får «Fortsett der du slapp» (Story 1.5 og 2.4).
 - **Kilder og om innholdet (`/kilder`):** kildelisten fra `content/` og teksten «Om innholdet» (Story 1.4).
 - **App-skallet:** header, footer, toppmeny på PC og DEMO-merket når det ikke finnes KI-nøkkel (Story 1.3).
 - **`api`:** `/api/health` og `/api/status` (modus `demo` eller `live`) (Story 1.1 og 1.2).
 
-Kurset, quizen og felthjelperen kommer i Epic 2–4.
+Quizen og felthjelperen kommer i Epic 3 og 4.
 
 ![Startsiden på PC i Demo-modus](docs/skjermbilder/startside-pc.png)
 
@@ -73,8 +74,8 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 | `web/` | `npm run lint` | ESLint (`eslint-config-next`) |
 | `web/` | `npm run format:check` | Prettier, sjekk (`npm run format` retter) |
 | `web/` | `npm test` | Vitest: designtokens, UI-komponenter, konvensjoner og innholdet i `content/` (zod) |
-| `web/` | `npm run test:e2e` | Playwright: startsiden (innhold, Demo/live, `api` nede, mobil og PC, ordbruk, tastatur, 200 % tekst), app-skallet, `/kilder` og `/api/health` gjennom `web` |
-| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
+| `web/` | `npm run test:e2e` | Playwright: startsiden, kurset (steg, fremgang, stubben, bevegelse og redusert bevegelse), app-skallet, `/kilder` og `/api/health` gjennom `web` |
+| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden og kurset i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
 | `web/` | `npm run build` | Bygger appen. Stopper med `Innholdsfeil i content/<fil>, felt "<felt>"` hvis innholdet er ugyldig |
 | `api/` | `uv run ruff check` | Lint |
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
@@ -84,7 +85,7 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 
 ### Innhold (`content/`)
 
-Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innholdet med id. Foreløpig finnes `sources.json` (kildelisten, én oppføring per kode i [docs/kilder.md](docs/kilder.md)) og `about.md` (teksten «Om innholdet» på `/kilder`).
+Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innholdet med id. Der ligger `sources.json` (kildelisten, én oppføring per kode i [docs/kilder.md](docs/kilder.md)), `about.md` (teksten «Om innholdet» på `/kilder`), `course/` (kurssteg, se [Kurset](#kurset)) og `images/` (illustrasjonene).
 
 - `npm run dev` og `npm run build` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
 - Dev-serveren følger ikke med på `content/`. **Start `npm run dev` på nytt etter en endring i `content/`.** Med Docker Compose bygges `web` på nytt med `docker compose up --build`.
@@ -106,9 +107,57 @@ Alle står i [`.env.example`](.env.example) med en kommentar. Bare `api` leser `
 
 Vil du bytte mål, må du bygge `web` på nytt.
 
+## Kurset
+
+Kurset er den obligatoriske delen av Felleklar: 13 korte steg («ringer») som tas i rekkefølge. Hvert steg har én tegnet illustrasjon med tekstalternativ, 1–3 nøkkelverdier og minst én kilde. Planen for ringene er sjekket mot kildene før noe ble skrevet ([docs/kursplan.md](docs/kursplan.md)).
+
+- **Innhold (`/kurs`):** stubben sett ovenfra, én ring per steg, og listen over stegene. Ferdige steg kan leses igjen. Senere steg er låst til de før er ferdige. Det finnes ingen knapp for å hoppe over.
+- **Et steg (`/kurs/<id>`):** tittel, illustrasjon, tekst, nøkkelverdier og kilder. «Ferdig, neste ring» fyller ringen og åpner neste steg.
+- **Fremgang:** lagres bare i denne nettleseren (`localStorage`, nøkkelen `felleklar:v1`). Kurset virker uten `api`.
+- **Bevegelse (Story 2.7):** fra startsiden til innholdet zoomer stubben inn og listen glir opp. Et steg åpnes med at ringen lyser opp og illustrasjonen vokser. «Ferdig, neste ring» fyller ringen, gjør neste ring oker og tegner haken i listen. Zoom og fyll tar 400–600 ms, små endringer 150–250 ms. Tidene ligger i `web/lib/motion/`, sammen med en hjelper for redusert bevegelse som Quiz og Felthjelper skal bruke. Med `prefers-reduced-motion` blir alt et umiddelbart bytte med samme sluttilstand. Playwright sjekker det med redusert bevegelse slått på (`web/e2e/motion.spec.ts`).
+
+![Innholdslisten: tre steg er ferdige, ring 4 venter og resten er låst](docs/skjermbilder/kurs-innhold.png)
+
+![Ett kurssteg med illustrasjon, tekst, nøkkelverdier og kilder](docs/skjermbilder/kurs-steg.png)
+
+### Slik skrives et kurssteg (`content/course`)
+
+Ett steg er én Markdown-fil: `content/course/<slug>.md`. Toppen er frontmatter, resten er teksten.
+
+```markdown
+---
+id: step-drivstoff
+order: 4
+title: Drivstoff
+illustration: images/drivstoff.svg
+illustrationAlt: "Nærbilde av en hånd som heller drivstoff fra en kanne i tanken på en motorsag."
+sourceIds: [HQ-MIX, HQ-440, DSB, HQ-START]
+keyValues:
+  - { value: "50:1", caption: "Husqvarnas blanding. Følg bruksanvisningen for din sag" }
+  - { value: "10 l", caption: "bensin er det meste DSB sier du kan lagre i boligen" }
+---
+Stopp motoren og la den kjøle seg noen minutter før du fyller.
+```
+
+- `id`: `step-<slug>`, kebab-case, og brukes aldri om igjen. Quizen viser til stegene med id.
+- `order`: 1, 2, 3 … uten hull. Antall ringer er antall filer, aldri et fast tall i koden.
+- `illustration`: en SVG i `content/images/` (relativt til `content/`), tegnet i stilen i [DESIGN.md](docs/ux/DESIGN.md). `illustrationAlt` beskriver bare det som er tegnet.
+- `sourceIds`: minst én kode fra `content/sources.json` (samme koder som i [docs/kilder.md](docs/kilder.md)). Et faktum uten kilde skal ikke stå i teksten.
+- `keyValues`: 1–3 par `value` og `caption`. Hver verdi skal også stå i teksten.
+- Teksten er bokmål, «du», korte hele setninger og ingen utropstegn. Bare vanlig Markdown (avsnitt, fet, kursiv, lister), ingen HTML og ingen kildekoder i teksten.
+
+### Innholdsvalidatoren
+
+```bash
+cd api
+uv run pytest
+```
+
+`pytest` er den eneste innholdsvalidatoren. Den sjekker kursfilene (kilder finnes, illustrasjonen finnes og følger palett- og SVG-reglene, tekstalternativ, `order` uten hull, id-form, 1–3 nøkkelverdier som står i teksten, ordbruk og «sier/sier aldri»-sjekkene), at hele planen er skrevet, og at dekningstabellen i `docs/kursplan.md` bare peker på skrevne steg. `web` sjekker bare formen med zod når appen bygges (`npm run build`). Et innholdssteg er ferdig når `uv run pytest` og `npm run build` går grønt. Husk å starte `npm run dev` på nytt etter en endring i `content/`.
+
 ## Mappestruktur
 
-Slik ser repoet ut etter Epic 1. Mappene vokser med hver epic.
+Slik ser repoet ut etter Epic 2. Mappene vokser med hver epic.
 
 ```text
 .
@@ -120,17 +169,22 @@ Slik ser repoet ut etter Epic 1. Mappene vokser med hver epic.
 │   │   └── advisor/prompts/ PROMPT_VERSION
 │   └── tests/              pytest, også innholdssjekken mot docs/kilder.md
 ├── web/                    Next.js (App Router, TypeScript, Tailwind)
-│   ├── app/                sidene: / (startsiden), /kilder, ikke-funnet-siden
+│   ├── app/                sidene: / (startsiden), /kurs, /kurs/<id>, /kilder, ikke-funnet-siden
 │   ├── components/
 │   │   ├── ui/             Button, Notice, IconBadge, LiveRegion
-│   │   └── layout/         AppShell, Header, TopNav, Footer, DemoBadge
+│   │   ├── layout/         AppShell, Header, TopNav, Footer, DemoBadge
+│   │   ├── content/        SourceLink, KeyValue, Illustration, LockState (delt)
+│   │   └── stump/          Stump (full og mini) og ProgressStump (delt)
+│   ├── features/course/    innholdslisten, kurssteget, ferdig-knappen og startsiden
 │   ├── lib/
 │   │   ├── api/            det eneste stedet som kaller api (schema.d.ts er generert)
-│   │   └── content/        leser content/ med zod
+│   │   ├── content/        leser content/ med zod
+│   │   ├── progress/       fremgangen i nettleseren (det eneste som rører lagring)
+│   │   └── motion/         tidsverdier og hjelper for redusert bevegelse (delt)
 │   ├── scripts/            copy-content og gen-api
 │   ├── tests/              Vitest
 │   └── e2e/                Playwright
-├── content/                fagstoffet: sources.json og about.md
+├── content/                fagstoffet: sources.json, about.md, course/ (13 steg) og images/ (SVG)
 ├── docs/                   planlegging, UX, arkitektur, kilder og skjermbilder
 ├── sprint/                 sprintstatus og story-spesifikasjoner
 ├── scripts/autonom/        kjor-story.sh: kjører en story uten tilsyn

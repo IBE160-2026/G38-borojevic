@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui";
+import { markJustFinished } from "@/lib/motion";
 import {
   progressStore,
   stepStatus,
@@ -53,6 +54,7 @@ export function StepFinish({
         if (leavingRef.current) return;
         leavingRef.current = true;
         setLeaving(true);
+        markJustFinished(id);
         progressStore.completeStep(id);
         router.push(finishHref(stepIds, index));
       }}

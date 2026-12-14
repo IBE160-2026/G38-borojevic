@@ -22,6 +22,8 @@ export type StumpProps = {
   highlightedRing?: number | null;
   /** Progress is not read yet: every ring open, no current ring, no text. */
   pending?: boolean;
+  /** The current ring fades in (a step has just opened). */
+  brightenCurrent?: boolean;
 };
 
 const LOCKED = { status: "locked" } as const;
@@ -66,6 +68,7 @@ export function Stump({
   caption = "hidden",
   highlightedRing = null,
   pending = false,
+  brightenCurrent = false,
 }: StumpProps) {
   const mini = size === "mini";
   const states: RingState[] = pending ? rings.map(() => "open") : [...rings];
@@ -87,22 +90,24 @@ export function Stump({
 
   function ringProps(state: RingState, index: number) {
     if (state === "done") {
-      return { className: DONE_FILLS[index % DONE_FILLS.length] };
+      return {
+        className: `motion-fill ${DONE_FILLS[index % DONE_FILLS.length]}`,
+      };
     }
     if (state === "current") {
       // Mini: a ring can be under 1 px wide at 32 px, so the ink outline
       // goes under the fill and only shows outside the ring's edges.
       return {
-        className: "fill-ochre stroke-ink",
+        className: `motion-fill fill-ochre stroke-ink${brightenCurrent ? " motion-brighten" : ""}`,
         strokeWidth: mini ? 1 : 2,
         ...(mini ? { paintOrder: "stroke" } : {}),
         ...stroke,
       };
     }
     return mini
-      ? { className: "fill-surface" }
+      ? { className: "motion-fill fill-surface" }
       : {
-          className: "fill-surface stroke-bark-light",
+          className: "motion-fill fill-surface stroke-bark-light",
           strokeWidth: 1.5,
           strokeDasharray: "4 3",
           ...stroke,

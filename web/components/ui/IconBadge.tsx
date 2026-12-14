@@ -17,12 +17,15 @@ export function IconBadge({
   label,
   className = "",
   size = 20,
+  draw = false,
 }: {
   kind: Kind;
   /** Accessible name. Pass "" when a visible word next to it already says it. */
   label?: string;
   className?: string;
   size?: number;
+  /** Tick only: draw the check in (Story 2.7). Reduced motion shows it at once. */
+  draw?: boolean;
 }) {
   const name = label ?? defaultLabels[kind];
   const a11y = name
@@ -52,7 +55,7 @@ export function IconBadge({
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="stroke-on-moss"
+            className={`stroke-on-moss${draw ? " motion-tick" : ""}`}
           />
         </>
       )}
