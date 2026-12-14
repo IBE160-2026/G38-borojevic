@@ -1,7 +1,7 @@
 """The single content validator (AR9).
 
-One section per content file. Later stories add sections for course, quiz,
-safety and test-scenario content, with their rules in content_rules.py.
+One section per content file. Later stories add sections for quiz, safety
+and test-scenario content, with their rules in content_rules.py.
 """
 
 import json
@@ -10,21 +10,36 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import yaml
 from content_rules import (
+    DOCS,
+    ILLUSTRATION_COLORS,
     KeyValue,
     KilderRow,
     Kursplan,
     PlanStep,
+    course_problems,
     forbidden_words,
     kursplan_problems,
     normalise,
     parse_kilder,
     parse_kursplan,
     source_problems,
+    svg_problems,
 )
 from pydantic import ValidationError
 
-from app.core.content import Source, load_sources, load_text
+from app.core.content import (
+    CONTENT_DIR,
+    CourseFileError,
+    CourseStep,
+    Source,
+    load_course,
+    load_sources,
+    load_text,
+    parse_course_file,
+)
+from app.core.content import KeyValue as CourseKeyValue
 
 
 @pytest.fixture(scope="module")
@@ -729,3 +744,495 @@ def test_kursplan_parser_repeated_field_keeps_the_first(tmp_path: Path) -> None:
         "Alt verneutstyret skal være CE-merket. (SK)",
         "Mer. (SK)",
     )
+
+
+# --- content/course/*.md (Story 2.2) -----------------------------------------
+
+
+@pytest.fixture(scope="module")
+def course() -> list[CourseStep]:
+    return load_course()
+
+
+@pytest.fixture(scope="module")
+def ring1(course: list[CourseStep]) -> CourseStep:
+    return next(step for step in course if step.id == "step-verneutstyr")
+
+
+def _course_check(
+    steps: list[CourseStep],
+    codes: set[str],
+    plan: Kursplan,
+    content_dir: Path = CONTENT_DIR,
+) -> list[str]:
+    return course_problems(steps, codes, content_dir, plan)
+
+
+def _ring1_with(ring1: CourseStep, **update: object) -> list[CourseStep]:
+    return [ring1.model_copy(update=update)]
+
+
+def test_course_has_no_problems(
+    course: list[CourseStep], codes: set[str], plan: Kursplan
+) -> None:
+    assert _course_check(course, codes, plan) == []
+
+
+def test_course_loader_reads_ring_1(
+    course: list[CourseStep], ring1: CourseStep
+) -> None:
+    files = sorted((CONTENT_DIR / "course").glob("*.md"))
+    assert len(course) == len(files)
+    first = ring1
+    assert (first.slug, first.id, first.order, first.title) == (
+        "verneutstyr",
+        "step-verneutstyr",
+        1,
+        "Verneutstyr",
+    )
+    assert first.illustration == "images/verneutstyr.svg"
+    assert first.sourceIds == ["SK", "FK", "STIHL"]
+    assert [kv.value for kv in first.keyValues] == ["CE", "Visir"]
+    assert first.body.startswith("Når du bruker motorsag")
+    assert "---" not in first.body
+
+
+def test_course_unknown_source_names_file_and_code(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    problems = _course_check(_ring1_with(ring1, sourceIds=["SK", "XYZ"]), codes, plan)
+
+    assert _mentions(problems, "verneutstyr.md", "XYZ", "not a code")
+
+
+def test_course_duplicate_source_id_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    broken = _ring1_with(ring1, sourceIds=["SK", "SK", "FK", "STIHL"])
+
+    assert _course_check(broken, codes, plan) == [
+        "verneutstyr.md: sourceId SK is listed more than once"
+    ]
+
+
+def test_course_image_name_must_match_the_disk_exactly(
+    tmp_path: Path, ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    (tmp_path / "images").mkdir()
+    svg = (CONTENT_DIR / "images" / "verneutstyr.svg").read_text(encoding="utf-8")
+    (tmp_path / "images" / "verneutstyr.svg").write_text(svg, encoding="utf-8")
+    broken = _ring1_with(ring1, illustration="images/Verneutstyr.svg")
+
+    assert _course_check(broken, codes, plan, tmp_path) == [
+        "verneutstyr.md: illustration images/Verneutstyr.svg does not exist in content/"
+    ]
+
+
+def test_course_empty_source_ids_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    problems = _course_check(_ring1_with(ring1, sourceIds=[]), codes, plan)
+
+    assert _mentions(problems, "verneutstyr.md", "has no sourceIds")
+
+
+def test_course_missing_image_names_file_and_path(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    broken = _ring1_with(ring1, illustration="images/nope.svg")
+
+    assert _mentions(
+        _course_check(broken, codes, plan),
+        "verneutstyr.md",
+        "images/nope.svg",
+        "does not exist",
+    )
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "../x.svg",
+        "x.svg",
+        "images/../x.svg",
+        "/images/x.svg",
+        "images/x.png",
+        "images/bjørk.svg",
+    ],
+)
+def test_course_image_outside_images_is_rejected(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, path: str
+) -> None:
+    broken = _ring1_with(ring1, illustration=path)
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", "not an .svg path"
+    )
+
+
+@pytest.mark.parametrize("alt", ["", "  "])
+def test_course_empty_alt_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, alt: str
+) -> None:
+    broken = _ring1_with(ring1, illustrationAlt=alt)
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", "illustrationAlt is empty"
+    )
+
+
+@pytest.mark.parametrize(
+    ("orders", "listed"),
+    [([1, 1], "[1, 1]"), ([1, 3], "[1, 3]"), ([2], "[2]")],
+)
+def test_course_bad_order_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, orders: list[int], listed: str
+) -> None:
+    steps = [
+        ring1.model_copy(update={"order": order, "slug": f"kopi-{i}"})
+        for i, order in enumerate(orders)
+    ]
+
+    assert _mentions(_course_check(steps, codes, plan), "course order", listed)
+
+
+@pytest.mark.parametrize("bad", ["Step_1", "step-", "step-annet", "steg-verneutstyr"])
+def test_course_bad_id_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, bad: str
+) -> None:
+    problems = _course_check(_ring1_with(ring1, id=bad), codes, plan)
+
+    assert _mentions(problems, "verneutstyr.md", f"{bad!r}", "step-verneutstyr")
+
+
+def test_course_duplicate_id_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    copy = ring1.model_copy(update={"order": 2, "slug": "kopi"})
+
+    assert _mentions(
+        _course_check([ring1, copy], codes, plan),
+        "step-verneutstyr",
+        "more than one course file",
+    )
+
+
+@pytest.mark.parametrize("count", [0, 4])
+def test_course_key_value_count_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, count: int
+) -> None:
+    values = [CourseKeyValue(value="CE", caption="merket") for _ in range(count)]
+    broken = _ring1_with(ring1, keyValues=values)
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", f"has {count} key values"
+    )
+
+
+def test_course_value_not_in_body_names_the_value(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    broken = _ring1_with(ring1, body=ring1.body.replace("CE-merket", "merket"))
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", "'CE'", "not in the body"
+    )
+
+
+def test_course_value_is_matched_case_insensitively(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    broken = _ring1_with(ring1, body=ring1.body.replace("Visir", "visir"))
+
+    assert _course_check(broken, codes, plan) == []
+
+
+@pytest.mark.parametrize(
+    ("update", "field"),
+    [
+        ({"title": "Hjelm"}, "title"),
+        ({"order": 2}, "order 2 is not ring 1"),
+        (
+            {
+                "keyValues": [
+                    CourseKeyValue(value="Visir", caption="eller vernebriller"),
+                    CourseKeyValue(value="CE", caption="merket"),
+                ]
+            },
+            "keyValues values",
+        ),
+        (
+            {
+                "keyValues": [
+                    CourseKeyValue(value="CE", caption="merket på hjelmen"),
+                    CourseKeyValue(value="Visir", caption="eller vernebriller, alltid"),
+                ]
+            },
+            "keyValues captions",
+        ),
+        ({"sourceIds": ["SK", "FK"]}, "sourceIds"),
+        ({"id": "step-hjelm", "slug": "hjelm"}, "not a step in kursplan.md"),
+    ],
+)
+def test_course_step_not_in_the_plan_names_the_field(
+    ring1: CourseStep,
+    codes: set[str],
+    plan: Kursplan,
+    update: dict[str, object],
+    field: str,
+) -> None:
+    problems = _course_check(_ring1_with(ring1, **update), codes, plan)
+
+    assert _mentions(problems, field)
+
+
+@pytest.mark.parametrize(
+    "cited", ["(SK)", "(SK, FK)", "(SK; FK)", "(SK og FK)", "(HQ, PRD FR-4)"]
+)
+def test_course_body_with_citation_codes_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, cited: str
+) -> None:
+    broken = _ring1_with(ring1, body=f"{ring1.body} {cited}")
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", f"cites {cited}"
+    )
+
+
+@pytest.mark.parametrize("text", ["(for eksempel en hjelm)", "(hjelm og visir)"])
+def test_course_body_parentheses_without_codes_are_fine(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, text: str
+) -> None:
+    broken = _ring1_with(ring1, body=f"{ring1.body} {text}")
+
+    assert _course_check(broken, codes, plan) == []
+
+
+@pytest.mark.parametrize(
+    ("markdown", "what"),
+    [
+        ("## Overskrift", "a heading"),
+        ("Overskrift\n===", "a heading"),
+        ("Se [lenken](https://example.no).", "a link"),
+        ("Se <https://example.no>.", "a link"),
+        ("![Kari](images/verneutstyr.svg)", "an image"),
+        ("Bruk <b>hjelm</b>.", "an HTML tag"),
+        ("Bruk <br/> hjelm.", "an HTML tag"),
+        ("Bruk `hjelm`.", "code"),
+        ("    kode i en blokk", "code"),
+        ("> et sitat", "a block quote"),
+        ("---", "a rule"),
+        ("* * *", "a rule"),
+        ("| a | b |\n|---|---|", "a table"),
+    ],
+)
+def test_course_body_with_markdown_that_is_not_shown_is_reported(
+    ring1: CourseStep, codes: set[str], plan: Kursplan, markdown: str, what: str
+) -> None:
+    broken = _ring1_with(ring1, body=f"{ring1.body}\n\n{markdown}")
+
+    assert _mentions(
+        _course_check(broken, codes, plan), "verneutstyr.md", f"the body has {what}"
+    )
+
+
+def test_course_body_with_bold_italics_and_lists_is_fine(
+    ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    extra = "Bruk **hjelm** og *visir*.\n\n- hansker\n- jakke\n\n1. først\n2. så"
+    broken = _ring1_with(ring1, body=f"{ring1.body}\n\n{extra}")
+
+    assert _course_check(broken, codes, plan) == []
+
+
+@pytest.mark.parametrize(
+    ("update", "message"),
+    [
+        ({"body": "Bruk visir!"}, "exclamation mark"),
+        ({"body": "Med visir er det trygt. CE og Visir."}, "forbidden word"),
+        ({"body": "Det er lovlig. CE og Visir."}, "legal word"),
+        ({"illustrationAlt": "Kari i godkjent utstyr."}, "illustrationAlt uses"),
+        ({"title": "Verneutstyr!"}, "title has an exclamation mark"),
+    ],
+)
+def test_course_voice_is_checked(
+    ring1: CourseStep,
+    codes: set[str],
+    plan: Kursplan,
+    update: dict[str, object],
+    message: str,
+) -> None:
+    problems = _course_check(_ring1_with(ring1, **update), codes, plan)
+
+    assert _mentions(problems, "verneutstyr.md", message)
+
+
+def test_course_bad_color_in_the_illustration_names_file_and_color(
+    tmp_path: Path, ring1: CourseStep, codes: set[str], plan: Kursplan
+) -> None:
+    (tmp_path / "images").mkdir()
+    svg = '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#c4461a"/></svg>'
+    (tmp_path / "images" / "verneutstyr.svg").write_text(svg, encoding="utf-8")
+
+    problems = _course_check([ring1], codes, plan, tmp_path)
+
+    assert problems == [
+        (
+            "verneutstyr.md: images/verneutstyr.svg: "
+            "color '#c4461a' is not in the illustration palette"
+        )
+    ]
+
+
+# --- course files on disk: parse errors --------------------------------------
+
+_RING1_MD = (CONTENT_DIR / "course" / "verneutstyr.md").read_text(encoding="utf-8")
+
+
+def _course_file(tmp_path: Path, text: str) -> Path:
+    path = tmp_path / "verneutstyr.md"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_course_file_on_disk_parses(tmp_path: Path) -> None:
+    step = parse_course_file(_course_file(tmp_path, _RING1_MD))
+
+    assert step.slug == "verneutstyr"
+    assert step.keyValues[0] == CourseKeyValue(
+        value="CE", caption="merket på alt verneutstyret"
+    )
+
+
+def test_course_unquoted_ratio_is_rejected(tmp_path: Path) -> None:
+    # YAML 1.1 reads 50:1 as the base-60 int 3001.
+    text = _RING1_MD.replace('value: "CE"', "value: 50:1")
+
+    with pytest.raises(ValidationError, match="keyValues.0.value"):
+        parse_course_file(_course_file(tmp_path, text))
+
+
+@pytest.mark.parametrize(
+    ("change", "field"),
+    [
+        (lambda t: t.replace("order: 1\n", "order: 1\nfoo: 1\n"), "foo"),
+        (lambda t: t.replace("title: Verneutstyr\n", ""), "title"),
+        (lambda t: t.replace("order: 1\n", "order: én\n"), "order"),
+    ],
+)
+def test_course_extra_missing_or_mistyped_key_fails(
+    tmp_path: Path, change, field: str
+) -> None:
+    with pytest.raises(ValidationError, match=field):
+        parse_course_file(_course_file(tmp_path, change(_RING1_MD)))
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("Bare tekst.\n", "does not start with a --- block"),
+        ("---\nid: step-verneutstyr\nTekst.\n", "never closed"),
+        ("---\nid: [step\n---\nTekst.\n", "bad YAML"),
+        ("---\n- en liste\n---\nTekst.\n", "not a mapping"),
+        ("  ---\nid: step-verneutstyr\n---\nTekst.\n", "does not start with"),
+        ("---\nid: step-verneutstyr\nslug: annet\n---\nTekst.\n", "'slug' is set"),
+        ("---\nid: step-verneutstyr\nbody: Tekst.\n---\n", "'body' is set"),
+    ],
+)
+def test_course_file_without_frontmatter_fails(
+    tmp_path: Path, text: str, message: str
+) -> None:
+    with pytest.raises(CourseFileError, match=message):
+        parse_course_file(_course_file(tmp_path, text))
+
+
+def test_course_indented_dashes_do_not_end_the_frontmatter(tmp_path: Path) -> None:
+    # The web loader only ends the block at "---" in column 0; so must api.
+    alt = "illustrationAlt: |\n  Kari i verneutstyr.\n  ---\n  Et skrin.\n"
+    text = re.sub(r'illustrationAlt: ".*"\n', lambda _: alt, _RING1_MD)
+
+    step = parse_course_file(_course_file(tmp_path, text))
+
+    assert step.illustrationAlt == "Kari i verneutstyr.\n---\nEt skrin.\n"
+    assert step.body.startswith("Når du bruker motorsag")
+
+
+def test_course_closing_dashes_may_have_trailing_spaces(tmp_path: Path) -> None:
+    text = _RING1_MD.replace("\n---\n", "\n---  \n", 1)
+
+    assert parse_course_file(_course_file(tmp_path, text)).title == "Verneutstyr"
+
+
+# --- illustration style (svg_problems) ---------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("svg", "message"),
+    [
+        ('<rect fill="#c4461a"/>', "'#c4461a'"),
+        ('<rect fill="#C4461A"/>', "'#C4461A'"),
+        ('<rect stroke="#8e2a1e"/>', "'#8e2a1e'"),
+        ('<rect fill="#fff"/>', "'#fff'"),
+        ('<rect fill="rgb(196, 70, 26)"/>', "'rgb(196, 70, 26)'"),
+        ('<rect fill="red"/>', "'red'"),
+        ('<rect style="fill: #f8ddcc; stroke: none"/>', "'#f8ddcc'"),
+        ("<style>.a { stroke: #9c3410 }</style>", "'#9c3410'"),
+        ('<stop stop-color="#c4461a"/>', "'#c4461a'"),
+        ('<rect fill="url(#g)"/>', "'url(#g)'"),
+        ("<linearGradient id='g'/>", "has a gradient"),
+        ("<radialGradient id='g'/>", "has a gradient"),
+        ('<animate attributeName="x"/>', "has animation"),
+        ('<animateTransform attributeName="transform"/>', "has animation"),
+        ('<set attributeName="x" to="1"/>', "has animation"),
+        ("<script>alert(1)</script>", "has a script"),
+        ("<style>@keyframes spin { }</style>", "has CSS animation"),
+        ('<rect style="animation: spin 1s"/>', "has CSS animation"),
+        ('<image href="foto.png"/>', "has a raster image"),
+        ('<rect style="animation-name: spin"/>', "has CSS animation"),
+        ("<style>.a { animation-duration: 1s }</style>", "has CSS animation"),
+        ('<rect style="transition: fill 1s"/>', "has CSS animation"),
+        ('<rect style="transition-duration: 1s"/>', "has CSS animation"),
+        ('<rect onclick="x()"/>', "has an event handler"),
+        ('<svg onload="x()"/>', "has an event handler"),
+        ('<a href="javascript:x()"><rect/></a>', "has a javascript: URL"),
+        ("<foreignObject><div/></foreignObject>", "has a foreignObject"),
+        ('<filter id="f"><feGaussianBlur stdDeviation="2"/></filter>', "filter"),
+        ('<feImage href="#r"/>', "has a filter effect"),
+        ('<use href="other.svg#x"/>', "has an external href"),
+        ('<use xlink:href="https://example.no/x.svg#a"/>', "has an external href"),
+        ('<a href="https://example.no"><rect/></a>', "has an external href"),
+    ],
+)
+def test_svg_breaking_the_style_is_reported(svg: str, message: str) -> None:
+    problems = svg_problems(f'<svg xmlns="http://www.w3.org/2000/svg">{svg}</svg>')
+
+    assert _mentions(problems, message)
+
+
+@pytest.mark.parametrize(
+    "svg",
+    [
+        '<rect fill="#F6F1E4" stroke="#2b2118" stroke-width="2"/>',
+        '<rect fill="none" stroke="transparent"/>',
+        '<rect fill="rgb(43, 33, 24)" fill-opacity="0.5"/>',
+        '<rect style="fill:#e2a93b;stroke:#2B2118"/>',
+        '<rect fill="#e7be96"/>',
+        '<rect id="r" opacity="0.5"/><use href="#r"/>',
+        '<use xlink:href="#r" stroke-opacity="0.6"/>',
+    ],
+)
+def test_svg_in_the_palette_passes(svg: str) -> None:
+    assert svg_problems(f"<svg>{svg}</svg>") == []
+
+
+def test_illustration_colors_are_design_md_without_the_safety_colors() -> None:
+    text = (DOCS / "ux" / "DESIGN.md").read_text(encoding="utf-8")
+    frontmatter = yaml.safe_load(text.split("\n---\n", 1)[0].removeprefix("---\n"))
+    safety = {"signal", "signal-tint", "signal-text", "stop"}
+    expected = {
+        color.lower()
+        for name, color in frontmatter["colors"].items()
+        if name not in safety
+    }
+
+    assert ILLUSTRATION_COLORS == expected

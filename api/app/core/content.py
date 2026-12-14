@@ -1,11 +1,12 @@
 """Shared loader for content/ (AR8, AR9). pytest validates content through it.
 
-Later stories add loaders for course, quiz, safety and test scenarios here.
+Later stories add loaders for quiz, safety and test scenarios here.
 """
 
 from pathlib import Path
 from typing import Annotated
 
+import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 # content/ sits next to api/ in the repo.
@@ -37,3 +38,78 @@ def load_text(name: str, content_dir: Path = CONTENT_DIR) -> str:
 def load_sources(content_dir: Path = CONTENT_DIR) -> list[Source]:
     """Parse sources.json; raises pydantic.ValidationError on bad JSON or fields."""
     return _sources.validate_json(load_text("sources.json", content_dir))
+
+
+# --- content/course/*.md (Story 2.2) -----------------------------------------
+
+
+class KeyValue(BaseModel):
+    """A key value: a big number or word over a short caption."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    value: str = Field(min_length=1)
+    caption: str = Field(min_length=1)
+
+
+class CourseStep(BaseModel):
+    """One content/course/<slug>.md file: frontmatter plus the Markdown body.
+
+    Field names follow the frontmatter. `slug` (the file name without .md) and
+    `body` are set by the loader. Strict, so an unquoted `50:1` (an int in
+    YAML 1.1) is rejected instead of turned into a string.
+    """
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    id: str = Field(min_length=1)
+    order: int
+    title: str = Field(min_length=1)
+    illustration: str = Field(min_length=1)
+    illustrationAlt: str
+    sourceIds: list[str]
+    keyValues: list[KeyValue]
+    slug: str
+    body: str
+
+
+class CourseFileError(ValueError):
+    """A course file has no frontmatter block, or its YAML does not parse."""
+
+
+def parse_course_file(path: Path) -> CourseStep:
+    """Split the `---` frontmatter from the body and validate both.
+
+    Raises CourseFileError for a missing block or bad YAML, and
+    pydantic.ValidationError for a missing, extra or mistyped field.
+    """
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines(keepends=True)
+    # A delimiter is "---" from column 0, as in the web loader; an indented
+    # "---" (e.g. inside a block scalar) is YAML, not the end of the block.
+    if not lines or lines[0].rstrip() != "---":
+        raise CourseFileError(f"{path.name}: does not start with a --- block")
+    end = next((i for i in range(1, len(lines)) if lines[i].rstrip() == "---"), None)
+    if end is None:
+        raise CourseFileError(f"{path.name}: the --- block is never closed")
+    try:
+        meta = yaml.safe_load("".join(lines[1:end]))
+    except yaml.YAMLError as error:
+        raise CourseFileError(f"{path.name}: bad YAML: {error}") from error
+    if not isinstance(meta, dict):
+        raise CourseFileError(f"{path.name}: the frontmatter is not a mapping")
+    for key in ("slug", "body"):
+        if key in meta:
+            raise CourseFileError(
+                f"{path.name}: {key!r} is set by the loader, not the frontmatter"
+            )
+    body = "".join(lines[end + 1 :]).strip()
+    return CourseStep.model_validate({**meta, "slug": path.stem, "body": body})
+
+
+def load_course(content_dir: Path = CONTENT_DIR) -> list[CourseStep]:
+    """Every content/course/*.md file, sorted by file name."""
+    return [
+        parse_course_file(path)
+        for path in sorted((content_dir / "course").glob("*.md"))
+    ]

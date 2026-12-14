@@ -34,3 +34,42 @@ export const aboutSchema = z
   .min(1, "teksten er tom");
 
 export type Source = z.infer<typeof sourceSchema>;
+
+/** A key value: a big number or word over a short caption. */
+export const keyValueSchema = z.strictObject({
+  value: z.string().min(1),
+  caption: z.string().min(1),
+});
+
+/**
+ * The frontmatter of one content/course/<slug>.md file (AR8). api pytest is
+ * the full validator; this only stops the build on a malformed file.
+ */
+export const courseStepSchema = z.strictObject({
+  id: z
+    .string()
+    .regex(/^step-[a-z0-9]+(?:-[a-z0-9]+)*$/, "må være step-<slug>"),
+  order: z.number().int().min(1),
+  title: z.string().min(1),
+  // Relative to content/, under images/, never outside it.
+  illustration: z
+    .string()
+    .regex(
+      /^images\/(?:[\w-][\w.-]*\/)*[\w-]+\.svg$/,
+      "må være en .svg under images/",
+    ),
+  illustrationAlt: z.string().trim().min(1, "tekstalternativet er tomt"),
+  sourceIds: z.array(z.string().min(1)).min(1, "minst én kilde"),
+  keyValues: z
+    .array(keyValueSchema)
+    .min(1, "minst én nøkkelverdi")
+    .max(3, "høyst tre nøkkelverdier"),
+});
+
+export type KeyValue = z.infer<typeof keyValueSchema>;
+
+/** A course step: the frontmatter plus the file slug and Markdown body. */
+export type CourseStep = z.infer<typeof courseStepSchema> & {
+  slug: string;
+  body: string;
+};

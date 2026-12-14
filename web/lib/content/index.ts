@@ -1,14 +1,32 @@
 // Server-only: reads web/.content/, copied from content/ by copy-content.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { ContentError, parseContent, parseJson } from "./parse";
-import { aboutSchema, sourcesSchema, type Source } from "./schemas";
+import {
+  ContentError,
+  parseContent,
+  parseFrontmatter,
+  parseJson,
+} from "./parse";
+import {
+  aboutSchema,
+  courseStepSchema,
+  sourcesSchema,
+  type CourseStep,
+  type Source,
+} from "./schemas";
 
 export { ContentError } from "./parse";
-export type { Source } from "./schemas";
+export type { CourseStep, KeyValue, Source } from "./schemas";
+export {
+  groupSources,
+  sourceAnchor,
+  sourceYear,
+  type SourceGroup,
+} from "./format";
 
 const CONTENT_DIR = path.join(process.cwd(), ".content");
+const COURSE_DIR = "course";
 
 function readContentFile(file: string, dir: string): string {
   try {
@@ -41,25 +59,38 @@ export function loadAbout(dir: string = CONTENT_DIR): string[] {
   ).map((paragraph) => paragraph.replace(/\s*\n\s*/g, " "));
 }
 
-export type SourceGroup = { heading: string; sources: Source[] };
-
-/** Sources grouped by their kilder.md heading, in first-seen order. */
-export function groupSources(sources: Source[]): SourceGroup[] {
-  const groups = new Map<string, Source[]>();
-  for (const source of sources) {
-    const list = groups.get(source.group) ?? [];
-    list.push(source);
-    groups.set(source.group, list);
+function courseFiles(dir: string): string[] {
+  try {
+    return readdirSync(path.join(dir, COURSE_DIR))
+      .filter((name) => name.endsWith(".md"))
+      .sort();
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new ContentError(COURSE_DIR, "(rot)", `kan ikke leses: ${reason}`);
   }
-  return [...groups].map(([heading, list]) => ({ heading, sources: list }));
 }
 
-/** "2020-09-22" -> "2020", "2017" -> "2017", null -> "uten dato". */
-export function sourceYear(source: Pick<Source, "date">): string {
-  return source.date ? source.date.slice(0, 4) : "uten dato";
+function loadCourseFile(name: string, dir: string): CourseStep {
+  const file = `${COURSE_DIR}/${name}`;
+  const { data, body } = parseFrontmatter(readContentFile(file, dir), file);
+  const frontmatter = parseContent(courseStepSchema, data, file);
+  return { ...frontmatter, slug: name.replace(/\.md$/, ""), body };
 }
 
-/** The stable anchor id on /kilder that Source links point to. */
-export function sourceAnchor(id: string): string {
-  return `kilde-${id}`;
+/**
+ * Every content/course/*.md file, sorted by `order`. The ring count N is the
+ * length of this list; it is never hard-coded.
+ */
+export function loadCourse(dir: string = CONTENT_DIR): CourseStep[] {
+  return courseFiles(dir)
+    .map((name) => loadCourseFile(name, dir))
+    .sort((a, b) => a.order - b.order);
+}
+
+/** One course step by id, or null when no course file has that id. */
+export function loadCourseStep(
+  id: string,
+  dir: string = CONTENT_DIR,
+): CourseStep | null {
+  return loadCourse(dir).find((step) => step.id === id) ?? null;
 }
