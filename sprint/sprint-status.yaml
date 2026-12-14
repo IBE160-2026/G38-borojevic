@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-13-2026 18:20
-last_updated: 12-15-2026 04:00
+last_updated: 12-15-2026 05:00
 project: Felleklar
 project_key: NOKEY
 tracking_system: file-system
@@ -62,7 +62,7 @@ development_status:
 
   epic-4: in-progress
   4-1-test-scenarios-updated-for-the-new-limits: done
-  4-2-safety-rules-decide-warnings-and-hard-stops: backlog
+  4-2-safety-rules-decide-warnings-and-hard-stops: in-progress
   4-3-the-field-helper-check-in-demo-mode: backlog
   4-4-field-helper-lock-and-the-safety-gate: backlog
   4-5-the-risk-check-form-and-the-answer-in-demo-mode: backlog
