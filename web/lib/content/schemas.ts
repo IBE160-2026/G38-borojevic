@@ -73,3 +73,94 @@ export type CourseStep = z.infer<typeof courseStepSchema> & {
   slug: string;
   body: string;
 };
+
+const QUESTION_ID = /^q-[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}$/;
+
+/** One answer option; the text is always the bank's (no image questions). */
+export const questionOptionSchema = z.strictObject({
+  id: z.string().min(1),
+  text: z.string().min(1),
+});
+
+const questionBase = {
+  id: z.string().regex(QUESTION_ID, "må være q-<slug>-NNN"),
+  stem: z.string().min(1),
+  options: z.array(questionOptionSchema).min(2),
+  explanation: z.string().min(1),
+  sourceIds: z.array(z.string().min(1)).min(1, "minst én kilde"),
+  stepIds: z.array(z.string().min(1)).min(1, "minst ett steg"),
+};
+
+/**
+ * One question in content/quiz/question-bank.json (AR8). A multiple-choice
+ * `correct` is one option id; an order `correct` is the full sequence of
+ * option ids. api pytest is the full validator; this stops a malformed file.
+ */
+export const questionSchema = z
+  .discriminatedUnion("type", [
+    z.strictObject({
+      ...questionBase,
+      type: z.literal("multiple-choice"),
+      correct: z.string().min(1),
+    }),
+    z.strictObject({
+      ...questionBase,
+      type: z.literal("order"),
+      correct: z.array(z.string().min(1)).min(2),
+    }),
+  ])
+  .superRefine((question, ctx) => {
+    const ids = question.options.map((option) => option.id);
+    if (new Set(ids).size !== ids.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["options"],
+        message: "alternativ-id-ene må være ulike",
+      });
+    }
+    if (question.type === "multiple-choice") {
+      if (!ids.includes(question.correct)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["correct"],
+          message: "må være id-en til et alternativ",
+        });
+      }
+      return;
+    }
+    const sequence = [...question.correct].sort();
+    const items = [...ids].sort();
+    if (
+      sequence.length !== items.length ||
+      sequence.some((id, i) => id !== items[i])
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["correct"],
+        message: "må inneholde alle alternativ-id-ene nøyaktig én gang",
+      });
+    }
+  });
+
+export const questionBankSchema = z
+  .strictObject({
+    version: z.number().int().min(1),
+    questions: z.array(questionSchema).min(1),
+  })
+  .superRefine((bank, ctx) => {
+    const seen = new Set<string>();
+    bank.questions.forEach((question, index) => {
+      if (seen.has(question.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["questions", index, "id"],
+          message: "id-en er brukt av et annet spørsmål",
+        });
+      }
+      seen.add(question.id);
+    });
+  });
+
+export type QuestionOption = z.infer<typeof questionOptionSchema>;
+export type Question = z.infer<typeof questionSchema>;
+export type QuestionBank = z.infer<typeof questionBankSchema>;

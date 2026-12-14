@@ -16,11 +16,14 @@ import {
   loadAbout,
   loadCourse,
   loadCourseStep,
+  loadQuestionBank,
   loadSources,
   sourceAnchor,
   sourceYear,
   type Source,
 } from "@/lib/content";
+
+import { questionBankSchema } from "@/lib/content/schemas";
 
 import { webDir } from "./source-files";
 
@@ -42,6 +45,106 @@ describe("the real content", () => {
     const about = loadAbout(repoContent);
     expect(about.length).toBeGreaterThanOrEqual(1);
     for (const paragraph of about) expect(paragraph).not.toMatch(/\n/);
+  });
+});
+
+describe("the question bank (Story 3.1)", () => {
+  it("parses the real bank with both question types", () => {
+    const bank = loadQuestionBank(repoContent);
+    expect(bank.questions.length).toBeGreaterThanOrEqual(40);
+    expect(bank.questions.length).toBeLessThanOrEqual(60);
+    const types = new Set(bank.questions.map((question) => question.type));
+    expect(types).toEqual(new Set(["multiple-choice", "order"]));
+  });
+
+  it("gives every course step at least two questions", () => {
+    const bank = loadQuestionBank(repoContent);
+    for (const step of loadCourse(repoContent)) {
+      const count = bank.questions.filter((question) =>
+        question.stepIds.includes(step.id),
+      ).length;
+      expect(count, step.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("stops on a bad question and names the file and the field", () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "bank-"));
+    try {
+      mkdirSync(path.join(dir, "quiz"));
+      const bad = {
+        version: 1,
+        questions: [
+          {
+            id: "Q1",
+            type: "multiple-choice",
+            stem: "?",
+            options: [
+              { id: "a", text: "x" },
+              { id: "b", text: "y" },
+            ],
+            correct: "a",
+            explanation: "e",
+            sourceIds: ["SK"],
+            stepIds: ["step-verneutstyr"],
+          },
+        ],
+      };
+      writeFileSync(
+        path.join(dir, "quiz/question-bank.json"),
+        JSON.stringify(bad),
+      );
+      expect(() => loadQuestionBank(dir)).toThrow(ContentError);
+      expect(() => loadQuestionBank(dir)).toThrow("quiz/question-bank.json");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("question bank rules in the web schema (Story 3.1)", () => {
+  const question = {
+    id: "q-x-001",
+    type: "multiple-choice",
+    stem: "Spørsmål?",
+    options: [
+      { id: "a", text: "x" },
+      { id: "b", text: "y" },
+    ],
+    correct: "a",
+    explanation: "Forklaring.",
+    sourceIds: ["SK"],
+    stepIds: ["step-verneutstyr"],
+  };
+  const parse = (questions: unknown[]) =>
+    questionBankSchema.safeParse({ version: 1, questions });
+
+  it("accepts a valid multiple-choice and order question", () => {
+    const order = {
+      ...question,
+      id: "q-x-002",
+      type: "order",
+      correct: ["b", "a"],
+    };
+    expect(parse([question, order]).success).toBe(true);
+  });
+
+  it.each([
+    ["correct is not an option id", { ...question, correct: "z" }],
+    [
+      "duplicate option ids",
+      { ...question, options: [question.options[0], question.options[0]] },
+    ],
+    [
+      "order is not a permutation",
+      { ...question, type: "order", correct: ["a", "a"] },
+    ],
+    ["order is too short", { ...question, type: "order", correct: ["a"] }],
+  ])("rejects: %s", (_name, bad) => {
+    expect(parse([bad]).success).toBe(false);
+  });
+
+  it("rejects a duplicate question id", () => {
+    expect(parse([question, question]).success).toBe(false);
   });
 });
 

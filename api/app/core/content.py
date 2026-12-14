@@ -4,7 +4,7 @@ Later stories add loaders for quiz, safety and test scenarios here.
 """
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
@@ -113,3 +113,48 @@ def load_course(content_dir: Path = CONTENT_DIR) -> list[CourseStep]:
         parse_course_file(path)
         for path in sorted((content_dir / "course").glob("*.md"))
     ]
+
+
+# --- content/quiz/question-bank.json (Story 3.1) ------------------------------
+
+
+class QuestionOption(BaseModel):
+    """One answer option. Text only: image questions were cut."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    id: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+
+
+class Question(BaseModel):
+    """One question in the bank (AR8).
+
+    Multiple choice: `correct` is one option id. Order: `options` are the
+    items and `correct` is the full sequence of option ids.
+    """
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    id: str = Field(min_length=1)
+    type: Literal["multiple-choice", "order"]
+    stem: str = Field(min_length=1)
+    options: list[QuestionOption]
+    correct: str | list[str]
+    explanation: str = Field(min_length=1)
+    sourceIds: list[str]
+    stepIds: list[str]
+
+
+class QuestionBank(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    version: int = Field(ge=1)
+    questions: list[Question]
+
+
+def load_question_bank(content_dir: Path = CONTENT_DIR) -> QuestionBank:
+    """Parse quiz/question-bank.json; raises pydantic.ValidationError."""
+    return QuestionBank.model_validate_json(
+        load_text("quiz/question-bank.json", content_dir)
+    )

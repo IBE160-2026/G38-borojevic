@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree
 
-from app.core.content import CourseStep, Source
+from app.core.content import CourseStep, Question, QuestionBank, Source
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
 KILDER_MD = DOCS / "kilder.md"
@@ -812,3 +812,146 @@ def course_problems(
     for step in steps:
         problems += _course_step_problems(step, codes, content_dir, plan)
     return problems
+
+
+# --- content/quiz/question-bank.json (Story 3.1) ------------------------------
+
+QUESTION_ID = re.compile(r"q-[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}")
+BANK_SIZE = (40, 60)
+MIN_QUESTIONS_PER_STEP = 2
+
+
+def _question_text(question: Question) -> list[tuple[str, str]]:
+    texts = [("stem", question.stem), ("explanation", question.explanation)]
+    texts += [(f"option {option.id}", option.text) for option in question.options]
+    return texts
+
+
+def _question_problems(
+    question: Question,
+    codes: Collection[str],
+    step_sources: dict[str, list[str]],
+) -> list[str]:
+    where = f"question {question.id}"
+    problems: list[str] = []
+
+    if not QUESTION_ID.fullmatch(question.id):
+        problems.append(f"{where}: id does not match q-<slug>-NNN")
+
+    option_ids = [option.id for option in question.options]
+    for oid in dict.fromkeys(option_ids):
+        if option_ids.count(oid) > 1:
+            problems.append(f"{where}: option id {oid!r} is used twice")
+    texts = [normalise(option.text) for option in question.options]
+    if len(set(texts)) != len(texts):
+        problems.append(f"{where}: two options have the same text")
+
+    if question.type == "multiple-choice":
+        if isinstance(question.correct, list):
+            problems.append(f"{where}: multiple choice needs one option id as correct")
+        elif question.correct not in option_ids:
+            problems.append(
+                f"{where}: correct {question.correct!r} is not an option id"
+            )
+        if not 3 <= len(question.options) <= 4:
+            problems.append(f"{where}: multiple choice needs 3-4 options")
+    else:
+        if not isinstance(question.correct, list):
+            problems.append(f"{where}: order needs a list of option ids as correct")
+        elif sorted(question.correct) != sorted(option_ids):
+            problems.append(
+                f"{where}: correct {question.correct} is not a full permutation "
+                f"of the option ids {option_ids}"
+            )
+        if not 3 <= len(question.options) <= 6:
+            problems.append(f"{where}: order needs 3-6 items")
+
+    for sid in question.sourceIds:
+        if sid not in codes:
+            problems.append(f"{where}: source {sid} is not a code in kilder.md")
+    if not question.sourceIds:
+        problems.append(f"{where}: has no sourceIds")
+    if len(set(question.sourceIds)) != len(question.sourceIds):
+        problems.append(f"{where}: a sourceId is listed twice")
+
+    if not question.stepIds:
+        problems.append(f"{where}: has no stepIds")
+    for step_id in question.stepIds:
+        if step_id not in step_sources:
+            problems.append(f"{where}: step {step_id} is not a course step")
+    known_steps = [s for s in question.stepIds if s in step_sources]
+    allowed = {code for s in known_steps for code in step_sources[s]}
+    for sid in question.sourceIds:
+        if sid in codes and known_steps and sid not in allowed:
+            problems.append(f"{where}: source {sid} is not a source of its steps")
+
+    whole = normalise(" ".join(text for _, text in _question_text(question)))
+    for name, text in _question_text(question):
+        if not text.strip():
+            problems.append(f"{where}: {name} is empty")
+        for pattern in forbidden_words(text):
+            problems.append(f"{where}: {name} uses a forbidden word ({pattern})")
+        if "!" in text:
+            problems.append(f"{where}: {name} has an exclamation mark")
+        if _THREE_M.search(text):
+            problems.append(f"{where}: {name} gives the 3 m distance (NFR5)")
+        if _FORTY_M.search(text) and "elvia" not in whole:
+            problems.append(f"{where}: {name} gives 40 m without Elvia (NFR5)")
+    return problems
+
+
+def question_bank_problems(
+    bank: QuestionBank,
+    codes: Collection[str],
+    step_sources: dict[str, list[str]],
+) -> list[str]:
+    """Every way the Question Bank breaks the rules of Story 3.1 (AR9)."""
+    problems: list[str] = []
+    questions = bank.questions
+
+    low, high = BANK_SIZE
+    if not low <= len(questions) <= high:
+        problems.append(
+            f"the bank has {len(questions)} questions; it must have {low}-{high}"
+        )
+    types = {question.type for question in questions}
+    if types != {"multiple-choice", "order"}:
+        problems.append(f"the bank has the types {sorted(types)}; it needs both")
+
+    ids = [question.id for question in questions]
+    for qid in dict.fromkeys(ids):
+        if ids.count(qid) > 1:
+            problems.append(f"id {qid} is used by more than one question")
+
+    stems = [normalise(question.stem) for question in questions]
+    for stem in dict.fromkeys(stems):
+        if stems.count(stem) > 1:
+            problems.append(f"two questions have the same stem: {stem!r}")
+
+    for question in questions:
+        problems += _question_problems(question, codes, step_sources)
+
+    for step_id in step_sources:
+        count = sum(step_id in question.stepIds for question in questions)
+        if count < MIN_QUESTIONS_PER_STEP:
+            problems.append(
+                f"step {step_id} has {count} questions; it needs at least "
+                f"{MIN_QUESTIONS_PER_STEP}"
+            )
+    return problems
+
+
+def question_coverage(
+    bank: QuestionBank, step_ids: Sequence[str]
+) -> dict[str, tuple[int, int]]:
+    """Per step: (multiple-choice count, order count), for docs/kursplan.md."""
+    return {
+        step_id: (
+            sum(
+                q.type == "multiple-choice" and step_id in q.stepIds
+                for q in bank.questions
+            ),
+            sum(q.type == "order" and step_id in q.stepIds for q in bank.questions),
+        )
+        for step_id in step_ids
+    }

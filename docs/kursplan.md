@@ -377,6 +377,26 @@ Lest 2026-12-14 og lagt til i `docs/kilder.md` og `content/sources.json` (39 kod
 - **SF** er rettet: den gamle lenken ga 404. Ny lenke er Statsforvalteren i Innlandets side «Har du en eik i hagen som du vurderer å felle?» (2026-05-26). Den er nå lest i sin helhet.
 - **NML** dekker nå også § 6. Ordlyden er kontrollert mot Lovdata.
 
+## Spørsmål per steg (Story 3.1)
+
+Spørsmålsbanken `content/quiz/question-bank.json` har 57 spørsmål: 52 flervalg og 5 rekkefølge. Hvert steg har minst to spørsmål, så hvert tapte tema kan peke tilbake til et steg. Et spørsmål som dekker flere steg telles under hvert av dem, så kolonnen «Til sammen» er større enn 57. Tabellen sjekkes mot banken av `uv run pytest` i `api/`.
+
+| Steg | Flervalg | Rekkefølge | Til sammen |
+|---|---|---|---|
+| Ring 1 · Verneutstyr (`step-verneutstyr`) | 4 | 0 | 4 |
+| Ring 2 · Sagas sikkerhetsutstyr (`step-sagas-sikkerhetsutstyr`) | 3 | 1 | 4 |
+| Ring 3 · Oppstart og kast (`step-oppstart-og-kast`) | 3 | 1 | 4 |
+| Ring 4 · Drivstoff (`step-drivstoff`) | 4 | 1 | 5 |
+| Ring 5 · Årstid og vær (`step-arstid-og-vaer`) | 5 | 0 | 5 |
+| Ring 6 · Vurder treet (`step-vurder-treet`) | 4 | 1 | 5 |
+| Ring 7 · Fallsone og fluktvei (`step-fallsone-og-fluktvei`) | 4 | 1 | 5 |
+| Ring 8 · Felleskår (`step-felleskar`) | 5 | 1 | 6 |
+| Ring 9 · Brytekant og hovedskjær (`step-brytekant-og-hovedskjaer`) | 5 | 1 | 6 |
+| Ring 10 · Når noe går galt (`step-nar-noe-gar-galt`) | 3 | 0 | 3 |
+| Ring 11 · Når du ikke skal felle selv (`step-nar-du-ikke-skal-felle-selv`) | 4 | 1 | 5 |
+| Ring 12 · Regler (`step-regler`) | 5 | 0 | 5 |
+| Ring 13 · Ikke alene, og veien videre (`step-ikke-alene-og-veien-videre`) | 4 | 0 | 4 |
+
 ## Godkjenning
 
 Eieren godkjenner planen og de nye radene i `kilder.md` i PR-en for Story 2.1. Godkjenningen spores i #43. Når eieren har godkjent, skrives dato og lenke til PR-kommentaren her.

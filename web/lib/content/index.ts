@@ -11,13 +11,22 @@ import {
 import {
   aboutSchema,
   courseStepSchema,
+  questionBankSchema,
   sourcesSchema,
   type CourseStep,
+  type QuestionBank,
   type Source,
 } from "./schemas";
 
 export { ContentError } from "./parse";
-export type { CourseStep, KeyValue, Source } from "./schemas";
+export type {
+  CourseStep,
+  KeyValue,
+  Question,
+  QuestionBank,
+  QuestionOption,
+  Source,
+} from "./schemas";
 export {
   groupSources,
   sourceAnchor,
@@ -85,6 +94,16 @@ export function loadCourse(dir: string = CONTENT_DIR): CourseStep[] {
   return courseFiles(dir)
     .map((name) => loadCourseFile(name, dir))
     .sort((a, b) => a.order - b.order);
+}
+
+/** content/quiz/question-bank.json: the hand-written Question Bank (AR8). */
+export function loadQuestionBank(dir: string = CONTENT_DIR): QuestionBank {
+  const file = "quiz/question-bank.json";
+  return parseContent(
+    questionBankSchema,
+    parseJson(readContentFile(file, dir), file),
+    file,
+  );
 }
 
 /** One course step by id, or null when no course file has that id. */
