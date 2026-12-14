@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-13-2026 18:20
-last_updated: 12-15-2026 01:10
+last_updated: 12-15-2026 02:00
 project: Felleklar
 project_key: NOKEY
 tracking_system: file-system
@@ -53,11 +53,11 @@ development_status:
   2-7-moving-through-the-course-and-the-epic-2-readme: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
+  epic-3: done
   3-1-question-bank-multiple-choice-and-order-questions: done
   3-2-course-complete-opens-the-bark: done
   3-3-take-a-quiz-attempt: done
-  3-4-quiz-result-pass-knots-and-retry: backlog
+  3-4-quiz-result-pass-knots-and-retry: done
   epic-3-retrospective: optional
 
   epic-4: backlog

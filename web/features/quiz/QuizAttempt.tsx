@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { ButtonLink, ConfirmDialog } from "@/components/ui";
+import { ConfirmDialog } from "@/components/ui";
 import type { Question, Source } from "@/lib/content/schemas";
 import { gradeAttempt, isCorrect, type Answer, type Grade } from "@/lib/quiz";
 
@@ -14,6 +14,8 @@ type Props = {
   sources: Source[];
   /** Called once, when question 20 is answered, with the grade. */
   onGraded: (questions: Question[], grade: Grade) => void;
+  /** "Se resultatet" after question 20: the result screen takes over. */
+  onDone: () => void;
   /** "‹ Avslutt" confirmed: the attempt is dropped. */
   onExit: () => void;
 };
@@ -23,7 +25,13 @@ type Props = {
  * the last one is answered, nothing advancing by itself. Right and wrong
  * answers fill a row of segments, with a tick or cross and never colour alone.
  */
-export function QuizAttempt({ questions, sources, onGraded, onExit }: Props) {
+export function QuizAttempt({
+  questions,
+  sources,
+  onGraded,
+  onDone,
+  onExit,
+}: Props) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [grade, setGrade] = useState<Grade | null>(null);
@@ -42,22 +50,6 @@ export function QuizAttempt({ questions, sources, onGraded, onExit }: Props) {
       setGrade(result);
       onGraded(questions, result);
     }
-  }
-
-  if (grade !== null && index === total) {
-    // The full result (knots, retry, pass text) is Story 3.4.
-    return (
-      <div className="flex flex-col items-start gap-4">
-        <h2
-          className="font-serif text-display text-ink"
-          tabIndex={-1}
-          ref={(el) => el?.focus({ preventScroll: true })}
-        >
-          {grade.score} av {grade.total}
-        </h2>
-        <ButtonLink href="/kurs">Tilbake til Innhold</ButtonLink>
-      </div>
-    );
   }
 
   return (
@@ -111,7 +103,7 @@ export function QuizAttempt({ questions, sources, onGraded, onExit }: Props) {
           sources.filter((s) => s.id === id),
         )}
         onAnswer={onAnswer}
-        onNext={() => setIndex(index + 1)}
+        onNext={() => (index + 1 === total ? onDone() : setIndex(index + 1))}
       />
       {confirming && (
         <ConfirmDialog
