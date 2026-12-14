@@ -188,14 +188,14 @@
 }
 
 .motion-zoom-in {
-  animation: motion-zoom-in var(--motion-zoom) var(--motion-ease) both;
+  animation: motion-zoom-in var(--motion-zoom) var(--motion-ease) backwards;
 }
 .motion-slide-up {
-  animation: motion-slide-up var(--motion-small) var(--motion-ease) both;
+  animation: motion-slide-up var(--motion-small) var(--motion-ease) backwards;
 }
 .motion-grow {
   transform-origin: 50% 0;
-  animation: motion-grow var(--motion-grow) var(--motion-ease) both;
+  animation: motion-grow var(--motion-grow) var(--motion-ease) backwards;
 }
 .motion-brighten {
   animation: motion-brighten var(--motion-small) var(--motion-ease) both;

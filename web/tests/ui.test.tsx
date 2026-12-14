@@ -925,6 +925,29 @@ describe("ProgressStumpView", () => {
       "done",
     ]);
   });
+
+  it("enterFrom draws the rings as they were before that step was finished", () => {
+    const progress = withDone(["step-a", "step-b"]);
+    const html = (enterFrom: string | null) =>
+      renderToStaticMarkup(
+        <ProgressStumpView
+          progress={progress}
+          stepIds={FOUR}
+          enterFrom={enterFrom}
+        />,
+      );
+    // Ring 2 was just finished: it is current again and ring 3 is open.
+    expect(states(html("step-b"))).toEqual(["done", "current", "open", "open"]);
+    // A step that is not done, or an unknown id, changes nothing.
+    expect(states(html("step-c"))).toEqual(["done", "done", "current", "open"]);
+    expect(states(html("step-gone"))).toEqual([
+      "done",
+      "done",
+      "current",
+      "open",
+    ]);
+    expect(states(html(null))).toEqual(["done", "done", "current", "open"]);
+  });
 });
 
 describe("StorageNotice", () => {

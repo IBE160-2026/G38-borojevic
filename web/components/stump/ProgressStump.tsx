@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 
-import { recentlyFinished } from "@/lib/motion";
+import { prefersReducedMotion, recentlyFinished } from "@/lib/motion";
 import {
   ringStates,
   useProgress,
@@ -37,6 +37,8 @@ export function ProgressStump(props: ProgressStumpProps) {
   useLayoutEffect(() => {
     if (progress === null || started.current) return;
     started.current = true;
+    // Reduced motion: no "before" frames, the end state shows at once.
+    if (prefersReducedMotion()) return;
     const id = recentlyFinished();
     if (!id) return;
     // Before the first paint, so the "before" state is what shows first.

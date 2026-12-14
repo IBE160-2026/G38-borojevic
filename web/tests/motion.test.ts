@@ -6,8 +6,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   MOTION,
   MOTION_CSS_VARS,
+  markJustFinished,
   motionMs,
   prefersReducedMotion,
+  recentlyFinished,
 } from "@/lib/motion";
 
 // Story 2.7 (UX-DR32, UX-DR33, AR24).
@@ -54,5 +56,21 @@ describe("reduced-motion helper", () => {
   it("returns the duration when motion is allowed", () => {
     expect(motionMs(500, false)).toBe(500);
     expect(motionMs(500, true)).toBe(0);
+  });
+});
+
+describe("the just-finished note", () => {
+  it("is there for 4 s, and is not cleared by reading it", () => {
+    markJustFinished("step-a", 1000);
+    expect(recentlyFinished(1000)).toBe("step-a");
+    expect(recentlyFinished(1000)).toBe("step-a");
+    expect(recentlyFinished(4999)).toBe("step-a");
+    expect(recentlyFinished(5000)).toBeNull();
+  });
+
+  it("keeps only the latest step", () => {
+    markJustFinished("step-a", 1000);
+    markJustFinished("step-b", 1500);
+    expect(recentlyFinished(2000)).toBe("step-b");
   });
 });

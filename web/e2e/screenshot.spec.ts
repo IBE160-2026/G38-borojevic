@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
@@ -45,19 +44,6 @@ test.describe("README screenshots", () => {
 // steps are done, so the list shows ticks, the current row and locked rows.
 test.describe("README course screenshots", () => {
   test.skip(process.env.SCREENSHOT !== "1", "set SCREENSHOT=1 to write them");
-
-  const courseDir = new URL("../../content/course/", import.meta.url);
-  const ids = readdirSync(fileURLToPath(courseDir))
-    .filter((name) => name.endsWith(".md"))
-    .map((name) =>
-      /^id:\s*(\S+)/m
-        .exec(
-          readFileSync(fileURLToPath(new URL(name, courseDir)), "utf-8"),
-        )![1]
-        .replace(/['"]/g, ""),
-    )
-    .sort();
-  void ids;
 
   const pages = [
     { file: "kurs-innhold.png", path: "/kurs" },
