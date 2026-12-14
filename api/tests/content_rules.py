@@ -5,13 +5,38 @@ problem at once. Later stories add rules for course, quiz and safety content.
 """
 
 import re
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from app.core.content import Source
 
-KILDER_MD = Path(__file__).resolve().parents[2] / "docs" / "kilder.md"
+DOCS = Path(__file__).resolve().parents[2] / "docs"
+KILDER_MD = DOCS / "kilder.md"
+KURSPLAN_MD = DOCS / "kursplan.md"
+
+# --- voice: words the app never uses -----------------------------------------
+
+# Whole words, with inflections. "Felleklar" and "utrygt" are fine.
+FORBIDDEN = [
+    r"\bsertifikat\w*",
+    r"\bgodkjen\w*",
+    r"\bklar(?:e|t)?\b",
+    r"\bklarert\b",
+    r"\b(?:trygg|trygge|trygt)\b",
+    r"\bok å felle\b",
+]
+
+
+def normalise(text: str) -> str:
+    """One space for any whitespace run, so a phrase may wrap across lines."""
+    return re.sub(r"\s+", " ", text).casefold()
+
+
+def forbidden_words(text: str) -> list[str]:
+    normal = normalise(text)
+    return [pattern for pattern in FORBIDDEN if re.search(pattern, normal)]
+
 
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 _DATE = re.compile(r"\d{4}(-\d{2}-\d{2})?")
@@ -155,3 +180,313 @@ def source_problems(sources: Sequence[Source], rows: Sequence[KilderRow]) -> lis
             break
 
     return problems
+
+
+# --- docs/kursplan.md (Story 2.1) --------------------------------------------
+
+DISTANCES = ("Figur", "Kart", "Nærbilde")
+MIN_STEPS, MAX_STEPS = 10, 14
+
+_STEP_ID = re.compile(r"step-[a-z0-9]+(?:-[a-z0-9]+)*")
+_RING = re.compile(r"^### Ring (\d+) · (.*)$")
+_FIELD = re.compile(r"^- \*\*(.+?):\*\*\s*(.*)$")
+_SUB = re.compile(r"^\s+- (.*)$")
+_TICKED = re.compile(r"`([^`]+)`")
+_KEY_VALUE = re.compile(r"^`([^`]+)`:\s*(.*)$")
+_CITED = re.compile(r"\(([^()]+)\)\s*$")
+# A claim may cite the PRD or its addendum next to its kilder.md codes.
+_PLAN_REF = re.compile(r"(?:PRD|addendum)\b.*")
+# "3 m" and "40 m" in any spacing, but not "1,3 m", "13 m" or "3 cm" (NFR5).
+_THREE_M = re.compile(r"(?<![\d,.])3\s*(?:m|meter)\b")
+_FORTY_M = re.compile(r"(?<![\d,.])40\s*(?:m|meter)\b")
+
+# Field label in kursplan.md -> PlanStep attribute.
+_FIELDS = {
+    "id": "id",
+    "Tema (FR-1)": "topics",
+    "Nøkkelverdier": "key_values",
+    "sourceIds": "source_ids",
+    "Avstand": "distance",
+    "Illustrasjon": "illustration",
+    "Tekstalternativ (idé)": "alt",
+    "Innhold": "content",
+}
+
+
+@dataclass(frozen=True)
+class KeyValue:
+    value: str
+    caption: str
+
+
+@dataclass(frozen=True)
+class PlanStep:
+    """One "### Ring N · Title" block under "## Kursstegene"."""
+
+    order: int
+    title: str
+    id: str = ""
+    topics: tuple[str, ...] = ()
+    key_values: tuple[KeyValue, ...] = ()
+    source_ids: tuple[str, ...] = ()
+    distance: str = ""
+    illustration: str = ""
+    alt: str = ""
+    content: tuple[str, ...] = ()
+
+    @property
+    def where(self) -> str:
+        return self.id or f"ring {self.order}"
+
+
+@dataclass(frozen=True)
+class Kursplan:
+    steps: tuple[PlanStep, ...]
+    # (Punkt, step ids) for each row of "## Dekningstabell", in order.
+    coverage: tuple[tuple[str, tuple[str, ...]], ...] = ()
+
+
+def _set_field(step: dict[str, object], name: str, value: str) -> None:
+    if name == "id":
+        step["id"] = value.strip().strip("`")
+    elif name == "topics":
+        step["topics"] = tuple(t.strip() for t in value.split(";") if t.strip())
+    elif name == "source_ids":
+        step["source_ids"] = tuple(_TICKED.findall(value))
+    elif name in ("key_values", "content"):
+        step[name] = ()
+    else:
+        step[name] = value.strip()
+
+
+def _add_sub(step: dict[str, object], name: str, text: str) -> None:
+    text = text.strip()
+    if name == "content":
+        step["content"] = (*step["content"], text)
+    elif name == "key_values":
+        match = _KEY_VALUE.match(text)
+        kv = (
+            KeyValue(match[1].strip(), match[2].strip())
+            if match
+            else KeyValue("", text)
+        )
+        step["key_values"] = (*step["key_values"], kv)
+
+
+def parse_kursplan(path: Path = KURSPLAN_MD) -> Kursplan:
+    """The steps under "## Kursstegene" and the rows of "## Dekningstabell"."""
+    steps: list[PlanStep] = []
+    coverage: list[tuple[str, tuple[str, ...]]] = []
+    section = ""
+    current: dict[str, object] | None = None
+    name: str | None = None
+
+    def close() -> None:
+        if current is not None:
+            steps.append(PlanStep(**current))
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            close()
+            current, name = None, None
+            section = line[3:].strip()
+            continue
+
+        if section == "Dekningstabell":
+            if not line.startswith("|"):
+                continue
+            cells = _cells(line)
+            if cells[0] == "Punkt" or all(re.fullmatch(r":?-+:?", c) for c in cells):
+                continue
+            ids = tuple(_TICKED.findall(cells[1])) if len(cells) > 1 else ()
+            coverage.append((cells[0], ids))
+            continue
+
+        if section != "Kursstegene":
+            continue
+        ring = _RING.match(line)
+        if ring:
+            close()
+            current, name = {"order": int(ring[1]), "title": ring[2].strip()}, None
+            continue
+        if current is None:
+            continue
+        found = _FIELD.match(line)
+        if found:
+            name = _FIELDS.get(found[1])
+            if name is not None:
+                _set_field(current, name, found[2])
+            continue
+        sub = _SUB.match(line)
+        if sub and name is not None:
+            _add_sub(current, name, sub[1])
+
+    close()
+    return Kursplan(steps=tuple(steps), coverage=tuple(coverage))
+
+
+def _course_fields(step: PlanStep) -> list[tuple[str, str, str]]:
+    """(field name, text, text that must name Elvia if it gives 40 m)."""
+    fields = [("title", step.title, step.title)]
+    for i, kv in enumerate(step.key_values, start=1):
+        fields.append((f"key value {i}", kv.value, kv.caption))
+        fields.append((f"key value {i} caption", kv.caption, kv.caption))
+    fields.append(("illustration", step.illustration, step.illustration))
+    fields.append(("alt idea", step.alt, step.alt))
+    for i, text in enumerate(step.content, start=1):
+        fields.append((f"content line {i}", text, text))
+    return fields
+
+
+def _voice_problems(step: PlanStep) -> list[str]:
+    problems: list[str] = []
+    for name, text, context in _course_fields(step):
+        for pattern in forbidden_words(text):
+            problems.append(f"{step.where}: {name} uses a forbidden word ({pattern})")
+        if "!" in text:
+            problems.append(f"{step.where}: {name} has an exclamation mark")
+        if _THREE_M.search(text):
+            problems.append(f"{step.where}: {name} gives a 3 m distance (NFR5)")
+        if _FORTY_M.search(text) and "elvia" not in context.casefold():
+            problems.append(f"{step.where}: {name} gives 40 m without Elvia (NFR5)")
+    return problems
+
+
+def _content_problems(step: PlanStep, codes: Collection[str]) -> list[str]:
+    where = step.where
+    if not step.content:
+        return [f"{where}: has no content"]
+    problems: list[str] = []
+    cited: set[str] = set()
+    for i, text in enumerate(step.content, start=1):
+        found = _CITED.search(text)
+        if not found:
+            problems.append(f"{where}: content line {i} does not end with its sources")
+            continue
+        for token in (t.strip() for t in found[1].split(",")):
+            if token in codes:
+                cited.add(token)
+                if token not in step.source_ids:
+                    problems.append(
+                        f"{where}: content line {i} cites {token}, "
+                        "which is not in its sourceIds"
+                    )
+            elif not _PLAN_REF.fullmatch(token):
+                problems.append(
+                    f"{where}: content line {i} cites {token!r}, "
+                    "which is not a kilder.md code"
+                )
+    for sid in step.source_ids:
+        if sid in codes and sid not in cited:
+            problems.append(f"{where}: sourceId {sid} is not cited in its content")
+    return problems
+
+
+def _step_problems(
+    step: PlanStep,
+    before: PlanStep | None,
+    codes: Collection[str],
+    topics: Collection[str],
+) -> list[str]:
+    where = step.where
+    problems: list[str] = []
+
+    if not _STEP_ID.fullmatch(step.id):
+        problems.append(f"ring {step.order}: id {step.id!r} is not step-<slug>")
+    if not step.title.strip():
+        problems.append(f"{where}: title is empty")
+
+    if not step.topics:
+        problems.append(f"{where}: has no FR-1 topic")
+    for topic in step.topics:
+        if topic not in topics:
+            problems.append(f"{where}: {topic!r} is not an FR-1 topic")
+
+    count = len(step.key_values)
+    if not 1 <= count <= 3:
+        problems.append(f"{where}: has {count} key values; it must have 1–3")
+    for i, kv in enumerate(step.key_values, start=1):
+        if not kv.value or not kv.caption:
+            problems.append(f"{where}: key value {i} needs a value and a caption")
+
+    if not step.source_ids:
+        problems.append(f"{where}: has no sourceIds")
+    for sid in step.source_ids:
+        if sid not in codes:
+            problems.append(f"{where}: source {sid} is not a code in kilder.md")
+
+    if step.distance not in DISTANCES:
+        problems.append(
+            f"{where}: distance {step.distance!r} is not Figur, Kart or Nærbilde"
+        )
+    elif before is not None and before.distance == step.distance:
+        problems.append(f"{where}: same distance as the ring before ({step.distance})")
+
+    if not step.illustration.strip():
+        problems.append(f"{where}: has no illustration line")
+    if not step.alt.strip():
+        problems.append(f"{where}: has no text alternative idea")
+
+    return problems + _content_problems(step, codes) + _voice_problems(step)
+
+
+def _coverage_problems(
+    plan: Kursplan, required: Sequence[str], topics: Collection[str]
+) -> list[str]:
+    problems: list[str] = []
+    by_id = {step.id: step for step in plan.steps}
+    labels = [label for label, _ in plan.coverage]
+
+    for label in dict.fromkeys(labels):
+        if labels.count(label) > 1:
+            problems.append(f"coverage: {label!r} has more than one row")
+    for label in required:
+        if label not in labels:
+            problems.append(f"coverage: {label!r} has no row")
+
+    for label, ids in plan.coverage:
+        if label not in required:
+            problems.append(f"coverage: {label!r} is not a required item")
+        if not ids:
+            problems.append(f"coverage: {label!r} points to no step")
+        topic = label.removeprefix("Tema: ")
+        for sid in ids:
+            step = by_id.get(sid)
+            if step is None:
+                problems.append(
+                    f"coverage: {label!r} points to {sid}, which is not a step"
+                )
+            elif topic in topics and topic not in step.topics:
+                problems.append(
+                    f"coverage: {label!r} points to {sid}, whose Tema leaves it out"
+                )
+    return problems
+
+
+def kursplan_problems(
+    plan: Kursplan,
+    codes: Collection[str],
+    required: Sequence[str],
+    topics: Collection[str],
+) -> list[str]:
+    """Every way docs/kursplan.md breaks the plan rules of Story 2.1."""
+    problems: list[str] = []
+    steps = plan.steps
+
+    if not MIN_STEPS <= len(steps) <= MAX_STEPS:
+        problems.append(
+            f"the plan has {len(steps)} steps; it must have {MIN_STEPS}–{MAX_STEPS}"
+        )
+    orders = [step.order for step in steps]
+    if orders != list(range(1, len(steps) + 1)):
+        problems.append(f"ring order {orders} is not contiguous from 1")
+    ids = [step.id for step in steps]
+    for sid in dict.fromkeys(ids):
+        if ids.count(sid) > 1:
+            problems.append(f"id {sid} is used by more than one step")
+
+    for i, step in enumerate(steps):
+        before = steps[i - 1] if i else None
+        problems += _step_problems(step, before, codes, topics)
+
+    return problems + _coverage_problems(plan, required, topics)

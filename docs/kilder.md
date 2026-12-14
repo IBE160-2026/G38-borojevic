@@ -1,8 +1,8 @@
 # Kilder og fagstoff
 
-Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitetssikring.md](kvalitetssikring.md). Lest 2026-12-11.
+Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitetssikring.md](kvalitetssikring.md). Lest 2026-12-11. Nye og rettede kilder lest 2026-12-14 (Story 2.1, se [kursplan.md](kursplan.md)).
 
-**Status:** godkjent 2026-12-11.
+**Status:** godkjent 2026-12-11. Radene og fagstoffet fra 2026-12-14 venter på eierens godkjenning i PR-en for Story 2.1 (#43).
 
 ## Kildeliste
 
@@ -22,6 +22,15 @@ Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitets
 | STIHL | [Hvordan felle et tre med motorsag](https://www.stihl.no/nb/prosjekter/slikfellerduettremedmotorsag) | STIHL Norge, med arborist Viktoria Carstens. Gjelder trær opptil 15 cm | 2026-05-27 |
 | FK | [Lær trefelling – trinn for trinn](https://www.felleskjopet.no/artikler/skog-og-ved/laer-trefelling-trinn-for-trinn) | Felleskjøpet, bygger på Stihl | 2026-10-27 |
 | FK2 | [Sikker bruk av motorsag](https://www.felleskjopet.no/artikler/skog-og-ved/sikker-bruk-av-motorsag) | Felleskjøpet | 2026-10-27 |
+| SKOGKURS | [Bruk og vedlikehold av motorsag – 15 timer](https://skogkurs.no/fagartikler/bruk-av-motorsag/) | Skogkurs | uten dato, lest 2026-12-14 |
+
+### Drivstoff (lagt til 2026-12-14, Story 2.1)
+
+| Kode | Kilde | Utgiver | Dato |
+|---|---|---|---|
+| HQ-MIX | [Slik blander du totaktsolje og drivstoff for en motorsag: en enkel veiledning](https://www.husqvarna.com/no/support/husqvarna-self-service/slik-blander-du-totaktsolje-og-drivstoff-for-en-motorsag-en-enkel-veiledning-ka-01557/) | Husqvarna support | 2025-12-09 |
+| HQ-440 | [Husqvarna 440 Operation Manual, side 20 (Fuelling)](https://www.manualslib.com/manual/589064/Husqvarna-440.html?page=20) | Husqvarna, via ManualsLib. Rev. 2 | 2008-06-03 |
+| DSB | [Transporting and storing petrol](https://www.dsb.no/en/Safe-everyday-life/Gas-and-flammable-washing/transporting-and-storing-petrol/) | DSB | uten dato, lest 2026-12-14 |
 
 ### Årstid og når man bør bruke fagfolk (kommersielle)
 
@@ -48,14 +57,20 @@ Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitets
 
 ### Regler
 
-Lest i sin helhet. Ordlyden i §§ 2, 3 og 12 i grannelova, vannressursloven § 11 og naturmangfoldloven § 15 er kontrollert mot Lovdata 2026-12-13 (#16):
+Lest i sin helhet. Ordlyden i §§ 2, 3 og 12 i grannelova, vannressursloven § 11 og naturmangfoldloven § 15 er kontrollert mot Lovdata 2026-12-13 (#16). Kontrollert på nytt 2026-12-14 (Story 2.1): naturmangfoldloven § 6, forskrift om utvalgte naturtyper § 3 nr. 3, skogbrukslova § 6 og arbeidsmiljøloven § 1-2 er lest på Lovdata, og BAERUM, SF og ARBT er lest i sin helhet. SF hadde død lenke (404) og er flyttet til siden som gjelder nå:
 
 | Kode | Kilde |
 |---|---|
 | GRL | [Grannelova (Lovdata)](https://lovdata.no/dokument/NL/lov/1961-06-16-15), §§ 2, 3, 6, 9, 10 og 12. Sist endret ved lov 22. april 2016 nr. 3 |
 | VRL | [Vannressursloven § 11 (Lovdata)](https://lovdata.no/lov/2000-11-24-82/§11) |
-| NML | [Naturmangfoldloven § 15 (Lovdata)](https://lovdata.no/dokument/NL/lov/2009-06-19-100) |
+| NML | [Naturmangfoldloven §§ 6 og 15 (Lovdata)](https://lovdata.no/dokument/NL/lov/2009-06-19-100) |
 | OSLO | [Oslo kommune: Felle eller beskjære tre på privat eiendom](https://www.oslo.kommune.no/plan-bygg-og-eiendom/skal-du-bygge-rive-eller-endre/ma-du-sende-byggesoknad/felle-eller-beskjare-tre-pa-privat-eiendom/) |
+| BAERUM | [Bærum kommune: Trefelling](https://www.baerum.kommune.no/tjenester/natur-friluftsliv-og-naturmangfold/grontomrader-natur-og-skjotsel/trefelling/). Oppdatert 2025-07-10 |
+| UNT | [Forskrift om utvalgte naturtyper § 3 (Lovdata)](https://lovdata.no/dokument/SF/forskrift/2011-05-13-512), nr. 3 hule eiker. Sist endret ved forskrift 15. august 2025 |
+| SF | [Statsforvalteren i Innlandet: Har du en eik i hagen som du vurderer å felle?](https://www.statsforvalteren.no/innlandet/nyheter/2026/05/hule-eiker/) Publisert 2026-05-26 |
+| SKOGL | [Skogbrukslova § 6 (Lovdata)](https://lovdata.no/dokument/NL/lov/2005-05-27-31) |
+| AML | [Arbeidsmiljøloven § 1-2 (Lovdata)](https://lovdata.no/lov/2005-06-17-62/§1-2) |
+| ARBT | [Arbeidstilsynet: Krav til dokumentert, sertifisert og utstyrsspesifikk opplæring](https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/) |
 
 Bare fra søkeresultater, ikke lest i sin helhet:
 
@@ -64,7 +79,6 @@ Bare fra søkeresultater, ikke lest i sin helhet:
 | BERGEN | [Bergen kommune: Vis hensyn til fugler og dyr i yngle- og hekketiden](https://www.bergen.kommune.no/innbyggerhjelpen/natur-klima-miljo/natur/biologisk-mangfold/vis-hensyn-til-maker-og-andre-fugler-og-dyr-i-yngleog-hekketiden) |
 | ASKER | [Asker kommune: Trefelling på kommunal eiendom](https://www.asker.kommune.no/friluftsliv/trefelling/) |
 | HUS | [Huseierne: Trær på naboens tomt](https://www.huseierne.no/alt-om-bolig/eie-bolig/nabosaker/trar-pa-naboens-tomt/) |
-| SF | [Statsforvalteren i Innlandet: Eik i hagen](https://www.statsforvalteren.no/innlandet/miljo-og-klima/naturmangfold/hul/) |
 | SNL | [Store norske leksikon: Allemannsretten](https://snl.no/allemannsretten) |
 | M617 | [Miljødirektoratet, veileder M-617 (PDF)](https://www.miljodirektoratet.no/globalassets/publikasjoner/m617/m617.pdf) |
 
@@ -136,6 +150,14 @@ Oppstart (HQ-START):
 - Høyre pekefinger skal være borte fra gassen når du flytter deg. (MSK)
 - Kjedet skal ikke gå rundt når du flytter deg. Ved flere steg: sett på kjedebremsen eller slå av motoren. Ved transport: sett på sverdbeskytteren. (HQ, FK2)
 
+### Drivstoff
+Lagt til 2026-12-14 (Story 2.1). Ordrett fra kildene:
+- **Blanding:** Husqvarna bruker «50:1», det vil si «2 % totaktsolje». «Bland bare nok drivstoff til ca. én måneds bruk.» For din sag: «Se i brukerhåndboken». (HQ-MIX) Andre merker kan ha et annet forhold, så kurset sier «følg bruksanvisningen for din sag». (HQ-MIX, HQ-START)
+- **Påfylling:** «Always stop the engine and let it cool for a few minutes before refuelling.» «Always move the machine away from the refuelling area before starting.» «Do not smoke and do not place any hot objects in the vicinity of fuel.» (HQ-440)
+- Manualen sier også «at least 3 m from the refuelling point». Tallet brukes ikke: det står i én eldre manual for én modell, lest via en tredjepartsside. Kurset gir rådet uten avstand (NFR5).
+- **Oppbevaring:** «You can store up to 10 litres of petrol in your home.» «If you have an outside storage room or garage, you can store an additional 50 litres of petrol here.» (DSB)
+- Bruk «good quality cans and containers, such as jerry cans». «Never use fire where storing or when handling petrol.» (DSB)
+
 ### Vær og årstid
 - Ikke fell i sterk vind, i dårlig sikt eller på glatt bakke. (STIHL, HL)
 - Sen høst og vinter er mest praktisk: løvfri krone gir oversikt, treet er lettere, og frossen bakke tåler mer. (HL, LIEN, JHS)
@@ -182,6 +204,12 @@ Oppstart (HQ-START):
   - Ha førstehjelpsutstyr på deg. (FK2, SK)
   - Parker slik at du kommer deg raskt ut. (HQ, FK2)
 
+### Formell opplæring
+Lagt til 2026-12-14 (Story 2.1).
+- Skogkurs-kurset «Bruk og vedlikehold av motorsag»: «15 timer, fordelt på to arbeidsdager». «Kurset er for alle som bruker motorsag.» Deltakerne får «kursbevis», og kurset «oppfyller kravene til dokumentert sikkerhetsopplæring». (SKOGKURS)
+- **Opplæringskrav:** «Arbeidsgiver har ansvar for at arbeidstaker får dokumentert sikkerhetsopplæring» når en risikovurdering tilsier det. «bærbare kjedesager» står i listen over «eksempler på arbeidsutstyr som vanligvis krever særlig forsiktighet ved bruk». (ARBT) Arbeidsmiljøloven § 1-2: «Loven gjelder for virksomhet som sysselsetter arbeidstaker». (AML)
+- **Bruk i appen (#7):** skriv at kravet «gjelder arbeidstakere». Ikke skriv at privatpersoner er unntatt. Ingen myndighet sier det rett ut.
+
 ### Når du ikke skal gjøre det selv
 - **Strømledning:** står treet eller greinene tett på en strømledning, skal du ikke gjøre jobben selv. Kontakt netteieren. (ELVIA) Faller treet på ledningen, er den strømførende og farlig for alle innen 40 meter: gå unna, hold avstand og ring netteierens driftssentral. (ELVIA, ELVIA-T)
 - **Vei:** alle som skal arbeide på riks- eller fylkesvei må ha opplæring i arbeidsvarsling, også når arbeidet ikke er lønnet, og arbeidet må varsles før det starter. (SVV) Kan treet falle ut i veien, er jobben derfor ikke noe for en privatperson alene.
@@ -210,9 +238,13 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 - Kommunal grunn: felling krever søknad, og tillatelse gis normalt ikke fra 1. mai til 1. august. (ASKER, *søk*)
 
 **Natur**
+- **Aktsomhetsplikt (§ 6):** «Enhver skal opptre aktsomt og gjøre det som er rimelig for å unngå skade på naturmangfoldet i strid med målene i §§ 4 og 5.» (NML, kontrollert 2026-12-14)
 - **Hekketid:** ved enhver aktivitet skal unødig skade og lidelse på viltlevende dyr og deres reir, bo eller hi unngås. (NML § 15) Yngletiden er hovedsakelig april til juni/juli. (BERGEN, *søk*) Skriv «unngå å skade reir», ikke «forbudt»: loven sier *unødig*.
+- **Hekketid, lokalt eksempel:** Bærum kommune: «Unngå felling og beskjæring under fuglenes hekketid, 1. april-1. august, se naturmangfoldlovens § 15.» (BAERUM) Det er en kommunal anbefaling, ikke en nasjonal regel (FR-4).
 - **Langs bekker og elver:** et naturlig vegetasjonsbelte skal bevares langs vassdrag med vannføring hele året. Kommunen kan fastsette bredden. (VRL)
-- **Hule eiker:** dette er en utvalgt naturtype. Eiker med diameter minst 63 cm (omkrets 200 cm i brysthøyde) omfattes selv om de ikke er synlig hule. Fell ikke uten at en arborist har vurdert det. (SF, *søk*)
+- **Hule eiker:** en utvalgt naturtype. Det gjelder eiker med «en diameter på minst 63 cm, tilsvarende omkrets på 200 cm», og eiker som er synlig hule med «en diameter på minst 30 cm, tilsvarende omkrets på minst 95 cm». Målt i brysthøyde, 1,3 m over bakken. «Unntatt er hule eiker i produktiv skog.» (UNT)
+- Statsforvalteren: en slik eik kan du «ikke uten videre» felle. «Ta kontakt med en fagkyndig trepleier/arborist før du gjennomfører større tiltak». Kommunen der eika står, gir informasjon og veiledning. (SF)
+- **Skogbrukslova § 6:** «Skogeigaren skal sørgje for tilfredsstillande forynging etter hogst». (SKOGL)
 - **Skog og utmark:** hogst er grunneierens rett, ikke en del av allemannsretten. (SNL, *søk*)
 - **Brudd på naturmangfoldloven** kan gi pålegg om retting, tvangsmulkt, miljøerstatning og straff. (M617, *søk*)
 
@@ -228,10 +260,14 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 | Dybde på felleskåret | 20–25 % (HQ-STYR), maks 20 % (STIHL, små trær) | Bruk ca. 20–25 %, «ca. en femdel til en firedel av diameteren» |
 | Brytekant i cm | 10–15 % av diameteren (MSK, STIHL), 2–4 cm (MSK del 2), ca. 3 cm (FK) | Bruk 10 % av diameteren. Centimeter bare som eksempel |
 | Naturlig fallretning | FK2 sier at de fleste trær faller «mot sør». Ingen andre kilder sier dette | Ikke ta det med. Lær heller å lese helling og krone |
+| Fallsone når du er alene | To trelengder, men én trelengde holder hvis du er alene (HQ-FORB) | Bruk to trelengder i alle tilfeller (addendum §5) |
+| Avstand fra fyllestedet før start | Minst 3 m (HQ-440). Ingen andre kilder | Ikke ta med tallet. Gi rådet uten avstand (NFR5) |
+| Blandingsforhold | 50:1 for Husqvarna (HQ-MIX). Andre merker kan ha et annet forhold | Vis 50:1 som Husqvarnas tall, og si «følg bruksanvisningen for din sag» |
 
 ## Hull som gjenstår
 - **Fallsone i meter:** kildene bruker trelengder, ikke meter. Det er greit, appen kan bruke trelengder.
-- **Drivstoff:** blanding, påfylling og avstand fra påfyllingsstedet før start. Ingen kilde dekker det. Ligger i sagas bruksanvisning.
-- **Regler:** grannelova, vannressursloven, naturmangfoldloven § 15 og Oslo kommune er lest. Hule eiker og allemannsretten er bare fra søk og bør leses hos Miljødirektoratet eller Statsforvalteren.
-- **Opplæringskrav (#7):** ingen myndighet sier rett ut at kravet om opplæring ikke gjelder privatpersoner. Til det er avklart, skriver appen at kravet «gjelder arbeidstakere», uten å si at privatpersoner er unntatt.
+- **Drivstoff:** dekket 2026-12-14 av HQ-MIX, HQ-440 og DSB. Avstanden fra fyllestedet (3 m) har bare én kilde og brukes ikke.
+- **Regler:** grannelova, vannressursloven, naturmangfoldloven §§ 6 og 15, forskrift om utvalgte naturtyper, skogbrukslova, Oslo kommune, Bærum kommune og Statsforvalteren (hule eiker) er lest. Allemannsretten (SNL), Huseierne (HUS), Bergen, Asker og M-617 er fortsatt bare fra søk.
+- **Opplæringskrav (#7):** ARBT og AML er lest 2026-12-14. Arbeidstilsynet skriver om arbeidsgivers ansvar for arbeidstakere, men ingen myndighet sier rett ut at kravet ikke gjelder privatpersoner. Til det er avklart, skriver appen at kravet «gjelder arbeidstakere», uten å si at privatpersoner er unntatt. #7 er åpen.
+- **LIEN utenfor årstid:** fagstoffet over bruker LIEN også om fagfolk og arborist. Kursplanen bruker LIEN bare om årstid (NFR8).
 - **Bondekompaniet:** ikke lest.

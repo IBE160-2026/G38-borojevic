@@ -1,7 +1,7 @@
 ---
 title: Felleklar PRD — Addendum
 created: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Addendum: Felleklar PRD
@@ -60,6 +60,9 @@ The brief also recommends having someone with real chainsaw experience review th
 - Two escape routes about 45° diagonally backward.
 - No other persons inside the Fall Zone (two tree lengths). The source says one tree length if alone; the app uses the conservative value.
 - Protective equipment: boots with chainsaw protection (EN 345-2 is withdrawn; today EN ISO 17249), trousers with chainsaw protection (EN 381-5 is replaced by EN ISO 11393-2), EN 397 helmet, EN 352 hearing protection, visor or glasses, signal jacket, first aid kit. The Course names no standard numbers, only "CE-marked, with chainsaw protection" (checked 2026-12-13, #9).
-- Fuel: follow the saw's manual for the mix (Husqvarna 50:1); stop the engine and let it cool before refuelling; DSB storage limits (10 l in a dwelling, 50 l in a garage or shed).
+- Fuel (sourced 2026-12-14, `kilder.md` HQ-MIX, HQ-440, DSB): follow the saw's manual for the mix (Husqvarna 50:1, 2 % two-stroke oil, mix about one month's use); stop the engine and let it cool for a few minutes before refuelling; move the saw away from the refuelling spot before starting; no smoking; DSB storage limits (10 l in the home, 50 l more in an outside store or garage), good quality cans and never fire where petrol is stored or handled.
 - Power line: the 40 m danger zone is now sourced, but only for a tree that has fallen onto the line (Elvia, `kilder.md` ELVIA). Road: work on a national or county road needs work-zone warning training (Statens vegvesen, SVV). Building: no authority source; stays a Warning worded as advice (#8, 2026-12-13).
-- Unverified, never stated as fact: 3 m from the refuelling spot before starting; "never fell near buildings".
+- Unverified, never stated as fact: the 3 m distance from the refuelling spot (only the Husqvarna 440 manual, HQ-440, gives it; the Course gives the advice without a distance); "never fell near buildings".
+- Training duty: Arbeidstilsynet says the employer must give the employee documented safety training, with portable chainsaws as an example (ARBT); the Working Environment Act applies to undertakings that employ workers (AML § 1-2). The Course says the duty "gjelder arbeidstakere" and never that private persons are exempt. #7 stays open until Arbeidstilsynet answers.
+- Formal training: Skogkurs' course "Bruk og vedlikehold av motorsag" is 15 hours over two working days and gives a kursbevis (SKOGKURS).
+- The checked course plan is `docs/kursplan.md` (Story 2.1, 2026-12-14).

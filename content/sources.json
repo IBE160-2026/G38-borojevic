@@ -96,6 +96,38 @@
     "group": "Fagkilder og produsenter (teknikk og sikkerhet)"
   },
   {
+    "id": "SKOGKURS",
+    "title": "Bruk og vedlikehold av motorsag – 15 timer",
+    "publisher": "Skogkurs",
+    "date": null,
+    "url": "https://skogkurs.no/fagartikler/bruk-av-motorsag/",
+    "group": "Fagkilder og produsenter (teknikk og sikkerhet)"
+  },
+  {
+    "id": "HQ-MIX",
+    "title": "Slik blander du totaktsolje og drivstoff for en motorsag: en enkel veiledning",
+    "publisher": "Husqvarna support",
+    "date": "2025-12-09",
+    "url": "https://www.husqvarna.com/no/support/husqvarna-self-service/slik-blander-du-totaktsolje-og-drivstoff-for-en-motorsag-en-enkel-veiledning-ka-01557/",
+    "group": "Drivstoff"
+  },
+  {
+    "id": "HQ-440",
+    "title": "Husqvarna 440 Operation Manual, side 20 (Fuelling)",
+    "publisher": "Husqvarna, via ManualsLib. Rev. 2",
+    "date": "2008-06-03",
+    "url": "https://www.manualslib.com/manual/589064/Husqvarna-440.html?page=20",
+    "group": "Drivstoff"
+  },
+  {
+    "id": "DSB",
+    "title": "Transporting and storing petrol",
+    "publisher": "DSB",
+    "date": null,
+    "url": "https://www.dsb.no/en/Safe-everyday-life/Gas-and-flammable-washing/transporting-and-storing-petrol/",
+    "group": "Drivstoff"
+  },
+  {
     "id": "HL",
     "title": "Beste årstid for trefelling",
     "publisher": "Hage & Landskap",
@@ -177,7 +209,7 @@
   },
   {
     "id": "NML",
-    "title": "Naturmangfoldloven § 15",
+    "title": "Naturmangfoldloven §§ 6 og 15",
     "publisher": "Lovdata",
     "date": "2009-06-19",
     "url": "https://lovdata.no/dokument/NL/lov/2009-06-19-100",
@@ -189,6 +221,54 @@
     "publisher": "Oslo kommune",
     "date": null,
     "url": "https://www.oslo.kommune.no/plan-bygg-og-eiendom/skal-du-bygge-rive-eller-endre/ma-du-sende-byggesoknad/felle-eller-beskjare-tre-pa-privat-eiendom/",
+    "group": "Regler"
+  },
+  {
+    "id": "BAERUM",
+    "title": "Trefelling",
+    "publisher": "Bærum kommune",
+    "date": "2025-07-10",
+    "url": "https://www.baerum.kommune.no/tjenester/natur-friluftsliv-og-naturmangfold/grontomrader-natur-og-skjotsel/trefelling/",
+    "group": "Regler"
+  },
+  {
+    "id": "UNT",
+    "title": "Forskrift om utvalgte naturtyper § 3",
+    "publisher": "Lovdata",
+    "date": "2011-05-13",
+    "url": "https://lovdata.no/dokument/SF/forskrift/2011-05-13-512",
+    "group": "Regler"
+  },
+  {
+    "id": "SF",
+    "title": "Har du en eik i hagen som du vurderer å felle?",
+    "publisher": "Statsforvalteren i Innlandet",
+    "date": "2026-05-26",
+    "url": "https://www.statsforvalteren.no/innlandet/nyheter/2026/05/hule-eiker/",
+    "group": "Regler"
+  },
+  {
+    "id": "SKOGL",
+    "title": "Skogbrukslova § 6",
+    "publisher": "Lovdata",
+    "date": "2005-05-27",
+    "url": "https://lovdata.no/dokument/NL/lov/2005-05-27-31",
+    "group": "Regler"
+  },
+  {
+    "id": "AML",
+    "title": "Arbeidsmiljøloven § 1-2",
+    "publisher": "Lovdata",
+    "date": "2005-06-17",
+    "url": "https://lovdata.no/lov/2005-06-17-62/§1-2",
+    "group": "Regler"
+  },
+  {
+    "id": "ARBT",
+    "title": "Krav til dokumentert, sertifisert og utstyrsspesifikk opplæring",
+    "publisher": "Arbeidstilsynet",
+    "date": null,
+    "url": "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/",
     "group": "Regler"
   },
   {
@@ -213,14 +293,6 @@
     "publisher": "Huseierne",
     "date": null,
     "url": "https://www.huseierne.no/alt-om-bolig/eie-bolig/nabosaker/trar-pa-naboens-tomt/",
-    "group": "Regler"
-  },
-  {
-    "id": "SF",
-    "title": "Eik i hagen",
-    "publisher": "Statsforvalteren i Innlandet",
-    "date": null,
-    "url": "https://www.statsforvalteren.no/innlandet/miljo-og-klima/naturmangfold/hul/",
     "group": "Regler"
   },
   {
