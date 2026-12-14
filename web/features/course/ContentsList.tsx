@@ -20,7 +20,13 @@ const LOCKED_NOTE = "Ta stegene i rekkefølge.";
  * and current rows open their step; a locked row opens nothing and shows
  * "Ta stegene i rekkefølge." under itself.
  */
-export function ContentsList({ steps }: { steps: ContentsStep[] }) {
+export function ContentsList({
+  steps,
+  onHighlight,
+}: {
+  steps: ContentsStep[];
+  onHighlight?: (index: number | null) => void;
+}) {
   const progress = useProgress();
   const [noteFor, setNoteFor] = useState<string | null>(null);
   // Counts taps, so a repeat tap on the same row replaces the note's text
@@ -41,6 +47,7 @@ export function ContentsList({ steps }: { steps: ContentsStep[] }) {
         setNoteFor(id);
         setNoteKey((key) => key + 1);
       }}
+      onHighlight={onHighlight}
     />
   );
 }
@@ -51,6 +58,7 @@ export function ContentsListView({
   noteFor,
   noteKey = 0,
   onLockedTap,
+  onHighlight,
 }: {
   steps: ContentsStep[];
   /** null until storage is read: rows without state, not interactive. */
@@ -60,9 +68,23 @@ export function ContentsListView({
   /** Changes on every tap; keys the note's text so a repeat is announced. */
   noteKey?: number;
   onLockedTap?: (id: string) => void;
+  /**
+   * Pointer over or focus on row `index` (0-based), and null when it leaves,
+   * so the Stump can outline that ring. Rows without state get none.
+   */
+  onHighlight?: (index: number | null) => void;
 }) {
   const ids = steps.map((step) => step.id);
   const noteIdBase = useId();
+  const highlight = (index: number) =>
+    onHighlight
+      ? {
+          onMouseEnter: () => onHighlight(index),
+          onFocus: () => onHighlight(index),
+          onMouseLeave: () => onHighlight(null),
+          onBlur: () => onHighlight(null),
+        }
+      : {};
 
   return (
     // role="list": Safari drops list semantics when list-style is none.
@@ -82,6 +104,7 @@ export function ContentsListView({
                 aria-describedby={noteId}
                 onClick={() => onLockedTap?.(step.id)}
                 className={`${rowClass} cursor-pointer`}
+                {...highlight(index)}
               >
                 {content}
               </button>
@@ -103,7 +126,11 @@ export function ContentsListView({
             {status === null ? (
               <div className={rowClass}>{content}</div>
             ) : (
-              <Link href={`/kurs/${step.id}`} className={rowClass}>
+              <Link
+                href={`/kurs/${step.id}`}
+                className={rowClass}
+                {...highlight(index)}
+              >
                 {content}
               </Link>
             )}

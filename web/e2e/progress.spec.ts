@@ -202,11 +202,13 @@ test("the Contents rows: order, links, buttons, names and state words", async ({
   for (const step of steps.slice(doneCount + 1)) {
     expect(hrefs).not.toContain(`/kurs/${step.id}`);
   }
-  await expect(
-    page
-      .getByRole("main")
-      .getByText(/Fremgangen lagres bare i denne nettleseren/),
-  ).toBeVisible();
+  const notice = page
+    .getByRole("main")
+    .getByText(/Fremgangen lagres bare i denne nettleseren/);
+  await expect(notice).toBeVisible();
+  // Story 2.4: the same notice as on /, with every reason progress is gone.
+  await expect(notice).toContainText("sletter nettleserdata");
+  await expect(notice).toContainText("nullstille fremgangen");
 });
 
 test("a locked step URL shows the LockState and nothing of the step", async ({

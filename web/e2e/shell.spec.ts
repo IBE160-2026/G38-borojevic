@@ -164,6 +164,9 @@ test.describe("keyboard", () => {
   async function focused(page: Page) {
     return page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
+      // Buttons fade their colours (transition-colors), the focus outline
+      // too: read the end state, not a frame in between.
+      el.getAnimations().forEach((animation) => animation.finish());
       const style = getComputedStyle(el);
       const box = el.getBoundingClientRect();
       return {
@@ -206,8 +209,16 @@ test.describe("keyboard", () => {
     page,
   }) => {
     await openStart(page, "demo");
-    // The landing has nothing focusable in main until "Start kurset" (Story 2.4).
-    await expectTabOrder(page, [...headerSteps, footerStep]);
+    // A fresh context: "Start kurset" is the landing's one link in main.
+    const start = page.getByRole("main").getByRole("link", {
+      name: "Start kurset",
+    });
+    await expect(start).toBeVisible();
+    await expectTabOrder(page, [
+      ...headerSteps,
+      { text: "Start kurset", landmark: "main" },
+      footerStep,
+    ]);
   });
 
   test("Tab order reaches a link inside main on the not-found page", async ({
@@ -223,6 +234,9 @@ test.describe("keyboard", () => {
 
   test("the skip link moves focus to main", async ({ page }) => {
     await openStart(page, "demo");
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Start kurset" }),
+    ).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(
       page.getByRole("link", { name: "Hopp til innholdet" }),
@@ -231,7 +245,10 @@ test.describe("keyboard", () => {
     await expect(page).toHaveURL(/#innhold$/);
     await expect(page.getByRole("main")).toBeFocused();
     await page.keyboard.press("Tab");
-    expect((await focused(page)).landmark).toBe("footer");
+    expect(await focused(page)).toMatchObject({
+      text: "Start kurset",
+      landmark: "main",
+    });
   });
 });
 

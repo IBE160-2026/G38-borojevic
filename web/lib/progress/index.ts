@@ -4,13 +4,16 @@ export {
   currentStepId,
   emptyProgress,
   fieldHelperUnlocked,
+  filledRingCount,
   parseProgress,
   PROGRESS_VERSION,
   quizUnlocked,
+  ringStates,
   STORAGE_KEY,
   stepStatus,
   withStepCompleted,
   type Progress,
+  type RingState,
   type StepStatus,
 } from "./progress";
 export {
