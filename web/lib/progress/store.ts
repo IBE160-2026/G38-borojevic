@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import {
   parseProgress,
   STORAGE_KEY,
+  withAttemptRecorded,
   withStepCompleted,
   type Progress,
 } from "./progress";
@@ -23,6 +24,12 @@ export type ProgressStore = {
   getSnapshot: () => Progress;
   /** Marks a step done. A done step changes nothing and writes nothing. */
   completeStep: (stepId: string) => void;
+  /** A graded attempt: stores its question ids, and a pass the first time. */
+  recordAttempt: (
+    questionIds: readonly string[],
+    passed: boolean,
+    now?: Date,
+  ) => void;
 };
 
 /**
@@ -98,6 +105,16 @@ export function createProgressStore(
       const before = getSnapshot();
       const after = withStepCompleted(before, stepId);
       if (after === before) return;
+      writeRaw(JSON.stringify(after));
+      notify();
+    },
+    recordAttempt(questionIds, passed, now = new Date()) {
+      const after = withAttemptRecorded(
+        getSnapshot(),
+        questionIds,
+        passed,
+        now.toISOString(),
+      );
       writeRaw(JSON.stringify(after));
       notify();
     },
