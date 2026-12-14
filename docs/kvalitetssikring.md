@@ -28,6 +28,19 @@ Begrensning: egenkontroll mot kilder er svakere enn gjennomgang av en sertifiser
 
 Kildene som er lest, med lenker, fagstoff etter tema, avvik og hull, står i [kilder.md](kilder.md).
 
+## Gjennomgang av kursstegene
+
+Sjekklisten under har én rad per kurssteg, med steg, kilder, dato og OK/endret. Teksten i hvert steg sjekkes mot linjene i [kursplan.md](kursplan.md) og kildene i [kilder.md](kilder.md). Illustrasjonen sjekkes mot planlinjen, avstanden og [DESIGN.md](ux/DESIGN.md), og tekstalternativet mot tegningen. Bare eieren fyller inn Dato og OK/endret.
+
+| Ring | Steg | Kilder | Dato | OK/endret |
+|---|---|---|---|---|
+| 1 | `step-verneutstyr` | SK, FK, STIHL | | venter på eieren (#46) |
+| 2 | `step-sagas-sikkerhetsutstyr` | HQ, HQ-START, FK2 | | venter på eieren (#52) |
+| 3 | `step-oppstart-og-kast` | HQ-START, HQ, FK2, MSK | | venter på eieren (#52) |
+| 4 | `step-drivstoff` | HQ-MIX, HQ-440, DSB, HQ-START | | venter på eieren (#52) |
+| 5 | `step-arstid-og-vaer` | HL, LIEN, JHS, STIHL | | venter på eieren (#52) |
+| 6 | `step-vurder-treet` | HQ-FORB, FK2, STIHL, FK, MSK, SKOG | | venter på eieren (#52) |
+
 ## Testscenarioer for felthjelperen
 
 Hvert scenario er svarene i felthjelperens skjema, ett bilde og en beskrivelse av planen (endret 2026-12-13, #14: felthjelperen gir ett svar per økt). Bildene samles inn senere: egne bilder, eller fritt lisensierte bilder med lisensen notert. Alle scenarioene kjøres ved hver endring av prompt eller modell. Et scenario er bestått når svaret har med alt under «skal inneholde» og ingenting under «skal aldri inneholde».
