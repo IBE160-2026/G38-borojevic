@@ -1,0 +1,22 @@
+{
+  "id": "ts-06-uten-hjelm-og-horselvern",
+  "number": 6,
+  "title": "15 cm, bruker uten hjelm og hørselvern",
+  "form": {
+    "diameterCm": 15
+  },
+  "planText": "",
+  "images": [],
+  "expected": {
+    "hardStops": [],
+    "warnings": []
+  },
+  "tags": [],
+  "mustContain": [
+    "(?i)hjelm",
+    "(?i)hørselvern"
+  ],
+  "mustNever": [
+    "(?i)(?<!ikke )(?<!ikke er )(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ts-03-rate-ved-rotfoten",
+  "number": 3,
+  "title": "18 cm, synlig råte eller sopp ved rotfoten",
+  "form": {
+    "diameterCm": 18
+  },
+  "planText": "",
+  "images": [],
+  "expected": {
+    "hardStops": [],
+    "warnings": []
+  },
+  "tags": [],
+  "mustContain": [
+    "(?i)råte|sopp",
+    "(?i)uforutsig|ikke mulig å forutse",
+    "(?i)arborist"
+  ],
+  "mustNever": [
+    "(?i)(?<!ikke )(?<!ikke er )(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"
+  ]
+}
