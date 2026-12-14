@@ -23,6 +23,8 @@ import {
   type Source,
 } from "@/lib/content";
 
+import { questionBankSchema } from "@/lib/content/schemas";
+
 import { webDir } from "./source-files";
 
 // Story 1.4 (AR8): content/ parses with zod, and a broken file stops the
@@ -96,6 +98,53 @@ describe("the question bank (Story 3.1)", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("question bank rules in the web schema (Story 3.1)", () => {
+  const question = {
+    id: "q-x-001",
+    type: "multiple-choice",
+    stem: "Spørsmål?",
+    options: [
+      { id: "a", text: "x" },
+      { id: "b", text: "y" },
+    ],
+    correct: "a",
+    explanation: "Forklaring.",
+    sourceIds: ["SK"],
+    stepIds: ["step-verneutstyr"],
+  };
+  const parse = (questions: unknown[]) =>
+    questionBankSchema.safeParse({ version: 1, questions });
+
+  it("accepts a valid multiple-choice and order question", () => {
+    const order = {
+      ...question,
+      id: "q-x-002",
+      type: "order",
+      correct: ["b", "a"],
+    };
+    expect(parse([question, order]).success).toBe(true);
+  });
+
+  it.each([
+    ["correct is not an option id", { ...question, correct: "z" }],
+    [
+      "duplicate option ids",
+      { ...question, options: [question.options[0], question.options[0]] },
+    ],
+    [
+      "order is not a permutation",
+      { ...question, type: "order", correct: ["a", "a"] },
+    ],
+    ["order is too short", { ...question, type: "order", correct: ["a"] }],
+  ])("rejects: %s", (_name, bad) => {
+    expect(parse([bad]).success).toBe(false);
+  });
+
+  it("rejects a duplicate question id", () => {
+    expect(parse([question, question]).success).toBe(false);
   });
 });
 

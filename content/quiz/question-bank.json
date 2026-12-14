@@ -39,19 +39,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Hun kan droppe hørselvernet, men må fortsatt alltid ha visir eller vernebriller"
+          "text": "Hørselvernet kan droppes, men visir eller vernebriller må alltid være på"
         },
         {
           "id": "b",
-          "text": "Ingenting endres"
+          "text": "Ingenting endres i verneutstyret hennes, kravene er like for alle sager"
         },
         {
           "id": "c",
-          "text": "Hun kan droppe visiret, men må ha hørselvern"
+          "text": "Visiret kan droppes, men hun må fortsatt ha hørselvern på seg"
         },
         {
           "id": "d",
-          "text": "Hun kan droppe hjelmen"
+          "text": "Hjelmen kan droppes, men hun må ha både visir og hørselvern"
         }
       ],
       "correct": "a",
@@ -70,15 +70,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Et målebånd"
+          "text": "Et målebånd og en lommelykt til fellingen"
         },
         {
           "id": "b",
-          "text": "En ekstra jakke"
+          "text": "En ekstra jakke i signalfarge til hjelperen"
         },
         {
           "id": "c",
-          "text": "Et lite verktøysett"
+          "text": "Et lite verktøysett med en ekstra kjede"
         },
         {
           "id": "d",
@@ -134,7 +134,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Du bruker den bare til kvisting"
+          "text": "Du bruker den bare til kvisting, ikke til felling"
         },
         {
           "id": "b",
@@ -142,11 +142,11 @@
         },
         {
           "id": "c",
-          "text": "Du bruker den, men sager sakte"
+          "text": "Du bruker den, men sager ekstra sakte og holder godt fast"
         },
         {
           "id": "d",
-          "text": "Du bruker den bare på små trær"
+          "text": "Du bruker den bare på små trær der risikoen er lav"
         }
       ],
       "correct": "b",
@@ -228,11 +228,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Alt er normalt, oljen kommer etter noen minutter"
+          "text": "Alt er normalt, for oljen kommer vanligvis etter noen minutter"
         },
         {
           "id": "b",
-          "text": "Kjedet er for skarpt"
+          "text": "Kjedet er skarpt nok til at sverdet ikke trenger olje"
         },
         {
           "id": "c",
@@ -240,7 +240,7 @@
         },
         {
           "id": "d",
-          "text": "Kjedebremsen har slått inn"
+          "text": "Kjedebremsen har slått inn og holder tilbake oljen"
         }
       ],
       "correct": "c",
@@ -464,15 +464,15 @@
       "options": [
         {
           "id": "a",
-          "text": "10:1, og bare nok til én dag"
+          "text": "10:1, og bare nok til én dag med bruk"
         },
         {
           "id": "b",
-          "text": "25:1, og nok til hele sesongen"
+          "text": "25:1, og nok til å brukes gjennom hele sesongen"
         },
         {
           "id": "c",
-          "text": "50:1, og nok til ett år"
+          "text": "50:1, og nok til ett helt år med bruk"
         },
         {
           "id": "d",
@@ -701,11 +701,11 @@
         },
         {
           "id": "c",
-          "text": "Ved å måle omkretsen"
+          "text": "Ved å måle omkretsen i brysthøyde med et målebånd"
         },
         {
           "id": "d",
-          "text": "Ved å dra i en grein"
+          "text": "Ved å dra i en grein og se hvor langt den gir etter"
         }
       ],
       "correct": "a",
@@ -725,15 +725,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Små trær trenger ikke felleskår"
+          "text": "Små trær trenger ikke felleskår, siden de er lette å styre"
         },
         {
           "id": "b",
-          "text": "Felleskår er bare for trær som heller"
+          "text": "Felleskår er bare nødvendig for trær som heller"
         },
         {
           "id": "c",
-          "text": "Det gjelder bare trær over 30 cm"
+          "text": "Det gjelder bare trær som er over 30 cm i diameter"
         },
         {
           "id": "d",
@@ -756,19 +756,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Bare fargen på løvet"
+          "text": "Bare fargen på løvet og om treet står i sol eller skygge"
         },
         {
           "id": "b",
-          "text": "Bare avstanden til veien"
+          "text": "Bare avstanden til veien og til nærmeste hus"
         },
         {
           "id": "c",
-          "text": "Råte, sprekker og skader, og om tørre eller brukne greiner kan falle ned fra treet eller nabotrærne"
+          "text": "Råte, sprekker og skader, og om tørre eller brukne greiner kan falle ned"
         },
         {
           "id": "d",
-          "text": "Bare hvor tykk stammen er"
+          "text": "Bare hvor tykk stammen er, siden tykke trær er farligst"
         }
       ],
       "correct": "c",
@@ -788,7 +788,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Bak sagen, og oversiden av sverdet"
+          "text": "Bak sagen, med oversiden av sverdet mot greinen"
         },
         {
           "id": "b",
@@ -796,11 +796,11 @@
         },
         {
           "id": "c",
-          "text": "Foran treet, og sverdspissen"
+          "text": "Foran treet, med sverdspissen mot stammen"
         },
         {
           "id": "d",
-          "text": "Ved siden av stammen, og oversiden av sverdet"
+          "text": "Ved siden av stammen, med oversiden av sverdet"
         }
       ],
       "correct": "b",
@@ -824,7 +824,7 @@
         },
         {
           "id": "b",
-          "text": "Ingen nærmere enn 5 m"
+          "text": "Ingen nærmere enn 5 m, altså en liten margin"
         },
         {
           "id": "c",
@@ -832,7 +832,7 @@
         },
         {
           "id": "d",
-          "text": "Ingen nærmere enn 9 m"
+          "text": "Ingen nærmere enn 9 m, altså en halv trelengde"
         }
       ],
       "correct": "a",
@@ -851,19 +851,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Hold pinnen inntil stammen og mål hvor høyt du rekker"
+          "text": "Hold pinnen inntil stammen og mål hvor høyt du rekker med armen"
         },
         {
           "id": "b",
-          "text": "Mål skyggen til treet ved middagstid"
+          "text": "Mål skyggen til treet ved middagstid og regn om til høyde"
         },
         {
           "id": "c",
-          "text": "Tell skritt rundt stammen"
+          "text": "Tell skritt rundt stammen og gang med to for å finne høyden"
         },
         {
           "id": "d",
-          "text": "Hold pinnen med strak arm og gå bakover til den ser like lang ut som treet. Da er avstanden til treet lik høyden"
+          "text": "Hold pinnen med strak arm og gå bakover til den ser like lang ut som treet"
         }
       ],
       "correct": "d",
@@ -915,7 +915,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To, rett ut til hver side"
+          "text": "To, rett ut til hver side av treet"
         },
         {
           "id": "b",
@@ -923,11 +923,11 @@
         },
         {
           "id": "c",
-          "text": "Én, rett bakover"
+          "text": "Én, rett bakover i forlengelsen av stammen"
         },
         {
           "id": "d",
-          "text": "Én, rett frem under treet"
+          "text": "Én, rett frem under treet og ut på den andre siden"
         }
       ],
       "correct": "b",
@@ -1108,15 +1108,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Ca. 10 cm"
+          "text": "Ca. 10 cm, nesten en tredjedel av stammen"
         },
         {
           "id": "b",
-          "text": "Ca. 0,5 cm"
+          "text": "Ca. 0,5 cm, så tynn at den knapt synes"
         },
         {
           "id": "c",
-          "text": "Ingen, du sager helt gjennom"
+          "text": "Ingen, du sager helt gjennom for å spare tid"
         },
         {
           "id": "d",
@@ -1173,7 +1173,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Aldri, det er bare for fagfolk"
+          "text": "Aldri, for det er bare noe fagfolk gjør"
         },
         {
           "id": "b",
@@ -1181,11 +1181,11 @@
         },
         {
           "id": "c",
-          "text": "Når du har gått til fluktveien"
+          "text": "Når du har gått til fluktveien og treet begynner å falle"
         },
         {
           "id": "d",
-          "text": "Etter at treet har falt"
+          "text": "Etter at treet har falt, så du får det av veien"
         }
       ],
       "correct": "b",
@@ -1206,19 +1206,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Treet kan kløyve seg. Det krever en annen teknikk, som kurset ikke lærer bort"
+          "text": "Treet kan kløyve seg, og det krever en teknikk kurset ikke lærer bort"
         },
         {
           "id": "b",
-          "text": "Det går fint hvis brytekanten er 10 %"
+          "text": "Det går fint hvis brytekanten er 10 % av diameteren"
         },
         {
           "id": "c",
-          "text": "Det går fint hvis du bruker kile"
+          "text": "Det går fint hvis du setter inn kile før du sager"
         },
         {
           "id": "d",
-          "text": "Det går fint med batterisag"
+          "text": "Det går fint hvis du bruker en kortere sag"
         }
       ],
       "correct": "a",
@@ -1237,19 +1237,19 @@
       "options": [
         {
           "id": "a",
-          "text": "De erstatter felleskåret"
+          "text": "Teknikker som kan erstatte felleskåret på små trær i en hage"
         },
         {
           "id": "b",
-          "text": "De gjelder bare for små trær"
+          "text": "Teknikker som bare gjelder for trær som er under 15 cm i diameter"
         },
         {
           "id": "c",
-          "text": "De er enkle teknikker alle bør bruke"
+          "text": "Enkle teknikker som alle bør bruke på alle trær som heller i hagen"
         },
         {
           "id": "d",
-          "text": "De er mer avanserte teknikker der feil gir stor fare for kast. Kurset nevner dem, men lærer dem ikke bort"
+          "text": "Avanserte teknikker med stor fare for kast ved feil, som kurset ikke lærer bort"
         }
       ],
       "correct": "d",
@@ -1299,7 +1299,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ber om hjelp"
+          "text": "Ber en annen om hjelp med å sikre området"
         },
         {
           "id": "b",
@@ -1307,11 +1307,11 @@
         },
         {
           "id": "c",
-          "text": "Rådfører deg med en ekspert"
+          "text": "Rådfører deg med en ekspert før du gjør noe"
         },
         {
           "id": "d",
-          "text": "Merker området med varselteip"
+          "text": "Merker området med varselteip rundt treet"
         }
       ],
       "correct": "b",
@@ -1334,15 +1334,15 @@
         },
         {
           "id": "b",
-          "text": "At brytekanten blir for tykk"
+          "text": "At brytekanten blir for tykk til å brekke"
         },
         {
           "id": "c",
-          "text": "At treet faller for sakte"
+          "text": "At treet faller for sakte og blir hengende"
         },
         {
           "id": "d",
-          "text": "At felleskåret blir for stort"
+          "text": "At felleskåret blir for stort og treet vrir seg"
         }
       ],
       "correct": "a",
@@ -1425,19 +1425,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Du trenger ingenting, siden arbeidet ikke er lønnet"
+          "text": "Ingen opplæring, siden arbeidet er ulønnet og gjelder ett tre"
         },
         {
           "id": "b",
-          "text": "Du må ha opplæring i arbeidsvarsling, arbeidet må varsles før det starter, og et råd er å ikke gjøre jobben alene"
+          "text": "Opplæring i arbeidsvarsling, varsling før start, og et råd om å ikke jobbe alene"
         },
         {
           "id": "c",
-          "text": "Du må ha skriftlig tillatelse fra naboen"
+          "text": "Skriftlig tillatelse fra naboen og fra kommunen før du starter"
         },
         {
           "id": "d",
-          "text": "Du trenger bare opplæring hvis du er lønnet"
+          "text": "Opplæring bare hvis du er lønnet, ellers er arbeidet fritt"
         }
       ],
       "correct": "b",
@@ -1456,19 +1456,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Den regnes som en utvalgt naturtype, fordi synlig hule eiker regnes med fra 30 cm"
+          "text": "Den regnes som utvalgt naturtype, fordi synlig hule eiker regnes med fra 30 cm"
         },
         {
           "id": "b",
-          "text": "Den regnes med bare hvis den står i produktiv skog"
+          "text": "Den regnes bare med hvis den står i produktiv skog eller i en park"
         },
         {
           "id": "c",
-          "text": "Den regnes ikke med, fordi grensen er 63 cm for alle eiker"
+          "text": "Den regnes ikke med, for grensen er 63 cm for alle eiker, hule eller ikke"
         },
         {
           "id": "d",
-          "text": "Den regnes med bare hvis den er over 90 cm"
+          "text": "Den regnes bare med hvis diameteren er over 90 cm i brysthøyde"
         }
       ],
       "correct": "a",
@@ -1519,19 +1519,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Naboen kan felle treet selv uten varsel"
+          "text": "Naboen kan felle treet selv uten å varsle deg, siden det er hans rett"
         },
         {
           "id": "b",
-          "text": "Ingenting, avstanden er over 1 m"
+          "text": "Ingenting, for avstanden til huset er over 1 m, og det holder"
         },
         {
           "id": "c",
-          "text": "Naboen kan i noen tilfeller kreve treet fjernet, fordi det står nærmere enn 1/3 av trehøyden"
+          "text": "Naboen kan i noen tilfeller kreve at treet fjernes, siden det står for nær"
         },
         {
           "id": "d",
-          "text": "Treet må alltid felles av kommunen"
+          "text": "Kommunen må alltid felle treet, og eieren må betale regningen"
         }
       ],
       "correct": "c",
@@ -1581,19 +1581,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Det krever i utgangspunktet ikke søknad, men treet kan være vernet i reguleringsplanen eller kommuneplanen"
+          "text": "I utgangspunktet ingen søknad, men treet kan være vernet i planene"
         },
         {
           "id": "b",
-          "text": "Det er bare regler for trær ved bekker"
+          "text": "Det finnes bare regler for trær langs bekker og elver"
         },
         {
           "id": "c",
-          "text": "Det er aldri regler for trær på egen tomt"
+          "text": "Det finnes aldri regler for trær på egen tomt"
         },
         {
           "id": "d",
-          "text": "Det krever alltid søknad"
+          "text": "Det krever alltid søknad til kommunen før du feller"
         }
       ],
       "correct": "a",
@@ -1612,19 +1612,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Ja, 1. mai–1. september over hele landet"
+          "text": "Ja, hele landet har hekketid fra 1. mai til 1. september"
         },
         {
           "id": "b",
-          "text": "Nei, og reir har ingen betydning"
+          "text": "Nei, og reir har ingen betydning når du feller"
         },
         {
           "id": "c",
-          "text": "Ja, 1. april–1. august over hele landet"
+          "text": "Ja, i hele landet er felling forbudt 1. april–1. august"
         },
         {
           "id": "d",
-          "text": "Nei. Bærum kommune ber folk unngå felling 1. april–1. august, et lokalt eksempel"
+          "text": "Nei, bare Bærum ber folk unngå felling 1. april–1. august"
         }
       ],
       "correct": "d",
@@ -1676,19 +1676,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Har kontakt hver dag"
+          "text": "Ha kontakt med noen hver dag, så lenge du jobber nær hjemmet ditt"
         },
         {
           "id": "b",
-          "text": "Sier fra til noen hvor du er, har mobiltelefon eller radio, og går aldri mer enn 3 timer uten kontakt"
+          "text": "Si fra til noen hvor du er, ha mobil eller radio, og ha kontakt minst hver 3. time"
         },
         {
           "id": "c",
-          "text": "Sier fra til noen etterpå, og har mobilen i bilen"
+          "text": "Si fra til noen etterpå, og la mobilen ligge igjen i bilen mens du jobber"
         },
         {
           "id": "d",
-          "text": "Jobber uten å si fra, så ingen blir urolige"
+          "text": "Jobbe uten å si fra til noen, så ingen blir urolige for deg"
         }
       ],
       "correct": "b",
@@ -1745,11 +1745,11 @@
         },
         {
           "id": "b",
-          "text": "Det er bare for arbeidstakere"
+          "text": "Det er bare for arbeidstakere i skogbruket"
         },
         {
           "id": "c",
-          "text": "Det varer 3 timer, og du får kursbevis"
+          "text": "Det varer 3 timer, og du får kursbevis til slutt"
         },
         {
           "id": "d",
@@ -1772,11 +1772,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Selgeren av sagen"
+          "text": "Selgeren av sagen, når du kjøper den"
         },
         {
           "id": "b",
-          "text": "Arbeidstakeren alene"
+          "text": "Arbeidstakeren alene, uten støtte fra noen"
         },
         {
           "id": "c",
@@ -1784,7 +1784,7 @@
         },
         {
           "id": "d",
-          "text": "Alle private som eier en sag"
+          "text": "Alle private som eier en motorsag, uansett bruk"
         }
       ],
       "correct": "c",

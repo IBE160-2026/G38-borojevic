@@ -1603,6 +1603,10 @@ def test_illustration_colors_are_design_md_without_the_safety_colors() -> None:
 # --- content/quiz/question-bank.json (Story 3.1) -----------------------------
 
 
+KURSPLAN_TEXT = DOCS / "kursplan.md"
+KVALITET_TEXT = DOCS / "kvalitetssikring.md"
+
+
 @pytest.fixture(scope="module")
 def bank() -> QuestionBank:
     return load_question_bank()
@@ -1645,9 +1649,24 @@ def test_question_bank_has_the_shape_of_ar8(bank: QuestionBank) -> None:
         assert all(option.text for option in question.options)
 
 
-def test_question_bank_uses_a_mix_of_answer_positions(bank: QuestionBank) -> None:
-    letters = {q.correct for q in bank.questions if q.type == "multiple-choice"}
-    assert letters == {"a", "b", "c", "d"}
+def test_question_bank_spreads_the_correct_answer_over_the_positions(
+    bank: QuestionBank,
+) -> None:
+    letters = [q.correct for q in bank.questions if q.type == "multiple-choice"]
+    for letter in "abcd":
+        share = letters.count(letter) / len(letters)
+        assert 0.15 <= share <= 0.35, f"{letter} is correct in {share:.0%}"
+
+
+def test_the_correct_option_is_not_given_away_by_its_length(
+    bank: QuestionBank,
+) -> None:
+    for question in bank.questions:
+        if question.type != "multiple-choice":
+            continue
+        lengths = {o.id: len(o.text) for o in question.options}
+        right = lengths.pop(str(question.correct))
+        assert right <= 1.5 * max(lengths.values()), question.id
 
 
 def test_every_step_has_two_questions_and_the_plan_table_matches(
@@ -1658,6 +1677,7 @@ def test_every_step_has_two_questions_and_the_plan_table_matches(
     assert all(sum(counts) >= 2 for counts in coverage.values())
 
     text = KURSPLAN_TEXT.read_text(encoding="utf-8")
+    assert "## Spørsmål per steg" in text, "kursplan.md has no coverage section"
     section = text.split("## Spørsmål per steg", 1)[1].split("\n## ", 1)[0]
     rows = {}
     for line in section.splitlines():
@@ -1671,15 +1691,29 @@ def test_every_step_has_two_questions_and_the_plan_table_matches(
     assert rows == expected
 
 
-KURSPLAN_TEXT = DOCS / "kursplan.md"
-KVALITET_TEXT = DOCS / "kvalitetssikring.md"
-
-
-def test_every_question_is_in_the_owner_check_list(bank: QuestionBank) -> None:
+def test_the_owner_check_list_matches_the_bank(bank: QuestionBank) -> None:
     text = KVALITET_TEXT.read_text(encoding="utf-8")
-    section = text.split("## Gjennomgang av spørsmålsbanken", 1)[1].split("\n## ", 1)[0]
-    listed = re.findall(r"^\| `(q-[^`]+)`", section, flags=re.MULTILINE)
-    assert sorted(listed) == sorted(q.id for q in bank.questions)
+    heading = "## Gjennomgang av spørsmålsbanken"
+    assert heading in text, "kvalitetssikring.md has no question section"
+    section = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    listed = {}
+    for line in section.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 4 and re.fullmatch(r"`q-[^`]+`", cells[0]):
+            listed[cells[0].strip("`")] = (
+                cells[1],
+                re.findall(r"`([^`]+)`", cells[2]),
+                [c.strip() for c in cells[3].split(",")],
+            )
+    expected = {
+        q.id: (
+            "flervalg" if q.type == "multiple-choice" else "rekkefølge",
+            list(q.stepIds),
+            list(q.sourceIds),
+        )
+        for q in bank.questions
+    }
+    assert listed == expected
 
 
 def test_question_bank_dangling_source_is_reported(
@@ -1835,6 +1869,60 @@ def test_question_bank_40_m_next_to_elvia_is_allowed(
     text = "Elvia sier at ledningen er farlig innen 40 m."
     broken = _with_question(bank, index, stem=text)
     assert not _mentions(_bank_check(broken, codes, step_sources), "40 m")
+
+
+def test_question_bank_duplicate_option_id_or_text_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    question = bank.questions[0]
+    same_id = [
+        o.model_copy(update={"id": question.options[0].id}) for o in question.options
+    ]
+    broken = _with_question(bank, 0, options=same_id)
+    assert _mentions(_bank_check(broken, codes, step_sources), "is used twice")
+    same_text = [o.model_copy(update={"text": "Likt"}) for o in question.options]
+    broken = _with_question(bank, 0, options=same_text)
+    assert _mentions(_bank_check(broken, codes, step_sources), "same text")
+
+
+def test_question_bank_duplicate_stem_is_reported(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    broken = _with_question(bank, 1, stem=bank.questions[0].stem.upper())
+    assert _mentions(_bank_check(broken, codes, step_sources), "same stem")
+
+
+@pytest.mark.parametrize(
+    ("update", "message"),
+    [
+        ({"sourceIds": []}, "has no sourceIds"),
+        ({"sourceIds": ["SK", "SK"]}, "listed twice"),
+        ({"stepIds": []}, "has no stepIds"),
+    ],
+)
+def test_question_bank_empty_or_repeated_ids_are_reported(
+    bank: QuestionBank,
+    codes: set[str],
+    step_sources: dict[str, list[str]],
+    update: dict[str, object],
+    message: str,
+) -> None:
+    broken = _with_question(bank, 0, **update)
+    assert _mentions(_bank_check(broken, codes, step_sources), message)
+
+
+def test_question_bank_option_counts_are_checked(
+    bank: QuestionBank, codes: set[str], step_sources: dict[str, list[str]]
+) -> None:
+    mc = _first(bank, "multiple-choice")
+    two = bank.questions[mc].options[:2]
+    broken = _with_question(bank, mc, options=two, correct=two[0].id)
+    assert _mentions(_bank_check(broken, codes, step_sources), "3-4 options")
+    order = _first(bank, "order")
+    question = bank.questions[order]
+    ids = [o.id for o in question.options]
+    broken = _with_question(bank, order, options=question.options[:2], correct=ids[:2])
+    assert _mentions(_bank_check(broken, codes, step_sources), "3-6 items")
 
 
 def test_question_bank_json_with_a_bad_shape_fails(tmp_path: Path) -> None:

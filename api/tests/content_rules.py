@@ -842,6 +842,9 @@ def _question_problems(
     for oid in dict.fromkeys(option_ids):
         if option_ids.count(oid) > 1:
             problems.append(f"{where}: option id {oid!r} is used twice")
+    texts = [normalise(option.text) for option in question.options]
+    if len(set(texts)) != len(texts):
+        problems.append(f"{where}: two options have the same text")
 
     if question.type == "multiple-choice":
         if isinstance(question.correct, list):
@@ -919,6 +922,11 @@ def question_bank_problems(
     for qid in dict.fromkeys(ids):
         if ids.count(qid) > 1:
             problems.append(f"id {qid} is used by more than one question")
+
+    stems = [normalise(question.stem) for question in questions]
+    for stem in dict.fromkeys(stems):
+        if stems.count(stem) > 1:
+            problems.append(f"two questions have the same stem: {stem!r}")
 
     for question in questions:
         problems += _question_problems(question, codes, step_sources)
