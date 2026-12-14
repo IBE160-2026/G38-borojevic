@@ -1,7 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { Illustration, KeyValue, SourceLink } from "@/components/content";
 import { BackLink } from "@/components/layout/BackLink";
+import { CourseStep } from "@/features/course/CourseStep";
+import type { CourseStep as CourseStepData } from "@/lib/content/schemas";
 import { TopNav } from "@/components/layout/TopNav";
 import { Button, IconBadge, LiveRegion, Notice } from "@/components/ui";
 
@@ -132,6 +135,123 @@ describe("BackLink", () => {
     expect(html).toMatch(/^<a [^>]*href="\/kurs"/);
     expect(html).toContain("min-h-tap-min");
     expect(html).toMatch(/>‹ (?:<!-- -->)?Innhold<\/a>$/);
+  });
+});
+
+// Story 2.2 (UX-DR9): the shared content components.
+
+describe("SourceLink", () => {
+  const html = renderToStaticMarkup(
+    <SourceLink
+      source={{ id: "HQ-START", publisher: "Husqvarna", date: "2024-03-01" }}
+    />,
+  );
+
+  it("links to the source's anchor on /kilder", () => {
+    expect(html).toMatch(/^<a [^>]*href="\/kilder#kilde-HQ-START"/);
+  });
+
+  it('reads "Kilde: Publisher Year" with a hidden ›, in meta moss-deep', () => {
+    const text = html.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "");
+    expect(text).toBe("Kilde: Husqvarna 2024 ›");
+    expect(html).toContain('<span aria-hidden="true"> ›</span>');
+    expect(html).toContain("text-meta");
+    expect(html).toContain("text-moss-deep");
+    expect(html).toContain("min-h-tap-min");
+  });
+
+  it('says "uten dato" for a source without a date', () => {
+    const undated = renderToStaticMarkup(
+      <SourceLink
+        source={{ id: "SVV", publisher: "Statens vegvesen", date: null }}
+      />,
+    );
+    expect(undated.replace(/<!-- -->/g, "")).toContain(
+      "Kilde: Statens vegvesen uten dato",
+    );
+  });
+});
+
+describe("KeyValue", () => {
+  const html = renderToStaticMarkup(
+    <KeyValue value="70–80°" caption="åpning i felleskåret" />,
+  );
+
+  it("shows the value as a serif number over a meta caption", () => {
+    expect(html).toMatch(
+      /<span class="[^"]*font-serif[^"]*text-number[^"]*">70–80°<\/span><span class="[^"]*text-meta[^"]*">åpning i felleskåret<\/span>/,
+    );
+  });
+
+  it("sits on ground at rounded.md", () => {
+    expect(html).toContain("bg-ground");
+    expect(html).toContain("rounded-md");
+  });
+});
+
+describe("Illustration", () => {
+  const html = renderToStaticMarkup(
+    <Illustration
+      illustration="images/verneutstyr.svg"
+      alt="Kari står i fullt verneutstyr."
+    />,
+  );
+
+  it("is an img with the alt text and the /content/ url", () => {
+    expect(html).toMatch(/<img [^>]*alt="Kari står i fullt verneutstyr\."/);
+    expect(html).toMatch(/<img [^>]*src="\/content\/images\/verneutstyr\.svg"/);
+    expect(html).toMatch(/<img [^>]*width="640"[^>]*height="480"/);
+  });
+
+  it("has a rounded.lg frame that clips the image", () => {
+    const frame = /<div class="([^"]*)"><img /.exec(html)?.[1].split(" ");
+    expect(frame).toEqual(
+      expect.arrayContaining(["rounded-lg", "overflow-hidden"]),
+    );
+  });
+});
+
+describe("CourseStep", () => {
+  const step: CourseStepData = {
+    id: "step-test",
+    order: 1,
+    title: "Test",
+    illustration: "images/test.svg",
+    illustrationAlt: "Et bilde.",
+    sourceIds: ["SK"],
+    keyValues: [{ value: "CE", caption: "merket" }],
+    slug: "test",
+    body: "## Overskrift\n\n[lenke](https://x)\n\n<b>rå</b> tekst",
+  };
+  const html = renderToStaticMarkup(
+    <CourseStep
+      step={step}
+      sources={[
+        {
+          id: "SK",
+          title: "t",
+          publisher: "Skogkurs",
+          date: "2020",
+          url: "https://example.no/",
+          group: "g",
+        },
+      ]}
+    />,
+  );
+
+  it("renders the title as the only heading", () => {
+    expect(html.match(/<h[1-6][\s>]/g)).toEqual(["<h1 "]);
+    expect(html).not.toContain("<h2");
+  });
+
+  it("flattens body Markdown beyond the allow-list to its text", () => {
+    const links = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map(
+      (m) => m[1],
+    );
+    expect(links).toEqual(["/kilder#kilde-SK"]);
+    expect(html).not.toMatch(/<b[\s>]/);
+    expect(html).toContain("Overskrift");
+    expect(html).toContain("lenke");
   });
 });
 

@@ -1,3 +1,4 @@
+import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
 
 /** Thrown when a content file breaks its schema. Names the file and field. */
@@ -23,7 +24,12 @@ export function parseContent<T extends z.ZodType>(
   const result = schema.safeParse(raw);
   if (result.success) return result.data;
   const issue = result.error.issues[0];
-  throw new ContentError(file, fieldName(issue.path), issue.message);
+  // An extra key is reported on its parent; name the key itself instead.
+  const path =
+    issue.code === "unrecognized_keys"
+      ? [...issue.path, issue.keys[0]]
+      : issue.path;
+  throw new ContentError(file, fieldName(path), issue.message);
 }
 
 export function parseJson(text: string, file: string): unknown {
@@ -33,4 +39,30 @@ export function parseJson(text: string, file: string): unknown {
     const reason = error instanceof Error ? error.message : String(error);
     throw new ContentError(file, "(rot)", `ugyldig JSON: ${reason}`);
   }
+}
+
+// "---" on the first line, YAML, "---" on a line of its own, then the body.
+const FRONTMATTER = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
+
+/** Split a Markdown file into its YAML frontmatter and its body. */
+export function parseFrontmatter(
+  text: string,
+  file: string,
+): { data: unknown; body: string } {
+  const match = FRONTMATTER.exec(text);
+  if (!match) {
+    throw new ContentError(
+      file,
+      "(frontmatter)",
+      "filen må starte med en ---blokk med YAML",
+    );
+  }
+  let data: unknown;
+  try {
+    data = parseYaml(match[1]);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new ContentError(file, "(frontmatter)", `ugyldig YAML: ${reason}`);
+  }
+  return { data, body: text.slice(match[0].length).trim() };
 }

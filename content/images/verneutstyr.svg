@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 1 · Verneutstyr. Figur: Kari from the front in full protective
+       equipment, a first-aid kit at her feet. Flat, still, DESIGN.md palette
+       only (no signal or stop colors). Landscape has no outline; Kari and the
+       kit have a 2 px ink outline. -->
+
+  <!-- Landscape -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 330 C120 300 220 318 320 312 C430 306 520 290 640 312 L640 480 L0 480 Z" fill="#c9d6a3"/>
+  <path d="M0 400 C150 384 300 392 420 388 C520 385 590 380 640 384 L640 480 L0 480 Z" fill="#afc385"/>
+  <path d="M70 330 L104 220 L138 330 Z" fill="#34482a"/>
+  <path d="M84 270 L104 196 L124 270 Z" fill="#4f6b3a"/>
+  <rect x="99" y="330" width="10" height="16" fill="#6b4a2f"/>
+  <path d="M510 322 L548 196 L586 322 Z" fill="#34482a"/>
+  <path d="M526 262 L548 172 L570 262 Z" fill="#4f6b3a"/>
+  <rect x="543" y="322" width="10" height="18" fill="#6b4a2f"/>
+  <path d="M180 318 C190 300 214 300 222 318 Z" fill="#afc385"/>
+  <ellipse cx="320" cy="440" rx="120" ry="10" fill="#afc385"/>
+
+  <!-- Boots (vernestøvler) -->
+  <path d="M284 400 L316 400 L318 430 Q318 438 310 438 L272 438 Q264 438 266 430 L270 420 Q276 414 284 412 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M324 400 L356 400 L356 412 Q364 414 370 420 L374 430 Q376 438 368 438 L330 438 Q322 438 322 430 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M268 432 L316 432 M324 432 L372 432" fill="none" stroke="#5a4636" stroke-width="2"/>
+
+  <!-- Trousers with chainsaw protection (vernebukse) -->
+  <path d="M276 292 L364 292 L362 404 L324 404 L320 330 L316 404 L278 404 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M282 312 L316 312 L314 392 L284 392 Z" fill="#34482a"/>
+  <path d="M324 312 L358 312 L356 392 L326 392 Z" fill="#34482a"/>
+  <path d="M284 352 L314 352 M326 352 L356 352" fill="none" stroke="#c9d6a3" stroke-width="2"/>
+
+  <!-- Signal jacket: ochre with path-sand reflective bands -->
+  <path d="M276 180 Q320 168 364 180 L370 300 L270 300 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="272" y="246" width="96" height="12" fill="#f1dca6" stroke="#2b2118" stroke-width="2"/>
+  <rect x="271" y="274" width="98" height="10" fill="#f1dca6" stroke="#2b2118" stroke-width="2"/>
+  <path d="M320 176 L320 300" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <path d="M306 174 L320 196 L334 174" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Arms -->
+  <path d="M276 182 Q256 188 250 214 L238 290 L262 294 L272 226 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M364 182 Q384 188 390 214 L402 290 L378 294 L368 226 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M244 250 L268 253 L266 265 L242 262 Z" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M396 250 L372 253 L374 265 L398 262 Z" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Gloves with grip -->
+  <path d="M238 290 L262 294 L262 318 Q252 326 240 318 L234 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M402 290 L378 294 L378 318 Q388 326 400 318 L406 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M242 304 L258 306 M246 312 L258 313 M398 304 L382 306 M394 312 L382 313" fill="none" stroke="#6b4a2f" stroke-width="2"/>
+
+  <!-- Neck, hair and face -->
+  <rect x="310" y="152" width="20" height="22" fill="#e7be96" stroke="#2b2118" stroke-width="2"/>
+  <path d="M284 118 Q280 160 292 166 L348 166 Q360 160 356 118 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="309" cy="128" r="3" fill="#2b2118"/>
+  <circle cx="331" cy="128" r="3" fill="#2b2118"/>
+  <path d="M311 146 Q320 152 329 146" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Helmet with ear defenders and mesh visor -->
+  <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <path d="M320 66 L320 108" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <path d="M282 108 L274 122 M358 108 L366 122" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <rect x="262" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <rect x="360" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <path d="M286 114 L354 114 L350 158 Q320 168 290 158 Z" fill="#5a4636" fill-opacity="0.12" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M297 116 L298 162 M309 116 L309 165 M320 116 L320 166 M331 116 L331 165 M343 116 L342 162 M288 128 L352 128 M289 142 L351 142 M290 154 L350 154" fill="none" stroke="#5a4636" stroke-width="1" stroke-opacity="0.6"/>
+
+  <!-- First-aid kit at her feet -->
+  <path d="M402 400 Q402 390 412 390 L428 390 Q438 390 438 400" fill="none" stroke="#2b2118" stroke-width="3"/>
+  <rect x="390" y="398" width="60" height="40" rx="4" fill="#4f6b3a" stroke="#2b2118" stroke-width="2"/>
+  <path d="M414 406 L426 406 L426 412 L432 412 L432 424 L426 424 L426 430 L414 430 L414 424 L408 424 L408 412 L414 412 Z" fill="#fcf9f1"/>
+</svg>
