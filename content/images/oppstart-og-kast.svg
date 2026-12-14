@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 3 · Oppstart og kast. Figur: Kari from the side, crouching, starts
+       the saw on the ground: right boot in the rear handle, left arm
+       straight on the front handle, right hand pulls the starter cord.
+       The upper part of the bar tip is hatched as the kickback zone.
+       Flat, DESIGN.md palette only (no signal or stop colors). Landscape
+       has no outline; Kari and the saw have a 2 px ink outline. -->
+
+  <!-- Landscape: sky, meadow, two distant conifers (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 318 C140 300 260 312 360 306 C470 300 560 292 640 304 L640 480 L0 480 Z" fill="#c9d6a3"/>
+  <path d="M0 418 C150 406 320 412 440 410 C540 408 600 404 640 408 L640 480 L0 480 Z" fill="#afc385"/>
+  <path d="M500 310 L530 214 L560 310 Z" fill="#34482a"/>
+  <path d="M512 262 L530 192 L548 262 Z" fill="#4f6b3a"/>
+  <rect x="525" y="310" width="10" height="12" fill="#6b4a2f"/>
+  <path d="M576 304 L598 236 L620 304 Z" fill="#34482a"/>
+  <path d="M586 268 L598 220 L610 268 Z" fill="#4f6b3a"/>
+  <rect x="594" y="304" width="8" height="10" fill="#6b4a2f"/>
+  <ellipse cx="400" cy="440" rx="230" ry="10" fill="#afc385"/>
+
+  <!-- Left leg crouched: knee bent forward, boot flat on the ground -->
+  <path d="M206 340 L238 388 L210 418" fill="none" stroke="#2b2118" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 340 L238 388 L210 418" fill="none" stroke="#34482a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 410 L226 410 Q240 412 244 424 L244 436 L192 436 Q186 436 188 428 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Torso, moss jacket, leaning over the saw -->
+  <path d="M184 322 L232 236 Q258 222 290 250 L240 348 Q208 354 184 336 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M262 236 L218 340" fill="none" stroke="#34482a" stroke-width="2"/>
+
+  <!-- The saw on the ground, chain brake on -->
+  <g transform="translate(236 214) scale(0.6)">
+    <path d="M352 262 L590 270 A26 26 0 0 1 590 322 L352 330 Z" fill="#2b2118"/>
+    <path d="M356 270 L588 277 A19 19 0 0 1 588 315 L356 322 Z" fill="#5a4636"/>
+    <path d="M356 266 L590 274 A22 22 0 0 1 590 318 L356 326" fill="none" stroke="#a57c55" stroke-width="2.5" stroke-dasharray="4 6"/>
+    <circle cx="588" cy="296" r="6" fill="#2b2118"/>
+    <path d="M80 192 L222 192 L222 228 L110 228 Q96 228 96 242 L96 276 Q96 290 110 290 L222 290 L222 326 L80 326 Q56 326 56 302 L56 216 Q56 192 80 192 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M150 228 L180 228 L176 250 Q164 256 154 246 Z" fill="#5a4636" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M146 193 Q152 178 176 180 L184 193 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M60 296 L204 296 L204 318 Q150 346 88 346 Q58 344 58 318 Z" fill="#a57c55" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M196 186 L344 176 Q364 176 366 196 L370 330 Q370 350 350 350 L214 352 Q196 352 196 334 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M222 300 L262 300 M222 314 L262 314 M222 328 L262 328" fill="none" stroke="#34482a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M206 192 Q262 152 340 164 Q352 166 352 180 L352 214 L206 224 Z" fill="#34482a" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <rect x="212" y="176" width="24" height="14" rx="3" fill="#e2a93b" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#2b2118" stroke-width="22.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#6b4a2f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M340 250 L392 254 Q404 256 404 270 L402 326 Q400 338 388 338 L340 340 Z" fill="#34482a" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <circle cx="378" cy="282" r="5" fill="#5a4636" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <circle cx="378" cy="312" r="5" fill="#5a4636" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <!-- Front hand guard pushed forward: the chain brake is on -->
+    <path d="M336 214 L342 114 Q346 100 360 102 Q370 106 366 118 L356 214 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round" transform="rotate(14 346 214)"/>
+    <path d="M362 336 L364 358 Q368 366 378 362 L380 336 Z" fill="#2b2118" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Starter cord to the right hand -->
+  <path d="M412.4 360.4 L330 296" fill="none" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- Right arm pulls the cord -->
+  <path d="M262 246 L268 304 L322 296" fill="none" stroke="#2b2118" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 246 L268 304 L322 296" fill="none" stroke="#4f6b3a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="330" cy="296" r="11" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="326" y="289" width="24" height="12" rx="6" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Right leg: thigh and shin down to the foot in the rear handle -->
+  <path d="M212 330 L278 306 L302 366" fill="none" stroke="#2b2118" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M212 330 L278 306 L302 366" fill="none" stroke="#34482a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right boot inside the rear handle; the top grip goes over the instep -->
+  <path d="M290 360 L318 360 Q340 362 350 374 Q354 384 344 386 L292 386 Q284 386 284 378 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <g transform="translate(236 214) scale(0.6)">
+    <path d="M80 192 L222 192 L222 228 L110 228 Q96 228 96 242 L96 250 L56 250 L56 216 Q56 192 80 192 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M146 193 Q152 178 176 180 L184 193 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="3.3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Neck and head (shapes from ring 1: hair, helmet, ear defenders, visor) -->
+  <path d="M284 236 L296 218 L312 226 L300 246 Z" fill="#e7be96" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <g transform="translate(304 196) rotate(8) scale(0.62) translate(-320 -130)">
+    <path d="M284 118 Q280 160 292 166 L348 166 Q360 160 356 118 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="3.2" stroke-linejoin="round"/>
+    <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="3.2"/>
+    <circle cx="320" cy="131" r="3" fill="#2b2118"/>
+    <circle cx="340" cy="131" r="3" fill="#2b2118"/>
+    <path d="M320 146 Q328 151 336 146" fill="none" stroke="#5a4636" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M320 66 L320 108" fill="none" stroke="#2b2118" stroke-width="3.2"/>
+    <path d="M282 108 L274 122 M358 108 L366 122" fill="none" stroke="#2b2118" stroke-width="3.2"/>
+    <rect x="262" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="3.2"/>
+    <rect x="360" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="3.2"/>
+    <path d="M286 114 L354 114 L350 158 Q320 168 290 158 Z" fill="#5a4636" fill-opacity="0.12" stroke="#2b2118" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M297 116 L298 162 M309 116 L309 165 M320 116 L320 166 M331 116 L331 165 M343 116 L342 162 M288 128 L352 128 M289 142 L351 142 M290 154 L350 154" fill="none" stroke="#5a4636" stroke-width="1.6" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Left arm straight to the front handle -->
+  <path d="M282 256 L397 280.8" fill="none" stroke="#2b2118" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 256 L397 280.8" fill="none" stroke="#4f6b3a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="407" cy="284.8" rx="13" ry="11" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Kickback zone: upper part of the bar tip, hatched -->
+  <defs>
+    <clipPath id="kastsektor"><path d="M588.8 391.6 L580.6 369 A24 24 0 0 1 612.8 391.6 Z"/></clipPath>
+  </defs>
+  <path d="M588.8 391.6 L580.6 369 A24 24 0 0 1 612.8 391.6 Z" fill="#f1dca6"/>
+  <path d="M548.8 395.6 L582.8 361.6 M555.8 395.6 L589.8 361.6 M562.8 395.6 L596.8 361.6 M569.8 395.6 L603.8 361.6 M576.8 395.6 L610.8 361.6 M583.8 395.6 L617.8 361.6 M590.8 395.6 L624.8 361.6 M597.8 395.6 L631.8 361.6 M604.8 395.6 L638.8 361.6 M611.8 395.6 L645.8 361.6 M618.8 395.6 L652.8 361.6 M625.8 395.6 L659.8 361.6" fill="none" stroke="#5a4636" stroke-width="2" clip-path="url(#kastsektor)"/>
+  <path d="M588.8 391.6 L580.6 369 A24 24 0 0 1 612.8 391.6 Z" fill="none" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -778,6 +778,138 @@ def test_course_has_no_problems(
     assert _course_check(course, codes, plan) == []
 
 
+# (step id, what it says, a pattern searched in normalise(body)). The patterns
+# follow the wording in docs/kursplan.md (Story 2.5). "[^.]*" keeps a match
+# inside one sentence. If a reworded sentence stops matching, move the wording
+# back toward the plan instead of loosening the pattern.
+COURSE_SAYS = [
+    ("step-sagas-sikkerhetsutstyr", "names the chain brake", r"kjedebrems"),
+    ("step-sagas-sikkerhetsutstyr", "names the throttle lockout", r"gassperre"),
+    ("step-sagas-sikkerhetsutstyr", "names the chain catcher", r"kjedefanger"),
+    ("step-sagas-sikkerhetsutstyr", "names the right-hand guard", r"høyrehåndsvern"),
+    ("step-sagas-sikkerhetsutstyr", "names the stop switch", r"stoppkontroll"),
+    (
+        "step-sagas-sikkerhetsutstyr",
+        "names the 5 parts in one list",
+        (
+            r"5 sikkerhetsdeler: kastvern med kjedebrems, gassperre, kjedefanger, "
+            r"høyrehåndsvern og stoppkontroll"
+        ),
+    ),
+    (
+        "step-sagas-sikkerhetsutstyr",
+        "do not use the saw if a part is missing or does not work",
+        r"ikke bruk sagen[^.]*mangler eller ikke virker",
+    ),
+    (
+        "step-sagas-sikkerhetsutstyr",
+        "check before each use",
+        r"kontroller sagen på 3 måter før hver bruk",
+    ),
+    (
+        "step-sagas-sikkerhetsutstyr",
+        "check 2 tests the chain brake",
+        r"kontroll 2, kjedebremsen virker",
+    ),
+    ("step-oppstart-og-kast", "start with the chain brake on", r"kjedebremsen på"),
+    ("step-oppstart-og-kast", "start on the ground", r"på bakken"),
+    ("step-oppstart-og-kast", "or between the legs", r"mellom bena"),
+    (
+        "step-oppstart-og-kast",
+        "the kickback zone is the upper part of the bar tip",
+        r"kastsektoren er den øvre delen av sverdspissen",
+    ),
+    ("step-oppstart-og-kast", "never cut with the tip", r"aldri sverdspissen"),
+    (
+        "step-oppstart-og-kast",
+        "never above shoulder height",
+        r"aldri over skulderhøyde",
+    ),
+    (
+        "step-drivstoff",
+        "stop the engine and let it cool",
+        r"stopp motoren[^.]*kjøle seg",
+    ),
+    ("step-drivstoff", "cans of good quality", r"kanner av god kvalitet"),
+    ("step-drivstoff", "never an open flame", r"aldri åpen ild"),
+    ("step-drivstoff", "follow the manual for the mix", r"følg bruksanvisningen"),
+    (
+        "step-drivstoff",
+        "move the saw away before starting, with no distance",
+        r"flytt sagen bort[^.]*før du starter",
+    ),
+    ("step-arstid-og-vaer", "late autumn and winter", r"sen høst og vinter"),
+    ("step-arstid-og-vaer", "birds nest in spring and summer", r"hekker"),
+    ("step-arstid-og-vaer", "foliage can hide rot", r"løvet skjule råte"),
+    (
+        "step-arstid-og-vaer",
+        "a dangerous tree does not wait",
+        r"farlig tre[^.]*venter ikke",
+    ),
+    ("step-vurder-treet", "lean", r"\bhelling"),
+    ("step-vurder-treet", "rot", r"\bråte\b"),
+    ("step-vurder-treet", "wind", r"\bvind\b"),
+    ("step-vurder-treet", "obstacles", r"\bhindringer\b"),
+]
+
+
+@pytest.mark.parametrize(("step_id", "what", "pattern"), COURSE_SAYS)
+def test_course_step_says(
+    course: list[CourseStep], step_id: str, what: str, pattern: str
+) -> None:
+    step = next((s for s in course if s.id == step_id), None)
+    assert step is not None, f"{step_id} has no course file"
+    assert re.search(pattern, normalise(step.body)), f"{step.slug}.md: {what}"
+
+
+# (step id, what it must not say, a pattern that must not match normalise(body)).
+# The plan leaves the 3 m refuelling distance out on purpose, and the course
+# gives no injury statistics (docs/kursplan.md, ring 3 and 4).
+COURSE_NEVER_SAYS = [
+    (
+        "step-drivstoff",
+        "a distance to move the saw",
+        r"\d+(?:[.,]\d+)?\s*(?:m|meter|metre)\b|\bmeter\b",
+    ),
+    ("step-oppstart-og-kast", "a percentage", r"\d\s*%|\bprosent\b"),
+    ("step-oppstart-og-kast", "the author's note on injury figures", r"skadetall"),
+]
+
+
+@pytest.mark.parametrize(("step_id", "what", "pattern"), COURSE_NEVER_SAYS)
+def test_course_step_never_says(
+    course: list[CourseStep], step_id: str, what: str, pattern: str
+) -> None:
+    step = next((s for s in course if s.id == step_id), None)
+    assert step is not None, f"{step_id} has no course file"
+    found = re.search(pattern, normalise(step.body))
+    assert found is None, f"{step.slug}.md: has {what}: {found.group(0)!r}"
+
+
+def _svg_drawing(text: str) -> str:
+    """The SVG without comments and whitespace: what is actually drawn."""
+    return re.sub(r"<!--.*?-->|\s+", "", text, flags=re.DOTALL)
+
+
+def test_course_illustrations_are_distinct(course: list[CourseStep]) -> None:
+    paths = [step.illustration for step in course]
+    assert len(set(paths)) == len(paths), f"illustration used twice: {paths}"
+
+    seen: dict[str, str] = {}
+    for path in sorted(paths):
+        drawing = _svg_drawing((CONTENT_DIR / path).read_text(encoding="utf-8"))
+        assert drawing not in seen, f"{path} draws the same as {seen[drawing]}"
+        seen[drawing] = path
+
+
+def test_course_follows_the_plan_order(
+    course: list[CourseStep], plan: Kursplan
+) -> None:
+    ids = [step.id for step in sorted(course, key=lambda step: step.order)]
+
+    assert ids == [step.id for step in plan.steps[: len(ids)]]
+
+
 def test_course_loader_reads_ring_1(
     course: list[CourseStep], ring1: CourseStep
 ) -> None:
@@ -971,6 +1103,7 @@ def test_course_value_is_matched_case_insensitively(
             "keyValues captions",
         ),
         ({"sourceIds": ["SK", "FK"]}, "sourceIds"),
+        ({"sourceIds": ["FK", "SK", "STIHL"]}, "sourceIds"),
         ({"id": "step-hjelm", "slug": "hjelm"}, "not a step in kursplan.md"),
     ],
 )
@@ -1222,7 +1355,24 @@ def test_svg_breaking_the_style_is_reported(svg: str, message: str) -> None:
     ],
 )
 def test_svg_in_the_palette_passes(svg: str) -> None:
-    assert svg_problems(f"<svg>{svg}</svg>") == []
+    svg_root = (
+        '<svg xmlns="http://www.w3.org/2000/svg"'
+        ' xmlns:xlink="http://www.w3.org/1999/xlink">'
+    )
+    assert svg_problems(f"{svg_root}{svg}</svg>") == []
+
+
+@pytest.mark.parametrize(
+    ("svg", "message"),
+    [
+        ('<svg xmlns="http://www.w3.org/2000/svg"><g></svg>', "not well-formed"),
+        ('<svg xmlns="http://www.w3.org/2000/svg">R & D</svg>', "not well-formed"),
+        ("<svg><rect/></svg>", "not an SVG <svg> element"),
+        ('<g xmlns="http://www.w3.org/2000/svg"/>', "not an SVG <svg> element"),
+    ],
+)
+def test_svg_that_a_browser_cannot_show_is_reported(svg: str, message: str) -> None:
+    assert _mentions(svg_problems(svg), message)
 
 
 def test_illustration_colors_are_design_md_without_the_safety_colors() -> None:

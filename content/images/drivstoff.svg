@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 4 · Drivstoff. Nærbilde: a hand tilts a fuel can and pours into the
+       tank of a chainsaw that stands still on the ground, engine off, cap
+       beside it. No flame, no smoke. Flat, DESIGN.md palette only (no
+       signal or stop colors). Ground has no outline; the saw, the can
+       and the hand have a 2 px ink outline. -->
+
+  <!-- Background and bark-brown ground (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 426 C160 420 330 424 470 422 C560 420 610 418 640 420 L640 480 L0 480 Z" fill="#6b4a2f"/>
+  <ellipse cx="90" cy="452" rx="14" ry="5" fill="#a57c55"/>
+  <ellipse cx="520" cy="464" rx="18" ry="6" fill="#a57c55"/>
+  <ellipse cx="600" cy="446" rx="10" ry="4" fill="#a57c55"/>
+  <ellipse cx="300" cy="468" rx="12" ry="4" fill="#a57c55"/>
+  <ellipse cx="330" cy="428" rx="240" ry="7" fill="#5a4636"/>
+
+  <!-- The saw, standing still, cap off. The tank neck sits behind the stop
+       switch, which stays where ring 2 numbers it (tag 5). -->
+  <g transform="translate(-52 40) scale(1.1)">
+    <path d="M352 262 L590 270 A26 26 0 0 1 590 322 L352 330 Z" fill="#2b2118"/>
+    <path d="M356 270 L588 277 A19 19 0 0 1 588 315 L356 322 Z" fill="#5a4636"/>
+    <path d="M356 266 L590 274 A22 22 0 0 1 590 318 L356 326" fill="none" stroke="#a57c55" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <circle cx="588" cy="296" r="6" fill="#2b2118"/>
+    <path d="M80 192 L222 192 L222 228 L110 228 Q96 228 96 242 L96 276 Q96 290 110 290 L222 290 L222 326 L80 326 Q56 326 56 302 L56 216 Q56 192 80 192 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M150 228 L180 228 L176 250 Q164 256 154 246 Z" fill="#5a4636" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M146 193 Q152 178 176 180 L184 193 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M60 296 L204 296 L204 318 Q150 346 88 346 Q58 344 58 318 Z" fill="#a57c55" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M196 186 L344 176 Q364 176 366 196 L370 330 Q370 350 350 350 L214 352 Q196 352 196 334 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M222 300 L262 300 M222 314 L262 314 M222 328 L262 328" fill="none" stroke="#34482a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M206 192 Q262 152 340 164 Q352 166 352 180 L352 214 L206 224 Z" fill="#34482a" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="272" y="236" width="44" height="16" rx="8" fill="#a57c55" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="212" y="176" width="24" height="14" rx="3" fill="#e2a93b" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M186 192 L186 166 L206 166 L206 190 Z" fill="#a57c55" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="196" cy="166" rx="10" ry="3.5" fill="#2b2118"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#2b2118" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#6b4a2f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M340 250 L392 254 Q404 256 404 270 L402 326 Q400 338 388 338 L340 340 Z" fill="#34482a" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="378" cy="282" r="5" fill="#5a4636" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="378" cy="312" r="5" fill="#5a4636" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M336 214 L342 114 Q346 100 360 102 Q370 106 366 118 L356 214 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M362 336 L364 358 Q368 366 378 362 L380 336 Z" fill="#2b2118" stroke="#2b2118" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Tank cap on the ground -->
+  <ellipse cx="118" cy="456" rx="20" ry="8" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 452 L100 444 Q118 436 136 444 L136 452" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Fuel can tilted, spout into the tank -->
+  <g transform="translate(232.5 181.8) rotate(-58)">
+    <path d="M12 4 L-60 -36" fill="none" stroke="#2b2118" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 4 L-60 -36" fill="none" stroke="#34482a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-62" cy="-37" rx="5" ry="8" transform="rotate(30 -62 -37)" fill="#2b2118"/>
+    <path d="M40 2 L40 -30 Q40 -36 46 -36 L120 -36 Q126 -36 126 -30 L126 2 L112 2 L112 -22 L54 -22 L54 2 Z" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="166" height="132" rx="12" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 22 L142 110 M142 22 L24 110" fill="none" stroke="#4f6b3a" stroke-width="8" stroke-linecap="round"/>
+    <rect x="12" y="12" width="142" height="108" rx="8" fill="none" stroke="#4f6b3a" stroke-width="3"/>
+    <path d="M86 -60 L190 -520" fill="none" stroke="#2b2118" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86 -60 L190 -520" fill="none" stroke="#4f6b3a" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="58" y="-84" width="58" height="30" rx="8" fill="#a57c55" transform="rotate(-12 87 -69)" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="56" y="-58" width="60" height="44" rx="14" fill="#e7be96" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M70 -30 L70 -16 M84 -30 L84 -16 M98 -30 L98 -16" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+</svg>

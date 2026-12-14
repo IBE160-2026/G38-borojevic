@@ -9,6 +9,7 @@ import re
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from xml.etree import ElementTree
 
 from app.core.content import CourseStep, Source
 
@@ -613,6 +614,15 @@ def _svg_colors(text: str) -> list[str]:
 def svg_problems(text: str) -> list[str]:
     """Every way an illustration breaks the DESIGN.md illustration style."""
     problems = [f"has {what}" for what, pattern in _SVG_BANNED if pattern.search(text)]
+    # The regexes above read text; a browser needs well-formed XML with an
+    # <svg> root, or the step shows a broken image.
+    try:
+        root = ElementTree.fromstring(text)
+    except ElementTree.ParseError as error:
+        problems.append(f"is not well-formed XML ({error})")
+    else:
+        if root.tag != "{http://www.w3.org/2000/svg}svg":
+            problems.append(f"has root {root.tag!r}, not an SVG <svg> element")
     for color in dict.fromkeys(_svg_colors(text)):
         if color.casefold() in _NO_COLOR:
             continue
@@ -715,10 +725,12 @@ def _plan_problems(step: CourseStep, plan: Kursplan) -> list[str]:
             f"{where}: keyValues captions {captions} are not {planned_captions} "
             "from kursplan.md"
         )
-    if set(step.sourceIds) != set(planned.source_ids):
+    # Order matters: the step page lists its sources in sourceIds order. A
+    # repeated id is reported by its own rule, so it is dropped here.
+    if list(dict.fromkeys(step.sourceIds)) != list(planned.source_ids):
         problems.append(
-            f"{where}: sourceIds {sorted(step.sourceIds)} are not "
-            f"{sorted(planned.source_ids)} from kursplan.md"
+            f"{where}: sourceIds {list(step.sourceIds)} are not "
+            f"{list(planned.source_ids)} (set and order) from kursplan.md"
         )
     return problems
 
