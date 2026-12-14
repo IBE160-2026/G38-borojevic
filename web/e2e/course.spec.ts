@@ -79,7 +79,9 @@ test.describe("the step page with api down", () => {
     await expect(
       header.locator('[aria-hidden="true"]', { hasText: "/" }),
     ).toHaveText(`1/${N}`);
-    await expect(header.locator(".sr-only")).toHaveText(`Steg 1 av ${N}`);
+    await expect(header.locator(".sr-only", { hasText: "Steg" })).toHaveText(
+      `Steg 1 av ${N}`,
+    );
   });
 
   test("the illustration has the alt text, loads and sits in a rounded.lg frame", async ({

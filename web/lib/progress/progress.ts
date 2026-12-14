@@ -84,6 +84,32 @@ export function currentStepId(
   return ids.find((id) => !progress.completedStepIds.includes(id)) ?? null;
 }
 
+/** A Stump ring: filled, the one to take next (ochre), or not yet open. */
+export type RingState = "done" | "current" | "open";
+
+/**
+ * One state per course step, ring 1 first (Story 2.4). A ring is done or
+ * current exactly when `stepStatus` says so; a locked step is an open ring.
+ * Done rings are therefore always the first rings, in order.
+ */
+export function ringStates(
+  progress: Progress,
+  ids: readonly string[],
+): RingState[] {
+  return ids.map((id) => {
+    const status = stepStatus(progress, ids, id);
+    return status === "locked" ? "open" : status;
+  });
+}
+
+/** How many rings are filled: "N" in "N av M ringer er fylt". */
+export function filledRingCount(
+  progress: Progress,
+  ids: readonly string[],
+): number {
+  return ringStates(progress, ids).filter((state) => state === "done").length;
+}
+
 /** Every current course step is done. A new step relocks the Quiz. */
 export function quizUnlocked(
   progress: Progress,

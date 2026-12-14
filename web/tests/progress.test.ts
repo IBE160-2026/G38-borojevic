@@ -5,8 +5,10 @@ import {
   currentStepId,
   emptyProgress,
   fieldHelperUnlocked,
+  filledRingCount,
   parseProgress,
   quizUnlocked,
+  ringStates,
   STORAGE_KEY,
   stepStatus,
   withStepCompleted,
@@ -161,6 +163,57 @@ describe("selectors", () => {
     expect(
       fieldHelperUnlocked(progress([], { quizPassedAt: "2026-12-14" })),
     ).toBe(true);
+  });
+});
+
+// Story 2.4 (FR-3, AR7): the Stump's ring states and "N av M".
+describe("ringStates and filledRingCount", () => {
+  it("empty: ring 1 current, the rest open, nothing filled", () => {
+    expect(ringStates(emptyProgress, IDS)).toEqual(["current", "open", "open"]);
+    expect(filledRingCount(emptyProgress, IDS)).toBe(0);
+  });
+
+  it("partial: done rings first, then one current ring", () => {
+    const p = progress(["step-a"]);
+    expect(ringStates(p, IDS)).toEqual(["done", "current", "open"]);
+    expect(filledRingCount(p, IDS)).toBe(1);
+  });
+
+  it("all done: every ring done, no current ring", () => {
+    const p = progress(["step-c", "step-a", "step-b"]);
+    expect(ringStates(p, IDS)).toEqual(["done", "done", "done"]);
+    expect(filledRingCount(p, IDS)).toBe(3);
+  });
+
+  it("out of order: ring 3 stored without ring 2 stays open", () => {
+    const p = progress(["step-a", "step-c"]);
+    expect(ringStates(p, IDS)).toEqual(["done", "current", "open"]);
+    expect(filledRingCount(p, IDS)).toBe(1);
+    // Only a later ring stored: nothing is filled, ring 1 is current.
+    const later = progress(["step-b"]);
+    expect(ringStates(later, IDS)).toEqual(["current", "open", "open"]);
+    expect(filledRingCount(later, IDS)).toBe(0);
+  });
+
+  it("unknown ids fill nothing", () => {
+    const p = progress(["step-removed", "step-old"]);
+    expect(ringStates(p, IDS)).toEqual(["current", "open", "open"]);
+    expect(filledRingCount(p, IDS)).toBe(0);
+    expect(filledRingCount(progress(["step-removed", "step-a"]), IDS)).toBe(1);
+  });
+
+  it("matches stepStatus ring by ring, and one ring per step", () => {
+    for (const done of [[], ["step-a"], ["step-a", "step-c"], IDS]) {
+      const p = progress(done);
+      const states = ringStates(p, IDS);
+      expect(states).toHaveLength(IDS.length);
+      IDS.forEach((id, i) => {
+        const status = stepStatus(p, IDS, id);
+        expect(states[i]).toBe(status === "locked" ? "open" : status);
+      });
+    }
+    expect(ringStates(emptyProgress, [])).toEqual([]);
+    expect(filledRingCount(emptyProgress, [])).toBe(0);
   });
 });
 

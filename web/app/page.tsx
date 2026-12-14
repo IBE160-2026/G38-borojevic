@@ -1,10 +1,13 @@
+import { StorageNotice } from "@/components/content";
 import { AppShell } from "@/components/layout";
-import { Notice } from "@/components/ui";
+import { LandingStart } from "@/features/course/LandingStart";
+import { loadCourse } from "@/lib/content";
 
-// Story 1.5 (UX-DR28, UX-DR34, FR-3): the first-visit landing (S0).
-// Static: no fetch, no client code, so it renders fully with api stopped.
-// The Stump, "Start kurset" and the returning visit come in Epic 2; the text
-// stays left so the Stump can sit to the right on desktop.
+// Story 1.5 (UX-DR28, UX-DR34, FR-3): the landing (S0). Static: no fetch,
+// so it renders fully with api stopped. Story 2.4 (UX-DR5, UX-DR28, UX-DR29):
+// the top shows the Stump and "Start kurset" on a first visit, or the
+// greeting and "Fortsett" for a returning one, once this browser's progress
+// is read. The text stays left and the Stump sits to the right on desktop.
 
 const parts = [
   {
@@ -41,13 +44,13 @@ const limits = [
 ];
 
 export default function Home() {
+  // loadCourse() reads files on the server; the client gets plain ids.
+  const steps = loadCourse().map(({ id }) => ({ id }));
+
   return (
     <AppShell>
       <div className="mx-auto flex w-full max-w-page flex-col gap-7 px-margin-mobile py-7 wrap-break-word lg:px-6">
-        <div className="flex max-w-reading flex-col gap-4">
-          <h1 className="font-serif text-display text-ink">
-            Lær å felle et tre, ring for ring.
-          </h1>
+        <LandingStart steps={steps}>
           <p>
             Felleklar er et gratis kurs for deg som skal felle et tre med
             motorsag. Du leser kurset, tar en quiz, og først da åpner
@@ -58,7 +61,7 @@ export default function Home() {
             <em>ikke jobb alene</em> og <em>hode før muskler</em>. Metoden betyr
             mer enn kraft og utstyr.
           </p>
-        </div>
+        </LandingStart>
 
         <section
           aria-labelledby="slik-virker-det"
@@ -113,12 +116,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Notice>
-            <p>
-              Fremgangen lagres bare i denne nettleseren. Åpner du Felleklar i
-              en annen nettleser eller på en annen enhet, begynner du på nytt.
-            </p>
-          </Notice>
+          <StorageNotice />
         </section>
       </div>
     </AppShell>

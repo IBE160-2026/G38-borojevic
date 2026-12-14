@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { AppShell, BackLink } from "@/components/layout";
+import { ProgressStump } from "@/components/stump";
 import { CourseStep } from "@/features/course/CourseStep";
 import { StepFinish } from "@/features/course/StepFinish";
 import { StepGate } from "@/features/course/StepGate";
@@ -20,6 +21,7 @@ type Props = { params: Promise<{ stepId: string }> };
 // cacheComponents, dynamicParams is not available, so an unknown id calls
 // notFound() instead. The step itself shows once this browser's progress is
 // read: open, or the LockState when an earlier step is not done (Story 2.3).
+// The header holds "‹ Innhold", "n/N" and the mini stump (Story 2.4).
 export function generateStaticParams() {
   return loadCourse().map((step) => ({ stepId: step.id }));
 }
@@ -68,6 +70,7 @@ export default async function CourseStepPage({ params }: Props) {
               Steg {n} av {total}
             </span>
           </span>
+          <ProgressStump stepIds={stepIds} size="mini" />
         </>
       }
     >

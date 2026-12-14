@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Story 1.5 (UX-DR28, UX-DR34, FR-3, FR-16, DR3, AD-12): the first-visit
 // landing page. /api/status is mocked so the badge does not depend on the
-// real api mode.
+// real api mode. The Stump and the returning states: stump.spec.ts.
 
 const DESKTOP = { width: 1280, height: 800 };
 const WIDE = { width: 1440, height: 900 };
@@ -97,10 +97,11 @@ async function expectLandingText(page: Page) {
     await expect(limits.nth(index)).toContainText(lead);
   }
 
+  // Story 2.4: the notice names every reason progress can be gone.
   const notice = main.getByText(STORAGE_FIRST);
   await expect(notice).toBeVisible();
   await expect(notice).toHaveText(
-    /^Fremgangen lagres bare i denne nettleseren\. [^.]*annen nettleser[^.]*annen enhet[^.]*på nytt\.$/,
+    /^Fremgangen lagres bare i denne nettleseren\. [^.]*annen nettleser[^.]*annen enhet[^.]*på nytt\. [^.]*sletter nettleserdata[^.]*nullstille fremgangen\.$/,
   );
 
   const footerLink = page
@@ -222,10 +223,15 @@ test.describe("layout", () => {
       .getByRole("heading", { level: 1 })
       .boundingBox();
     expect(headline!.x).toBeCloseTo(wordmark!.x, 0);
-    // The right side stays free for the Stump (Epic 2).
     expect(headline!.x + headline!.width).toBeLessThanOrEqual(
       wordmark!.x + 640,
     );
+    // The Stump sits to the right of the text (Story 2.4).
+    const stump = await page
+      .getByRole("main")
+      .getByTestId("stump")
+      .boundingBox();
+    expect(stump!.x).toBeGreaterThanOrEqual(headline!.x + headline!.width);
   });
 
   for (const [name, viewport] of [
@@ -311,23 +317,30 @@ test.describe("structure and keyboard", () => {
     await expect(page.getByRole("contentinfo")).toHaveCount(1);
   });
 
-  test("Tab goes skip link, wordmark, nav, footer, with an ink outline and 48 px", async ({
+  test("Tab goes skip link, wordmark, nav, Start kurset, footer, with an ink outline and 48 px", async ({
     page,
   }) => {
     await openLanding(page);
-    // No primary action in main until "Start kurset" (Story 2.4).
+    // A fresh context: the one action in main is "Start kurset" (Story 2.4).
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Start kurset" }),
+    ).toBeVisible();
     const expected = [
       { text: "Hopp til innholdet", landmark: undefined },
       { text: "Felleklar", landmark: "header" },
       { text: "Kurs", landmark: "header" },
       { text: "Kilder", landmark: "header" },
       { text: "Om innholdet", landmark: "header" },
+      { text: "Start kurset", landmark: "main" },
       { text: "Kilder og om innholdet", landmark: "footer" },
     ];
     for (const step of expected) {
       await page.keyboard.press("Tab");
       const state = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement;
+        // Buttons fade their colours (transition-colors), the focus outline
+        // too: read the end state, not a frame in between.
+        el.getAnimations().forEach((animation) => animation.finish());
         const style = getComputedStyle(el);
         return {
           text: el.textContent?.trim(),
@@ -369,11 +382,20 @@ for (const [name, viewport] of [
   });
 }
 
-test("reflows at 360 px with 200 % text", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await openLanding(page);
+/**
+ * At 200 % text, once storage is read and the action row is there, nothing
+ * scrolls sideways and `action` is within the viewport (it wraps).
+ */
+async function expectReflow(page: Page, action: string) {
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const main = page.getByRole("main");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(main.getByTestId("stump")).not.toHaveAttribute(
+    "data-pending",
+    "true",
+  );
+  const link = main.getByRole("link", { name: action });
+  await expect(link).toBeVisible();
   const { scrollWidth, clientWidth, rootFontSize } = await page.evaluate(
     () => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -383,4 +405,48 @@ test("reflows at 360 px with 200 % text", async ({ page }) => {
   );
   expect(rootFontSize).toBe("32px");
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  const box = (await link.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(clientWidth);
+}
+
+test("reflows at 360 px with 200 % text", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openLanding(page);
+  await expectReflow(page, "Start kurset");
+});
+
+test("returning: reflows at 360 px with 200 % text, Fortsett wraps", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openLanding(page);
+  // Step 1's id and N from the first-visit page itself.
+  const main = page.getByRole("main");
+  const start = main.getByRole("link", { name: "Start kurset" });
+  const href = (await start.getAttribute("href"))!;
+  const caption = await main.getByText(/^0 av \d+ ringer er fylt$/).innerText();
+  const N = Number(/av (\d+)/.exec(caption)![1]);
+  test.skip(N < 2, "needs ring 2 (Story 2.5)");
+
+  await page.evaluate(
+    (id) => {
+      localStorage.setItem(
+        "felleklar:v1",
+        JSON.stringify({
+          version: 1,
+          completedStepIds: [id],
+          quizPassedAt: null,
+          lastAttemptQuestionIds: [],
+        }),
+      );
+    },
+    href.replace(/^\/kurs\//, ""),
+  );
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Hei igjen. Ring 2 venter.",
+  );
+  await expectReflow(page, "Fortsett der du slapp: ring 2");
 });
