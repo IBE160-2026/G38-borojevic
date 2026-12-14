@@ -202,7 +202,7 @@ The user works through every Course Step in order. Each step has one illustratio
 **FRs covered:** FR-1, FR-2, FR-3, FR-4
 
 ### Epic 3: Quiz as the final exam
-The last ring opens the bark (S3). The user takes a 20-question Quiz with multiple choice, image and order questions. A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. Questions are always the Question Bank text. Adds the quiz engine and the Stump bark and knots.
+The last ring opens the bark (S3). The user takes a 20-question Quiz with multiple choice and order questions (image questions cut 2026-12-14). A fail shows knots that lead back to the missed Course Steps, and a retry swaps about half the questions. A pass at 19/20 opens the core and says what a pass is not. Questions are always the Question Bank text. Adds the quiz engine and the Stump bark and knots.
 **FRs covered:** FR-5, FR-6, FR-7, FR-8
 
 ### Epic 4: Field Helper in Demo Mode, safety first
@@ -669,7 +669,7 @@ So that the Quiz tests what the Course taught and every answer can be checked.
 
 **Given** `content/quiz/question-bank.json`
 **Then** it is `{ version, questions: Question[] }` with `Question = { id, type, stem, options[{ id, text?, image?, imageAlt? }], correct, explanation, sourceIds[≥1], stepIds[≥1] }` and ids `q-<slug>-NNN`
-**And** it holds enough multiple-choice and order questions that, with the image questions in Story 3.5, the bank ends with about 40–60 questions.
+**And** it holds about 40–60 multiple-choice and order questions (Story 3.5's image questions were cut 2026-12-14, so this story fills the bank alone).
 
 **Given** the Course Steps
 **Then** every step has at least two questions in its `stepIds`, so every missed topic can point back to a step
@@ -740,7 +740,7 @@ So that the Quiz checks my understanding and teaches me while I take it.
 
 **Given** an order question
 **Then** each card has ▲/▼ buttons to move it, "Svar" commits the order, and the feedback shows the correct order next to mine
-**And** dragging is added in Story 3.7, so the question is complete with buttons alone.
+**And** the question is complete with the ▲/▼ buttons alone (dragging was cut with Story 3.7 on 2026-12-14).
 
 **Given** I answer question 20
 **Then** the attempt is graded in `web`, `lastAttemptQuestionIds` is stored, and on a pass `quizPassedAt` is set if it was null
@@ -796,6 +796,8 @@ So that I can reread exactly what I missed and pass on a later attempt.
 
 ### Story 3.5: Choose-the-image questions
 
+**Cut 2026-12-14** (fallback cuts 1–3 in `docs/sprint-change-proposal-2026-12-13.md` §6, owner's decision to save time for the work after the stories). Recorded in `docs/avvik.md`. Do not build this story.
+
 As a learner,
 I want questions where I pick the right drawing,
 So that I can show I recognise the correct notch, stance or escape route, not just the words.
@@ -822,6 +824,8 @@ So that I can show I recognise the correct notch, stance or escape route, not ju
 **Then** the grid is a radio group with each option's text alternative as its label, and it reflows to one column at 200 % text.
 
 ### Story 3.7: Quiz motion, dragging order cards, and the Epic 3 README
+
+**Cut 2026-12-14** (fallback cuts 1–3 in `docs/sprint-change-proposal-2026-12-13.md` §6, owner's decision to save time for the work after the stories). Recorded in `docs/avvik.md`. Do not build this story. Its README part moved to Story 6.3. Quiz screens swap instantly.
 
 As a learner,
 I want the Quiz to feel part of the same stump, and to drag order cards when I prefer that,
@@ -1062,7 +1066,7 @@ So that I can grade the whole product without any setup beyond the README.
 **And** a second test runs two demo scenarios in a row and checks that the Safety Gate is shown twice.
 
 **Given** the Field Helper moments
-**Then** opening the core zooms in and the signal band slides down, Warning cards drop in, and S10 cuts instantly; all of it uses `lib/motion` and becomes an instant swap under `prefers-reduced-motion`.
+**Then** every screen change is an instant swap, with no zoom, slide or drop-in (motion cut 2026-12-14, fallback cut 2 in `docs/sprint-change-proposal-2026-12-13.md` §6).
 
 **Given** the end of Epic 4
 **Then** the README is updated: how the assessor tries the Field Helper without a key (the steps of the demo flow), what Demo Mode is and is not, how the safety rules and Test Scenarios are tested, and a screenshot of a Warning and a Hard Stop (DR4)
@@ -1230,6 +1234,8 @@ So that I can see the plans match the app and the AI use is tied to concrete cha
 
 ### Story 6.3: README tested on a clean machine, and the repo cleaned up
 
+Also carries the Quiz part of the README, moved from Story 3.7 (cut 2026-12-14).
+
 As the IBE160 assessor,
 I want the README to work exactly as written on a machine that has never seen the project,
 So that I can run and grade the app without guessing.
@@ -1240,7 +1246,8 @@ So that I can run and grade the app without guessing.
 
 **Given** the README
 **Then** it has every DR4 section: prerequisites, installation with Docker Compose and without Docker, demo and live mode, every environment variable, how to run lint and every test suite and the eval, the folder structure, links to the planning documents, and screenshots
-**And** screenshots (or a short video) of the main screens are in `docs/screenshots/`.
+**And** screenshots (or a short video) of the main screens are in `docs/screenshots/`
+**And** it covers the Quiz (moved from Story 3.7): how the Quiz works, how a question is added to `question-bank.json`, and a screenshot of a question and a result.
 
 **Given** a clean machine or a fresh user account with only the README's prerequisites
 **When** the owner follows the README word for word, for both run paths, without a key
