@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 9 · Brytekant og hovedskjær. Figur: Kari stands left of a spruce
+       trunk on meadow ground and points at an ochre wedge in the back cut.
+       The felling notch is on the right (fall) side. The back cut comes
+       from the left, slightly above the notch floor, and stops short of
+       the notch, so a strip of wood, the hinge, stays between the cuts
+       (10 % of the diameter). The saw, chain brake guard drawn, lies on
+       the ground. Two distant conifers. Flat, DESIGN.md palette only (no
+       signal or stop colors). Landscape has no outline; Kari, the tree,
+       the wedge and the saw have a 2 px ink outline. -->
+
+  <!-- Landscape: sky, meadow, two distant conifers (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 352 C140 338 260 348 380 342 C480 338 570 334 640 340 L640 480 L0 480 Z" fill="#c9d6a3"/>
+  <path d="M0 436 C150 426 320 432 440 430 C540 428 600 424 640 428 L640 480 L0 480 Z" fill="#afc385"/>
+  <path d="M548 344 L574 262 L600 344 Z" fill="#34482a"/>
+  <path d="M558 302 L574 244 L590 302 Z" fill="#4f6b3a"/>
+  <rect x="570" y="344" width="8" height="10" fill="#6b4a2f"/>
+  <path d="M600 338 L618 284 L636 338 Z" fill="#34482a"/>
+  <path d="M608 308 L618 270 L628 308 Z" fill="#4f6b3a"/>
+  <ellipse cx="370" cy="422" rx="110" ry="8" fill="#afc385"/>
+
+  <!-- Spruce trunk, diameter 140 (x 300–440) -->
+  <path d="M300 0 L440 0 L440 264 L409 380 L440 380 L440 408 Q452 418 468 422 L272 422 Q290 416 300 406 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M330 170 Q326 230 332 290 M372 160 Q378 220 372 300 M410 170 Q406 210 412 250" fill="none" stroke="#a57c55" stroke-width="2" stroke-linecap="round"/>
+  <!-- Notch: 75° open, 22 % deep -->
+  <path d="M436 269 L405 384 L438 384" fill="none" stroke="#f1dca6" stroke-width="5"/>
+  <path d="M440 264 L409 380 L440 380" fill="none" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Hinge: the strip of wood between the back cut and the notch -->
+  <rect x="395" y="364" width="14" height="22" fill="#f1dca6" stroke="#2b2118" stroke-width="1.5"/>
+  <!-- Back cut from the left, 8 px above the notch floor -->
+  <path d="M300 372 L395 372" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="butt"/>
+  <!-- Wedge in the back cut -->
+  <path d="M282 362 L282 382 L338 372 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Lower branches of the spruce, in front of the trunk -->
+  <path d="M180 154 Q256 130 276 110 L238 106 Q268 84 286 58 L254 54 Q284 28 300 -10 L440 -10 Q456 28 486 54 L454 58 Q472 84 502 106 L464 110 Q484 130 560 154 Q370 136 180 154 Z" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M240 128 Q300 112 314 96 L290 92 Q312 72 322 50 L302 46 Q322 22 330 -10 L410 -10 Q418 22 438 46 L418 50 Q428 72 450 92 L426 96 Q440 112 500 128 Q370 118 240 128 Z" fill="#4f6b3a"/>
+
+  <!-- Kari (moss jacket, brown bob, ochre helmet) points at the wedge -->
+  <g transform="translate(200 168) scale(0.7) translate(-320 -64)">
+    <path d="M284 400 L316 400 L318 430 Q318 438 310 438 L272 438 Q264 438 266 430 L270 420 Q276 414 284 412 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M324 400 L356 400 L356 412 Q364 414 370 420 L374 430 Q376 438 368 438 L330 438 Q322 438 322 430 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M276 292 L364 292 L362 404 L324 404 L320 330 L316 404 L278 404 Z" fill="#34482a" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M276 180 Q320 168 364 180 L370 300 L270 300 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M320 176 L320 300" fill="none" stroke="#2b2118" stroke-width="2.86"/>
+    <path d="M306 174 L320 196 L334 174" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M276 182 Q256 188 250 214 L238 290 L262 294 L272 226 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <path d="M238 290 L262 294 L262 318 Q252 326 240 318 L234 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+    <!-- Pointing arm toward the wedge -->
+    <path d="M366 196 L404 250 L434 294" fill="none" stroke="#2b2118" stroke-width="31.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M366 196 L404 250 L434 294" fill="none" stroke="#4f6b3a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M446 310 L462 328" fill="none" stroke="#2b2118" stroke-width="13" stroke-linecap="round"/>
+    <path d="M446 310 L462 328" fill="none" stroke="#a57c55" stroke-width="7.3" stroke-linecap="round"/>
+    <ellipse cx="440" cy="302" rx="15" ry="13" fill="#a57c55" stroke="#2b2118" stroke-width="2.86"/>
+    <rect x="310" y="152" width="20" height="22" fill="#e7be96" stroke="#2b2118" stroke-width="2.86"/>
+    <g transform="rotate(6 320 150)">
+      <path d="M284 118 Q280 160 292 166 L348 166 Q360 160 356 118 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+      <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="2.86"/>
+      <circle cx="315" cy="133" r="3" fill="#2b2118"/>
+      <circle cx="337" cy="133" r="3" fill="#2b2118"/>
+      <path d="M318 148 Q326 153 334 148" fill="none" stroke="#5a4636" stroke-width="2.86" stroke-linecap="round"/>
+      <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2.86" stroke-linejoin="round"/>
+      <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="5.7" stroke-linecap="round"/>
+      <path d="M320 66 L320 108" fill="none" stroke="#2b2118" stroke-width="2.86"/>
+      <path d="M282 108 L274 122 M358 108 L366 122" fill="none" stroke="#2b2118" stroke-width="2.86"/>
+      <rect x="262" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2.86"/>
+      <rect x="360" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2.86"/>
+    </g>
+  </g>
+
+  <!-- The saw lies on the ground, chain brake guard drawn (ochre) -->
+  <g transform="translate(-8 380) scale(0.26)">
+    <path d="M352 262 L590 270 A26 26 0 0 1 590 322 L352 330 Z" fill="#2b2118"/>
+    <path d="M356 270 L588 277 A19 19 0 0 1 588 315 L356 322 Z" fill="#5a4636"/>
+    <circle cx="588" cy="296" r="6" fill="#2b2118"/>
+    <path d="M80 192 L222 192 L222 228 L110 228 Q96 228 96 242 L96 276 Q96 290 110 290 L222 290 L222 326 L80 326 Q56 326 56 302 L56 216 Q56 192 80 192 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+    <path d="M60 296 L204 296 L204 318 Q150 346 88 346 Q58 344 58 318 Z" fill="#a57c55" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+    <path d="M196 186 L344 176 Q364 176 366 196 L370 330 Q370 350 350 350 L214 352 Q196 352 196 334 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+    <path d="M206 192 Q262 152 340 164 Q352 166 352 180 L352 214 L206 224 Z" fill="#34482a" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#2b2118" stroke-width="31.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M244 200 L244 146 Q244 118 274 118 L296 118 Q326 118 326 146 L326 198" fill="none" stroke="#6b4a2f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M340 250 L392 254 Q404 256 404 270 L402 326 Q400 338 388 338 L340 340 Z" fill="#34482a" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+    <path d="M336 214 L342 114 Q346 100 360 102 Q370 106 366 118 L356 214 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="7.7" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 7 · Fallsone og fluktvei. Kart: a meadow seen from above. The
+       tree (crown over a trunk dot) stands middle-left. A thick arrow one
+       tree length long shows the fall direction (to the right). A dashed
+       circle with a radius of two tree lengths shows the fall zone. Two
+       sand paths leave the trunk 45° backward, one on each side, away
+       from the arrow. Flat, DESIGN.md palette only (no signal or stop
+       colors). Landscape has no outline; the tree and the arrow have a
+       2 px ink outline. -->
+
+  <!-- Meadow from above, with darker grass patches (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#c9d6a3"/>
+  <path d="M470 40 Q520 22 572 44 Q600 70 566 88 Q512 98 478 78 Q452 60 470 40 Z" fill="#afc385"/>
+  <path d="M500 360 Q548 340 600 362 Q624 390 590 410 Q536 420 506 400 Q482 380 500 360 Z" fill="#afc385"/>
+  <path d="M40 440 Q70 424 106 438 Q120 456 96 466 Q60 470 44 458 Z" fill="#afc385"/>
+  <path d="M330 40 Q360 30 392 44 Q402 60 380 68 Q348 72 334 60 Z" fill="#afc385"/>
+  <path d="M520 220 Q548 206 582 222 Q592 240 570 250 Q536 254 522 240 Z" fill="#afc385"/>
+
+  <!-- Two escape routes, 45° backward on each side (no outline) -->
+  <path d="M206 236 Q150 186 96 128 Q72 104 56 86" fill="none" stroke="#f1dca6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 264 Q150 314 96 372 Q72 396 56 414" fill="none" stroke="#f1dca6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fall zone: two tree lengths around the trunk -->
+  <circle cx="220" cy="250" r="220" fill="none" stroke="#5a4636" stroke-width="3" stroke-dasharray="12 9"/>
+
+  <!-- The tree from above: crown over the trunk -->
+  <circle cx="220" cy="250" r="44" fill="#4f6b3a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="200" cy="232" r="20" fill="#34482a"/>
+  <circle cx="242" cy="236" r="16" fill="#34482a"/>
+  <circle cx="214" cy="274" r="17" fill="#34482a"/>
+  <circle cx="246" cy="268" r="12" fill="#34482a"/>
+
+  <!-- Fall direction: one tree length -->
+  <path d="M232 241 L300 241 L300 226 L332 250 L300 274 L300 259 L232 259 Z" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Trunk dot on top -->
+  <circle cx="220" cy="250" r="11" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+</svg>

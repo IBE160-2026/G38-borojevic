@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 11 · Når du ikke skal felle selv. Figur: a side view. A tall
+       spruce stands middle-left. A power line on two poles passes close by
+       it. A house and a road lie to the right, within one tree length of
+       the trunk. Kari stands far right, small, outside that reach, faces
+       the tree and holds a phone to her ear. Low hills behind. Flat,
+       DESIGN.md palette only (no signal or stop colors). Landscape and the
+       road have no outline; the tree, the poles, the house and Kari have a
+       2 px ink outline. -->
+
+  <!-- Sky, low hills and flat ground (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 330 Q90 286 200 312 Q300 334 380 300 Q480 262 560 296 Q610 314 640 304 L640 410 L0 410 Z" fill="#afc385"/>
+  <path d="M0 402 C160 396 320 404 480 400 C560 398 610 400 640 402 L640 480 L0 480 Z" fill="#c9d6a3"/>
+
+  <!-- The road, running toward the viewer (no outline) -->
+  <path d="M502 401 L534 401 L574 480 L470 480 Z" fill="#5a4636"/>
+  <path d="M518 408 L519 420 M520 432 L521 448 M523 462 L524 480" fill="none" stroke="#f1dca6" stroke-width="3"/>
+
+  <!-- Tall spruce -->
+  <rect x="192" y="370" width="18" height="36" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <path d="M201 44 L234 120 L220 120 L254 200 L236 200 L270 286 L250 286 L282 378 L120 378 L152 286 L132 286 L166 200 L148 200 L182 120 L168 120 Z" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M201 70 L222 124 L201 116 L180 124 Z M201 136 L238 206 L201 196 L164 206 Z M201 216 L252 292 L201 280 L150 292 Z" fill="#4f6b3a"/>
+
+  <!-- Power line on two poles, close to the crown -->
+  <rect x="56" y="150" width="10" height="256" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <rect x="34" y="160" width="54" height="8" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <rect x="326" y="150" width="10" height="256" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <rect x="304" y="160" width="54" height="8" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <path d="M0 176 Q18 168 38 160 Q196 198 308 160 Q460 198 640 172" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <path d="M0 170 Q48 162 84 160 Q196 192 354 160 Q500 192 640 166" fill="none" stroke="#5a4636" stroke-width="2"/>
+
+  <!-- The house, inside one tree length -->
+  <path d="M354 330 L414 282 L474 330 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="362" y="330" width="104" height="74" fill="#f1dca6" stroke="#2b2118" stroke-width="2"/>
+  <rect x="380" y="344" width="26" height="24" fill="#fcf9f1" stroke="#2b2118" stroke-width="2"/>
+  <path d="M393 344 L393 368 M380 356 L406 356" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <rect x="424" y="356" width="24" height="48" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- Kari, far right and small, phone at her ear, facing the tree -->
+  <g transform="translate(602 323) scale(0.34) translate(-320 -64)">
+    <path d="M284 400 L316 400 L318 430 Q318 438 310 438 L272 438 Q264 438 266 430 L270 420 Q276 414 284 412 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M324 400 L356 400 L356 412 Q364 414 370 420 L374 430 Q376 438 368 438 L330 438 Q322 438 322 430 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M276 292 L364 292 L362 404 L324 404 L320 330 L316 404 L278 404 Z" fill="#34482a" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M276 180 Q320 168 364 180 L370 300 L270 300 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M364 182 Q384 188 390 214 L402 290 L378 294 L368 226 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M402 290 L378 294 L378 318 Q388 326 400 318 L406 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <rect x="310" y="152" width="20" height="22" fill="#e7be96" stroke="#2b2118" stroke-width="5.88"/>
+    <path d="M284 118 Q280 160 292 166 L348 166 Q360 160 356 118 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="5.88"/>
+    <circle cx="302" cy="130" r="4" fill="#2b2118"/>
+    <circle cx="322" cy="130" r="4" fill="#2b2118"/>
+    <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="5.88" stroke-linejoin="round"/>
+    <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="8" stroke-linecap="round"/>
+    <!-- Arm raised, phone at the ear -->
+    <path d="M276 190 L238 238 L262 158" fill="none" stroke="#2b2118" stroke-width="37.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M276 190 L238 238 L262 158" fill="none" stroke="#4f6b3a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="254" y="108" width="20" height="44" rx="4" fill="#2b2118" stroke="#2b2118" stroke-width="5.88"/>
+    <circle cx="262" cy="156" r="15" fill="#a57c55" stroke="#2b2118" stroke-width="5.88"/>
+  </g>
+</svg>

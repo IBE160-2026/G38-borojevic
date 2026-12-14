@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 12 · Regler. Kart: a plot seen from above. The user's house and
+       lawn are on the left, a fence runs down the middle, and the
+       neighbour's garden and house are on the right. A creek runs along
+       the bottom with bushy bank vegetation. A big tree stands near the
+       fence. A dashed circle around it, with a radius of one third of the
+       tree height (label "1/3"), crosses the neighbour's west wall and
+       reaches into the house. Flat, DESIGN.md palette only (no signal or stop
+       colors). Landscape and the creek have no outline; the houses, the
+       fence posts, the tree and the tag have a 2 px ink outline. -->
+
+  <!-- Lawns, garden details and the drive (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#c9d6a3"/>
+  <path d="M106 0 L136 0 L136 60 L106 60 Z" fill="#f1dca6"/>
+  <circle cx="584" cy="118" r="34" fill="#f1dca6"/>
+  <rect x="408" y="58" width="112" height="36" rx="6" fill="#a57c55"/>
+  <g fill="#e2a93b">
+    <circle cx="424" cy="70" r="4"/>
+    <circle cx="446" cy="82" r="4"/>
+    <circle cx="468" cy="68" r="4"/>
+    <circle cx="490" cy="82" r="4"/>
+    <circle cx="506" cy="70" r="4"/>
+  </g>
+
+  <!-- Creek along the bottom, with bank vegetation (no outline) -->
+  <path d="M0 404 C120 394 240 414 360 402 C480 392 560 410 640 400 L640 440 C540 450 440 432 320 444 C200 454 100 436 0 446 Z" fill="#fcf9f1"/>
+  <path d="M60 422 Q76 414 92 422 M200 428 Q216 420 232 428 M340 420 Q356 412 372 420 M480 418 Q496 410 512 418 M590 420 Q606 412 622 420" fill="none" stroke="#5a4636" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="#afc385">
+    <path d="M10 398 Q24 380 44 390 Q62 378 76 394 Q70 408 44 406 Q20 410 10 398 Z"/>
+    <path d="M150 400 Q166 382 186 392 Q204 382 214 398 Q204 410 180 408 Q156 412 150 400 Z"/>
+    <path d="M290 404 Q304 388 322 396 Q340 386 352 400 Q342 412 318 410 Q296 414 290 404 Z"/>
+    <path d="M430 396 Q446 380 464 390 Q482 380 494 394 Q484 406 460 404 Q438 408 430 396 Z"/>
+    <path d="M560 400 Q574 384 592 392 Q612 382 626 396 Q616 408 592 406 Q568 410 560 400 Z"/>
+    <path d="M80 448 Q96 434 116 442 Q134 432 146 446 Q136 460 112 458 Q88 462 80 448 Z"/>
+    <path d="M240 452 Q256 438 276 446 Q294 436 306 450 Q296 464 272 462 Q248 466 240 452 Z"/>
+    <path d="M400 444 Q416 430 436 438 Q454 428 466 442 Q456 456 432 454 Q408 458 400 444 Z"/>
+    <path d="M540 448 Q556 434 576 442 Q594 432 606 446 Q596 460 572 458 Q548 462 540 448 Z"/>
+  </g>
+
+  <!-- The user's house, roof seen from above -->
+  <rect x="60" y="60" width="140" height="110" fill="#a57c55" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 60 L110 115 L60 170 M200 60 L150 115 L200 170 M110 115 L150 115" fill="none" stroke="#5a4636" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- The neighbour's house -->
+  <rect x="360" y="200" width="170" height="120" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M360 200 L415 260 L360 320 M530 200 L475 260 L530 320 M415 260 L475 260" fill="none" stroke="#a57c55" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Fence between the plots -->
+  <path d="M340 0 L340 392" fill="none" stroke="#6b4a2f" stroke-width="4"/>
+  <g fill="#6b4a2f" stroke="#2b2118" stroke-width="2">
+    <rect x="335" y="16" width="10" height="10"/>
+    <rect x="335" y="76" width="10" height="10"/>
+    <rect x="335" y="136" width="10" height="10"/>
+    <rect x="335" y="196" width="10" height="10"/>
+    <rect x="335" y="256" width="10" height="10"/>
+    <rect x="335" y="316" width="10" height="10"/>
+    <rect x="335" y="376" width="10" height="10"/>
+  </g>
+
+  <!-- A third of the tree height around the tree -->
+  <circle cx="296" cy="240" r="100" fill="none" stroke="#5a4636" stroke-width="3" stroke-dasharray="10 8"/>
+
+  <!-- The big tree from above -->
+  <circle cx="296" cy="240" r="42" fill="#4f6b3a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="280" cy="226" r="16" fill="#34482a"/>
+  <circle cx="312" cy="254" r="14" fill="#34482a"/>
+  <circle cx="282" cy="258" r="10" fill="#34482a"/>
+  <circle cx="296" cy="240" r="8" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- Radius line and its label -->
+  <path d="M296 232 L296 140 M289 140 L303 140" fill="none" stroke="#5a4636" stroke-width="2" stroke-linecap="round"/>
+  <rect x="300" y="150" width="38" height="28" rx="7" fill="#f1dca6" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <text x="319" y="170" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#2b2118">1/3</text>
+</svg>

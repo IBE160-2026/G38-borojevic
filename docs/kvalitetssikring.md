@@ -40,6 +40,13 @@ Sjekklisten under har én rad per kurssteg, med steg, kilder, dato og OK/endret.
 | 4 | `step-drivstoff` | HQ-MIX, HQ-440, DSB, HQ-START | | venter på eieren (#52) |
 | 5 | `step-arstid-og-vaer` | HL, LIEN, JHS, STIHL | | venter på eieren (#52) |
 | 6 | `step-vurder-treet` | HQ-FORB, FK2, STIHL, FK, MSK, SKOG | | venter på eieren (#52) |
+| 7 | `step-fallsone-og-fluktvei` | HQ-FORB, MSK, FK, STIHL | | venter på eieren (#55) |
+| 8 | `step-felleskar` | HQ-STYR, MSK, STIHL | | venter på eieren (#55) |
+| 9 | `step-brytekant-og-hovedskjaer` | MSK, STIHL, FK, HQ-HOV, HQ-STYR | | venter på eieren (#55) |
+| 10 | `step-nar-noe-gar-galt` | HQ-HENG, HQ-HOV, MSK, HQ-FORB | | venter på eieren (#55) |
+| 11 | `step-nar-du-ikke-skal-felle-selv` | ELVIA, ELVIA-T, SVV, HQ-FORB, STIHL, UNT, SF | | venter på eieren (#55) |
+| 12 | `step-regler` | GRL, OSLO, NML, BAERUM, VRL, SKOGL, HUS, UNT | | venter på eieren (#55) |
+| 13 | `step-ikke-alene-og-veien-videre` | SK, HQ, FK2, MSK, SKOGKURS, ARBT, AML, HQ-FORB | | venter på eieren (#55) |
 
 ## Testscenarioer for felthjelperen
 

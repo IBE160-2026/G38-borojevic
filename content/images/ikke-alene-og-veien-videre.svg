@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 13 · Ikke alene, og veien videre. Figur: Kari (moss jacket,
+       brown bob, ochre helmet) and a helper (bark-light helmet, moss-deep
+       jacket, short dark hair) stand in protective gear by a felled tree
+       lying on the ground behind them. Kari holds a phone. A first-aid kit
+       (surface box, moss cross) sits on the stump. Flat, DESIGN.md palette
+       only (no signal or stop colors). Landscape has no outline; the
+       people, the tree, the stump and the kit have a 2 px ink outline. -->
+
+  <!-- Sky, hills and meadow (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#f6f1e4"/>
+  <path d="M0 318 Q120 280 250 300 Q380 320 470 290 Q560 266 640 290 L640 400 L0 400 Z" fill="#afc385"/>
+  <path d="M0 360 C150 350 320 358 460 354 C560 351 610 352 640 356 L640 480 L0 480 Z" fill="#c9d6a3"/>
+  <ellipse cx="300" cy="456" rx="230" ry="10" fill="#afc385"/>
+
+  <!-- The felled tree lying on the ground, crown to the left -->
+  <path d="M-10 336 L24 344 L14 324 L50 340 L50 318 L84 342 L96 366 L84 392 L50 414 L50 392 L14 408 L24 388 L-10 396 Z" fill="#34482a" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="60" y="350" width="440" height="34" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+  <path d="M110 362 L190 360 M240 372 L330 370 M380 360 L450 362" fill="none" stroke="#a57c55" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="500" cy="367" rx="9" ry="17" fill="#f1dca6" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- The stump with the first-aid kit on it -->
+  <path d="M530 372 L530 418 Q546 426 565 426 Q584 426 600 418 L600 372 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="565" cy="372" rx="35" ry="10" fill="#f1dca6" stroke="#2b2118" stroke-width="2"/>
+  <path d="M556 338 L556 330 Q556 326 560 326 L570 326 Q574 326 574 330 L574 338" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
+  <rect x="541" y="338" width="48" height="32" rx="4" fill="#fcf9f1" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="554" y="350" width="22" height="8" fill="#4f6b3a"/>
+  <rect x="561" y="343" width="8" height="22" fill="#4f6b3a"/>
+
+  <!-- The helper: bark-light helmet, moss-deep jacket, short dark hair -->
+  <g transform="translate(210 178) scale(0.74) translate(-320 -64)">
+    <path d="M284 400 L316 400 L318 430 Q318 438 310 438 L272 438 Q264 438 266 430 L270 420 Q276 414 284 412 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M324 400 L356 400 L356 412 Q364 414 370 420 L374 430 Q376 438 368 438 L330 438 Q322 438 322 430 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M276 292 L364 292 L362 404 L324 404 L320 330 L316 404 L278 404 Z" fill="#5a4636" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M276 180 Q320 168 364 180 L370 300 L270 300 Z" fill="#34482a" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M320 176 L320 300" fill="none" stroke="#2b2118" stroke-width="2.7"/>
+    <path d="M306 174 L320 196 L334 174" fill="#34482a" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M276 182 Q256 188 250 214 L238 290 L262 294 L272 226 Z" fill="#34482a" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M364 182 Q384 188 390 214 L402 290 L378 294 L368 226 Z" fill="#34482a" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M238 290 L262 294 L262 318 Q252 326 240 318 L234 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M402 290 L378 294 L378 318 Q388 326 400 318 L406 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <rect x="310" y="152" width="20" height="22" fill="#e7be96" stroke="#2b2118" stroke-width="2.7"/>
+    <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="2.7"/>
+    <path d="M288 108 Q286 128 292 138 L298 112 Z M352 108 Q354 128 348 138 L342 112 Z" fill="#2b2118" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <circle cx="326" cy="130" r="3" fill="#2b2118"/>
+    <circle cx="346" cy="130" r="3" fill="#2b2118"/>
+    <path d="M326 146 Q334 151 342 146" fill="none" stroke="#5a4636" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="5.4" stroke-linecap="round"/>
+    <path d="M320 66 L320 108" fill="none" stroke="#2b2118" stroke-width="2.7"/>
+    <path d="M282 108 L274 122 M358 108 L366 122" fill="none" stroke="#2b2118" stroke-width="2.7"/>
+    <rect x="262" y="118" width="18" height="30" rx="7" fill="#5a4636" stroke="#2b2118" stroke-width="2.7"/>
+    <rect x="360" y="118" width="18" height="30" rx="7" fill="#5a4636" stroke="#2b2118" stroke-width="2.7"/>
+  </g>
+
+  <!-- Kari (moss jacket, brown bob, ochre helmet) holds a phone -->
+  <g transform="translate(386 186) scale(0.72) translate(-320 -64)">
+    <path d="M284 400 L316 400 L318 430 Q318 438 310 438 L272 438 Q264 438 266 430 L270 420 Q276 414 284 412 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M324 400 L356 400 L356 412 Q364 414 370 420 L374 430 Q376 438 368 438 L330 438 Q322 438 322 430 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M276 292 L364 292 L362 404 L324 404 L320 330 L316 404 L278 404 Z" fill="#34482a" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M276 180 Q320 168 364 180 L370 300 L270 300 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M320 176 L320 300" fill="none" stroke="#2b2118" stroke-width="2.78"/>
+    <path d="M306 174 L320 196 L334 174" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M276 182 Q256 188 250 214 L238 290 L262 294 L272 226 Z" fill="#4f6b3a" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M238 290 L262 294 L262 318 Q252 326 240 318 L234 304 Z" fill="#a57c55" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <rect x="310" y="152" width="20" height="22" fill="#e7be96" stroke="#2b2118" stroke-width="2.78"/>
+    <path d="M284 118 Q280 160 292 166 L348 166 Q360 160 356 118 Z" fill="#6b4a2f" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <ellipse cx="320" cy="130" rx="30" ry="34" fill="#e7be96" stroke="#2b2118" stroke-width="2.78"/>
+    <circle cx="298" cy="130" r="3" fill="#2b2118"/>
+    <circle cx="318" cy="130" r="3" fill="#2b2118"/>
+    <path d="M300 146 Q308 151 316 146" fill="none" stroke="#5a4636" stroke-width="2.78" stroke-linecap="round"/>
+    <path d="M280 112 Q280 66 320 64 Q360 66 360 112 Z" fill="#e2a93b" stroke="#2b2118" stroke-width="2.78" stroke-linejoin="round"/>
+    <path d="M272 112 L368 112" fill="none" stroke="#2b2118" stroke-width="5.6" stroke-linecap="round"/>
+    <path d="M320 66 L320 108" fill="none" stroke="#2b2118" stroke-width="2.78"/>
+    <path d="M282 108 L274 122 M358 108 L366 122" fill="none" stroke="#2b2118" stroke-width="2.78"/>
+    <rect x="262" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2.78"/>
+    <rect x="360" y="118" width="18" height="30" rx="7" fill="#34482a" stroke="#2b2118" stroke-width="2.78"/>
+    <!-- Bent arm, phone in the hand in front of the chest -->
+    <path d="M366 194 L392 262 L350 248" fill="none" stroke="#2b2118" stroke-width="31.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M366 194 L392 262 L350 248" fill="none" stroke="#4f6b3a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="326" y="206" width="22" height="40" rx="4" fill="#2b2118" stroke="#2b2118" stroke-width="2.78"/>
+    <ellipse cx="342" cy="246" rx="15" ry="13" fill="#a57c55" stroke="#2b2118" stroke-width="2.78"/>
+  </g>
+</svg>

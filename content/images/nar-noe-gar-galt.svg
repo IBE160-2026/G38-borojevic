@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <!-- Ring 10 · Når noe går galt. Kart: a forest floor seen from above. A
+       felled trunk lies diagonally from its stump, and its crown is caught
+       in the crown of a standing tree. The area under it is closed off by
+       warning tape (ochre and ink stripes) on small posts. Kari, seen from
+       above (ochre helmet, moss shoulders), stands outside the tape and
+       holds a phone (ink) to her ear. No way of freeing the tree is shown.
+       Flat, DESIGN.md palette only (no signal or stop colors). Landscape
+       has no outline; the trees, the tape posts and Kari have a 2 px ink
+       outline. -->
+
+  <!-- Forest floor (no outline) -->
+  <rect x="0" y="0" width="640" height="480" fill="#afc385"/>
+  <path d="M220 30 Q280 12 340 34 Q360 60 320 72 Q260 80 230 62 Q206 46 220 30 Z" fill="#c9d6a3"/>
+  <path d="M420 330 Q480 312 540 330 Q560 356 520 368 Q460 376 430 358 Q408 344 420 330 Z" fill="#c9d6a3"/>
+  <path d="M20 330 Q60 316 96 332 Q108 352 80 360 Q40 364 26 350 Z" fill="#c9d6a3"/>
+  <path d="M120 160 Q150 150 180 162 Q186 176 166 180 Q136 182 124 172 Z" fill="#f1dca6"/>
+  <path d="M380 420 Q410 410 440 422 Q446 436 426 440 Q396 442 384 432 Z" fill="#f1dca6"/>
+
+  <!-- Other trees, seen from above -->
+  <circle cx="70" cy="90" r="34" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="62" cy="82" r="14" fill="#4f6b3a"/>
+  <circle cx="40" cy="250" r="24" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="300" cy="458" r="22" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="620" cy="160" r="22" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- The standing tree that holds the felled one -->
+  <circle cx="480" cy="140" r="62" fill="#34482a" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="500" cy="122" r="22" fill="#4f6b3a"/>
+  <circle cx="504" cy="166" r="16" fill="#4f6b3a"/>
+  <circle cx="480" cy="140" r="9" fill="#6b4a2f" stroke="#2b2118" stroke-width="2"/>
+
+  <!-- The stump and the felled trunk, lying diagonally -->
+  <circle cx="140" cy="408" r="17" fill="#a57c55" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="140" cy="408" r="10" fill="#f1dca6"/>
+  <path d="M176 372 L404 198" fill="none" stroke="#2b2118" stroke-width="26" stroke-linecap="round"/>
+  <path d="M176 372 L404 198" fill="none" stroke="#6b4a2f" stroke-width="22" stroke-linecap="round"/>
+  <path d="M168 378 A12 12 0 0 1 184 366" fill="none" stroke="#f1dca6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M206 356 L260 314 M290 290 L340 252" fill="none" stroke="#a57c55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Its crown, caught in the standing crown -->
+  <g fill="#2b2118">
+    <circle cx="380" cy="216" r="26"/>
+    <circle cx="408" cy="194" r="32"/>
+    <circle cx="440" cy="172" r="28"/>
+  </g>
+  <g fill="#4f6b3a">
+    <circle cx="380" cy="216" r="24"/>
+    <circle cx="408" cy="194" r="30"/>
+    <circle cx="440" cy="172" r="26"/>
+  </g>
+  <path d="M370 222 L392 206 M402 202 L426 184 M432 178 L452 164" fill="none" stroke="#34482a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Warning tape on posts around the danger zone -->
+  <path d="M110 330 L250 190 L360 92 L470 60 L570 80 L580 200 L470 280 L330 370 L190 440 L110 420 Z" fill="none" stroke="#e2a93b" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M110 330 L250 190 L360 92 L470 60 L570 80 L580 200 L470 280 L330 370 L190 440 L110 420 Z" fill="none" stroke="#2b2118" stroke-width="6" stroke-dasharray="10 10" stroke-linejoin="round"/>
+  <g fill="#a57c55" stroke="#2b2118" stroke-width="2">
+    <circle cx="110" cy="330" r="6"/>
+    <circle cx="250" cy="190" r="6"/>
+    <circle cx="360" cy="92" r="6"/>
+    <circle cx="470" cy="60" r="6"/>
+    <circle cx="570" cy="80" r="6"/>
+    <circle cx="580" cy="200" r="6"/>
+    <circle cx="470" cy="280" r="6"/>
+    <circle cx="330" cy="370" r="6"/>
+    <circle cx="190" cy="440" r="6"/>
+    <circle cx="110" cy="420" r="6"/>
+  </g>
+
+  <!-- Kari from above, outside the tape, phone at her ear -->
+  <ellipse cx="560" cy="396" rx="30" ry="17" fill="#4f6b3a" stroke="#2b2118" stroke-width="2"/>
+  <ellipse cx="586" cy="384" rx="9" ry="13" transform="rotate(-20 586 384)" fill="#4f6b3a" stroke="#2b2118" stroke-width="2"/>
+  <rect x="577" y="368" width="9" height="17" rx="2" transform="rotate(-20 581 376)" fill="#2b2118" stroke="#2b2118" stroke-width="2"/>
+  <path d="M545 398 Q560 412 575 398" fill="#6b4a2f" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="560" cy="392" r="15" fill="#e2a93b" stroke="#2b2118" stroke-width="2"/>
+  <path d="M560 378 L560 406" fill="none" stroke="#2b2118" stroke-width="2"/>
+</svg>
