@@ -82,8 +82,17 @@ test("a fresh context works through every step in order with api down", async ({
     await finish.click();
   }
 
-  await expect(page).toHaveURL(/\/kurs$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Innhold");
+  // The last "Ferdig" opens the Quiz (S3, Story 3.2).
+  await expect(page).toHaveURL(/\/quiz$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quiz");
+  await expect(
+    page.getByRole("main").getByRole("button", { name: "Start quizen" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("main").getByRole("button", { name: "Start quizen" }),
+  ).toBeVisible();
+  await openPage(page, "/kurs");
   const value = JSON.parse((await stored(page))!);
   expect(value.version).toBe(1);
   expect(value.completedStepIds).toEqual(steps.map((step) => step.id));
@@ -162,7 +171,7 @@ test("the Contents rows: order, links, buttons, names and state words", async ({
   const doneCount = N >= 2 ? 1 : 0;
 
   const items = page.getByRole("main").locator("ol > li");
-  await expect(items).toHaveCount(N);
+  await expect(items).toHaveCount(N + 1);
   for (const [index, step] of steps.entries()) {
     const n = index + 1;
     const item = items.nth(index);
@@ -325,10 +334,10 @@ test("with storage blocked, Ferdig still opens the next step", async ({
     .getByRole("button", { name: N === 1 ? "Ferdig" : "Ferdig, neste ring" })
     .click();
   await expect(page).toHaveURL(
-    N === 1 ? /\/kurs$/ : new RegExp(`/kurs/${steps[1].id}$`),
+    N === 1 ? /\/quiz$/ : new RegExp(`/kurs/${steps[1].id}$`),
   );
   if (N === 1) {
-    await expect(contents(page).getByText("Les igjen")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quiz");
   } else {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       steps[1].title,
@@ -353,7 +362,7 @@ test("another tab's progress shows without a reload", async ({ context }) => {
 });
 
 test.describe("keyboard and reflow on /kurs", () => {
-  test("TopNav reads Kurs, Kilder, Om innholdet and Tab reaches every row", async ({
+  test("TopNav reads Kurs, Quiz, Kilder, Om innholdet and Tab reaches every row", async ({
     page,
   }) => {
     await page.setViewportSize(DESKTOP);
@@ -361,6 +370,7 @@ test.describe("keyboard and reflow on /kurs", () => {
     const nav = page.getByRole("navigation", { name: "Hovedmeny" });
     await expect(nav.getByRole("link")).toHaveText([
       "Kurs",
+      "Quiz",
       "Kilder",
       "Om innholdet",
     ]);
@@ -386,8 +396,10 @@ test.describe("keyboard and reflow on /kurs", () => {
       if (state.landmark === "footer") break;
       if (state.landmark === "main") reached.push(state);
     }
-    expect(reached).toHaveLength(N);
-    for (const [index, state] of reached.entries()) {
+    // N step rows, then the bark row (Story 3.2).
+    expect(reached).toHaveLength(N + 1);
+    expect(reached[N].text).toContain("Barken: quizen");
+    for (const [index, state] of reached.slice(0, N).entries()) {
       expect(state.text).toContain(steps[index].title);
       expect(state.text).toContain(`Ring ${index + 1}`);
       expect(state.outline, state.text).toBe("2px solid");

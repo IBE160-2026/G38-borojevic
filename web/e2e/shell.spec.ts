@@ -126,13 +126,16 @@ for (const [name, viewport] of [
 }
 
 test.describe("TopNav", () => {
-  test("shows Kurs, Kilder and Om innholdet on desktop", async ({ page }) => {
+  test("shows Kurs, Quiz, Kilder and Om innholdet on desktop", async ({
+    page,
+  }) => {
     await page.setViewportSize(DESKTOP);
     await openStart(page, "demo");
     const nav = page.getByRole("navigation", { name: "Hovedmeny" });
     await expect(nav).toBeVisible();
     await expect(nav.getByRole("link")).toHaveText([
       "Kurs",
+      "Quiz",
       "Kilder",
       "Om innholdet",
     ]);
@@ -197,6 +200,7 @@ test.describe("keyboard", () => {
     { text: "Hopp til innholdet", landmark: undefined },
     { text: "Felleklar", landmark: "header" },
     { text: "Kurs", landmark: "header" },
+    { text: "Quiz", landmark: "header" },
     { text: "Kilder", landmark: "header" },
     { text: "Om innholdet", landmark: "header" },
   ];

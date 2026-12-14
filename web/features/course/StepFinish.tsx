@@ -14,8 +14,8 @@ import {
 
 /**
  * The step's one primary action, at the end (UX-DR7). The current step is
- * marked done and the next one opens ("Ferdig" on the last step, back to
- * /kurs). A done step is a reread: back to /kurs, and nothing is written.
+ * marked done and the next one opens ("Ferdig" on the last step opens the
+ * Quiz at /quiz). A done step is a reread: back to /kurs, and nothing is written.
  */
 export function StepFinish({
   stepIds,
@@ -63,9 +63,9 @@ export function StepFinish({
   );
 }
 
-/** Where "Ferdig" goes: the next step, or /kurs after the last one. */
+/** Where "Ferdig" goes: the next step, or /quiz after the last one (S3). */
 export function finishHref(stepIds: readonly string[], index: number) {
-  return index === stepIds.length - 1 ? "/kurs" : `/kurs/${stepIds[index + 1]}`;
+  return index === stepIds.length - 1 ? "/quiz" : `/kurs/${stepIds[index + 1]}`;
 }
 
 export function StepFinishView({

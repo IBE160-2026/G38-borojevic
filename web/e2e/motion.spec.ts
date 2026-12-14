@@ -138,7 +138,7 @@ test.describe("with reduced motion", () => {
       expect((await css(page, selector)).animationName, selector).toBe("none");
     }
     await expect(page.getByRole("main").locator("ol > li")).toHaveCount(
-      steps.length,
+      steps.length + 1,
     );
     await expect(ringPath(page, 1)).toHaveAttribute("data-state", "current");
 

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { prefersReducedMotion, recentlyFinished } from "@/lib/motion";
 import {
+  quizUnlocked,
   ringStates,
   useProgress,
   type Progress,
@@ -56,8 +57,8 @@ export function ProgressStump(props: ProgressStumpProps) {
 
 /**
  * The Stump for `progress`. Ring states come from the lib/progress
- * selectors; Quiz and Field Helper are locked until Epics 3 and 4 add their
- * selectors here, so pages never change.
+ * selectors. The bark opens from `quizUnlocked` (Story 3.2); the Field Helper
+ * stays locked until Epic 4 adds its selector here, so pages never change.
  */
 export function ProgressStumpView({
   progress,
@@ -81,7 +82,7 @@ export function ProgressStumpView({
   return (
     <Stump
       rings={rings}
-      quiz={{ status: "locked" }}
+      quiz={{ status: quizUnlocked(progress, stepIds) ? "open" : "locked" }}
       fieldHelper={{ status: "locked" }}
       {...rest}
     />
