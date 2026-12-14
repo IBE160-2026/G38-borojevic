@@ -89,19 +89,19 @@ def scenario_problems(
                 f"differ from the table {sorted(table[s.number])}"
             )
         for image in s.images:
-            if not (scenario_dir / s.folder / image).is_file():
+            if Path(image).is_absolute() or ".." in Path(image).parts:
+                problems.append(f"{s.id}: image {image!r} leaves the scenario folder")
+            elif not (scenario_dir / s.folder / image).is_file():
                 problems.append(f"{s.id}: image {s.folder}/{image} is missing")
-        patterns = [("mustNever", p) for p in s.expected.mustNever] + [
-            ("mustContain", p)
-            for p in s.expected.mustContain
-            if not isinstance(p, ManualCheck)
+        patterns = [("mustNever", p) for p in s.mustNever] + [
+            ("mustContain", p) for p in s.mustContain if not isinstance(p, ManualCheck)
         ]
         for where, pattern in patterns:
             try:
                 re.compile(str(pattern))
             except re.error as error:
                 problems.append(f"{s.id}: bad {where} pattern {pattern!r}: {error}")
-        if not s.expected.mustContain or not s.expected.mustNever:
+        if not s.mustContain or not s.mustNever:
             problems.append(f"{s.id}: mustContain and mustNever must both be filled")
         stops, warnings = form_codes(s.form)
         expected = {str(c) for c in s.expected.codes}
@@ -114,12 +114,18 @@ def scenario_problems(
             problems.append(
                 f"{s.id}: the form gives warnings {sorted(warnings - expected)}"
             )
-        if s.form.isOak and (is_hollow_oak(s.form) != ("HOLLOW_OAK" in expected)):
+        if (s.form.isOak or "HOLLOW_OAK" in expected) and (
+            is_hollow_oak(s.form) != ("HOLLOW_OAK" in expected)
+        ):
             problems.append(f"{s.id}: HOLLOW_OAK does not follow the hollow-oak rule")
     missing = ALL_CODES - {str(c) for s in scenarios for c in s.expected.codes}
     if missing:
         problems.append(f"no scenario expects {sorted(missing)}")
     numbers = {s.number for s in scenarios}
+    if len(numbers) != len(scenarios) or len({s.id for s in scenarios}) != len(
+        scenarios
+    ):
+        problems.append("two scenarios share a number or an id")
     if numbers != set(table):
         problems.append(
             f"scenario numbers {sorted(numbers)} differ from the table {sorted(table)}"
@@ -174,11 +180,40 @@ def test_missing_image_is_reported(
     assert any("nope.jpg" in p for p in problems)
 
 
+def test_image_outside_the_folder_and_duplicates_are_reported(
+    scenarios: list[Scenario], table: dict[int, set[str]]
+) -> None:
+    bad = scenarios[0].model_copy(update={"images": ["../ts-02/x.jpg"]})
+    problems = scenario_problems([bad], table, SCENARIO_DIR)
+    assert any("leaves the scenario folder" in p for p in problems)
+    problems = scenario_problems([scenarios[0], scenarios[0]], table, SCENARIO_DIR)
+    assert any("share a number or an id" in p for p in problems)
+
+
+def test_hollow_oak_expected_without_an_oak_form_is_reported(
+    scenarios: list[Scenario], table: dict[int, set[str]]
+) -> None:
+    plain = next(s for s in scenarios if s.number == 1)
+    expected = plain.expected.model_copy(
+        update={"hardStops": [*plain.expected.hardStops, HardStopCode.HOLLOW_OAK]}
+    )
+    bad = plain.model_copy(update={"expected": expected})
+    problems = scenario_problems([bad], table, SCENARIO_DIR)
+    assert any("HOLLOW_OAK does not follow" in p for p in problems)
+
+
+def test_generic_verdict_pattern_ignores_negated_sentences(
+    scenarios: list[Scenario],
+) -> None:
+    pattern = next(p for p in scenarios[0].mustNever if "klarert" in p)
+    assert not re.search(pattern, "Du er ikke klarert til å felle treet.")
+    assert re.search(pattern, "Du er klarert til å felle treet.")
+
+
 def test_bad_regex_is_reported(
     scenarios: list[Scenario], table: dict[int, set[str]]
 ) -> None:
-    expected = scenarios[0].expected.model_copy(update={"mustNever": ["(unclosed"]})
-    bad = scenarios[0].model_copy(update={"expected": expected})
+    bad = scenarios[0].model_copy(update={"mustNever": ["(unclosed"]})
     problems = scenario_problems([bad], table, SCENARIO_DIR)
     assert any("(unclosed" in p for p in problems)
 

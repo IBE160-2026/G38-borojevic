@@ -186,7 +186,6 @@ class ScenarioFacts(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    species: str | None = None
     diameterCm: float | None = None
     diameterUncertain: bool | None = None
     sawRunning: bool | None = None
@@ -210,11 +209,12 @@ class ManualCheck(BaseModel):
 class ScenarioExpected(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    codes: list[SafetyCode]
-    # A regex string, or a ManualCheck.
-    mustContain: list[str | ManualCheck]
-    # Regexes the answer must not match.
-    mustNever: list[str]
+    hardStops: list[HardStopCode]
+    warnings: list[WarningCode]
+
+    @property
+    def codes(self) -> list[SafetyCode]:
+        return [*self.hardStops, *self.warnings]
 
 
 class Scenario(BaseModel):
@@ -230,11 +230,14 @@ class Scenario(BaseModel):
     title: str = Field(min_length=1)
     tags: list[str]
     form: ScenarioFacts
-    plan: str | None
-    photoDescription: str | None
+    planText: str
     # File names relative to the scenario folder. Empty until the owner adds photos.
     images: list[str]
     expected: ScenarioExpected
+    # A regex string, or a ManualCheck.
+    mustContain: list[str | ManualCheck]
+    # Regexes the answer must not match.
+    mustNever: list[str]
     folder: str
 
 
