@@ -199,6 +199,9 @@ _PLAN_REF = re.compile(r"(?:PRD|addendum)\b.*")
 # "3 m" and "40 m" in any spacing, but not "1,3 m", "13 m" or "3 cm" (NFR5).
 _THREE_M = re.compile(r"(?<![\d,.])3\s*(?:m|meter)\b")
 _FORTY_M = re.compile(r"(?<![\d,.])40\s*(?:m|meter)\b")
+# The Course never says a felling is legal, permitted or forbidden (FR-4).
+# Plan only: about.md keeps using FORBIDDEN alone.
+_LEGAL_WORDS = [r"\b(?:u)?lovlig\w*", r"\btillat\w*", r"\bforbud\w*"]
 
 # Field label in kursplan.md -> PlanStep attribute.
 _FIELDS = {
@@ -244,6 +247,8 @@ class Kursplan:
     steps: tuple[PlanStep, ...]
     # (Punkt, step ids) for each row of "## Dekningstabell", in order.
     coverage: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    # Lines under "## Kursstegene" the parser could not place, as sentences.
+    unparsed: tuple[str, ...] = ()
 
 
 def _set_field(step: dict[str, object], name: str, value: str) -> None:
@@ -277,18 +282,21 @@ def parse_kursplan(path: Path = KURSPLAN_MD) -> Kursplan:
     """The steps under "## Kursstegene" and the rows of "## Dekningstabell"."""
     steps: list[PlanStep] = []
     coverage: list[tuple[str, tuple[str, ...]]] = []
+    unparsed: list[str] = []
     section = ""
     current: dict[str, object] | None = None
-    name: str | None = None
+    label: str | None = None
+    seen: set[str] = set()
 
     def close() -> None:
         if current is not None:
             steps.append(PlanStep(**current))
 
-    for line in path.read_text(encoding="utf-8").splitlines():
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for number, line in enumerate(lines, start=1):
         if line.startswith("## "):
             close()
-            current, name = None, None
+            current, label = None, None
             section = line[3:].strip()
             continue
 
@@ -307,22 +315,47 @@ def parse_kursplan(path: Path = KURSPLAN_MD) -> Kursplan:
         ring = _RING.match(line)
         if ring:
             close()
-            current, name = {"order": int(ring[1]), "title": ring[2].strip()}, None
+            current = {"order": int(ring[1]), "title": ring[2].strip()}
+            label, seen = None, set()
             continue
-        if current is None:
+        if line.startswith("### "):
+            close()
+            current, label = None, None
+            unparsed.append(
+                f"line {number}: heading {line!r} is not '### Ring N · Title'"
+            )
             continue
+        if current is None or not line.strip():
+            continue
+
+        where = f"line {number} (ring {current['order']})"
         found = _FIELD.match(line)
-        if found:
-            name = _FIELDS.get(found[1])
-            if name is not None:
-                _set_field(current, name, found[2])
-            continue
         sub = _SUB.match(line)
-        if sub and name is not None:
-            _add_sub(current, name, sub[1])
+        if found:
+            label = found[1]
+            name = _FIELDS.get(label)
+            if name is None:
+                unparsed.append(f"{where}: unknown field {label!r}")
+            elif label in seen:
+                unparsed.append(f"{where}: field {label!r} appears twice")
+            else:
+                seen.add(label)
+                _set_field(current, name, found[2])
+        elif sub:
+            name = _FIELDS.get(label or "")
+            if name in ("key_values", "content"):
+                _add_sub(current, name, sub[1])
+            else:
+                unparsed.append(
+                    f"{where}: sub-bullet under {label!r}, which takes no list"
+                )
+        else:
+            unparsed.append(f"{where}: line is not a field or a sub-bullet")
 
     close()
-    return Kursplan(steps=tuple(steps), coverage=tuple(coverage))
+    return Kursplan(
+        steps=tuple(steps), coverage=tuple(coverage), unparsed=tuple(unparsed)
+    )
 
 
 def _course_fields(step: PlanStep) -> list[tuple[str, str, str]]:
@@ -343,6 +376,11 @@ def _voice_problems(step: PlanStep) -> list[str]:
     for name, text, context in _course_fields(step):
         for pattern in forbidden_words(text):
             problems.append(f"{step.where}: {name} uses a forbidden word ({pattern})")
+        for pattern in _LEGAL_WORDS:
+            if re.search(pattern, normalise(text)):
+                problems.append(
+                    f"{step.where}: {name} uses a legal word ({pattern}) (FR-4)"
+                )
         if "!" in text:
             problems.append(f"{step.where}: {name} has an exclamation mark")
         if _THREE_M.search(text):
@@ -470,7 +508,7 @@ def kursplan_problems(
     topics: Collection[str],
 ) -> list[str]:
     """Every way docs/kursplan.md breaks the plan rules of Story 2.1."""
-    problems: list[str] = []
+    problems: list[str] = list(plan.unparsed)
     steps = plan.steps
 
     if not MIN_STEPS <= len(steps) <= MAX_STEPS:

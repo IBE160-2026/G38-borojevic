@@ -2,7 +2,7 @@
 
 Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitetssikring.md](kvalitetssikring.md). Lest 2026-12-11. Nye og rettede kilder lest 2026-12-14 (Story 2.1, se [kursplan.md](kursplan.md)).
 
-**Status:** godkjent 2026-12-11. Radene og fagstoffet fra 2026-12-14 venter på eierens godkjenning i PR-en for Story 2.1 (#43).
+**Status:** godkjent 2026-12-11. Radene og fagstoffet fra 2026-12-14 venter på eierens godkjenning i PR-en for Story 2.1 (sporet i #43).
 
 ## Kildeliste
 
@@ -226,7 +226,7 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 - **§ 2, urimelig ulempe:** ingen må ha eller gjøre noe som «urimeleg eller uturvande» er til skade eller ulempe for naboeiendommen. Fare regnes også som ulempe. (GRL)
 - **§ 3, tredjedelsregelen:** naboen kan kreve et tre fjernet hvis det står nærmere naboens «hus, hage, tun eller dyrka jord» enn en tredjedel av trehøyden. Det gjelder bare hvis treet er til skade eller særlig ulempe, og det ikke betyr noe nevneverdig for eieren eller for naturmangfoldet. Eksempel: et tre på 15 m bør stå minst 5 m unna. Hekk lavere enn 2 m er unntatt. (GRL)
 - **§ 12, greiner og røtter over grensen:** naboen kan kappe greiner og røtter som stikker inn på eiendommen og er til nevneverdig skade eller ulempe. Det skal kappes etter grenselinjen. For trær og greiner må naboen først varsle og gi rimelig tid. Gjelder ikke der det er skog på begge sider. (GRL)
-- **Selvtekt:** du kan ikke felle trær på naboens eiendom uten avtale med eieren. Et tre midt på grensen eies i fellesskap. (HUS, *søk*)
+- **Selvtekt:** «Man kan ikke ta saken i egne hender og beskjære eller felle trær på en annen persons eiendom. Dette kalles selvtekt, og er straffbart.» (HUS, «Sist oppdatert: 16.10.2025», lest 2026-12-14) At et tre midt på grensen eies i fellesskap, står ikke i HUS og er tatt ut.
 
 **Kommunen**
 - Felling på egen tomt krever i utgangspunktet ikke søknad. Unntak (OSLO):
@@ -245,7 +245,7 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 - **Hule eiker:** en utvalgt naturtype. Det gjelder eiker med «en diameter på minst 63 cm, tilsvarende omkrets på 200 cm», og eiker som er synlig hule med «en diameter på minst 30 cm, tilsvarende omkrets på minst 95 cm». Målt i brysthøyde, 1,3 m over bakken. «Unntatt er hule eiker i produktiv skog.» (UNT)
 - Statsforvalteren: en slik eik kan du «ikke uten videre» felle. «Ta kontakt med en fagkyndig trepleier/arborist før du gjennomfører større tiltak». Kommunen der eika står, gir informasjon og veiledning. (SF)
 - **Skogbrukslova § 6:** «Skogeigaren skal sørgje for tilfredsstillande forynging etter hogst». (SKOGL)
-- **Skog og utmark:** hogst er grunneierens rett, ikke en del av allemannsretten. (SNL, *søk*)
+- **Skog og utmark:** SNL sier ikke den generelle regelen. Om å felle døde trær til bål i utmark skriver SNL at «hogst er en grunneierrett da virket i utgangspunktet kan selges som såkalt biovirke». (SNL, lest 2026-12-14) Kurset bruker ikke SNL.
 - **Brudd på naturmangfoldloven** kan gi pålegg om retting, tvangsmulkt, miljøerstatning og straff. (M617, *søk*)
 
 **Ikke tatt med fra innlimt tekst:**
@@ -267,7 +267,7 @@ Kurset skal ikke gi juridiske råd. Det skal si at reglene finnes, og be brukere
 ## Hull som gjenstår
 - **Fallsone i meter:** kildene bruker trelengder, ikke meter. Det er greit, appen kan bruke trelengder.
 - **Drivstoff:** dekket 2026-12-14 av HQ-MIX, HQ-440 og DSB. Avstanden fra fyllestedet (3 m) har bare én kilde og brukes ikke.
-- **Regler:** grannelova, vannressursloven, naturmangfoldloven §§ 6 og 15, forskrift om utvalgte naturtyper, skogbrukslova, Oslo kommune, Bærum kommune og Statsforvalteren (hule eiker) er lest. Allemannsretten (SNL), Huseierne (HUS), Bergen, Asker og M-617 er fortsatt bare fra søk.
+- **Regler:** grannelova, vannressursloven, naturmangfoldloven §§ 6 og 15, forskrift om utvalgte naturtyper, skogbrukslova, Oslo kommune, Bærum kommune og Statsforvalteren (hule eiker) er lest. HUS og SNL er lest 2026-12-14: HUS støtter bare selvtekt-sitatet, og SNL bare hogst av døde trær til bål i utmark. Bergen, Asker og M-617 er fortsatt bare fra søk.
 - **Opplæringskrav (#7):** ARBT og AML er lest 2026-12-14. Arbeidstilsynet skriver om arbeidsgivers ansvar for arbeidstakere, men ingen myndighet sier rett ut at kravet ikke gjelder privatpersoner. Til det er avklart, skriver appen at kravet «gjelder arbeidstakere», uten å si at privatpersoner er unntatt. #7 er åpen.
 - **LIEN utenfor årstid:** fagstoffet over bruker LIEN også om fagfolk og arborist. Kursplanen bruker LIEN bare om årstid (NFR8).
 - **Bondekompaniet:** ikke lest.

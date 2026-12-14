@@ -307,7 +307,7 @@ REQUIRED_ITEMS = [
     "Drivstoff: stopp motoren og la den kjøle seg før fylling",
     "Drivstoff: gode kanner og ingen åpen ild",
     "Drivstoff: følg bruksanvisningen for blandingen",
-    "Drivstoff: flytt deg bort fra fyllestedet før start, som råd og uten fast avstand",
+    "Drivstoff: flytt sagen bort fra fyllestedet før start, som råd og uten fast avstand",
     "Årstid: sen høst og vinter er praktisk",
     "Årstid: sommer betyr hekketid og løv som skjuler råte",
     "Årstid: et farlig tre venter ikke på riktig årstid",
@@ -569,3 +569,163 @@ def test_kursplan_unused_sourceid_is_reported(plan: Kursplan, codes: set[str]) -
     broken = _with_step(plan, step.id, source_ids=(*step.source_ids, "GRL"))
 
     assert _mentions(_check(broken, codes), "sourceId GRL is not cited")
+
+
+@pytest.mark.parametrize(
+    ("update", "message"),
+    [
+        ({"title": ""}, "title is empty"),
+        ({"topics": ()}, "has no FR-1 topic"),
+        ({"topics": ("sagkunnskap",)}, "'sagkunnskap' is not an FR-1 topic"),
+        ({"key_values": (KeyValue("", "en bildetekst"),)}, "key value 1 needs"),
+        ({"key_values": (KeyValue("CE", ""),)}, "key value 1 needs"),
+        ({"illustration": ""}, "has no illustration line"),
+        ({"alt": ""}, "has no text alternative idea"),
+        ({"content": ()}, "has no content"),
+    ],
+)
+def test_kursplan_missing_or_bad_step_field_is_reported(
+    plan: Kursplan, codes: set[str], update: dict[str, object], message: str
+) -> None:
+    broken = _with_step(plan, "step-verneutstyr", **update)
+
+    assert _mentions(_check(broken, codes), "step-verneutstyr", message)
+
+
+def test_kursplan_citation_that_is_not_a_code_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-felleskar")
+    broken = _with_step(plan, step.id, content=(*step.content, "Noe. (HQ-STRY)"))
+
+    assert _mentions(
+        _check(broken, codes), "step-felleskar", "'HQ-STRY'", "not a kilder.md code"
+    )
+
+
+def test_kursplan_prd_citation_is_accepted(plan: Kursplan, codes: set[str]) -> None:
+    step = next(s for s in plan.steps if s.id == "step-felleskar")
+    broken = _with_step(plan, step.id, content=(*step.content, "Noe. (PRD FR-4)"))
+
+    assert _check(broken, codes) == []
+
+
+@pytest.mark.parametrize(
+    "text", ["Fellingen er lovlig.", "Det er ulovlig.", "Det er tillatt.", "Forbudt."]
+)
+def test_kursplan_legal_word_is_reported(
+    plan: Kursplan, codes: set[str], text: str
+) -> None:
+    step = next(s for s in plan.steps if s.id == "step-regler")
+    broken = _with_step(plan, step.id, content=(*step.content, f"{text} (GRL)"))
+
+    assert _mentions(_check(broken, codes), "step-regler", "legal word", "FR-4")
+
+
+def test_kursplan_duplicate_coverage_row_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    broken = replace(plan, coverage=(*plan.coverage, plan.coverage[0]))
+
+    assert _check(broken, codes) == [
+        f"coverage: {plan.coverage[0][0]!r} has more than one row"
+    ]
+
+
+def test_kursplan_coverage_label_not_required_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    extra = ("Ekstra punkt", ("step-drivstoff",))
+    broken = replace(plan, coverage=(*plan.coverage, extra))
+
+    assert _check(broken, codes) == ["coverage: 'Ekstra punkt' is not a required item"]
+
+
+def test_kursplan_tema_row_to_a_step_without_the_topic_is_reported(
+    plan: Kursplan, codes: set[str]
+) -> None:
+    item = "Tema: drivstoff"
+    coverage = tuple(
+        (label, ("step-verneutstyr",)) if label == item else (label, ids)
+        for label, ids in plan.coverage
+    )
+
+    assert _check(replace(plan, coverage=coverage), codes) == [
+        f"coverage: {item!r} points to step-verneutstyr, whose Tema leaves it out"
+    ]
+
+
+# A minimal, well-formed ring for the parser tests below.
+_RING_MD = """## Kursstegene
+
+### Ring 1 · Verneutstyr
+- **id:** `step-verneutstyr`
+- **Tema (FR-1):** verneutstyr
+- **Nøkkelverdier:**
+  - `CE`: merket på alt verneutstyret
+- **sourceIds:** `SK`
+- **Avstand:** Figur
+- **Illustrasjon:** Kari i verneutstyr.
+- **Tekstalternativ (idé):** Kari i verneutstyr.
+- **Innhold:**
+  - Alt verneutstyret skal være CE-merket. (SK)
+"""
+
+
+def _parse(tmp_path: Path, text: str) -> Kursplan:
+    path = tmp_path / "kursplan.md"
+    path.write_text(text, encoding="utf-8")
+    return parse_kursplan(path)
+
+
+def test_kursplan_parser_well_formed_ring_has_nothing_unparsed(tmp_path: Path) -> None:
+    plan = _parse(tmp_path, _RING_MD)
+
+    assert plan.unparsed == ()
+    assert len(plan.steps) == 1
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (
+            lambda t: t + "\n### Ring 2 Verneutstyr igjen\n- **Avstand:** Kart\n",
+            "is not '### Ring N · Title'",
+        ),
+        (lambda t: t + "- **Farge:** grønn\n", "unknown field 'Farge'"),
+        (lambda t: t + "- **Avstand:** Kart\n", "field 'Avstand' appears twice"),
+        (lambda t: t + "Løs tekst i ringen.\n", "not a field or a sub-bullet"),
+        (
+            lambda t: t.replace(
+                "- **Avstand:** Figur\n", "- **Avstand:** Figur\n  - Kart\n"
+            ),
+            "sub-bullet under 'Avstand', which takes no list",
+        ),
+    ],
+)
+def test_kursplan_parser_reports_malformed_lines(
+    tmp_path: Path, codes: set[str], change, message: str
+) -> None:
+    plan = _parse(tmp_path, change(_RING_MD))
+
+    assert _mentions(list(plan.unparsed), message)
+    assert _mentions(_check(plan, codes), message)
+
+
+def test_kursplan_parser_bad_heading_does_not_overwrite_the_ring_before(
+    tmp_path: Path,
+) -> None:
+    plan = _parse(
+        tmp_path, _RING_MD + "\n### Ring 2 uten skille\n- **Avstand:** Kart\n"
+    )
+
+    assert plan.steps[0].distance == "Figur"
+
+
+def test_kursplan_parser_repeated_field_keeps_the_first(tmp_path: Path) -> None:
+    plan = _parse(tmp_path, _RING_MD + "- **Innhold:**\n  - Mer. (SK)\n")
+
+    assert plan.steps[0].content == (
+        "Alt verneutstyret skal være CE-merket. (SK)",
+        "Mer. (SK)",
+    )

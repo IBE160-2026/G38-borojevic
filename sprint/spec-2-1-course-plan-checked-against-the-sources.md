@@ -2,7 +2,7 @@
 title: 'Story 2.1: Course plan checked against the sources'
 type: 'chore'
 created: '2026-12-14'
-status: 'in-progress'
+status: 'done'
 baseline_revision: '4c9608cf5c85c221ab811d93de49809348c5d75a'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -92,6 +92,53 @@ deferred:
 
 ## Review Triage Log
 
+### 2026-12-14 — Review pass
+- verdicts: 43 findings — high 0, medium 0, low 30, false 13, maybe-false 0 (23 low patched, 7 low rejected)
+- findings:
+  - `[low]` `[patch]` BH: FORBIDDEN has no lovlig/tillatt/forbudt, so the FR-4 coverage row is unchecked — fixed: plan-only FR-4 legal-word check on course fields, with a test.
+  - `[false]` `[reject]` BH: `\bsertifikat\w*` misses "sertifisert" — the rule bans "sertifikat"; `about.md` must say "ingen sertifisert instruktør" (REQUIRED in test_content.py), so widening the pattern would break a required sentence.
+  - `[low]` `[patch]` BH: a `###` heading that fails `_RING` merges into the previous ring; text after a field label and wrapped lines are dropped — fixed: the parser records malformed headings, unknown/repeated labels, stray lines and sub-bullets under single-value fields as problems, with tests.
+  - `[false]` `[reject]` BH: `_PLAN_REF` lets lines cite only the PRD — the three such lines ("Kurset gir ikke juridiske råd", "Sjekk med kommunen", "Felleklar er ikke et kurs") describe the app, and the PRD is a named fact source in the spec's Always rule; no world-fact passes without a kilder.md code.
+  - `[low]` `[patch]` BH: Ring 5 "Vår og sommer er hekketid" reads as a national period next to Ring 12 "ingen nasjonal hekketid" — fixed: "Vår og sommer hekker mange fugler." The "no national period" fact itself comes from PRD FR-4 (not false-sourced).
+  - `[false]` `[reject]` BH: coverage rows are only self-checked; e.g. "naturmangfoldloven § 15 og hekketid" → `step-arstid-og-vaer` lacks NML — the row also points to `step-regler` (NML § 15), and the arstid step covers the hekketid half (HL, LIEN, JHS). Content-to-item fidelity is the owner's review (#43).
+  - `[low]` `[patch]` BH: HUS and SNL (search-only) used as fact in `step-regler` — re-read 2026-12-14: HUS confirms selvtekt but not joint ownership of a boundary tree; SNL only says felling dead trees for bonfires in utmark is a grunneierrett. Fixed: joint-ownership sentence and the SNL line dropped from Ring 12, HUS line attributed, kilder.md fagstoff and gaps corrected.
+  - `[low]` `[patch]` BH: Ring 8 calls 20–25 % "de forsiktige verdiene", but STIHL says at most 20 % for small trees — fixed: the line says the depth is the addendum §5 choice and that STIHL says at most 20 %; Avvik intro reworded.
+  - `[low]` `[reject]` BH: Ring 9 example uses a 30 cm tree though STIHL covers ≤ 15 cm — the 30 cm → 3 cm example is verbatim from MSK, STIHL and FK in kilder.md; a 15 cm example would be an unsourced number.
+  - `[low]` `[patch]` BH: Ring 11 key value `63 cm` read alone hides the 30 cm rule for visibly hollow oaks — fixed: caption names both thresholds (UNT).
+  - `[low]` `[patch]` BH: Ring 2 controls 2–3 run the saw before Ring 3 teaches starting — fixed: Ring 2 line pointing to the step «Oppstart og kast» (HQ-START).
+  - `[low]` `[patch]` BH: content cross-references by ring number break on reorder — fixed: refer to step titles.
+  - `[low]` `[reject]` BH: the Avvik table's Steg column is not parsed — rare (a renamed step), and parsing it adds a second table reader; the owner reviews that table.
+  - `[low]` `[patch]` BH: fuel coverage label says "flytt deg bort", content and source say move the saw — fixed: label and REQUIRED_ITEMS say "flytt sagen bort".
+  - `[low]` `[patch]` BH: several validator branches lack a negative test — fixed together with the VG gaps below.
+  - `[low]` `[reject]` BH: the parser test pins today's 13 steps and captions — a plan change is a deliberate, owner-approved edit, and the pinned test makes it visible; a fixture file is a refactor beyond a direct fix.
+  - `[low]` `[patch]` EC: non-matching `###` heading — same fix as the BH parser row.
+  - `[low]` `[patch]` EC: repeated field label resets content — same parser fix.
+  - `[low]` `[patch]` EC: non-field, non-bullet lines dropped — same parser fix.
+  - `[low]` `[patch]` EC: sub-bullets under single-value fields discarded — same parser fix.
+  - `[low]` `[patch]` EC: unknown field label ignored — same parser fix.
+  - `[low]` `[reject]` EC: "3,0 m", "tre meter", "førti meter" escape the NFR5 regex — unlikely spellings, and "tre" also means tree, so a word form would add false hits.
+  - `[false]` `[reject]` EC: PRD-only citations pass — same refutation as the BH `_PLAN_REF` row.
+  - `[low]` `[reject]` EC: duplicate sourceIds/topics accepted — harmless (no wrong output) and unlikely; adds a check for an undemonstrated state.
+  - `[low]` `[patch]` EC: `step-fallsone-og-fluktvei` has a disagreeing value but no "follow the manual" line (AC) — fixed: added line (HQ-FORB, addendum §5).
+  - `[false]` `[reject]` EC: nine new codes, not "eight" — the Design Notes list nine and all nine come from research.md [19][20][23]–[25][27]–[30]; the miscount is in the spec prose, and fixing it would edit this build's spec.
+  - `[low]` `[patch]` VG: no failing-case tests for empty title, topic, unknown topic, key value without value/caption, illustration, alt, content — fixed: parametrized mutation tests.
+  - `[low]` `[patch]` VG: non-code citation never shown rejected — fixed: "(HQ-STRY)" test, and "(PRD FR-4)" still accepted.
+  - `[low]` `[patch]` VG: coverage duplicate row, unknown label and Tema mismatch untested — fixed: tests.
+  - `[low]` `[patch]` VG other: lovlig/tillatt/forbudt not checked — same as the first BH row.
+  - `[false]` `[reject]` VG other: PRD-only citations — same refutation as the BH `_PLAN_REF` row.
+  - `[low]` `[reject]` IA: claim-to-source fidelity is not machine-checked (R4) — semantic checking is the owner's approval (deferred, #43); the plan records verbatim quotes in kilder.md for that review.
+  - `[low]` `[patch]` IA: HUS/SNL in `step-regler` — same as the BH HUS/SNL row.
+  - `[false]` `[reject]` IA: REQUIRED_ITEMS hand-written, non-Tema rows existence-only — same refutation as the BH coverage row.
+  - `[false]` `[reject]` IA: "approved cans" became "gode kanner" — "godkjent" is banned in course text, and DSB's own wording is "good quality cans".
+  - `[low]` `[patch]` IA: fall-zone step lacks the manual line — same as the EC row.
+  - `[false]` `[reject]` IA: 40 m allowed with Elvia — AC allows advice wording; addendum §5 and PRD §5.1 (2026-12-13) state 40 m only as Elvia's advice for a fallen tree, which is what the plan and test enforce.
+  - `[low]` `[reject]` IA: the building/road rule has no test — it lives in two plan lines worded "Et råd:"; a test would need a semantic rule; owner review covers it.
+  - `[false]` `[reject]` IA: the "Innhold" field drafts near-course text before approval — it is the claim inventory needed to check "only says what the sources support"; no `content/course` file is written.
+  - `[false]` `[reject]` IA: the no-same-distance-in-a-row rule is not in the AC — DESIGN.md asks that steps look different; the rule only constrains the plan.
+  - `[low]` `[patch]` IA: kilder.md "i PR-en for Story 2.1 (#43)" reads as if #43 were the PR — fixed: "(sporet i #43)". The PR itself is created at On Complete.
+  - `[false]` `[reject]` IA: issue actions live only on GitHub — by design; checked with `gh issue view`.
+  - `[false]` `[reject]` IA: the validator checks the plan, not `content/course` — by design; course files arrive in Stories 2.2–2.6 with their own validator rules (AR9).
+
 ## Design Notes
 
 **New sources (re-read 2026-12-14; verbatim facts):**
@@ -141,3 +188,26 @@ Coverage table `| Punkt | Steg |`; the step cell holds backticked ids. The requi
 
 **Manual checks:**
 - `gh issue view 7/8/9/16` show the new comments; the needs-owner issue exists.
+
+## Auto Run Result
+
+**Status:** done (owner approval of the plan is deferred: #43, needs-owner).
+
+**Summary:** The course plan `docs/kursplan.md` has 13 Course Steps (ids `step-<slug>`, order, title, FR-1 topics, 1–3 key values, `sourceIds`, camera distance, illustration line, alt idea and a cited claim inventory). It also has a 52-row coverage table, the source disagreements, the unverified items (NFR5), the FR-4 wording decisions, the new and corrected sources, and an approval section. Sources were checked against the current pages on 2026-12-14. Nine sources from the research report were added (SKOGKURS, HQ-MIX, HQ-440, DSB, BAERUM, UNT, SKOGL, AML, ARBT), `SF` was moved from a dead 404 link to the live page, and NML now covers § 6. HUS and SNL were re-read: unsupported claims were dropped. The content validator now parses and checks the plan.
+
+**Files changed:**
+- `docs/kursplan.md` — new: the checked course plan.
+- `docs/kilder.md` — 9 new rows, a new Drivstoff group, SF moved to its live URL, fagstoff for fuel, formal training and rules with verbatim quotes, HUS/SNL corrected, gaps updated.
+- `content/sources.json` — matching entries (39 codes, 6 groups).
+- `docs/prd-addendum.md` — §5: fuel sourced, 3 m as advice only, training duty "gjelder arbeidstakere", formal training.
+- `api/tests/content_rules.py` — `parse_kursplan` (reports malformed input) and `kursplan_problems`. `FORBIDDEN` moved here, and FR-4 legal words are checked in plan course fields.
+- `api/tests/test_content.py` — the 39/6 kilder test, the live-SF test and the kursplan section (structure, coverage, voice, NFR5, citations, parser robustness).
+- GitHub: comments on #7 (stays open), #8, #9 and #16; new issue #43 (needs-owner).
+
+**Review:** 43 findings: 23 low patched, 7 low rejected (Ring 9 example verbatim from its sources, Avvik table not parsed, parser test pins the real plan, word-form distances, duplicate sourceIds, claim fidelity and building/road wording left to owner review), 13 false rejected. No intent_gap and no bad_spec. Errors in the AI-generated plan that were fixed: a joint-ownership claim that HUS does not make, a general allemannsrett claim SNL only makes about dead trees, 20–25 % called "the cautious value", a misleading `63 cm` caption, Ring 2 checks needing a running saw before starting is taught, cross-references by ring number, a missing "follow the manual" line for the fall zone, and the fuel label "flytt deg" vs the source's "move the saw".
+
+**Follow-up review recommended:** false (patched: high 0, medium 0, low 23).
+
+**Verification:** `uv run ruff check`, `ruff format --check` and `uv run pytest` (114 passed); `npm run lint`, `format:check`, `npm test` (103 passed) and `npx playwright test` (55 passed, 2 screenshot specs skipped). Comments on #7/#8/#9/#16 and #43 (open, needs-owner) were checked with `gh issue view`.
+
+**Residual risks:** the owner has not yet approved the plan and the new kilder rows (#43). HQ-440 is a 2008 manual for one model on a third-party host. The forskrift om utførelse av arbeid § 10-1 body was not read verbatim and is not used. Claim-to-source fidelity rests on the verbatim quotes in kilder.md and the owner's review.

@@ -44,6 +44,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
   - Kjedebremsen stopper kjedet ved kast. Gassperren hindrer ufrivillig gass. Høyrehåndsvernet beskytter høyre hånd hvis kjedet ryker. (HQ, FK2)
   - Kjedefangeren fanger kjedet hvis det ryker eller hopper av. Stoppkontrollen må være lett å nå. (HQ)
   - Kontroller sagen på 3 måter før hver bruk. Består den ikke alle kontrollene, skal du ikke bruke den. (HQ-START)
+  - Kontroll 2 og 3 gjør du med sagen i gang. Steget «Oppstart og kast» viser hvordan du starter den. (HQ-START)
   - Kontroll 1, kjedebremsen utløses av seg selv: med motoren av, hold sverdet over en stubbe, slipp det fremre håndtaket og la sagen falle. Bremsen skal slå inn når sverdet treffer. (HQ-START)
   - Kontroll 2, kjedebremsen virker: start sagen og gi gass. Vri venstre håndledd mot kastvernet uten å slippe håndtaket. Kjedet skal stoppe med en gang. (HQ-START)
   - Kontroll 3, kjedesmøringen: hold sverdet over en stubbe og gi gass. Det skal komme en oljestripe. (HQ-START)
@@ -103,7 +104,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
 - **Innhold:**
   - Sen høst og vinter er mest praktisk: løvfri krone gir oversikt, treet er lettere, og frossen bakke tåler mer. (HL, LIEN, JHS)
   - Vinteren har ulemper: snø, is, kort dagslys, og snø som skjuler hindringer. (HL, LIEN)
-  - Vår og sommer er hekketid. Legg felling som ikke haster, utenfor hekketiden, og sjekk kronen for reir. (HL, LIEN, JHS)
+  - Vår og sommer hekker mange fugler. Legg felling som ikke haster, utenfor hekketiden, og sjekk kronen for reir. (HL, LIEN, JHS)
   - Om sommeren kan løvet skjule råte. (HL, LIEN, JHS)
   - Et farlig tre, med sprekker, økende helning eller stormskade, venter ikke på riktig årstid. (HL, JHS)
   - Ikke fell i sterk vind, i dårlig sikt eller på glatt bakke. (STIHL, HL)
@@ -125,7 +126,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
   - Vurder helling, kvistsetting, snølast, bakkens helning og hindringer som luftledninger, vei og bygninger. (HQ-FORB, STIHL, FK)
   - Mål hellingen med et lodd, for eksempel en mutter i en snor. Er du usikker, gå lenger unna og sjekk igjen. (HQ-FORB, FK2)
   - Ikke fell i sterk vind. (STIHL)
-  - Sjekk reglene før du feller. Ring 12 viser hvilke som kan gjelde. (STIHL)
+  - Sjekk reglene før du feller. Steget «Regler» viser hvilke som kan gjelde. (STIHL)
   - Kvist lave greiner med undersiden av sverdet, med stammen mellom deg og sagen. (HQ-FORB, FK)
 
 ### Ring 7 · Fallsone og fluktvei
@@ -141,6 +142,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
 - **Innhold:**
   - Mål høyden på treet med en pinne eller øks: hold den med strak arm og gå bakover til den ser like lang ut som treet. Da er avstanden til treet lik høyden. Legg på god margin. (HQ-FORB, STIHL)
   - Ingen andre skal være nærmere enn 2 trelengder når du feller. (HQ-FORB, addendum §5)
+  - Kildene spriker: én av dem sier at én trelengde holder hvis du er alene. Kurset bruker 2 trelengder i alle tilfeller. Følg bruksanvisningen til sagen, og ta kurs. (HQ-FORB, addendum §5)
   - Å tvinge treet mot den naturlige fallretningen gir alltid økt risiko. (HQ-FORB)
   - Rydd kratt rundt treet, i fallsonen og i fluktveien. (MSK, HQ-FORB)
   - Rydd to fluktveier, ca. 45° skrått bakover på hver side av fallretningen. (HQ-FORB, MSK, FK)
@@ -164,7 +166,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
   - Felleskåret skal være ca. 70–80° åpent. (HQ-STYR, MSK, STIHL)
   - Det skal være ca. 20–25 % av diameteren dypt, en femdel til en firedel. (HQ-STYR)
   - Innerst skal det være minst 2/3 av diameteren bredt, målt i brysthøyde. (MSK)
-  - Kildene oppgir litt ulike tall. Kurset bruker de forsiktige verdiene over. Følg bruksanvisningen til sagen, og ta kurs. (MSK, HQ-STYR, STIHL, PRD §4.1, addendum §5)
+  - Kildene oppgir litt ulike tall. Vinkelen 70–80° ligger innenfor alle kildene. Dybden 20–25 % er valgt i addendum §5, mens STIHL sier maks 20 % for små trær. Følg bruksanvisningen til sagen, og ta kurs. (MSK, HQ-STYR, STIHL, PRD §4.1, addendum §5)
 
 ### Ring 9 · Brytekant og hovedskjær
 - **id:** `step-brytekant-og-hovedskjaer`
@@ -208,7 +210,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
 - **Tema (FR-1):** når noe går galt, og når du skal stoppe og hente hjelp; regler som kan gjelde
 - **Nøkkelverdier:**
   - `40 m`: Elvia: så langt unna skal du holde deg når et tre har falt på en strømledning
-  - `63 cm`: diameter i brysthøyde: fra denne størrelsen regnes en eik som en utvalgt naturtype
+  - `63 cm`: diameter i brysthøyde: fra denne størrelsen regnes en eik som en utvalgt naturtype. En synlig hul eik regnes med fra 30 cm
 - **sourceIds:** `ELVIA`, `ELVIA-T`, `SVV`, `HQ-FORB`, `STIHL`, `UNT`, `SF`
 - **Avstand:** Figur
 - **Illustrasjon:** Kari står på avstand og ser på et tre med en strømledning, et hus og en vei innenfor fallsonen. Hun holder telefonen.
@@ -229,7 +231,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
 - **Nøkkelverdier:**
   - `1/3`: av trehøyden: står treet nærmere naboens hus eller hage, kan naboen i noen tilfeller kreve det fjernet
   - `1. april–1. august`: hekketid i Bærum, et lokalt eksempel og ikke en nasjonal regel
-- **sourceIds:** `GRL`, `OSLO`, `NML`, `BAERUM`, `VRL`, `SKOGL`, `SNL`, `HUS`, `UNT`
+- **sourceIds:** `GRL`, `OSLO`, `NML`, `BAERUM`, `VRL`, `SKOGL`, `HUS`, `UNT`
 - **Avstand:** Kart
 - **Illustrasjon:** Ovenfra: en tomt med hus, naboens hage, en bekk med kantvegetasjon og et stort tre. Treet står nærmere naboens hus enn en tredjedel av trehøyden.
 - **Tekstalternativ (idé):** Kart over en tomt ovenfra. Et stort tre står nær grensen til naboens hage. En bekk med busker langs kanten renner forbi. Kartet viser at avstanden fra treet til naboens hus er under en tredjedel av trehøyden.
@@ -237,16 +239,15 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
   - Kurset gir ikke juridiske råd. Det sier at regler kan gjelde, og ber deg sjekke med kommunen. (PRD FR-4)
   - Grannelova § 3: naboen kan kreve et tre fjernet hvis det står nærmere naboens «hus, hage, tun eller dyrka jord» enn 1/3 av trehøyden. Det gjelder bare hvis treet er til skade eller særlig ulempe, og ikke betyr noe nevneverdig for eieren eller for naturmangfoldet. (GRL)
   - Grannelova § 12: naboen kan kappe greiner og røtter som stikker inn over grensen og er til nevneverdig skade eller ulempe. For trær og greiner må naboen først varsle og gi rimelig tid. (GRL)
-  - Et tre på naboens eiendom feller du ikke uten avtale med eieren. Et tre midt på grensen eies i fellesskap. (HUS)
+  - Huseierne skriver at det er selvtekt å felle trær på en annen persons eiendom. (HUS)
   - Oslo kommune skriver at felling på egen tomt i utgangspunktet ikke krever søknad, men at treet kan være vernet i reguleringsplanen eller kommuneplanen. (OSLO)
   - Eksempel fra Oslo: mange reguleringsplaner verner trær med stammeomkrets over 90 cm, målt 1 m over bakken. Å felle et vernet tre kan gi pålegg om å plante nytt tre, bot og i alvorlige tilfeller politianmeldelse. (OSLO)
   - Naturmangfoldloven § 6: alle skal opptre aktsomt og gjøre det som er rimelig for å unngå skade på naturmangfoldet. (NML)
   - Naturmangfoldloven § 15: unngå unødig skade på reir. (NML)
   - Det finnes ingen nasjonal hekketid. Bærum kommune ber deg unngå felling under fuglenes hekketid, 1. april–1. august. Det er et lokalt eksempel. (BAERUM, PRD FR-4)
   - Langs bekker og elver med vannføring hele året skal et naturlig vegetasjonsbelte bevares. Kommunen kan fastsette bredden. (VRL)
-  - Hule eiker er en utvalgt naturtype. Ring 11 viser hvilke eiker det gjelder. (UNT)
+  - Hule eiker er en utvalgt naturtype. Steget «Når du ikke skal felle selv» viser hvilke eiker det gjelder. (UNT)
   - I skog gjelder skogbrukslova. Etter § 6 skal skogeieren sørge for ny skog etter hogst. (SKOGL)
-  - Hogst er grunneierens rett, og ikke en del av allemannsretten. (SNL)
   - Sjekk med kommunen før du feller. (PRD FR-4)
 
 ### Ring 13 · Ikke alene, og veien videre
@@ -298,7 +299,7 @@ Hvert krav fra FR-1 og FR-4 peker på stegene som dekker det. Testen sjekker at 
 | Drivstoff: stopp motoren og la den kjøle seg før fylling | `step-drivstoff` |
 | Drivstoff: gode kanner og ingen åpen ild | `step-drivstoff` |
 | Drivstoff: følg bruksanvisningen for blandingen | `step-drivstoff` |
-| Drivstoff: flytt deg bort fra fyllestedet før start, som råd og uten fast avstand | `step-drivstoff` |
+| Drivstoff: flytt sagen bort fra fyllestedet før start, som råd og uten fast avstand | `step-drivstoff` |
 | Årstid: sen høst og vinter er praktisk | `step-arstid-og-vaer` |
 | Årstid: sommer betyr hekketid og løv som skjuler råte | `step-arstid-og-vaer` |
 | Årstid: et farlig tre venter ikke på riktig årstid | `step-arstid-og-vaer` |
@@ -331,7 +332,7 @@ Hvert krav fra FR-1 og FR-4 peker på stegene som dekker det. Testen sjekker at 
 
 ## Avvik mellom kildene
 
-Der kildene spriker, bruker kurset den forsiktige verdien fra addendum §5 og ber brukeren følge bruksanvisningen til sagen og ta kurs (PRD §4.1).
+Der kildene spriker, bruker kurset verdien som addendum §5 har valgt, og ber brukeren følge bruksanvisningen til sagen og ta kurs (PRD §4.1).
 
 | Tema | Kildene sier | Kurset bruker | Steg |
 |---|---|---|---|
@@ -352,7 +353,7 @@ Disse står aldri som fakta eller lov i kurset (NFR5).
 - **Bygninger:** ingen myndighet sier «aldri felle selv nær bygning». Kurset gir et råd: står en bygning i fallsonen, er fagfolk det beste valget. Felthjelperen gir en Warning, ikke en Hard Stop (FR-14).
 - **Vei:** faktum fra SVV: arbeid på riks- og fylkesvei krever opplæring i arbeidsvarsling og varsling før start. Resten er et råd: kan treet falle ut i en slik vei, bør du ikke gjøre jobben alene.
 - **Opplæringsplikten (#7):** kurset skriver at kravet gjelder arbeidstakere (ARBT, AML). Det sier ikke at privatpersoner er unntatt. #7 er åpen til Arbeidstilsynet har svart.
-- **Kilder som bare er lest fra søk:** HUS (tre på naboens eiendom) og SNL (allemannsretten) brukes i `step-regler`. De bør leses i sin helhet før Story 2.6 skriver steget. Ellers tas påstandene ut.
+- **HUS og SNL (lest 2026-12-14):** HUS sier at det er selvtekt å felle trær på en annen persons eiendom. Det står som Huseiernes ord i `step-regler`. At et tre midt på grensen eies i fellesskap, står ikke i HUS og er tatt ut. SNL sier bare at hogst er en grunneierrett når det gjelder å felle døde trær til bål i utmark. Den generelle påstanden er tatt ut, og SNL brukes ikke i kurset.
 
 ## Ordvalg (FR-4)
 
