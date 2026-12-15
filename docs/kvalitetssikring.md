@@ -156,8 +156,9 @@ Svar på NFR7, NFR13, NFR16 og UX-DR33. Agenten kjørte alt som kan sjekkes i en
 | Kontrast for DESIGN.md-parene på S0–S12 | `web/tests/tokens.test.ts`: 24 par, alle ≥ 4,5:1 | Bestått |
 | Advarsler, hard stopp og Safety Gate vises der EXPERIENCE.md sier | `demo-flow.spec.ts`, `field-helper.spec.ts` og `risk-check.spec.ts` fra Epic 4. `walkthrough.spec.ts` viser S7, S9 (advarsel, scenario 5) og S10 (scenario 4) | Bestått |
 | Automatisk tilgjengelighetssjekk (axe-core, WCAG 2.1 A/AA og best practice) | `web/e2e/axe.spec.ts` kjører axe på de samme skjermene som gjennomgangen (S0–S12, låste tilstander og 404), på 360 px og 1280 px. Feiler ved ethvert brudd. Lagt til 2026-12-15 | Første kjøring: ett brudd (`region`, moderat) på S7–S10: sagstripa lå utenfor alle landemerker. Rettet (stripa ligger nå i en `section` med navnet «Påminnelse»). Etter rettingen: ingen brudd |
+| Kun tastatur gjennom hovedreisen (#92) | `web/e2e/tastatur.spec.ts`, lagt til 2026-12-15. Bare Tab, Shift+Tab, Enter, Space, piltaster i radiogruppa og Escape: forsiden → «Start kurset» → «Ferdig, neste ring» ring for ring gjennom alle 13 → quizen låst opp → et helt forsøk med flervalg (piltaster) og rekkefølge (▲/▼ med Enter) → bestått resultat → Demo Mode: hold-ringen holdt med Space og med Enter, scenario 5 (advarsel) og scenario 4 (hard stopp). På hver skjerm (S0, S2 for ring 1–3, S3, S4 spørsmål, rekkefølge og tilbakemelding, S5, S7, S12, S8, S9, S10): «Hopp til innholdet» er første Tab-stopp og flytter fokus til `main`, hvert stopp har synlig fokusring, og Tab og Shift+Tab kommer hele veien rundt i samme rekkefølge (ingen tastaturfelle). Avslutt-dialogen i quizen: fokus starter på «Fortsett forsøket», Tab og Shift+Tab blir i dialogen, Escape lukker og fokus går tilbake til «‹ Avslutt». Etter stegbytte, spørsmål, porten og hard stopp står fokus på den nye overskriften. Et kort trykk eller slipp før 2 s åpner ikke porten | Bestått. Ingen tastatur- eller fokusfeil funnet i komponentene. Bare Chromium (Chrome) på desktop; VoiceOver på telefon gjenstår for eieren (#92) |
 
-Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts e2e/axe.spec.ts e2e/mobil-bredde.spec.ts` i `web/`. Mot servere som allerede kjører på andre porter: `PLAYWRIGHT_BASE_URL=http://localhost:3100 npx playwright test e2e/mobil-bredde.spec.ts` (da starter Playwright ingen egne servere).
+Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts e2e/axe.spec.ts e2e/mobil-bredde.spec.ts e2e/tastatur.spec.ts` i `web/`. Mot servere som allerede kjører på andre porter: `PLAYWRIGHT_BASE_URL=http://localhost:3100 npx playwright test e2e/mobil-bredde.spec.ts` (da starter Playwright ingen egne servere).
 
 ### Venter på eieren
 
@@ -165,7 +166,7 @@ Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts e2e/axe
 |---|---|---|---|
 | UJ-1, UJ-2 og Demo Mode-flyten på telefon, fersk nettleser, uten hjelp | #91 | | venter på eieren |
 | 360 px og tekst på 200 % på ekte telefon (Safari på iOS). Bredde og tapt innhold er dekket automatisk i Chrome av `mobil-bredde.spec.ts` (2026-12-15); det som gjenstår er å se det med øyet og i Safari | #91 | | venter på eieren |
-| VoiceOver på telefon og kun tastatur: lesrekkefølge, stubbens tekstekvivalent, innholdsrader, hold-ring, advarselskort, hard stopp, synlig fokus | #92 | | venter på eieren |
+| VoiceOver på telefon: lesrekkefølge, stubbens tekstekvivalent, innholdsrader, hold-ring, advarselskort, hard stopp. Tastaturdelen (Tab-rekkefølge, synlig fokus, hoppelenke, fokusfelle i dialog, hold-ring med Space/Enter) dekkes automatisk av `tastatur.spec.ts` fra 2026-12-15; et kort tastaturforsøk i Safari gjenstår | #92 | | venter på eieren |
 | Skjermlesertestene fra tidligere stories (#41, #45, #48, #50, #65, #67, #79) | #92 | | venter på eieren |
 | Kontrast sjekket med øyet på en ekte skjerm i dagslys | #91 | | venter på eieren |
 
