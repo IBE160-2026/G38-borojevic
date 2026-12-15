@@ -197,6 +197,14 @@ export const safetyGateSchema = z.strictObject({
 
 export type SafetyGate = z.infer<typeof safetyGateSchema>;
 
+/** content/safety/privacy-notice.json (Story 5.2, UX-DR20): shown on the live S8. */
+export const privacyNoticeSchema = z.strictObject({
+  title: text,
+  lines: z.array(text).min(1),
+});
+
+export type PrivacyNotice = z.infer<typeof privacyNoticeSchema>;
+
 const tristate = z.union([z.boolean(), z.null()]);
 
 /**

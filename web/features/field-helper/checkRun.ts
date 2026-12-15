@@ -1,5 +1,9 @@
 import type { CheckRequest, CheckResponse, ScenarioFacts } from "@/lib/api";
-import type { Scenario, SafetyTexts } from "@/lib/content/schemas";
+import type {
+  Scenario,
+  SafetyTexts,
+  ScenarioForm,
+} from "@/lib/content/schemas";
 
 /** "Dette tar lengre tid enn vanlig." shows at 30 s; the call is aborted at 55 s. */
 export const SLOW_MS = 30_000;
@@ -30,6 +34,25 @@ export function buildRequest(
     planText: scenario.planText,
     images: [],
     knownFacts: scenario.form as ScenarioFacts,
+  };
+}
+
+/**
+ * The live request (AR17): the form answers as `knownFacts`, no scenario, the
+ * plan text and at most the one re-encoded photo.
+ */
+export function buildLiveRequest(
+  sessionId: string,
+  form: ScenarioForm,
+  planText: string,
+  photoBase64: string | null,
+): CheckRequest {
+  return {
+    sessionId,
+    scenarioId: null,
+    planText,
+    images: photoBase64 === null ? [] : [{ dataBase64: photoBase64 }],
+    knownFacts: form as ScenarioFacts,
   };
 }
 

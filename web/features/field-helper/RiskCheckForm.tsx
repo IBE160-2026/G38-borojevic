@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Button } from "@/components/ui";
 import type {
   RiskCheckField,
@@ -175,15 +177,28 @@ export function RiskCheckForm({
   editable,
   onChange,
   onSend,
+  photo,
+  plan,
+  intro,
+  sendBlocked = false,
 }: {
   content: RiskCheckFormContent;
   form: ScenarioForm;
-  scenario: Scenario;
+  /** The Demo Mode scenario; the live form has none and passes `photo` and `plan`. */
+  scenario?: Scenario;
   editable: boolean;
   onChange?: (form: ScenarioForm) => void;
   onSend: () => void;
+  /** Replaces the scenario's photo slot (live: the one-photo picker). */
+  photo?: ReactNode;
+  /** Replaces the scenario's read-only plan text (live: the plan field). */
+  plan?: ReactNode;
+  /** Shown under the heading, before the questions (live: the privacy notice). */
+  intro?: ReactNode;
+  /** Holds "Send" back for a reason other than the diameter (live: photo being prepared). */
+  sendBlocked?: boolean;
 }) {
-  const sendDisabled = editable && diameterMissing(form);
+  const sendDisabled = editable && (diameterMissing(form) || sendBlocked);
   return (
     <section
       aria-labelledby="risk-check-heading"
@@ -192,6 +207,7 @@ export function RiskCheckForm({
       <h2 id="risk-check-heading" className="font-serif text-heading-2">
         Risikosjekk
       </h2>
+      {intro}
       {editable ? (
         <EditableFields
           content={content}
@@ -201,13 +217,15 @@ export function RiskCheckForm({
       ) : (
         <ReadOnlyFields content={content} form={form} />
       )}
-      <PhotoSlot scenario={scenario} />
-      <div className="flex flex-col gap-1">
-        <h3 className="text-label text-ink">Planen din</h3>
-        <p data-testid="plan-text" className="text-body text-ink">
-          {scenario.planText.trim() || "Ingen plan skrevet."}
-        </p>
-      </div>
+      {photo ?? (scenario && <PhotoSlot scenario={scenario} />)}
+      {plan ?? (
+        <div className="flex flex-col gap-1">
+          <h3 className="text-label text-ink">Planen din</h3>
+          <p data-testid="plan-text" className="text-body text-ink">
+            {scenario?.planText.trim() || "Ingen plan skrevet."}
+          </p>
+        </div>
+      )}
       <div>
         <Button onClick={onSend} disabled={sendDisabled}>
           Send

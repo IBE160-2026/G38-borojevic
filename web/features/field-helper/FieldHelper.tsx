@@ -2,9 +2,10 @@
 
 import { useLayoutEffect, useState } from "react";
 
-import { LiveRegion, Button, Notice } from "@/components/ui";
+import { LiveRegion, Button } from "@/components/ui";
 import { useRunMode, useRunModeResult } from "@/lib/api/mode";
 import type {
+  PrivacyNotice,
   RiskCheckForm,
   SafetyGate as SafetyGateText,
   SafetyTexts,
@@ -14,6 +15,7 @@ import { fieldHelperUnlocked, useProgress } from "@/lib/progress";
 
 import { DemoSession } from "./DemoSession";
 import { FieldHelperLock } from "./FieldHelperLock";
+import { LiveSession } from "./LiveSession";
 import { SafetyGate } from "./SafetyGate";
 import { SawOffStrip } from "./SawOffStrip";
 import { newSessionId } from "./session";
@@ -30,6 +32,7 @@ export function FieldHelper({
   scenarios,
   form,
   texts,
+  privacy,
 }: {
   /** Course step ids in `order`. */
   stepIds: string[];
@@ -37,6 +40,7 @@ export function FieldHelper({
   scenarios: Scenario[];
   form: RiskCheckForm;
   texts: SafetyTexts;
+  privacy: PrivacyNotice;
 }) {
   const progress = useProgress();
   const mode = useRunMode();
@@ -71,6 +75,7 @@ export function FieldHelper({
       scenarios={scenarios}
       form={form}
       texts={texts}
+      privacy={privacy}
       onNewSession={() => setSessionId(newSessionId())}
     />
   );
@@ -82,12 +87,14 @@ function Session({
   scenarios,
   form,
   texts,
+  privacy,
   onNewSession,
 }: {
   gate: SafetyGateText;
   scenarios: Scenario[];
   form: RiskCheckForm;
   texts: SafetyTexts;
+  privacy: PrivacyNotice;
   onNewSession: () => void;
 }) {
   const [confirmed, setConfirmed] = useState(false);
@@ -102,6 +109,7 @@ function Session({
           scenarios={scenarios}
           form={form}
           texts={texts}
+          privacy={privacy}
           onNewSession={onNewSession}
         />
       ) : (
@@ -121,19 +129,21 @@ function Session({
 /**
  * After the gate the mode decides, and it comes from `/api/status` only
  * (AD-12): not known yet shows nothing, a failed call is an error state, never
- * Demo Mode. Live mode arrives with Story 5.2.
+ * Demo Mode. Live mode is `LiveSession` (Story 5.2).
  */
 function AfterGate({
   gate,
   scenarios,
   form,
   texts,
+  privacy,
   onNewSession,
 }: {
   gate: SafetyGateText;
   scenarios: Scenario[];
   form: RiskCheckForm;
   texts: SafetyTexts;
+  privacy: PrivacyNotice;
   onNewSession: () => void;
 }) {
   const mode = useRunModeResult();
@@ -150,6 +160,17 @@ function AfterGate({
       />
     );
   }
+  if (mode === "live") {
+    return (
+      <LiveSession
+        gate={gate}
+        form={form}
+        texts={texts}
+        privacy={privacy}
+        onNewSession={onNewSession}
+      />
+    );
+  }
   return (
     <div className="flex flex-col">
       <SawOffStrip text={gate.strip} />
@@ -158,16 +179,10 @@ function AfterGate({
         className="mx-auto flex w-full max-w-page flex-col items-start gap-5 px-margin-mobile py-7 lg:px-6"
       >
         <h1 className="font-serif text-heading-1 text-ink">Felthjelper</h1>
-        {mode === null ? (
-          <>
-            <p data-testid="status-error" className="max-w-reading text-body">
-              Vi får ikke kontakt med tjenesten akkurat nå.
-            </p>
-            <Button onClick={() => window.location.reload()}>Prøv igjen</Button>
-          </>
-        ) : (
-          <Notice>Live-modus er ikke koblet til ennå.</Notice>
-        )}
+        <p data-testid="status-error" className="max-w-reading text-body">
+          Vi får ikke kontakt med tjenesten akkurat nå.
+        </p>
+        <Button onClick={() => window.location.reload()}>Prøv igjen</Button>
       </div>
     </div>
   );
