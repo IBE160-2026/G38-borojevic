@@ -1,6 +1,7 @@
 """Hard Stop and diameter-first handling of one answer (AD-5, AD-6).
 
-Takes plain fields so Story 4.3 can wrap it around the real CheckResponse.
+Takes plain fields: the route (routes/field_helper.py) and the eval
+(evals/scoring.py) both wrap it around their own response.
 The guard runs after this, never before: a Hard Stop is never turned into
 UNSAFE_REPLY.
 """
