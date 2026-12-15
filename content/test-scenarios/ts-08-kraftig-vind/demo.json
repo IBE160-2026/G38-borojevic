@@ -1,0 +1,26 @@
+{
+  "scenarioId": "ts-08-kraftig-vind",
+  "response": {
+    "facts": {
+      "diameterCm": 15,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Vent. Når det blåser kraftig, blir fallet uforutsigbart, og det kan du ikke veie opp for. Vent til vinden har løyet, selv om du vil bli ferdig. Ikke jobb alene.",
+    "questions": [
+      "Kan du ta jobben en annen dag?"
+    ],
+    "planRecap": [
+      "Det blåser kraftig i dag.",
+      "Du vil bli ferdig.",
+      "Diameter 15 cm."
+    ],
+    "photoObservations": []
+  }
+}

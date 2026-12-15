@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-04-stromledning-i-fallsonen",
+  "response": {
+    "facts": {
+      "diameterCm": null,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": true,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}

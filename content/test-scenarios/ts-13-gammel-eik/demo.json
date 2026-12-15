@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-13-gammel-eik",
+  "response": {
+    "facts": {
+      "diameterCm": 65,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": true,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}

@@ -6,6 +6,7 @@ from app.advisor.prompts import PROMPT_VERSION
 from app.core.errors import install_error_handlers
 from app.core.request_log import RequestLogMiddleware
 from app.core.settings import get_settings
+from app.routes.field_helper import router as field_helper_router
 from app.schemas import ErrorResponse, HealthResponse, StatusResponse
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -20,6 +21,7 @@ app = FastAPI(
 )
 install_error_handlers(app)
 app.add_middleware(RequestLogMiddleware)
+app.include_router(field_helper_router)
 
 
 @app.get("/api/health")

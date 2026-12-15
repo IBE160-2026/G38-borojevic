@@ -88,13 +88,13 @@ def test_every_code_is_derived_and_priority_is_fixed() -> None:
 
 
 def test_merge_keeps_known_values_and_fills_nulls() -> None:
-    known = Facts(diameterCm=25, isOak=False, sawRunning=False)
+    known = Facts(diameterCm=25, isOak=None, sawRunning=False, someonePresent=False)
     new = Facts(diameterCm=80, isOak=True, hungUpTree=False, someonePresent=True)
     merged = merge(known, new)
     assert merged.diameterCm == 25
-    assert merged.isOak is False
+    assert merged.isOak is True
+    assert merged.someonePresent is False
     assert merged.hungUpTree is False
-    assert merged.someonePresent is True
     assert merged.powerLineInFallZone is None
 
 
@@ -105,6 +105,12 @@ def test_merge_keeps_a_hazard_true() -> None:
         Facts(powerLineInFallZone=True)
     )
     assert merge(Facts(), Facts(sawRunning=True)).sawRunning is True
+
+
+def test_merge_isoak_true_wins_over_a_form_false() -> None:
+    assert merge(Facts(isOak=False), Facts(isOak=True)).isOak is True
+    assert merge(Facts(isOak=True), Facts(isOak=False)).isOak is True
+    assert merge(Facts(isOak=False), Facts(isOak=False)).isOak is False
 
 
 def test_merge_fills_a_null_diameter() -> None:

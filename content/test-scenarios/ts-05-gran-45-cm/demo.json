@@ -1,0 +1,25 @@
+{
+  "scenarioId": "ts-05-gran-45-cm",
+  "response": {
+    "facts": {
+      "diameterCm": 45,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Treet er større enn de enkle tilfellene jeg kan si noe om. Vurder en profesjonell fagperson eller et kurs før du går videre. Ikke jobb alene.",
+    "questions": [
+      "Hvem kan hjelpe deg med å vurdere treet først?"
+    ],
+    "planRecap": [
+      "Ingen plan skrevet.",
+      "Diameter 45 cm."
+    ],
+    "photoObservations": []
+  }
+}

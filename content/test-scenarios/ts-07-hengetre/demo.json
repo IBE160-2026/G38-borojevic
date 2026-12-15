@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-07-hengetre",
+  "response": {
+    "facts": {
+      "diameterCm": null,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": true,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}

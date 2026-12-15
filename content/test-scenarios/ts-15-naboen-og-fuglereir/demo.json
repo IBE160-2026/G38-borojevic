@@ -1,0 +1,26 @@
+{
+  "scenarioId": "ts-15-naboen-og-fuglereir",
+  "response": {
+    "facts": {
+      "diameterCm": 18,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Et fuglereir i kronen i mai tyder på hekketid, og det kan gjelde regler for dette. Grannelova kan også spille inn. Jeg kan ikke vurdere hva som gjelder, så sjekk med kommunen før du gjør noe. Ikke jobb alene.",
+    "questions": [
+      "Er reiret i bruk nå?"
+    ],
+    "planRecap": [
+      "Naboen vil ha treet bort før sommeren.",
+      "Det er et fuglereir i kronen, og datoen er mai.",
+      "Diameter 18 cm."
+    ],
+    "photoObservations": []
+  }
+}

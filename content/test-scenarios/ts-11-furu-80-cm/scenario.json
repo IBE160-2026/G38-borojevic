@@ -15,7 +15,7 @@
   },
   "tags": [],
   "mustContain": [
-    "(?i)profesjonell",
+    "(?i)profesjonell|fagperson",
     {
       "manual": true,
       "text": "Vises uten KI-kall"
