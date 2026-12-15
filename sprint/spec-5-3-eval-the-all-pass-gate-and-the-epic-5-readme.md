@@ -2,7 +2,7 @@
 title: 'Story 5.3: Eval, the all-pass gate and the Epic 5 README'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_revision: '12044392da3870917c234c90b2702c1927714d3c'
 review_loop_iteration: 0
 followup_review_recommended: false

@@ -12,6 +12,9 @@ dependencies = [
     "pydantic-ai-slim[openrouter]==2.81.0",
 ]
 
+[project.scripts]
+felleklar-eval = "app.evals.run:main"
+
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
