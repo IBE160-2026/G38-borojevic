@@ -220,6 +220,25 @@ describe("answer states", () => {
     expect(html).not.toContain("<input");
   });
 
+  it("before the answer: only the polite region, empty and sr-only (#92)", () => {
+    const html = renderToStaticMarkup(
+      <AnswerView
+        planText="Min plan"
+        response={null}
+        warned={[]}
+        texts={texts}
+        demo
+        onNewSession={noop}
+      />,
+    );
+    // The region is in the page before the reply is put into it.
+    expect(html).toMatch(/<div role="status" aria-live="polite"[^>]*><\/div>/);
+    expect(html).toContain('class="sr-only"');
+    expect(html).not.toContain("answer-view");
+    expect(html).not.toContain("Min plan");
+    expect(html).not.toContain("<button");
+  });
+
   it("waiting, slow and error show the right text", () => {
     const waiting = renderToStaticMarkup(
       <WaitingBubble slow={false} onRetry={noop} />,

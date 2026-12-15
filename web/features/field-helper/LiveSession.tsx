@@ -237,16 +237,15 @@ export function LiveSession({
             <ErrorView onRetry={retry} onEnd={onNewSession} />
           </>
         )}
-        {state.phase === "answer" && (
-          <AnswerView
-            planText={plan}
-            response={state.response}
-            warned={warned}
-            texts={texts}
-            demo={false}
-            onNewSession={onNewSession}
-          />
-        )}
+        {/* Always rendered: the reply region is in the page before Send. */}
+        <AnswerView
+          planText={plan}
+          response={state.phase === "answer" ? state.response : null}
+          warned={warned}
+          texts={texts}
+          demo={false}
+          onNewSession={onNewSession}
+        />
       </div>
     </div>
   );
