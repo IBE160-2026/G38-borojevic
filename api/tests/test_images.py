@@ -1,6 +1,7 @@
 """Server-side JPEG validation (AD-8)."""
 
 import base64
+from pathlib import Path
 
 import pytest
 
@@ -131,3 +132,10 @@ def test_a_length_below_two_is_415() -> None:
 def test_no_scan_before_the_end_is_415() -> None:
     data = b"\xff\xd8" + segment(0xE0, b"JFIF\x00\x01") + b"\xff\xd9"
     assert reject(b64(data)).status_code == 415
+
+
+def test_a_real_chrome_canvas_jpeg_passes() -> None:
+    # Made by canvas.toBlob("image/jpeg", 0.8) in Chrome, as web does (AR16).
+    path = Path(__file__).parent / "fixtures" / "chrome-canvas.jpg"
+    data = path.read_bytes()
+    assert validate_image(b64(data)) == data
