@@ -1,4 +1,7 @@
-import { z } from "zod";
+// zod/mini, not "zod": this file is in every page's client bundle (the nav
+// links read progress), and the full zod build added about 37 kB gzip of
+// JavaScript to every page. The mini build validates the same way.
+import { z } from "zod/mini";
 
 // Story 2.3 (FR-3, AR7): the progress value and every selector that derives a
 // step state or an unlock from it. Pages and features never compute these.
@@ -10,7 +13,7 @@ export const PROGRESS_VERSION = 1;
 const progressSchema = z.object({
   version: z.literal(PROGRESS_VERSION),
   completedStepIds: z.array(z.string()),
-  quizPassedAt: z.string().nullable(),
+  quizPassedAt: z.nullable(z.string()),
   lastAttemptQuestionIds: z.array(z.string()),
 });
 
