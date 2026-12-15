@@ -32,7 +32,12 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - PR #105 (`fix/mobil-bredde`, underagent): ny `web/e2e/mobil-bredde.spec.ts` over alle skjermene på 360 og 320 px, med og uten 200 % tekst. Fant at nøkkeltallene i ring 3 var for brede ved 200 %, rettet i `CourseStep.tsx` og `KeyValue.tsx`. `PLAYWRIGHT_BASE_URL` i `playwright.config.ts`. Refs #91.
 - #27 lukket som utdatert.
 - `docs/leveransekrav.md`: statuskolonnen oppdatert 2026-12-15. Retrospektiven oppdatert for #34.
-- Tester på `main` etter PR #103: pytest 606 bestått (1 xfail), vitest 368, lint, format og tsc grønne.
+- PR #107 (`fix/tastatur`, underagent): `web/e2e/tastatur.spec.ts`, hele hovedreisen med bare tastatur (13 ringer, et fullt quizforsøk, Demo-modus med hold-ringen, advarsel og hard stopp). Ingen feil i appen. Refs #92.
+- PR #108 (`fix/utsatte-funn-25`, underagent): alle 29 punktene i #25 sjekket mot koden. Sju rettet, blant dem at `diameterUncertain` fra KI-en kunne gjøre en målt diameter usikker, en grense på 2000 tegn for planteksten, og at påminnelsen om ikke å jobbe alene kreves i scenarioene uten hard stopp.
+- PR #109 (`fix/utsatte-funn-25-rest`): hold-ringen åpnet sikkerhetsporten av seg selv hvis siden ble skjult midt i et hold (fanebytte, låst telefon). Rettet med `visibilitychange`, og e2e-testen feiler mot bygget uten rettingen. Ukjent kurssteg svarte 200 under full e2e-kjøring fordi Next.js streamet siden før `notFound()`. Rettet med `web/proxy.ts`. KI-ens første forklaring (treghet, `test.slow()` i PR #102) var feil og er fjernet. UJ-1-testen velger scenario etter `POWER_LINE`.
+- #25 oppdatert: 4.4 og 4.7 krysset av. Igjen: 4.2 (#13), 4.5 (eierens beslutning), 5.3 (#87), 6.2 (#15).
+- Eierens telefonserver: KI-en bygde appen på nytt i `web/` mens den gamle serveren på port 3000 kjørte fra `web/.next/standalone`. Den gamle serveren mistet stilarket (500). KI-en fikk ikke lov til å stoppe en prosess den ikke hadde startet selv, og startet i stedet den nye bygget på port 3001 fra en egen kopi i scratchpad, så senere bygg ikke rører den.
+- Tester på `main` etter PR #109: pytest 618 bestått (1 xfail), vitest 372, e2e mot produksjonsbygget 178 bestått og 7 hoppet over (185), lint, format og tsc grønne. Docker-sjekken grønn på alle PR-ene.
 
 ### Åpne punkter
 - Telefon- og VoiceOver-testene (#91, #92 og skjermlesertestene per story): eieren.
@@ -40,3 +45,5 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - Eierens fagkontroll av innholdet (#46, #52, #55, #62, #71, #74) og #7 (Arbeidstilsynet).
 - Live-modus og evalen (#69, #83, #85, #87, #88): kjent etter levering.
 - Rydding i issues før levering (#96).
+- #25 punkt 4.5: skal «Avslutt økta» bekreftes med en dialog? Eierens beslutning.
+- Den gamle serveren på port 3000 kjører fortsatt med manglende stilark og bør stoppes av eieren. Bruk port 3001.
