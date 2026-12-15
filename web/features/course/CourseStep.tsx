@@ -44,7 +44,7 @@ export function CourseStep({
       </div>
 
       {/* role="list": Safari drops list semantics when list-style is none. */}
-      <ul role="list" className="grid gap-3 lg:grid-cols-3">
+      <ul role="list" className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         {step.keyValues.map((keyValue) => (
           <li key={keyValue.value}>
             <KeyValue value={keyValue.value} caption={keyValue.caption} />

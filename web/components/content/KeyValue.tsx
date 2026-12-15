@@ -8,8 +8,12 @@ export function KeyValue({
 }) {
   return (
     <div className="flex h-full flex-col gap-1 rounded-md bg-ground px-4 py-3">
-      <span className="font-serif text-number text-ink">{value}</span>
-      <span className="text-meta text-ink-secondary">{caption}</span>
+      <span className="font-serif text-number wrap-break-word text-ink">
+        {value}
+      </span>
+      <span className="text-meta wrap-break-word text-ink-secondary">
+        {caption}
+      </span>
     </div>
   );
 }
