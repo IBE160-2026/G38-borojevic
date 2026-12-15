@@ -1,0 +1,10 @@
+{
+  "DIAMETER_20_PLUS": {
+    "title": "Diameter 20 cm eller mer",
+    "body": "Treet på {diameterCm} cm er større enn de enkle tilfellene kurset handler om. Vurder en fagperson eller et kurs."
+  },
+  "BUILDING_OR_ROAD_IN_FALL_ZONE": {
+    "title": "Bygning eller vei i fallsonen",
+    "body": "Det er fare for skade på folk og eiendom. Det sikreste er å la en fagperson ta jobben."
+  }
+}
