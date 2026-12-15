@@ -1,0 +1,46 @@
+# Bygger og starter appen med Docker Compose, akkurat som README-en sier,
+# og kjører røyktesten mot den. Utviklingsmaskina har ikke Docker (#29),
+# så det er her Docker-veien blir verifisert.
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    name: docker compose up + røyktest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bygg og start (uten .env, altså Demo-modus)
+        run: docker compose up --build --detach --wait --wait-timeout 180
+
+      - name: Røyktest gjennom web på port 3000
+        run: bash scripts/docker/royktest.sh
+
+      - name: Ingen hemmeligheter i bildene
+        run: |
+          for svc in api web; do
+            id=$(docker compose ps -q "$svc")
+            if docker exec "$id" sh -c 'find / -xdev -name ".env" -not -path "/proc/*" 2>/dev/null' | grep -q .; then
+              echo "Fant en .env-fil i $svc-bildet"; exit 1
+            fi
+          done
+          echo "Ingen .env-filer i bildene."
+
+      - name: Logger fra containerne
+        if: always()
+        run: docker compose logs --no-color
+
+      - name: Stopp
+        if: always()
+        run: docker compose down
