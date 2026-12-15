@@ -2,7 +2,8 @@
 title: 'Story 6.2: Deviations and the AI-use record'
 type: 'chore'
 created: '2026-12-15'
-status: 'ready-for-dev'
+status: 'in-progress'
+baseline_revision: 'c30a7e889b0f426f2bb873148371e134bc56b210'
 review_loop_iteration: 0
 followup_review_recommended: false
 context: ['{project-root}/docs/avvik.md', '{project-root}/docs/prosess/README.md', '{project-root}/docs/prd-addendum.md', '{project-root}/docs/sprint-change-proposal-2026-12-13.md']
