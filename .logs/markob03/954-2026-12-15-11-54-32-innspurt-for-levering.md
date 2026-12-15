@@ -18,6 +18,9 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - > okey, from now on just do everything you can to finalize and clean up this application so that it is ready until 15 o´clock! remember to push and commit, communicate with the sub-agents, and the other tab of claude. dont ask questions and just run as bst as possible
 - > after 15 o´clock keep on going with polishing and fixing the app until you feel that it is good enough for a grade D or C, but most important, dont stop!
 - > just continue after 4.00pm
+- > do as much as you can until 23.59 wednesday 16.12.26! so dont stop running until that time, and plan it out so that you are not halfway through some work and then stopping, make it whole, and finish something you have started. but as said, plan it out so that as much as possible can be done until that time, and that it makes sense. is that ok? remember good quality
+- > remember to push and commit often to github
+- KI-ens plan for natta og onsdagen: hele blokker (branch, PR, gjennomgang, grønne tester, merge, logg), ingen ny kode etter onsdag 22:30, og en planlagt kontroll hver halvtime som starter neste blokk.
 - Eierens funn: på `/kurs` var ingen rad klikkbar (skjermbilde). KI-ens første mistanke var at serveren på nettverksadressen ikke leverte JavaScript. En sjekk i Chrome viste at alt virket der, og at Safari 15.6 på macOS 12 er eldre enn Next.js 16 støtter (16.4). Rettingen ble et varsel og en linje i README, ikke en endring i serveren.
 - Feil i KI-generert kode, rettet: testene for usynlige tegn ble skrevet med `\u`-escapes, men skriveverktøyet la inn de faktiske tegnene i kildekoden (ruff PLE2515 fanget det, PR #100). Varselet brukte først setState i en effekt, byttet til `useSyncExternalStore` (PR #102).
 - KI-en lukket #27 med en kommentar som sa at alle innholdsissuene var lukket. #7 er åpen, så kommentaren ble rettet.
@@ -46,6 +49,13 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - PR #115 (`fix/sikkerhet-docstrings`): docstringene i `api/app/safety/` stemmer med koden.
 - PR #116 (`fix/design-pussing`, underagent): gjennomgang av alle skjermene på 390 og 1280 px mot DESIGN.md og EXPERIENCE.md, skrevet i `docs/ux/gjennomgang-2026-12-15.md`. Rettet: radene i «Innhold» brøt rart på telefon, quiz og felthjelper brukte hele sidebredden på PC, overskriften i sikkerhetsporten lå skjevt, hold-ringen manglet omrisset fra DESIGN.md, boblene i svaret hadde feil farger, det røde i hard stopp sluttet etter knappene (`main` var ikke en flex-kolonne, en feil i tidligere KI-skrevet kode), og quizfremdriften så ut som nuller. Seks større ting er notert for eieren.
 - Skjermbildene i `docs/screenshots/` er laget på nytt med `npm run screenshot` mot det endelige bygget.
+- PR #118 (`fix/design-spec`, underagent): mini-stubben i toppen på quiz og felthjelper, mosefyll på riktig svar og stubben på quiz-låsen, slik EXPERIENCE.md og DESIGN.md sier.
+- PR #119 (`fix/sikkerhetshoder`): sikkerhetshoder på alle sider og alle `/api`-svar, og `X-Powered-By` er borte. KI-en antok først at hodene fra `next.config.ts` også gjaldt `/api`. E2e-testen viste at Next.js ikke legger dem på svar gjennom en rewrite, så `api` setter egne.
+- PR #120 (`fix/testdekning`): `pytest-cov` og `@vitest/coverage-v8`. Målingen fant at bildesjekken slapp gjennom et JPEG-hode den ikke kunne lese (Exif etter søppel). Nå 415. Nye tester for `lib/api` og bildeomkodingen. api 96 %, `web/lib` 92 %.
+- PR #121 (`docs/hurtigstart-sensor`): «Hurtigstart for sensor» i README med en snarvei rett til felthjelperen, en e2e-test som sjekker snarveien, og `architecture-explained.md` oppdatert med herdingen fra de siste dagene.
+- PR #122 (`fix/skjermleser`, underagent): 20 e2e-tester for skjermleser-semantikk på alle skjermene. Fant at låsen ble lest opp to ganger på bark- og kjerneraden. Kommentar på #41, #45, #48, #50, #65, #67 og #79.
+- PR #123 (`docs/avhengighetssjekk`): `npm audit` og `pip-audit`: 0 kjente sårbarheter.
+- Full e2e mot bygget av `main` etter PR #123 (212 tester): 204 bestått, 7 hoppet over, 1 feilet: hodetesten for `/api/health`, fordi `api` på port 8000 er den gamle prosessen fra morgenen, som KI-en ikke får starte på nytt. Samme test mot `api` fra `main` (port 8002) og et bygg som peker dit: 6 av 6 bestått. Altså 205 av 205 på `main`. Tester på `main`: pytest 633 (1 xfail), Vitest 397.
 - Full e2e mot bygget av `main` etter PR #116: 178 bestått, 7 hoppet over, 0 feilet.
 - Full e2e mot bygget av `main` etter PR #112: 178 bestått, 7 hoppet over, 0 feilet.
 - #96 lukket med en oversikt: alle åpne issues er nå `needs-owner` eller `kjent-etter-levering`.
