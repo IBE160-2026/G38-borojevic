@@ -126,7 +126,7 @@ Arrows are the only allowed dependency directions. `api` never calls `web`; adap
 
 - **Binds:** `web/lib/images`, `api` request validation, FR-11, PRD §5.2
 - **Prevents:** EXIF/GPS leaving the device, sideways photos, or oversized or non-image data reaching the AI.
-- **Rule:** `web` decodes with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encodes through a canvas to JPEG, max 1600 px long edge, quality about 0.8. There is no raw-file fallback: a photo that fails to re-encode is refused with a message. `api` checks JPEG magic bytes, rejects any APP1 Exif/XMP segment (`IMAGE_HAS_METADATA`), more than 1 image or over 8 MB of decoded bytes per request, and holds the bytes only in memory for the one adapter call.
+- **Rule:** `web` decodes with `createImageBitmap(file, { imageOrientation: "from-image" })` and re-encodes through a canvas to JPEG, max 1600 px long edge, quality about 0.8. There is no raw-file fallback: a photo that fails to re-encode is refused with a message. `api` checks JPEG magic bytes, rejects any APP1 Exif/XMP segment, and any APP13 (IPTC) or COM segment (`IMAGE_HAS_METADATA`; APP13 and COM added 2026-12-15, #25), more than 1 image or over 8 MB of decoded bytes per request, and holds the bytes only in memory for the one adapter call.
 
 ### AD-9 — Demo Mode is a scripted adapter, chosen once at startup
 
