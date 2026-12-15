@@ -196,7 +196,7 @@ export function LiveSession({
   return (
     <div data-testid="field-helper-session" className="flex flex-col">
       <SawOffStrip text={gate.strip} />
-      <div className="mx-auto flex w-full max-w-page flex-col gap-5 px-margin-mobile py-7 wrap-break-word lg:px-6">
+      <div className="mx-auto flex w-full max-w-reading flex-col gap-5 px-margin-mobile py-7 wrap-break-word">
         <h1
           ref={heading}
           tabIndex={-1}

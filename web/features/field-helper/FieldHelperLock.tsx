@@ -31,7 +31,7 @@ export function FieldHelperLock({
   return (
     <div
       data-testid="field-helper-lock"
-      className="mx-auto flex w-full max-w-page flex-col gap-5 px-margin-mobile py-7 wrap-break-word lg:px-6"
+      className="mx-auto flex w-full max-w-reading flex-col gap-5 px-margin-mobile py-7 wrap-break-word"
     >
       <h1 className="font-serif text-heading-1 text-ink">Felthjelper</h1>
       <div className="flex w-full max-w-[200px] justify-center self-center lg:self-start">

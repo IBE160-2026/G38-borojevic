@@ -39,7 +39,11 @@ export function AppShell({
         Hopp til innholdet
       </a>
       <Header backLink={backLink} navItems={navItems} />
-      <main id="innhold" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main
+        id="innhold"
+        tabIndex={-1}
+        className="flex flex-1 flex-col focus:outline-none"
+      >
         {children}
       </main>
       <Footer />

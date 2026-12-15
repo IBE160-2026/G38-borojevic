@@ -97,7 +97,7 @@ export function HardStopScreen({
       data-testid="hard-stop-screen"
       className="flex flex-1 flex-col bg-stop text-on-stop"
     >
-      <div className="mx-auto flex w-full max-w-page flex-col gap-6 px-margin-mobile py-7 wrap-break-word lg:px-6">
+      <div className="mx-auto flex w-full max-w-reading flex-col gap-6 px-margin-mobile py-7 wrap-break-word">
         <LiveRegion politeness="assertive" visuallyHidden={false}>
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-4">
