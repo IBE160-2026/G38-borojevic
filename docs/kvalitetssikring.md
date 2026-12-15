@@ -225,7 +225,7 @@ Målt 2026-12-16 på `main` med `uv run pytest --cov=app` og `npx vitest run --c
 
 | Del | Dekning (linjer) | Kommentar |
 |---|---|---|
-| `api/app` totalt | 96 % | 632 tester. Sikkerhetsreglene (`app/safety/`: fakta, regler, forhåndssjekk, etterbehandling, guard) er 100 %. Det som mangler, er feilgrener i evalen (`app/evals/run.py`, trenger ekte nøkkel) og noen grener i OpenRouter-adapteren |
+| `api/app` totalt | 96 % | 633 tester. Sikkerhetsreglene (`app/safety/`: fakta, regler, forhåndssjekk, etterbehandling, guard) er 100 %. Det som mangler, er feilgrener i evalen (`app/evals/run.py`, trenger ekte nøkkel) og noen grener i OpenRouter-adapteren |
 | `api/app/core/images.py` | 97 % (fra 85 %) | Nye tester for fyllbytes, frittstående markører og metadata bak ufarlige segmenter. Målingen fant at et hode med søppel der et segment skulle stått, ble sluppet gjennom. Det avvises nå med 415 (fail closed) |
 | `web/lib` (logikken: innhold, fremgang, quiz, api-klient, bilder) | 92 % | `lib/content` 98 %, `lib/progress` 96 %, `lib/quiz` 99 %. `lib/api` gikk fra 9 % til 53 % med tester for feilkonvolutten, ufullstendige svar (AR25), avbrudd og nede api (AD-12). Resten er en React-hook som e2e dekker. Bildeomkodingen (AR16) er testet med falsk canvas |
 | `web` totalt (Vitest) | 58 % | Sider og komponenter dekkes av de 191 e2e-testene i Playwright (axe, 360/320 px og 200 % tekst, tastatur, sikkerhetshoder, hele demo-flyten), ikke av Vitest. Playwright måler ikke dekning her |
