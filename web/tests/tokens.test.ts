@@ -210,6 +210,18 @@ describe("contrast pairs (WCAG AA, 4.5:1)", () => {
     ["signal-text", "signal-tint"],
     ["on-moss", "signal"],
     ["on-stop", "stop"],
+    // Story 6.1: pairs for surfaces S0 to S12 that were not listed above.
+    ["ink", "ochre"],
+    ["ink", "signal-tint"],
+    ["ink-secondary", "surface"],
+    ["ink-secondary", "meadow"],
+    ["ink-secondary", "path-sand"],
+    ["moss-deep", "meadow"],
+    ["moss-deep", "path-sand"],
+    ["on-moss", "moss-deep"],
+    ["on-moss", "bark"],
+    ["signal-text", "surface"],
+    ["signal-text", "ground"],
   ])("%s on %s", (fg, bg) => {
     const ratio = contrast(token(`--color-${fg}`), token(`--color-${bg}`));
     expect(ratio).toBeGreaterThanOrEqual(4.5);
