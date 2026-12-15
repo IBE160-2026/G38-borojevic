@@ -25,3 +25,37 @@ test.describe("without JavaScript", () => {
     await expect(notice).toContainText("Safari 16.4");
   });
 });
+
+test("a new browser on a slow connection does not see the notice (#127)", async ({
+  page,
+}) => {
+  // Hold every script back for 6 s: React hydrates late, after the 4 s delay.
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 6_000));
+    await route.continue();
+  });
+  await page.goto("/kurs", { waitUntil: "commit" });
+  await page.waitForTimeout(5_000);
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-moderne-nettleser",
+    "",
+  );
+  await expect(page.getByTestId("old-browser-notice")).toBeHidden();
+});
+
+test("an old browser whose scripts fail still sees the notice", async ({
+  page,
+}) => {
+  // Fake an old browser: no color-mix() support, and the app's scripts fail.
+  await page.addInitScript(() => {
+    CSS.supports = () => false;
+  });
+  await page.route("**/_next/static/**/*.js", (route) => route.abort());
+  await page.goto("/kurs");
+  await expect(page.locator("html")).not.toHaveAttribute(
+    "data-moderne-nettleser",
+  );
+  await expect(page.getByTestId("old-browser-notice")).toBeVisible({
+    timeout: 6_000,
+  });
+});
