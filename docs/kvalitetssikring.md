@@ -170,3 +170,25 @@ Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts e2e/axe
 ### Funn
 
 Axe-kjøringen 2026-12-15 fant at sagstripa (S7–S10) lå utenfor alle landemerker. Rettet i `web/features/field-helper/SawOffStrip.tsx`, og `field-helper.spec.ts` sjekker nå landemerket. Gjennomgangen fra Story 6.1 fant ellers ingen funn som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i nettleser-testen og er ikke en feil i appen. Verktøyet som ble brukt er Chromium (Chrome), ikke Safari på iOS.
+
+## KI-ens førstegjennomgang av innholdet (2026-12-15)
+
+Dagen før levering leste KI-en (Claude Code) kurset, spørsmålsbanken, demosvarene og sikkerhetstekstene mot hverandre og mot `kilder.md`. Dette er en førstegjennomgang, ikke eierens kontroll. Tabellene over fylles fortsatt ut av eieren (#46, #52, #55, #62, #71, #74).
+
+**Rettet:**
+
+| Hvor | Hva var galt | Rettet til |
+|---|---|---|
+| Ring 10 (#56) | Kurset sa ikke hva du gjør hvis noen blir skadet | Ny kilde HN-113 (Helsenorge) og én setning: ring 113 når det står om liv og helse, ellers legevakten på 116 117 |
+| `q-regler-004` | Riktig svar sa «bare Bærum» ber folk unngå felling i hekketiden. Kurset bruker Bærum som et lokalt eksempel, og BERGEN ber om det samme | «Nei, men noen kommuner, for eksempel Bærum, …». Forklaringen nevner Bærum som lokalt eksempel |
+| `q-regler-001`, `q-regler-002` | Naboen ble omtalt som «han» | Kjønnsnøytralt |
+| Hard stopp `HOLLOW_OAK` | Tittelen «Mulig hul eik» vises også for en eik på 63 cm eller mer som ikke er hul (scenario 13) | «Eik som kan være utvalgt naturtype», samme ord som ring 11 |
+| `saw-running-phrases.json` (#71) | «sagen er i gang», «motoren er startet» og «på tomgang» ga ikke hard stopp | Lagt til «i gang»- og «startet»-varianter og «på tomgang». Bare scenario 9 og 14 treffer |
+| `forbidden-phrases.json` (#71) | Manglet flere måter å si «trygt» på | Lagt til «trygt nok», «sikkert å felle», «ufarlig», «ingen fare» og «klar til å felle» |
+
+**Lest uten funn:** kurstekstene i ring 1–13 stemmer med Innhold-linjene i `kursplan.md`. De andre 54 quizspørsmålene har riktig svar etter kursteksten, og regnestykkene (18 m → 36 m, 30 cm → 6–7,5 cm felleskår og 3–4,5 cm brytekant, 15 m → 5 m etter grannelova) stemmer. Ingen demosvar godkjenner en felling, og scenario 15 ber brukeren sjekke med kommunen uten juridisk vurdering.
+
+**Små ting eieren kan vurdere (ikke rettet):**
+- Demosvaret i scenario 1 sier «fallsonen på to trelengder fri for folk og ting». Kurset sier bare at andre ikke skal være nærmere enn 2 trelengder.
+- Demosvaret i scenario 6 sier «hjelm med visir og hørselvern». Kurset sier «visir eller vernebriller», og at hørselvern kan droppes med batterisag.
+- Demosvarene bruker «saga», kurset «sagen».
