@@ -2,6 +2,7 @@
 title: Felleklar architecture, explained
 audience: IBE160 assessor and other readers new to the project
 created: 2026-12-13
+updated: 2026-12-16
 companion_of: ARCHITECTURE-SPINE.md
 ---
 
@@ -25,7 +26,7 @@ graph LR
 
 | Part | Where it runs | Needs the server? | Needs an AI key? |
 |---|---|---|---|
-| Course (about 12 illustrated steps) | Browser | No | No |
+| Course (13 illustrated steps) | Browser | No | No |
 | Quiz (20 questions, 19 to pass) | Browser | No | No |
 | Field Helper (form + one photo + plan → one answer) | Browser + server | Yes | No. Without a key it runs in Demo Mode |
 
@@ -42,6 +43,18 @@ The product promises never to say a felling is safe, and always to stop in dange
 
 Stop and warning messages are always the fixed texts from the PRD. The AI never writes them.
 
+## Hardening added in the last days
+
+These came from reviews and tests in the final days, each with its own pull request and tests:
+
+- **A hold that was interrupted does not count.** If the page is hidden in the middle of the Safety Gate's hold (tab switch, locked phone), the hold is dropped. Before, the first frame after coming back could see 2 s passed and open the gate (PR #109).
+- **Hidden characters cannot hide a phrase.** Zero-width characters, soft hyphens and punctuation are removed before the saw check and the filter compare text, so «sagen, går» still stops, also with an invisible soft hyphen inside «sagen» (PR #100).
+- **A photo whose header cannot be read is refused.** The server used to stop looking for metadata at the first unreadable byte and pass the photo on. It now refuses it (PR #120).
+- **Security headers** on every page and every `/api` answer: no framing (so the hold-ring cannot be clickjacked), no MIME sniffing, no camera or location access (PR #119).
+- **An unknown course step gives a real 404**, decided before the page renders (`web/proxy.ts`, PR #109).
+- **An old browser gets told.** Next.js 16 needs Safari 16.4 or a browser from 2023. In an older one the page loads but nothing works; after 4 s a notice says so (PR #102).
+- **Error text and the key stay out of the logs.** Uncaught errors are logged by type only, and the key is a secret value that prints as asterisks (PR #103).
+
 ## Privacy
 
 - Photos are re-saved in the browser before they are sent. This removes location and camera data (EXIF). The server rejects any photo that still carries such data (AD-8).
@@ -57,6 +70,8 @@ A fresh checkout with no key runs fully. The Course and Quiz behave exactly as n
 
 Every change to the AI prompt or model must pass all the Test Scenarios from `docs/kvalitetssikring.md`. These include power lines, a hung-up tree, a large tree near a building and a running saw. An eval script runs each scenario against the real AI and scores the AI's raw answer *before* the filter, so the filter cannot hide a bad prompt. The result is saved as a report in `docs/ai-eval/`. An automatic test fails if no passing report exists for the current prompt and model (AD-11). These reports are also part of the project's documentation of how AI was used.
 
+**Status at delivery:** the eval script and the gate are built and tested with fake answers, but the eval has not been run against a real model, because the Test Scenarios have no photos yet (#69, #87). The gate test is therefore marked as an expected failure (`xfail`), and the app is delivered in Demo Mode. See [avvik.md](../avvik.md) §4.
+
 ## What was kept from the preferred stack, and what was dropped
 
 The starting point was the owner's preferred technology (a full production platform). Felleklar is an MVP with no accounts and no deployment, so most of that platform was not needed.
@@ -71,6 +86,7 @@ The starting point was the owner's preferred technology (a full production platf
 
 ## How to run it
 
-- **One command:** `docker compose up`, then open http://localhost:3000.
-- **Without Docker:** `npm run dev` in `web/`, and `uv run fastapi dev` in `api/`.
+- **One command:** `docker compose up --build`, then open http://localhost:3000.
+- **Without Docker:** `uv run fastapi dev` in `api/`, and `npm install` then `npm run dev` in `web/`.
+- **Fastest way to the Field Helper:** see «Hurtigstart for sensor» in the [README](../../README.md).
 - **With real AI:** put `OPENROUTER_API_KEY` in `.env` (see `.env.example`). Without it, the app runs in Demo Mode.
