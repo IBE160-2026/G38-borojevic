@@ -260,6 +260,7 @@ Slik ser repoet ut etter Epic 2. Mappene vokser med hver epic.
 | Epics og stories (byggeplanen) | [docs/epics.md](docs/epics.md) |
 | Kvalitetssikring av fagstoff og KI-svar | [docs/kvalitetssikring.md](docs/kvalitetssikring.md) |
 | Beslutninger og gjennomganger | [docs/prosess/](docs/prosess/README.md) |
+| Avvik fra planen (brief, PRD, kutt) | [docs/avvik.md](docs/avvik.md) |
 | Leveransekrav for del 1 | [docs/leveransekrav.md](docs/leveransekrav.md) |
 
 ## Slik bruker vi KI
