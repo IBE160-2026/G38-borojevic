@@ -2,7 +2,7 @@
 title: 'Story 6.2: Deviations and the AI-use record'
 type: 'chore'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_revision: 'c30a7e889b0f426f2bb873148371e134bc56b210'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -64,8 +64,41 @@ deferred: []
 
 ## Review Triage Log
 
+### 2026-12-15 — Review pass
+- verdicts: 15 rows from 23 reported findings (Blind Hunter 8, Edge Case Hunter 15; duplicates merged into one row) — high 0, medium 0, low 9, false 6, maybe-false 0
+- findings:
+  - `[low]` `patch` BH+EC: cuts 4–5 had an empty date and weak source — set "ikke tatt", added proposal §6 as source, noted cut 4 depends on #87.
+  - `[low]` `patch` BH: "lint and tests before every push" unbacked by CI — reworded as a local rule and added a process deviation row in avvik.md §5.
+  - `[low]` `patch` EC: Story 5.2 row said "three fixes" but named one — all three now named.
+  - `[low]` `patch` EC: Story 3.3 counts did not add up — verdict split from the triage log added.
+  - `[low]` `patch` BH: question bank called "håndskrevet" — now says AI drafted and owner checks against sources (#62).
+  - `[false]` `reject` BH: "31 stories" vs "9 of 30" inconsistent — both quoted from their sources (proposal §1, log 977) at different dates.
+  - `[false]` `reject` BH+EC: owner approval of #59 unverifiable — PR #59 body states it.
+  - `[false]` `reject` EC: spec status lags (`in-progress`) — transient commit state, fixed by step 4.
+  - `[false]` `reject` EC: relative links unchecked — all cited logs, scripts and docs verified to exist with `ls`.
+  - `[false]` `reject` EC: xfail claim — `api/tests/test_evals.py:236` has `pytest.xfail`.
+  - `[false]` `reject` EC/BH: "only workflow is docker.yml" unverified — `ls .github/workflows` shows only docker.yml.
+  - `[low]` `reject` BH: README heading says "etter Epic 2", other leveransekrav rows stale, no prompt excerpts or model names — README and leveransekrav rework belong to Story 6.3, outside this story's AC.
+  - `[low]` `reject` BH: AI-use account misses the planning phase — it is already covered by the existing "Slik ble hvert dokument laget" and overview sections.
+  - `[low]` `reject` EC: eval and cut 4 text goes stale if #87 runs — recorded as dated state; the owner updates it with the report.
+  - `[low]` `reject` EC: 4.3 row should list each Hard Stop test — detail is in PR #75 and spec 4.3.
+
 ## Verification
 
 **Commands:**
 - `npx --yes markdown-link-check` is not required; instead a script checks that every relative link in `docs/avvik.md`, `docs/prosess/README.md` and the README row resolves -- expected: no missing file.
 - `gh pr view <n>` for each PR number cited -- expected: exists.
+
+## Auto Run Result
+
+Status: done
+
+**Summary.** `docs/avvik.md` is complete in five sections (brief vs PRD, dated PRD/architecture changes, the #14 scope change, fallback cuts 1–5 with dates and which were not taken, process deviations). The README and `docs/leveransekrav.md` link to it. `docs/prosess/README.md` keeps its rows and adds five build examples plus sections on AI in development, testing and QA with links to logs, PR comments and `docs/ai-eval/`. #22 was closed with a comment and #15 got a comment.
+
+**Files.** `docs/avvik.md`, `docs/prosess/README.md`, `README.md`, `docs/leveransekrav.md`, this spec.
+
+**Review.** Blind Hunter and Edge Case Hunter ran. Patches: 5 low. Deferred: none. Rejected: 10 (see triage log). Follow-up review recommended: false.
+
+**Verification.** Cited files exist (`ls`), cited PR and issue numbers exist (checked by the implementer with `gh`), `xfail` claim and the single workflow checked in the repo. No code changed, so lint and tests were not affected.
+
+**Residual risks.** `docs/ai-eval/` has no report yet (#87), so the eval claims are marked as not run. The "not taken" status of cut 4 depends on #87. The README heading "etter Epic 2" and other stale README rows belong to Story 6.3.

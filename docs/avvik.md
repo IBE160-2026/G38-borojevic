@@ -43,8 +43,8 @@ Endringsforslaget §6 satte opp fem kutt i rekkefølge, til bruk bare hvis et ko
 | 1 | 2026-12-14 | Story 3.7 (bevegelse i quizen og dra-og-slipp på rekkefølgekort). ▲/▼-knappene virker, og skjermene byttes uten animasjon. README-delen om quizen er flyttet til Story 6.3. | Tatt | PR #53 |
 | 2 | 2026-12-14 | Bevegelse i Story 4.7 (zoom, inn-glidning, advarsler som faller inn). Alle skjermbytter er umiddelbare. Playwright-testene står. | Tatt | PR #53 |
 | 3 | 2026-12-14 | Story 3.5 (velg riktig bilde). Quizen har flervalg og rekkefølge. FR-5 er fortsatt oppfylt med flere spørsmålstyper. | Tatt | PR #53 |
-| 4 | | Epic 5 (tilbake til bare demo). | Ikke tatt. Epic 5 er bygd, og eieren ville beholde live-modus. Evalen er ikke kjørt ennå (#87). | PR #53, #87 |
-| 5 | | Kursinnholdet (Story 2.5–2.6) ned til briefens reservesett. | Ikke tatt. Kurset har alle 13 ringer. | PR #53 |
+| 4 | ikke tatt | Epic 5 (tilbake til bare demo). | Ikke tatt. Epic 5 er bygd, og eieren ville beholde live-modus. Evalen er ikke kjørt ennå (#87), så kutt 4 er ikke utelukket før levering. | PR #53 («Epic 5 og kursinnholdet beholdes»), #87, [endringsforslaget §6](sprint-change-proposal-2026-12-13.md) |
+| 5 | ikke tatt | Kursinnholdet (Story 2.5–2.6) ned til briefens reservesett. | Ikke tatt. Kurset har alle 13 ringer. | PR #53, [endringsforslaget §6](sprint-change-proposal-2026-12-13.md) |
 
 Kutt 1–3 ble tatt samme dag, 2026-12-14 kl. 17:33, etter at 9 av 30 stories var merget og resten ville tatt omtrent 50–55 timer. KI-en foreslo å vente til etter Epic 3, men eieren ville kutte med en gang. Det står i [sesjonsloggen](../.logs/markob03/977-2026-12-14-17-33-07-kutt-for-tid.md).
 
@@ -55,4 +55,5 @@ Kutt 1–3 ble tatt samme dag, 2026-12-14 kl. 17:33, etter at 9 av 30 stories va
 | 2026-12-14 | Fristen for storyene ble flyttet til tirsdag 2026-12-15 kl. 15:00. | Eierens beslutning for å få tid til Epic 6 og arbeidet etter storyene før levering onsdag. | PR #59 |
 | 2026-12-14 | Kodegjennomgangen i den autonome kjøringen bruker to av fire lag: Blind Hunter og Edge Case Hunter. Verification Gap og Intent Alignment er slått av. Lint, tester og spec-ens Verification kjører som før. PR-kommentaren sier hvilke lag som kjørte. | Tid. Endringen svekker gjennomgangen og ble derfor stoppet av Claude Codes sikkerhetssjekk, til eieren godkjente den. | PR #59 |
 | 2026-12-15 | Docker-oppskriften ble verifisert i CI og ikke på en maskin med Docker (#29 er lukket). Verifiseringen fant at `content/` manglet i api-bildet. | Utviklingsmaskinen har macOS 12 og kan ikke kjøre Docker Desktop. GitHub Actions bygger og starter med `docker compose up --build --wait` og kjører en røyktest. Live-modus via Docker er ikke prøvd. | PR #89, #29 |
+| 2026-12-15 | Lint og tester kjøres lokalt før hver push, ikke i en GitHub-arbeidsflyt. Den eneste arbeidsflyten er `docker.yml`. | Tid. Regelen står i `CLAUDE.md`, og kodegjennomgangen i PR-en skal bekrefte at kjøringen var grønn. | PR #89, `CLAUDE.md` |
 | 2026-12-15 | KI-evalen av felthjelperen (`felleklar-eval`) er bygd, men ikke kjørt mot ekte KI. Det finnes ingen rapport i `docs/ai-eval/` ennå. Porten i `api/tests/test_evals.py` er `xfail` til rapporten finnes. | Eieren må velge modell og kjøre evalen (nøkkel med kreditt). Bildene til scenarioene mangler også (#69). | #87, #69 |
