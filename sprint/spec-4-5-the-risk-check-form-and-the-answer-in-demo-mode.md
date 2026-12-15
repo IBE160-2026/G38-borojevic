@@ -2,7 +2,7 @@
 title: 'Story 4.5: The risk-check form and the answer in Demo Mode'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_revision: 'c0cf7691134510c42d72a3df5ec9d0eef714da52'
 review_loop_iteration: 0
 followup_review_recommended: false

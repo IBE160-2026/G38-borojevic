@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-import { LiveRegion } from "@/components/ui";
-import { useRunMode } from "@/lib/api/mode";
-import type { SafetyGate as SafetyGateText } from "@/lib/content/schemas";
+import { LiveRegion, Button, Notice } from "@/components/ui";
+import { useRunMode, useRunModeResult } from "@/lib/api/mode";
+import type {
+  RiskCheckForm,
+  SafetyGate as SafetyGateText,
+  SafetyTexts,
+  Scenario,
+} from "@/lib/content/schemas";
 import { fieldHelperUnlocked, useProgress } from "@/lib/progress";
 
+import { DemoSession } from "./DemoSession";
 import { FieldHelperLock } from "./FieldHelperLock";
 import { SafetyGate } from "./SafetyGate";
 import { SawOffStrip } from "./SawOffStrip";
@@ -21,10 +27,16 @@ import { newSessionId } from "./session";
 export function FieldHelper({
   stepIds,
   gate,
+  scenarios,
+  form,
+  texts,
 }: {
   /** Course step ids in `order`. */
   stepIds: string[];
   gate: SafetyGateText;
+  scenarios: Scenario[];
+  form: RiskCheckForm;
+  texts: SafetyTexts;
 }) {
   const progress = useProgress();
   const mode = useRunMode();
@@ -52,11 +64,32 @@ export function FieldHelper({
       <FieldHelperLock progress={progress} stepIds={stepIds} mode={mode} />
     );
   }
-  return <Session key={sessionId ?? "new"} gate={gate} />;
+  return (
+    <Session
+      key={sessionId ?? "new"}
+      gate={gate}
+      scenarios={scenarios}
+      form={form}
+      texts={texts}
+      onNewSession={() => setSessionId(newSessionId())}
+    />
+  );
 }
 
 /** One Field Helper session. `confirmed` lives here and nowhere else. */
-function Session({ gate }: { gate: SafetyGateText }) {
+function Session({
+  gate,
+  scenarios,
+  form,
+  texts,
+  onNewSession,
+}: {
+  gate: SafetyGateText;
+  scenarios: Scenario[];
+  form: RiskCheckForm;
+  texts: SafetyTexts;
+  onNewSession: () => void;
+}) {
   const [confirmed, setConfirmed] = useState(false);
   const [said, setSaid] = useState("");
 
@@ -64,7 +97,13 @@ function Session({ gate }: { gate: SafetyGateText }) {
     <>
       <LiveRegion>{said}</LiveRegion>
       {confirmed ? (
-        <SessionStarted gate={gate} />
+        <AfterGate
+          gate={gate}
+          scenarios={scenarios}
+          form={form}
+          texts={texts}
+          onNewSession={onNewSession}
+        />
       ) : (
         <SafetyGate
           gate={gate}
@@ -80,28 +119,54 @@ function Session({ gate }: { gate: SafetyGateText }) {
 }
 
 /**
- * The session after the gate: the saw-off strip first, pinned. The risk form
- * and the answer come in Stories 4.5 and 4.6.
+ * After the gate the mode decides, and it comes from `/api/status` only
+ * (AD-12): not known yet shows nothing, a failed call is an error state, never
+ * Demo Mode. Live mode arrives with Story 5.2.
  */
-function SessionStarted({ gate }: { gate: SafetyGateText }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  // The ring that was held is gone: move focus to where the session starts.
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-  }, []);
-
+function AfterGate({
+  gate,
+  scenarios,
+  form,
+  texts,
+  onNewSession,
+}: {
+  gate: SafetyGateText;
+  scenarios: Scenario[];
+  form: RiskCheckForm;
+  texts: SafetyTexts;
+  onNewSession: () => void;
+}) {
+  const mode = useRunModeResult();
+  if (mode === undefined) return null;
+  if (mode === "demo") {
+    return (
+      <DemoSession
+        gate={gate}
+        scenarios={scenarios}
+        form={form}
+        texts={texts}
+        onNewSession={onNewSession}
+      />
+    );
+  }
   return (
-    <div data-testid="field-helper-session" className="flex flex-col">
+    <div className="flex flex-col">
       <SawOffStrip text={gate.strip} />
-      <div className="mx-auto flex w-full max-w-page flex-col gap-5 px-margin-mobile py-7 wrap-break-word lg:px-6">
-        <h1
-          ref={heading}
-          tabIndex={-1}
-          className="font-serif text-heading-1 text-ink focus:outline-none"
-        >
-          Felthjelper
-        </h1>
-        <p className="max-w-reading text-body text-ink">Økta er startet.</p>
+      <div
+        data-testid="field-helper-session"
+        className="mx-auto flex w-full max-w-page flex-col items-start gap-5 px-margin-mobile py-7 lg:px-6"
+      >
+        <h1 className="font-serif text-heading-1 text-ink">Felthjelper</h1>
+        {mode === null ? (
+          <>
+            <p data-testid="status-error" className="max-w-reading text-body">
+              Vi får ikke kontakt med tjenesten akkurat nå.
+            </p>
+            <Button onClick={() => window.location.reload()}>Prøv igjen</Button>
+          </>
+        ) : (
+          <Notice>Live-modus er ikke koblet til ennå.</Notice>
+        )}
       </div>
     </div>
   );

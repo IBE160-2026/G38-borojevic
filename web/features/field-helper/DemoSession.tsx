@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import { setDemoScenario } from "@/components/layout/demo-scenario";
+import type {
+  RiskCheckForm as RiskCheckFormContent,
+  SafetyGate as SafetyGateText,
+  SafetyTexts,
+  Scenario,
+} from "@/lib/content/schemas";
+
+import { AnswerView, ErrorView, PlanBubble, WaitingBubble } from "./AnswerView";
+import { buildRequest } from "./checkRun";
+import { RiskCheckForm } from "./RiskCheckForm";
+import { SawOffStrip } from "./SawOffStrip";
+import { ScenarioChooser } from "./ScenarioChooser";
+import { newSessionId } from "./session";
+import { useCheckRun } from "./useCheckRun";
+
+/**
+ * The session after the gate in Demo Mode (S12, S8, S9): the saw-off strip
+ * first, pinned, then the chooser, the pre-filled form and the answer. Picking
+ * a scenario starts a new `sessionId`; the header shows its number.
+ */
+export function DemoSession({
+  gate,
+  scenarios,
+  form,
+  texts,
+  onNewSession,
+}: {
+  gate: SafetyGateText;
+  scenarios: Scenario[];
+  form: RiskCheckFormContent;
+  texts: SafetyTexts;
+  onNewSession: () => void;
+}) {
+  const [picked, setPicked] = useState<{
+    scenario: Scenario;
+    sessionId: string;
+  } | null>(null);
+  const { state, start } = useCheckRun();
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  const screen = picked === null ? "chooser" : state.phase;
+  // The ring that was held is gone, and every screen change is an instant
+  // swap: put focus on the heading of the new screen.
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [screen]);
+
+  const number = picked?.scenario.number ?? null;
+  useEffect(() => {
+    setDemoScenario(number);
+    return () => setDemoScenario(null);
+  }, [number]);
+
+  const send = () => {
+    if (picked) start(buildRequest(picked.sessionId, picked.scenario));
+  };
+
+  return (
+    <div data-testid="field-helper-session" className="flex flex-col">
+      <SawOffStrip text={gate.strip} />
+      <div className="mx-auto flex w-full max-w-page flex-col gap-5 px-margin-mobile py-7 wrap-break-word lg:px-6">
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="font-serif text-heading-1 text-ink focus:outline-none"
+        >
+          Felthjelper
+        </h1>
+        {picked === null && (
+          <ScenarioChooser
+            scenarios={scenarios}
+            onPick={(scenario) =>
+              setPicked({ scenario, sessionId: newSessionId() })
+            }
+          />
+        )}
+        {picked !== null && state.phase === "idle" && (
+          <RiskCheckForm
+            content={form}
+            form={picked.scenario.form}
+            scenario={picked.scenario}
+            editable={false}
+            onSend={send}
+          />
+        )}
+        {picked !== null && state.phase === "waiting" && (
+          <>
+            <PlanBubble text={picked.scenario.planText} />
+            <WaitingBubble slow={state.slow} onRetry={send} />
+          </>
+        )}
+        {picked !== null && state.phase === "error" && (
+          <>
+            <PlanBubble text={picked.scenario.planText} />
+            <ErrorView onRetry={send} />
+          </>
+        )}
+        {picked !== null && state.phase === "answer" && (
+          <AnswerView
+            planText={picked.scenario.planText}
+            response={state.response}
+            texts={texts}
+            demo
+            onNewSession={onNewSession}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

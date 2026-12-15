@@ -2,21 +2,36 @@ import type { Metadata } from "next";
 
 import { AppShell, BackLink } from "@/components/layout";
 import { FieldHelper } from "@/features/field-helper/FieldHelper";
-import { loadCourse, loadSafetyGate } from "@/lib/content";
+import {
+  loadCourse,
+  loadRiskCheckForm,
+  loadSafetyGate,
+  loadSafetyTexts,
+  loadScenarios,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Felthjelper – Felleklar",
 };
 
-// Static: the step ids and the gate text are read at build time. Whether the
+// Static: the step ids, the gate text, the form and the scenarios are read at build time. Whether the
 // page is locked, and which session it shows, comes from this browser (S6, S7).
 export default function FieldHelperPage() {
   const stepIds = loadCourse().map((step) => step.id);
   const gate = loadSafetyGate();
+  const form = loadRiskCheckForm();
+  const texts = loadSafetyTexts();
+  const scenarios = loadScenarios();
 
   return (
     <AppShell backLink={<BackLink href="/kurs" label="Innhold" />}>
-      <FieldHelper stepIds={stepIds} gate={gate} />
+      <FieldHelper
+        stepIds={stepIds}
+        gate={gate}
+        scenarios={scenarios}
+        form={form}
+        texts={texts}
+      />
     </AppShell>
   );
 }

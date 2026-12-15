@@ -25,8 +25,16 @@ function loadMode(): Promise<RunMode | null> {
  * never a guessed mode.
  */
 export function useRunMode(): RunMode | null {
+  return useRunModeResult() ?? null;
+}
+
+/**
+ * Like useRunMode, but tells "still loading" (undefined) from "api is down"
+ * (null), so a page can show an error state instead of a guessed mode (AD-12).
+ */
+export function useRunModeResult(): RunMode | null | undefined {
   // knownMode is undefined during SSR and hydration, so markup matches.
-  const [mode, setMode] = useState<RunMode | null>(knownMode ?? null);
+  const [mode, setMode] = useState<RunMode | null | undefined>(knownMode);
 
   useEffect(() => {
     if (knownMode !== undefined) return;

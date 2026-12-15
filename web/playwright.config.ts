@@ -30,7 +30,8 @@ export default defineConfig({
   // Start both servers; web reaches api through the /api rewrite.
   webServer: [
     {
-      command: "uv run fastapi run --port 8000",
+      // An empty key beats .env: e2e always runs api in Demo Mode (FR-16).
+      command: "OPENROUTER_API_KEY= uv run fastapi run --port 8000",
       cwd: "../api",
       url: "http://localhost:8000/api/health",
       reuseExistingServer: !process.env.CI,

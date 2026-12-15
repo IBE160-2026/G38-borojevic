@@ -1,0 +1,65 @@
+import type { CheckRequest, CheckResponse, ScenarioFacts } from "@/lib/api";
+import type { Scenario, SafetyTexts } from "@/lib/content/schemas";
+
+/** "Dette tar lengre tid enn vanlig." shows at 30 s; the call is aborted at 55 s. */
+export const SLOW_MS = 30_000;
+export const ABORT_MS = 55_000;
+
+export const WAITING_TEXT = "Felthjelperen leser bildene …";
+export const SLOW_TEXT = "Dette tar lengre tid enn vanlig.";
+export const ERROR_TEXT = "Felthjelperen svarte ikke. Ingen bilder er lagret.";
+
+/** Where one check stands. `answer` is only ever a complete api response. */
+export type CheckState =
+  | { phase: "idle" }
+  | { phase: "waiting"; slow: boolean }
+  | { phase: "answer"; response: CheckResponse }
+  | { phase: "error" };
+
+/**
+ * The Demo Mode request (AR17): the scenario's form as `knownFacts`, its plan
+ * text, and no images (a photo is sent from Story 5.2 only).
+ */
+export function buildRequest(
+  sessionId: string,
+  scenario: Scenario,
+): CheckRequest {
+  return {
+    sessionId,
+    scenarioId: scenario.id,
+    planText: scenario.planText,
+    images: [],
+    knownFacts: scenario.form as ScenarioFacts,
+  };
+}
+
+/** Fills the one placeholder safety texts may hold, `{diameterCm}`. */
+export function fillText(body: string, diameterCm: number | null): string {
+  return body.replaceAll(
+    "{diameterCm}",
+    diameterCm === null ? "ukjent" : String(diameterCm),
+  );
+}
+
+export type SafetyLine = { code: string; title: string; body: string };
+
+/**
+ * Hard Stop or Warning texts by code, from content and never from the answer.
+ * A code without a text still shows, by its code, so a stop is never hidden.
+ */
+export function safetyLines(
+  codes: readonly string[],
+  texts: SafetyTexts["hardStops"] | SafetyTexts["warnings"],
+  diameterCm: number | null,
+): SafetyLine[] {
+  return codes.map((code) => {
+    const text = texts[code];
+    return text
+      ? {
+          code,
+          title: fillText(text.title, diameterCm),
+          body: fillText(text.body, diameterCm),
+        }
+      : { code, title: code, body: "" };
+  });
+}

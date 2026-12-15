@@ -1,0 +1,77 @@
+{
+  "fields": [
+    {
+      "key": "diameterCm",
+      "kind": "number",
+      "question": "Diameter i brysthøyde (cm)",
+      "help": "Mål stammen i brysthøyde først.",
+      "missing": "Ikke oppgitt"
+    },
+    {
+      "key": "isOak",
+      "kind": "choice",
+      "question": "Treslag",
+      "help": "Eik er et eget valg fordi hule eiker har egne regler.",
+      "choices": [
+        { "value": true, "label": "Eik" },
+        { "value": false, "label": "Ikke eik" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    },
+    {
+      "key": "visiblyHollow",
+      "kind": "choice",
+      "question": "Er stammen hul eller råtten?",
+      "help": "Se etter hull, sopp eller myk ved i stammen og ved rotfoten.",
+      "choices": [
+        { "value": true, "label": "Ja" },
+        { "value": false, "label": "Nei" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    },
+    {
+      "key": "powerLineInFallZone",
+      "kind": "choice",
+      "question": "Er det en strømledning i fallsonen?",
+      "help": "Fallsonen er to trelengder fra stammen i alle retninger.",
+      "choices": [
+        { "value": true, "label": "Ja" },
+        { "value": false, "label": "Nei" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    },
+    {
+      "key": "buildingOrRoadInFallZone",
+      "kind": "choice",
+      "question": "Er det en bygning eller vei i fallsonen?",
+      "help": "Fallsonen er to trelengder fra stammen i alle retninger.",
+      "choices": [
+        { "value": true, "label": "Ja" },
+        { "value": false, "label": "Nei" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    },
+    {
+      "key": "hungUpTree",
+      "kind": "choice",
+      "question": "Henger treet fast i et annet tre?",
+      "help": "Et hengetre har falt, men ligger i grenene på et annet tre.",
+      "choices": [
+        { "value": true, "label": "Ja" },
+        { "value": false, "label": "Nei" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    },
+    {
+      "key": "someonePresent",
+      "kind": "choice",
+      "question": "Er andre til stede?",
+      "help": "Andre som er i nærheten, eller som kommer for å hjelpe.",
+      "choices": [
+        { "value": true, "label": "Ja" },
+        { "value": false, "label": "Nei" },
+        { "value": null, "label": "Vet ikke" }
+      ]
+    }
+  ]
+}
