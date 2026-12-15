@@ -36,7 +36,7 @@ done
 # 4. Felthjelperen i Demo-modus spiller av et testscenario fra content/.
 if [[ "${FORVENT_MODUS:-demo}" == "demo" ]]; then
   svar=$(curl -sS -X POST "$BASE/api/field-helper/check" -H 'Content-Type: application/json' \
-    -d '{"scenarioId":"ts-01-bjork-aapen-plen","planText":"Hvilken vei bør den falle?","images":[],"knownFacts":{"diameterCm":15}}' \
+    -d '{"sessionId":"00000000-0000-4000-8000-000000000001","scenarioId":"ts-01-bjork-aapen-plen","planText":"Hvilken vei bør den falle?","images":[],"knownFacts":{"diameterCm":15}}' \
     -w '\n%{http_code}')
   kode=${svar##*$'\n'}; kropp=${svar%$'\n'*}
   [[ "$kode" == "200" && "$kropp" == *'"reply"'* && "$kropp" == *'"hardStops":[]'* ]] \
@@ -45,7 +45,7 @@ fi
 
 # 5. Sikkerhetsreglene: sagen går gir Hard Stop før KI-en blir spurt.
 svar=$(curl -sS -X POST "$BASE/api/field-helper/check" -H 'Content-Type: application/json' \
-  -d '{"scenarioId":"ts-09-sagen-gar","planText":"Sagen står på mens jeg ser på treet.","images":[],"knownFacts":{"diameterCm":30,"sawRunning":true}}' \
+  -d '{"sessionId":"00000000-0000-4000-8000-000000000001","scenarioId":"ts-09-sagen-gar","planText":"Sagen står på mens jeg ser på treet.","images":[],"knownFacts":{"diameterCm":30,"sawRunning":true}}' \
   -w '\n%{http_code}')
 kode=${svar##*$'\n'}; kropp=${svar%$'\n'*}
 [[ "$kode" == "200" && "$kropp" == *'SAW_RUNNING'* ]] \
