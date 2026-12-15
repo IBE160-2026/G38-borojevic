@@ -54,6 +54,25 @@ Kriterier bare eieren kan oppfylle stopper ikke kjøringen. Agenten lager en iss
 
 ## Kommandoen
 
+### Anbefalt: skriptet uten orkestrator-økt (`kjor-alle.sh`)
+
+En `/goal`-økt stopper når Claude-kvoten er brukt opp, og kan ikke vekke seg selv igjen. `scripts/autonom/kjor-alle.sh` gjør jobben til orkestratoren som et vanlig skall-skript: det kjører `kjor-story.sh --neste` én story om gangen. Når en story-prosess stopper fordi kvoten er brukt opp, venter skriptet, sjekker hvert 15. minutt med et lite `claude -p`-kall, og kjører samme story videre fra `story/X.Y-*`-branchen. Alle andre utfall følger stoppreglene under.
+
+Start fra `G38-borojevic/`, på `main` eller en `story/X.Y-*`-branch:
+
+```
+cp scripts/autonom/kjor-alle.sh .autonom/ && nohup caffeinate -i .autonom/kjor-alle.sh >/dev/null 2>&1 &
+tail -f .autonom/kjor-alle.log
+```
+
+- Kopien i `.autonom/` (gitignorert) gjør at skriptet ikke endres mens branchene byttes.
+- `caffeinate -i` holder Macen våken. Maskina må stå på med strøm og lokket oppe.
+- Stopp pent mellom to stories: `touch .autonom/STOPP`.
+- macOS-varsel når en story er merget, når kvoten er brukt opp og når kjøringen stopper.
+- Grenser: `AUTONOM_VENT_SEK` (900), `AUTONOM_MAKS_VENT_SEK` (36000 per story), `AUTONOM_MAKS_FORSOK` (6 kvotestopp per story).
+
+### Alternativ: `/goal` i en Claude-økt
+
 Start Claude Code i `G38-borojevic/` og lim inn:
 
 ```
