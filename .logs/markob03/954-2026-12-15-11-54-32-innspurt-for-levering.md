@@ -1,0 +1,42 @@
+# Innspurt før levering
+
+## 2026-12-15 kl. 11:54 — markob03
+
+### Oppgave
+Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse etterpå. Arbeidet går i bakgrunnen med underagenter, hver på sin branch med egen PR. Eieren tar telefon- og VoiceOver-testene selv i mellomtiden.
+
+### Plan
+- Merge PR #99 (siste sjekk fra morgenen).
+- Selv: de utsatte sikkerhetsfunnene (#72), et varsel for for gamle nettlesere (eierens funn i Safari 15.6), README-rettinger og statusen i `docs/leveransekrav.md`.
+- Underagenter i hver sin git-worktree: kodegjennomgang av Story 1.1 og 1.2 (#34), automatiske sjekker av 360 px og 200 % tekst (#91), tastatur-gjennomgang (#92), samlet retrospektiv for Epic 1–6, og de 17 utsatte punktene i #25.
+- Hver PR får kodegjennomgang som kommentar og merges når Docker-sjekken er grønn.
+
+### Prompts og KI-styring
+- > okey, but is tha app done, and gradeable?
+- > okey, can you now ddo everything in your power to do as much as possible to lift the application up a grade? just keep on running, it is supposed to be done at 15 o´clock
+- > but always run something to make the app better in the background, use sub-agents. remember to push and commit
+- > okey, from now on just do everything you can to finalize and clean up this application so that it is ready until 15 o´clock! remember to push and commit, communicate with the sub-agents, and the other tab of claude. dont ask questions and just run as bst as possible
+- > after 15 o´clock keep on going with polishing and fixing the app until you feel that it is good enough for a grade D or C, but most important, dont stop!
+- Eierens funn: på `/kurs` var ingen rad klikkbar (skjermbilde). KI-ens første mistanke var at serveren på nettverksadressen ikke leverte JavaScript. En sjekk i Chrome viste at alt virket der, og at Safari 15.6 på macOS 12 er eldre enn Next.js 16 støtter (16.4). Rettingen ble et varsel og en linje i README, ikke en endring i serveren.
+- Feil i KI-generert kode, rettet: testene for usynlige tegn ble skrevet med `\u`-escapes, men skriveverktøyet la inn de faktiske tegnene i kildekoden (ruff PLE2515 fanget det, PR #100). Varselet brukte først setState i en effekt, byttet til `useSyncExternalStore` (PR #102).
+- KI-en lukket #27 med en kommentar som sa at alle innholdsissuene var lukket. #7 er åpen, så kommentaren ble rettet.
+- KI-en merget PR #101 (bare dokumentasjon) før Docker-sjekken var ferdig. Sjekken ble grønn etterpå på `main`.
+- Disken på maskinen ble nesten full (ca. 100 MB ledig) da flere agenter kjørte `npm ci` og `next build` samtidig. Løst ved å fjerne ferdige worktrees og tømme npm-cachen, og agentene fikk beskjed om å bygge én om gangen.
+
+### Resultat
+- PR #99 merget (113 i ring 10, axe-sjekk, innholdsrettinger, Demo-modus i README).
+- PR #100 (`fix/sikkerhetsfunn-72`): `normalize` fjerner formattegn (nullbredde, myk bindestrek, BOM), ny `normalize_words` fjerner tegnsetting for både guard og sag-forhåndssjekk. 24 nye tester. Closes #72.
+- PR #101 (`docs/retrospektiv`, underagent): `docs/prosess/retrospektiv.md`, alle seks `epic-N-retrospective` satt til `done`.
+- PR #102 (`fix/gammel-nettleser`): `OldBrowserNotice` i rot-layouten, nettleserkrav i README, README-innledningen beskriver felthjelperen slik den er bygget, `.claude/worktrees/` i `.gitignore`, 404-testen får `test.slow()`. Full e2e mot en egen bygg: 167 bestått, 1 ustabil (rettet), 7 hoppet over.
+- PR #103 (`fix/kodegjennomgang-1-1-1-2`, underagent): seks funn i Story 1.1 og 1.2 rettet, blant dem at feilmeldinger kunne havne i uvicorn-loggen, uvicorns access-logg, og at nøkkelen var klartekst i `Settings` (nå `SecretStr`). Gjennomgangen står på PR #32. Closes #34.
+- PR #105 (`fix/mobil-bredde`, underagent): ny `web/e2e/mobil-bredde.spec.ts` over alle skjermene på 360 og 320 px, med og uten 200 % tekst. Fant at nøkkeltallene i ring 3 var for brede ved 200 %, rettet i `CourseStep.tsx` og `KeyValue.tsx`. `PLAYWRIGHT_BASE_URL` i `playwright.config.ts`. Refs #91.
+- #27 lukket som utdatert.
+- `docs/leveransekrav.md`: statuskolonnen oppdatert 2026-12-15. Retrospektiven oppdatert for #34.
+- Tester på `main` etter PR #103: pytest 606 bestått (1 xfail), vitest 368, lint, format og tsc grønne.
+
+### Åpne punkter
+- Telefon- og VoiceOver-testene (#91, #92 og skjermlesertestene per story): eieren.
+- Ren maskin uten Docker (#95): eieren.
+- Eierens fagkontroll av innholdet (#46, #52, #55, #62, #71, #74) og #7 (Arbeidstilsynet).
+- Live-modus og evalen (#69, #83, #85, #87, #88): kjent etter levering.
+- Rydding i issues før levering (#96).
