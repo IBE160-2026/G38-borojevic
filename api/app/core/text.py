@@ -5,8 +5,11 @@ import unicodedata
 
 _WHITESPACE = re.compile(r"\s+")
 # Sentence and quote marks, brackets, dashes and slashes. Hyphens inside a word
-# go too: "sag-en" becomes "sag en", the same on both sides of a match.
-_PUNCTUATION = re.compile(r"[.,!?;:«»\"'“”‘’()\[\]{}\-–—…/]")
+# go too: "sag-en" becomes "sag en", the same on both sides of a match. The
+# Unicode hyphens count as the ASCII one: U+2010-U+2015 (hyphen, non-breaking
+# hyphen, which models often write, figure dash, en and em dash, horizontal
+# bar) and the minus sign U+2212.
+_PUNCTUATION = re.compile(r"[.,!?;:«»\"'“”‘’()\[\]{}\-‐-―−…/]")
 
 
 def _is_invisible(char: str) -> bool:
