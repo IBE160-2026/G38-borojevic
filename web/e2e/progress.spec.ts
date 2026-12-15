@@ -171,7 +171,8 @@ test("the Contents rows: order, links, buttons, names and state words", async ({
   const doneCount = N >= 2 ? 1 : 0;
 
   const items = page.getByRole("main").locator("ol > li");
-  await expect(items).toHaveCount(N + 1);
+  // N steps, the bark row and the core row (Story 4.4).
+  await expect(items).toHaveCount(N + 2);
   for (const [index, step] of steps.entries()) {
     const n = index + 1;
     const item = items.nth(index);
@@ -362,7 +363,7 @@ test("another tab's progress shows without a reload", async ({ context }) => {
 });
 
 test.describe("keyboard and reflow on /kurs", () => {
-  test("TopNav reads Kurs, Quiz, Kilder, Om innholdet and Tab reaches every row", async ({
+  test("TopNav reads Kurs, Quiz, Felthjelper, Kilder, Om innholdet and Tab reaches every row", async ({
     page,
   }) => {
     await page.setViewportSize(DESKTOP);
@@ -371,6 +372,7 @@ test.describe("keyboard and reflow on /kurs", () => {
     await expect(nav.getByRole("link")).toHaveText([
       "Kurs",
       "Quiz",
+      "Felthjelper",
       "Kilder",
       "Om innholdet",
     ]);
@@ -396,9 +398,10 @@ test.describe("keyboard and reflow on /kurs", () => {
       if (state.landmark === "footer") break;
       if (state.landmark === "main") reached.push(state);
     }
-    // N step rows, then the bark row (Story 3.2).
-    expect(reached).toHaveLength(N + 1);
+    // N step rows, then the bark row (Story 3.2) and the core row (Story 4.4).
+    expect(reached).toHaveLength(N + 2);
     expect(reached[N].text).toContain("Barken: quizen");
+    expect(reached[N + 1].text).toContain("Kjernen: felthjelperen");
     for (const [index, state] of reached.slice(0, N).entries()) {
       expect(state.text).toContain(steps[index].title);
       expect(state.text).toContain(`Ring ${index + 1}`);

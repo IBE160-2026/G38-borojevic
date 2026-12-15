@@ -59,6 +59,7 @@ describe("QuizResult", () => {
     );
     expect(html).toContain("Les igjen om du vil");
     expect(html).toContain("Tilbake til Innhold");
+    expect(html).toMatch(/href="\/felthjelper"[^>]*>Gå til Felthjelperen</);
     expect(html).not.toContain("Ikke bestått");
     expect(html).not.toContain("Les ring");
   });
@@ -67,6 +68,10 @@ describe("QuizResult", () => {
     const html = render(grade([]));
     expect(html).toContain("Quiz bestått.");
     expect(html).not.toContain("Spørsmål");
+  });
+
+  it("a fail has no way to the Field Helper", () => {
+    expect(render(grade([1, 2, 3]))).not.toContain("/felthjelper");
   });
 
   it("never uses the words the result copy must avoid", () => {

@@ -131,5 +131,48 @@ def test_referrals_follow_the_prd() -> None:
     assert "over det" in hung and "under det" in hung and "hjelp" in hung
 
 
+GATE_KEYS = {
+    "headline",
+    "lines",
+    "holdLabel",
+    "holdHint",
+    "halfway",
+    "confirmed",
+    "leave",
+    "strip",
+}
+
+
+def test_safety_gate_has_the_fr_10_lines() -> None:
+    gate = load_safety_json("safety-gate.json")
+    assert set(gate) == GATE_KEYS
+    assert gate["headline"] == "SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE."
+    assert (
+        "Dette er ikke pålitelig støtte – jeg er en maskin. "
+        "Alt du gjør, skjer på eget ansvar."
+    ) in gate["lines"]
+    # FR-10: a line saying Felleklar certifies no one and does not replace training.
+    assert any(
+        "Felleklar sertifiserer ingen" in line
+        and "erstatter ikke formell opplæring" in line
+        for line in gate["lines"]
+    )
+    assert gate["strip"] == "Motorsagen skal være AV · hele økta"
+    assert gate["holdHint"] == "Hold i 2 sekunder."
+    assert gate["leave"] == "Ikke nå · tilbake til kurset"
+
+
+def test_safety_gate_text_follows_the_voice_rules() -> None:
+    from content_rules import forbidden_words
+
+    gate = load_safety_json("safety-gate.json")
+    texts = [gate[key] for key in GATE_KEYS - {"lines"}] + list(gate["lines"])
+    assert all(isinstance(text, str) and text.strip() for text in texts)
+    for text in texts:
+        assert forbidden_words(text) == [], text
+        assert "!" not in text
+    assert guard(texts) == []
+
+
 def test_guard_ignores_an_empty_phrase() -> None:
     assert guard(["alt er fint"], phrases=["", "  ..  "]) == []

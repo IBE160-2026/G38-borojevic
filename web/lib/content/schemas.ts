@@ -161,6 +161,42 @@ export const questionBankSchema = z
     });
   });
 
+const text = z.string().trim().min(1);
+
+/**
+ * content/safety/safety-gate.json (Story 4.4, FR-10): the Safety Gate's words.
+ * The build stops when a required FR-10 line is missing or reworded. api
+ * pytest checks the same lines.
+ */
+export const safetyGateSchema = z.strictObject({
+  headline: z.literal("SLÅ AV MOTORSAGEN FØR DU BRUKER DETTE."),
+  lines: z
+    .array(text)
+    .min(2)
+    .superRefine((lines, ctx) => {
+      const required = [
+        "Dette er ikke pålitelig støtte – jeg er en maskin. Alt du gjør, skjer på eget ansvar.",
+        "Felleklar sertifiserer ingen og erstatter ikke formell opplæring.",
+      ];
+      for (const line of required) {
+        if (!lines.includes(line)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `mangler FR-10-linjen «${line}»`,
+          });
+        }
+      }
+    }),
+  holdLabel: text,
+  holdHint: text,
+  halfway: text,
+  confirmed: text,
+  leave: text,
+  strip: text,
+});
+
+export type SafetyGate = z.infer<typeof safetyGateSchema>;
+
 export type QuestionOption = z.infer<typeof questionOptionSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type QuestionBank = z.infer<typeof questionBankSchema>;

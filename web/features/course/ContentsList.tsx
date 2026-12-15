@@ -6,6 +6,7 @@ import { useId, useLayoutEffect, useState, type ReactNode } from "react";
 import { IconBadge } from "@/components/ui";
 import { useRecentlyFinished } from "@/lib/motion";
 import {
+  fieldHelperUnlocked,
   quizUnlocked,
   stepStatus,
   useProgress,
@@ -154,6 +155,11 @@ export function ContentsListView({
           progress ? (quizUnlocked(progress, ids) ? "open" : "locked") : null
         }
       />
+      <CoreRow
+        state={
+          progress ? (fieldHelperUnlocked(progress) ? "open" : "locked") : null
+        }
+      />
     </ol>
   );
 }
@@ -186,6 +192,42 @@ function BarkRow({ state }: { state: "open" | "locked" | null }) {
         <div className={rowClass}>{content}</div>
       ) : (
         <Link href="/quiz" className={rowClass}>
+          {content}
+        </Link>
+      )}
+    </li>
+  );
+}
+
+/**
+ * The row after the bark (Story 4.4): the core, "Kjernen: felthjelperen".
+ * Locked or open from `fieldHelperUnlocked`; both open /felthjelper, which
+ * shows the lock state when locked.
+ */
+function CoreRow({ state }: { state: "open" | "locked" | null }) {
+  const content = (
+    <>
+      <span className="flex w-5 shrink-0 self-center justify-center">
+        {state === "locked" && <IconBadge kind="lock" label="låst" />}
+      </span>
+      <span aria-hidden="true" className="w-6 shrink-0" />
+      <span className="min-w-0 text-title">Kjernen: felthjelperen</span>
+      <span
+        aria-hidden="true"
+        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+      />
+      {state === "open" && (
+        <span className="font-hand text-hand text-moss-deep">åpen</span>
+      )}
+      {state === "locked" && <span className="text-meta">Låst</span>}
+    </>
+  );
+  return (
+    <li>
+      {state === null ? (
+        <div className={rowClass}>{content}</div>
+      ) : (
+        <Link href="/felthjelper" className={rowClass}>
           {content}
         </Link>
       )}

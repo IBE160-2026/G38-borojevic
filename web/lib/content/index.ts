@@ -12,9 +12,11 @@ import {
   aboutSchema,
   courseStepSchema,
   questionBankSchema,
+  safetyGateSchema,
   sourcesSchema,
   type CourseStep,
   type QuestionBank,
+  type SafetyGate,
   type Source,
 } from "./schemas";
 
@@ -25,6 +27,7 @@ export type {
   Question,
   QuestionBank,
   QuestionOption,
+  SafetyGate,
   Source,
 } from "./schemas";
 export {
@@ -101,6 +104,16 @@ export function loadQuestionBank(dir: string = CONTENT_DIR): QuestionBank {
   const file = "quiz/question-bank.json";
   return parseContent(
     questionBankSchema,
+    parseJson(readContentFile(file, dir), file),
+    file,
+  );
+}
+
+/** content/safety/safety-gate.json: the Safety Gate's text (FR-10). */
+export function loadSafetyGate(dir: string = CONTENT_DIR): SafetyGate {
+  const file = "safety/safety-gate.json";
+  return parseContent(
+    safetyGateSchema,
     parseJson(readContentFile(file, dir), file),
     file,
   );

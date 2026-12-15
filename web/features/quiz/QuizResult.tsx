@@ -98,7 +98,10 @@ export function QuizResult({ grade, steps, onRetry, onDone }: Props) {
 
       {passed ? (
         <div className="flex flex-col items-start gap-3">
-          <Button onClick={onDone}>Tilbake til Innhold</Button>
+          <ButtonLink href="/felthjelper">Gå til Felthjelperen</ButtonLink>
+          <Button variant="secondary" onClick={onDone}>
+            Tilbake til Innhold
+          </Button>
           <Button variant="secondary" onClick={onRetry}>
             Ta quizen på nytt
           </Button>
