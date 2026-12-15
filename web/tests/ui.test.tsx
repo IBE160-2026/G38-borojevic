@@ -416,7 +416,9 @@ describe("ContentsListView", () => {
     it("is next to last, a link to /quiz, and locked in words with a padlock", () => {
       const row = last(withDone(["step-a"]));
       expect(row).toContain('href="/quiz"');
-      expect(accessibleText(row)).toBe("låst Barken: quizen Låst");
+      // The word says it; the padlock is hidden, so "låst" is read once (#48).
+      expect(accessibleText(row)).toBe("Barken: quizen Låst");
+      expect(row).toMatch(/<svg [^>]*aria-hidden="true"/);
     });
 
     it("is open once every step is done", () => {
