@@ -52,6 +52,22 @@ def test_xmp_is_400() -> None:
     assert error.code == "IMAGE_HAS_METADATA"
 
 
+def test_iptc_is_400() -> None:
+    iptc = b"Photoshop 3.0\x008BIM\x04\x04\x00\x00"
+    error = reject(b64(jpeg(segment(0xE0, b"JFIF\x00"), segment(0xED, iptc))))
+    assert (error.status_code, error.code) == (400, "IMAGE_HAS_METADATA")
+
+
+def test_comment_is_400() -> None:
+    error = reject(b64(jpeg(segment(0xFE, b"Kamera 1234, Hageveien 3"))))
+    assert error.code == "IMAGE_HAS_METADATA"
+
+
+def test_jfif_and_tables_are_allowed() -> None:
+    data = jpeg(segment(0xE0, b"JFIF\x00"), segment(0xDB, b"\x00" * 65))
+    assert validate_image(b64(data)) == data
+
+
 def test_other_app1_payload_is_allowed() -> None:
     data = jpeg(segment(0xE1, b"Other\x00data"))
     assert validate_image(b64(data)) == data

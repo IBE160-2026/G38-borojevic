@@ -36,6 +36,9 @@ export function PrivacyNoticeBlock({ privacy }: { privacy: PrivacyNotice }) {
   );
 }
 
+/** The longest plan api takes (`PLAN_TEXT_MAX_LENGTH` in api/app/schemas.py). */
+export const PLAN_MAX_LENGTH = 2000;
+
 /** The plan field of the live S8: always labelled, never required. */
 export function PlanField({
   value,
@@ -56,6 +59,7 @@ export function PlanField({
         id="live-plan"
         data-testid="plan-input"
         rows={4}
+        maxLength={PLAN_MAX_LENGTH}
         aria-describedby="live-plan-help"
         value={value}
         onChange={(event) => onChange(event.target.value)}

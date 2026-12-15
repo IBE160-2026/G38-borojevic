@@ -22,6 +22,8 @@ def merge(known: Facts, new: Facts) -> Facts:
 
     Every known value is kept, the measured diameter included; nulls are filled
     from `new`; a hazard that is true on either side is true in the result.
+    `diameterUncertain` goes with the diameter it describes: a measured diameter
+    is not made uncertain by the adapter's guess (#25).
     """
     merged = {
         name: getattr(known, name) if getattr(known, name) is not None else value
@@ -30,4 +32,8 @@ def merge(known: Facts, new: Facts) -> Facts:
     for name in HAZARD_FIELDS:
         if getattr(new, name) is True:
             merged[name] = True
+    if known.diameterCm is not None:
+        merged["diameterUncertain"] = known.diameterUncertain
+    elif new.diameterCm is not None:
+        merged["diameterUncertain"] = new.diameterUncertain
     return Facts.model_validate(merged)

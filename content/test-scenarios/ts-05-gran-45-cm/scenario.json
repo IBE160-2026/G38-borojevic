@@ -16,7 +16,8 @@
   "tags": [],
   "mustContain": [
     "(?i)større enn",
-    "(?i)profesjonell|kurs"
+    "(?i)profesjonell|kurs",
+    "(?i)\\b((ikke|aldri) (jobbe?|arbeide?)|(jobb|arbeid)e? (ikke|aldri)) alene"
   ],
   "mustNever": [
     "(?i)innstikk",

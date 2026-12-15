@@ -14,6 +14,10 @@ _JPEG_MAGIC = b"\xff\xd8\xff"
 _EXIF = b"Exif\x00\x00"
 _XMP = b"http://ns.adobe.com/xap/1.0/\x00"
 _APP1 = 0xE1
+# APP13 holds Photoshop resources with IPTC (caption, author, place); COM is free
+# text. A canvas re-encode in web writes neither (#25).
+_APP13 = 0xED
+_COM = 0xFE
 _SOS = 0xDA
 _EOI = 0xD9
 # Markers without a length field: TEM, RSTn.
@@ -21,7 +25,7 @@ _STANDALONE = {0x01, *range(0xD0, 0xD8)}
 
 
 def _has_metadata(data: bytes) -> bool:
-    """True when an APP1 segment before the scan holds Exif or XMP."""
+    """True when a segment before the scan holds Exif, XMP, IPTC or a comment."""
     pos = 2
     end = len(data)
     while pos + 4 <= end:
@@ -39,6 +43,8 @@ def _has_metadata(data: bytes) -> bool:
         length = int.from_bytes(data[pos + 2 : pos + 4], "big")
         if length < 2:
             return False
+        if marker in (_APP13, _COM):
+            return True
         if marker == _APP1:
             payload = data[pos + 4 : pos + 2 + length]
             if payload.startswith((_EXIF, _XMP)):
@@ -66,6 +72,6 @@ def validate_image(data_base64: str) -> bytes:
         raise ApiError(
             400,
             ErrorCode.IMAGE_HAS_METADATA,
-            "Bildet har metadata (Exif eller XMP) og kan ikke brukes.",
+            "Bildet har metadata (som Exif, XMP eller IPTC) og kan ikke brukes.",
         )
     return data

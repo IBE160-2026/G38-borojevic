@@ -1,13 +1,17 @@
 """Wire models. Pydantic is the source of the contract; JSON is camelCase (AR5)."""
 
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 from app.core.content import HardStopCode, WarningCode
 from app.safety.facts import Facts
+
+# The plan is "skriv kort": a cap keeps a pasted wall of text from reaching the
+# AI. web sets the same maxLength on the field (#25).
+PLAN_TEXT_MAX_LENGTH = 2000
 
 
 class CamelModel(BaseModel):
@@ -44,7 +48,7 @@ class CheckRequest(CamelModel):
 
     session_id: UUID
     scenario_id: str | None
-    plan_text: str
+    plan_text: Annotated[str, Field(max_length=PLAN_TEXT_MAX_LENGTH)]
     images: list[JpegImage]
     known_facts: Facts
 
