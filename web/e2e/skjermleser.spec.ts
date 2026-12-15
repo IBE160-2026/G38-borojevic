@@ -73,6 +73,9 @@ async function seed(page: Page, done: number, passed = false) {
 
 const main = (page: Page) => page.getByRole("main");
 
+/** A number read on its own, e.g. a decorative step number that is not hidden. */
+const BARE_NUMBER = /- text: "?\d+"?$/m;
+
 /** The Stump's text equivalent, as it is read. */
 function stumpText(
   filled: number,
@@ -210,18 +213,22 @@ test.describe("S0 landing", () => {
         - region "Ærlig om grensene":
           - heading "Ærlig om grensene" [level=2]
           - list:
-            - listitem: /Ikke et kursbevis\\./
-            - listitem: /Aldri grønt lys\\./
-            - listitem: /Aldri mens du sager\\./
-            - listitem: /Ikke i stedet for et kurs\\./
+            - listitem:
+              - strong: Ikke et kursbevis.
+            - listitem:
+              - strong: Aldri grønt lys.
+            - listitem:
+              - strong: Aldri mens du sager.
+            - listitem:
+              - strong: Ikke i stedet for et kurs.
           - paragraph: /Fremgangen lagres bare i denne nettleseren\\..*nullstille fremgangen\\./
     `);
     // The decorative numbers in «Slik virker det» are not read: the <ol> says it.
-    await expect(
-      main(page)
+    expect(
+      await main(page)
         .getByRole("region", { name: "Slik virker det" })
-        .getByText(/^\d$/),
-    ).toHaveCount(0);
+        .ariaSnapshot(),
+    ).not.toMatch(BARE_NUMBER);
     await expect(page.getByRole("banner")).toContainText("DEMO");
     await expect(
       page.getByRole("contentinfo").getByRole("link"),
@@ -244,7 +251,7 @@ test.describe("S0 landing", () => {
       - main:
         - heading "Hei igjen. Ring 3 venter." [level=1]
         - paragraph: /2 av ${N} ringer er fylt ?\\. Quiz låst\\. Felthjelper låst\\./
-        - link "Fortsett der du slapp: ring 3"
+        - 'link "Fortsett der du slapp: ring 3"'
         - link "Se hele innholdet"
     `);
   });
@@ -289,7 +296,7 @@ test.describe("S1 Innhold", () => {
     );
 
     // The decorative step number, leader and bookmark are hidden.
-    await expect(list.getByText(/^\d+$/)).toHaveCount(0);
+    expect(await list.ariaSnapshot()).not.toMatch(BARE_NUMBER);
 
     // A tap on a locked row: the note is announced politely and describes it.
     const locked = rows.nth(3).getByRole("button");
