@@ -11,8 +11,12 @@ from app.core.errors import ApiError, ErrorCode
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 _JPEG_MAGIC = b"\xff\xd8\xff"
-_EXIF = b"Exif\x00\x00"
+# The pad byte after "Exif\0" is not checked: readers such as exiftool accept
+# any value there. Extended XMP (the overflow of a large XMP packet) has its own
+# namespace and is refused too, also when it comes without the main packet.
+_EXIF = b"Exif\x00"
 _XMP = b"http://ns.adobe.com/xap/1.0/\x00"
+_XMP_EXTENSION = b"http://ns.adobe.com/xmp/extension/\x00"
 _APP1 = 0xE1
 # APP13 holds Photoshop resources with IPTC (caption, author, place); COM is free
 # text. A canvas re-encode in web writes neither (#25).
@@ -57,7 +61,7 @@ def _scan_header(data: bytes) -> str:
             return "metadata"
         if marker == _APP1:
             payload = data[pos + 4 : pos + 2 + length]
-            if payload.startswith((_EXIF, _XMP)):
+            if payload.startswith((_EXIF, _XMP, _XMP_EXTENSION)):
                 return "metadata"
         pos += 2 + length
     return "broken"
