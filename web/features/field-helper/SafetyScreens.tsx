@@ -81,7 +81,8 @@ function StopMark() {
 /**
  * S10 (UX-DR24, FR-13): the whole screen in stop red, replacing the answer at
  * once. Every referral in the order received, word for word from content, and
- * no input: only "Avslutt økta" and one help link. `headingRef` gets focus.
+ * no input: only "Avslutt økta" and one help link. `headingRef` gets focus;
+ * the referral below it is the assertive region (EXPERIENCE.md asks for both).
  */
 export function HardStopScreen({
   lines,
@@ -98,18 +99,21 @@ export function HardStopScreen({
       className="flex flex-1 flex-col bg-stop text-on-stop"
     >
       <div className="mx-auto flex w-full max-w-reading flex-col gap-6 px-margin-mobile py-7 wrap-break-word">
+        {/* The heading gets focus and is read as such. It stays outside the
+            assertive region, so «STOPP» is not read twice; the region says
+            the referral. */}
+        <div className="flex items-center gap-4">
+          <StopMark />
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="scroll-mt-16 text-display text-on-stop focus:outline-none"
+          >
+            STOPP
+          </h1>
+        </div>
         <LiveRegion politeness="assertive" visuallyHidden={false}>
           <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <StopMark />
-              <h1
-                ref={headingRef}
-                tabIndex={-1}
-                className="scroll-mt-16 text-display text-on-stop focus:outline-none"
-              >
-                STOPP
-              </h1>
-            </div>
             <ul className="flex flex-col gap-6">
               {lines.map((line) => (
                 <li

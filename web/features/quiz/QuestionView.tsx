@@ -80,7 +80,14 @@ function Feedback({
   }, []);
   return (
     <div className="flex flex-col items-start gap-3">
-      <p className="flex items-center gap-2 text-title text-ink">
+      {/* Seen, not read. The question's polite region sits just before this
+          block and is mounted empty with the question, so the verdict is a
+          change to it and is read once, and browsing finds it in this place.
+          Its text says at least what this line says. */}
+      <p
+        aria-hidden="true"
+        className="flex items-center gap-2 text-title text-ink"
+      >
         <IconBadge kind={right ? "tick" : "cross"} label="" />
         <span>{right ? "Riktig." : "Feil svar."}</span>
       </p>
@@ -179,6 +186,14 @@ function ChoiceQuestion({
           Svar
         </Button>
       )}
+      {/* Before the feedback: the verdict's place in the reading order. */}
+      <LiveRegion>
+        {committed
+          ? right
+            ? "Riktig."
+            : `Feil svar. Riktig svar er ${LETTERS[correctIndex]}.`
+          : ""}
+      </LiveRegion>
       {committed && (
         <Feedback
           right={right}
@@ -188,13 +203,6 @@ function ChoiceQuestion({
           isLast={number === total}
         />
       )}
-      <LiveRegion>
-        {committed
-          ? right
-            ? "Riktig."
-            : `Feil svar. Riktig svar er ${LETTERS[correctIndex]}.`
-          : ""}
-      </LiveRegion>
     </>
   );
 }
@@ -307,6 +315,14 @@ function OrderQuestion({
         })}
       </ol>
       {!committed && <Button onClick={commit}>Svar</Button>}
+      {/* Before the feedback: the verdict's place in the reading order. */}
+      <LiveRegion>
+        {committed
+          ? right
+            ? "Riktig rekkefølge."
+            : "Feil rekkefølge. Riktig rekkefølge står under."
+          : moved}
+      </LiveRegion>
       {committed && (
         <Feedback
           right={right}
@@ -325,13 +341,6 @@ function OrderQuestion({
           </div>
         </Feedback>
       )}
-      <LiveRegion>
-        {committed
-          ? right
-            ? "Riktig rekkefølge."
-            : "Feil rekkefølge. Riktig rekkefølge står under."
-          : moved}
-      </LiveRegion>
     </>
   );
 }

@@ -106,6 +106,17 @@ describe("HardStopScreen", () => {
     expect(html).toContain('role="alert"');
   });
 
+  it("keeps the focused heading out of the assertive region (#92)", () => {
+    const html = screen(["POWER_LINE"]);
+    const alert = html.slice(html.indexOf('role="alert"'));
+    // «STOPP» is read once, as the focused heading; the region is the referral.
+    expect(html.indexOf("<h1")).toBeLessThan(html.indexOf('role="alert"'));
+    expect(alert).not.toContain("<h1");
+    expect(alert).not.toContain("Kryss over trestubbe");
+    expect(alert).toContain(texts.hardStops.POWER_LINE.body);
+    expect(alert).toContain(NO_MORE_ADVICE);
+  });
+
   it("shows every stop in the order received", () => {
     const html = screen(["HUNG_UP_TREE", "POWER_LINE"]);
     const hung = html.indexOf(texts.hardStops.HUNG_UP_TREE.body);

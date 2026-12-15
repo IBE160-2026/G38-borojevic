@@ -16,6 +16,10 @@ import { parse } from "yaml";
 // - the Hold-ring says «Halvveis.» at 50 % and «Bekreftet. Økta er startet.»
 //   when it is done;
 // - after a screen change, focus is on the new heading.
+// The polite regions for the quiz verdict and the reply are in the page,
+// empty, before their text comes (a polite region added with its text is not
+// reliably read). Nothing is read twice: the verdict is not also read from its
+// visible copy, and the focused «STOPP» is not inside the Hard Stop region.
 // This does not replace VoiceOver on a phone: how a real screen reader reads
 // and when it speaks stays with the owner (#41, #45, #48, #50, #65, #67, #79).
 // api runs in Demo Mode (playwright.config.ts). Nothing is mocked.
@@ -488,8 +492,21 @@ test("S4: a question is a named radio group, feedback is polite", async ({
 
   await answer(page, false);
   const correct = q.options.findIndex((o) => o.id === q.correct);
-  await expect(live).toHaveText(
-    `Feil svar. Riktig svar er ${"ABCDEF"[correct]}.`,
+  const verdict = `Feil svar. Riktig svar er ${"ABCDEF"[correct]}.`;
+  await expect(live).toHaveText(verdict);
+  // Read once: the visible «Feil svar.» is hidden, and the region is where it
+  // stands, after the options and before the button, so browsing finds it.
+  await expect(
+    main(page).getByText("Feil svar.", { exact: true }),
+  ).toBeVisible();
+  const tree = await main(page).ariaSnapshot();
+  expect(tree.match(/Feil svar/g)).toHaveLength(1);
+  expect(tree).toContain(`- status: ${verdict}`);
+  expect(tree.indexOf("- status:")).toBeGreaterThan(
+    tree.indexOf("Svaralternativer"),
+  );
+  expect(tree.indexOf("- status:")).toBeLessThan(
+    tree.indexOf('button "Neste spørsmål"'),
   );
   // The marks say it in words, not colour: the icons are hidden next to them.
   await expect(group).toContainText("Riktig svar");
@@ -529,6 +546,17 @@ test("S4: order cards name the card they move, a move is announced", async ({
     .click();
   await expect(live).toHaveText(
     `${texts[1]}: flyttet til plass 1 av ${texts.length}.`,
+  );
+
+  // The verdict comes in the same region and is read once.
+  await answer(page, true);
+  await expect(live).toHaveText("Riktig rekkefølge.");
+  await expect(main(page).getByText("Riktig.", { exact: true })).toBeVisible();
+  const tree = await main(page).ariaSnapshot();
+  expect(tree.match(/Riktig\./g)).toBeNull();
+  expect(tree.match(/Riktig rekkefølge\./g)).toHaveLength(1);
+  expect(tree.indexOf("- status:")).toBeLessThan(
+    tree.indexOf('button "Neste spørsmål"'),
   );
 });
 
@@ -687,9 +715,19 @@ test("S9: a Warning is assertive and named, the reply is polite", async ({
   await toGate(page);
   await passGate(page);
   await page.getByTestId("scenario-5").click();
+  // Before Send the reply region is in the page and empty. It is marked here;
+  // the mark is still on it after the answer only if it is the same element,
+  // so the reply is a change to a region that was there, not a new one.
+  const empty = main(page).getByRole("status").filter({ hasText: /^$/ });
+  await expect(empty).toHaveCount(1);
+  await expectLive(empty, "polite");
+  await empty.evaluate((el) => el.setAttribute("data-e2e", "reply"));
   await main(page).getByRole("button", { name: "Send", exact: true }).click();
   const answer = page.getByTestId("answer-view");
   await expect(answer).toBeVisible();
+  const marked = main(page).locator('[data-e2e="reply"]');
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText("FELTHJELPER · EN MASKIN");
 
   const cards = page.getByTestId("warning-cards");
   const alert = cards.getByRole("alert");
@@ -712,11 +750,12 @@ test("S9: a Warning is assertive and named, the reply is polite", async ({
   await expect(reply).toContainText("FELTHJELPER · EN MASKIN");
   await expect(reply).toContainText("Slik forstår jeg planen din");
   await expect(reply).not.toContainText("advarsel");
+  await expect(reply).toHaveAttribute("data-e2e", "reply");
   // The Warning is not inside the reply, so it is not read twice.
   await expect(alert.getByRole("status")).toHaveCount(0);
 });
 
-test("S10: the Hard Stop is assertive, named and its heading is focused", async ({
+test("S10: the Hard Stop is assertive, its heading focused and read once", async ({
   page,
 }) => {
   await toGate(page);
@@ -731,15 +770,21 @@ test("S10: the Hard Stop is assertive, named and its heading is focused", async 
   const alert = stop.getByRole("alert");
   await expect(alert).toHaveCount(1);
   await expectLive(alert, "assertive");
+  // The region says the referral. The focused heading is outside it, so
+  // «STOPP» is read once, as the heading.
   await expect(alert).toMatchAriaSnapshot(`
     - alert:
-      - img "Kryss over trestubbe"
-      - heading "STOPP" [level=1]
       - list:
         - listitem:
           - paragraph: Strømledning i fallsonen
           - paragraph: /^Kontakt netteier\\. Ikke fell selv\\./
       - paragraph: Ingen flere råd om denne fellingen.
+  `);
+  await expect(alert.getByRole("heading")).toHaveCount(0);
+  await expect(stop).toMatchAriaSnapshot(`
+    - img "Kryss over trestubbe"
+    - heading "STOPP" [level=1]
+    - alert
   `);
   // Only one h1 on the page: the stop replaces the session heading.
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);

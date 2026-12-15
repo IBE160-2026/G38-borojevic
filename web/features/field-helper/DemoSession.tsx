@@ -122,16 +122,15 @@ export function DemoSession({
             <ErrorView onRetry={send} onEnd={onNewSession} />
           </>
         )}
-        {picked !== null && state.phase === "answer" && (
-          <AnswerView
-            planText={picked.scenario.planText}
-            response={state.response}
-            warned={warned}
-            texts={texts}
-            demo
-            onNewSession={onNewSession}
-          />
-        )}
+        {/* Always rendered: the reply region is in the page before Send. */}
+        <AnswerView
+          planText={picked?.scenario.planText ?? ""}
+          response={state.phase === "answer" ? state.response : null}
+          warned={warned}
+          texts={texts}
+          demo
+          onNewSession={onNewSession}
+        />
       </div>
     </div>
   );
