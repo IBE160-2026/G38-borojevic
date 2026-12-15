@@ -18,7 +18,7 @@ Epic-planen fra 2026-12-13 hadde 6 epics og 33 stories ([PR #24](https://github.
 
 ## Per epic: planlagt og levert
 
-**Epic 1, grunnmuren (5 av 5 stories).** Oppstart med én kommando, kjøremodus og DEMO-merket, designtokens og app-skall, innholdsløpet med `/kilder` og startsiden. Story 1.1 og 1.2 ble bygget i samme PR ([PR #32](https://github.com/IBE160-2026/G38-borojevic/pull/32)) før den autonome loopen startet. Gjennomgangen av dem ble avbrutt før funnene ble triagert, og 1.2 har ingen spec-fil ([#34](https://github.com/IBE160-2026/G38-borojevic/issues/34)). Det er det eneste hullet i sporet av kodegjennomgang.
+**Epic 1, grunnmuren (5 av 5 stories).** Oppstart med én kommando, kjøremodus og DEMO-merket, designtokens og app-skall, innholdsløpet med `/kilder` og startsiden. Story 1.1 og 1.2 ble bygget i samme PR ([PR #32](https://github.com/IBE160-2026/G38-borojevic/pull/32)) før den autonome loopen startet. Gjennomgangen av dem ble avbrutt før funnene ble triagert, og 1.2 har ingen spec-fil ([#34](https://github.com/IBE160-2026/G38-borojevic/issues/34)). Det er det eneste hullet i sporet av kodegjennomgang. Gjennomgangen ble gjort i ettertid samme dag som retrospektiven: seks funn ble rettet, blant dem at feilmeldinger kunne havne i loggen og at nøkkelen ble vist i klartekst når innstillingene ble skrevet ut ([PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), gjennomgangen står på [PR #32](https://github.com/IBE160-2026/G38-borojevic/pull/32)).
 
 **Epic 2, kurset (7 av 7).** Kursplan sjekket mot kildene, kurssteg med illustrasjon og nøkkeltall, fremdrift i nettleseren, stubben og alle 13 ringene. Reservekutt 5 (færre ringer) ble ikke tatt ([avvik.md §4](../avvik.md)). Eierens gjennomgang av tekst og illustrasjoner mot kildene står igjen ([#46](https://github.com/IBE160-2026/G38-borojevic/issues/46), [#52](https://github.com/IBE160-2026/G38-borojevic/issues/52), [#55](https://github.com/IBE160-2026/G38-borojevic/issues/55)).
 
@@ -70,7 +70,7 @@ Siste kjøring 2026-12-15: pytest 601 bestått og 1 `xfail` (evalporten) ([PR #1
 - **Telefon og skjermleser.** Mobilgjennomgangen og VoiceOver står hos eieren ([#91](https://github.com/IBE160-2026/G38-borojevic/issues/91), [#92](https://github.com/IBE160-2026/G38-borojevic/issues/92), og skjermlesertestene per story, for eksempel [#65](https://github.com/IBE160-2026/G38-borojevic/issues/65) og [#79](https://github.com/IBE160-2026/G38-borojevic/issues/79)).
 - **Ren maskin uten Docker** og e2e fra den ferske klonen ([#95](https://github.com/IBE160-2026/G38-borojevic/issues/95)).
 - **Fagstoffet.** KI-en skrev utkastet til kurs, quiz, sikkerhetstekster og frase-lister. Eierens kontroll mot kildene står igjen ([#62](https://github.com/IBE160-2026/G38-borojevic/issues/62), [#71](https://github.com/IBE160-2026/G38-borojevic/issues/71), [#74](https://github.com/IBE160-2026/G38-borojevic/issues/74)).
-- **Kodegjennomgang av Story 1.1 og 1.2** ([#34](https://github.com/IBE160-2026/G38-borojevic/issues/34)).
+- ~~Kodegjennomgang av Story 1.1 og 1.2~~: gjort 2026-12-15 i [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [#34](https://github.com/IBE160-2026/G38-borojevic/issues/34) er lukket.
 
 ### Lærdom til neste gang
 
@@ -93,7 +93,7 @@ Ingen nye issues er laget: alle punktene under har et issue fra før. Lærdom 1�
 | 4 | Se over åpne issues og lukk det som er gjort | Eieren | Før levering | [#96](https://github.com/IBE160-2026/G38-borojevic/issues/96) |
 | 5 | Samle inn bilder til de 15 testscenarioene | Eieren | Etter levering | [#69](https://github.com/IBE160-2026/G38-borojevic/issues/69) (`kjent-etter-levering`) |
 | 6 | Velg modell, kjør én live sjekk og evalen, ta live-skjermbilder og mobiltest | Eieren | Etter levering | [#83](https://github.com/IBE160-2026/G38-borojevic/issues/83), [#87](https://github.com/IBE160-2026/G38-borojevic/issues/87), [#88](https://github.com/IBE160-2026/G38-borojevic/issues/88), [#85](https://github.com/IBE160-2026/G38-borojevic/issues/85) (`kjent-etter-levering`) |
-| 7 | Kodegjennomgang av Story 1.1 og 1.2 | Eieren med `bmad-code-review` | Etter levering | [#34](https://github.com/IBE160-2026/G38-borojevic/issues/34) (`kjent-etter-levering`) |
+| 7 | Kodegjennomgang av Story 1.1 og 1.2 | Claude Code | Gjort 2026-12-15 | [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [#34](https://github.com/IBE160-2026/G38-borojevic/issues/34) lukket |
 | 8 | Bestem hvordan felthjelperen håndterer usikker diameter | Eieren | Etter levering | [#13](https://github.com/IBE160-2026/G38-borojevic/issues/13) (`kjent-etter-levering`) |
 | 9 | Restpunkter fra gjennomgangen av epic-planen | Eieren | Etter levering | [#25](https://github.com/IBE160-2026/G38-borojevic/issues/25) (`kjent-etter-levering`) |
 | 10 | Maskin og kontoer for autonom kjøring, og leveransekravene mot oppgaveteksten | Eieren | Etter levering | [#27](https://github.com/IBE160-2026/G38-borojevic/issues/27), [#15](https://github.com/IBE160-2026/G38-borojevic/issues/15) (`kjent-etter-levering`) |
@@ -104,7 +104,7 @@ Kriteriene er de som står for hver epic i [epics.md](../epics.md). Alle 29 stor
 
 | Epic | Beslutning | Grunn |
 |---|---|---|
-| 1 | accepted-with-open-items | Levert og testet. Kodegjennomgangen av 1.1 og 1.2 mangler (#34). |
+| 1 | accepted-with-open-items | Levert og testet. Kodegjennomgangen av 1.1 og 1.2 ble gjort i ettertid (PR #103). |
 | 2 | accepted-with-open-items | Alle 13 ringer levert og testet. Eierens fagkontroll og skjermlesertester står igjen (#46, #52, #55). |
 | 3 | accepted-with-open-items | Kriteriene er oppfylt etter kuttene. Spørsmålene er ikke kontrollert av eieren (#62). |
 | 4 | accepted-with-open-items | Demo-flyten er testet ende til ende, også i Docker-røyktesten. Demosvarene og frase-listene er ikke kontrollert av eieren (#71, #74). |
