@@ -1,4 +1,4 @@
-// Shared content components, used by the Course now and the Quiz later.
+// Shared content components, used by the Course, the Quiz and the Field Helper.
 export { Illustration } from "./Illustration";
 export { KeyValue } from "./KeyValue";
 export { LockState } from "./LockState";

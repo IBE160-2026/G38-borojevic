@@ -223,7 +223,7 @@ Environments: **local only** (PRD: not deployed). `docker compose up` is the doc
 G38-borojevic/
   content/
     course/            # <slug>.md, one per ring
-    quiz/              # question-bank.json + images/
+    quiz/              # question-bank.json
     safety/            # safety-gate, privacy-notice, risk-check-form, hard-stops, warnings, ask-diameter,
                        # forbidden-phrases, saw-running-phrases (.json)
     test-scenarios/    # ts-NN-<slug>/ scenario.json, demo.json, images
@@ -242,13 +242,14 @@ G38-borojevic/
     scripts/           # prebuild: copy content/ to .content/ and images to public/content/
   api/                 # uv project
     app/
-      main.py          # routes, mode selection
+      main.py          # /api/health, /api/status, mode selection
       schemas.py
-      core/            # settings, errors (ErrorCode + handlers), content loader, text.py
+      routes/          # field_helper.py: POST /api/field-helper/check
+      core/            # settings, errors (ErrorCode + handlers), content loader, text.py, images.py, request_log.py
       ai/              # the one OpenRouter model factory (ZDR, timeouts, max_tokens)
       advisor/         # port.py, openrouter.py, demo.py, prompts/
-      safety/          # precheck.py, facts.py (merge), rules.py, guard.py (shared)
-    evals/             # felleklar-eval runner
+      safety/          # precheck.py, facts.py (merge), rules.py, postprocess.py, guard.py (shared)
+      evals/           # felleklar-eval runner and the all-pass gate
     tests/
   docs/ai-eval/        # eval reports
   docker-compose.yml
