@@ -43,6 +43,8 @@ export function HoldRing({
     if (startedAt.current !== null || finished.current) return;
     startedAt.current = performance.now();
     halfSaid.current = false;
+    // Clear the live region so a second attempt announces "Halvveis." again.
+    onAnnounce("");
     setTapped(false);
     const step = () => {
       const from = startedAt.current;
@@ -70,8 +72,14 @@ export function HoldRing({
     cancelAnimationFrame(frame.current);
     startedAt.current = null;
     setProgress(0);
-    // A full hold is confirmed by the frame loop, never by a release.
-    if (releaseOutcome(performance.now() - from) === "tap") setTapped(true);
+    const outcome = releaseOutcome(performance.now() - from);
+    if (outcome === "tap") setTapped(true);
+    // Released after 2 s but before the next frame ran: the hold was complete.
+    if (outcome === "confirm" && !finished.current) {
+      finished.current = true;
+      setProgress(1);
+      onConfirm();
+    }
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -119,7 +127,7 @@ export function HoldRing({
             r={RADIUS}
             fill="none"
             strokeWidth={STROKE}
-            className="stroke-bark-light"
+            className="stroke-path-sand"
           />
           <circle
             data-testid="hold-ring-fill"
@@ -133,7 +141,7 @@ export function HoldRing({
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
             transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
-            className="stroke-signal"
+            className="stroke-ochre"
           />
         </svg>
         <span className="relative">{label}</span>

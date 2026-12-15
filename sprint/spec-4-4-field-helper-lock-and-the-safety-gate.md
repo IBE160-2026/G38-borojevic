@@ -2,7 +2,7 @@
 title: 'Story 4.4: Field Helper lock and the Safety Gate'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_revision: '6df8fd4225691d865207d7523eeca1b844d18fd1'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -75,6 +75,41 @@ deferred: []
 ## Spec Change Log
 
 ## Review Triage Log
+
+### 2026-12-15 — Review pass
+- verdicts: 22 findings (Blind Hunter 12, Edge Case Hunter 10; one overlap counted per layer) — high 0, medium 2, low 3, false 2, maybe-false 0; the rest rejected as unlikely or out of intent
+- findings:
+  - `[medium]` `[patch]` `HoldRing.end()` threw away a full hold released at 2 s or later before the next frame ran (both layers) — `end()` now confirms when `releaseOutcome` is `confirm`.
+  - `[medium]` `[patch]` "Halvveis." was announced only once, because the same text was set twice (both layers) — `begin()` clears the live region first.
+  - `[low]` `[patch]` The ring used signal red on bark-light, but the AC says a sand track that fills ochre (found while reading the diff, not by a reviewer) — now `stroke-path-sand` and `stroke-ochre`.
+  - `[false]` `[reject]` Quiz result lost an `onDone` side effect, and `ButtonLink` was not imported — `onDone` only clears memory and routes to /kurs; the file compiles (lint and build pass).
+  - `[false]` `[reject]` Strip before the skip link breaks reading order — the spec asks for the strip first in reading order; the e2e test asserts it.
+  - `[low]` `[reject]` Pointer/key mixing, hidden-tab elapsed time, missing pointer capture, synthetic click from assistive tech, no `aria-describedby` for the hint — rare, and each fix adds branches; the spec's keyboard path is Space/Enter held.
+  - `[low]` `[reject]` Nav item only on desktop — by design (UX: no hamburger); phones use the Contents row and the Quiz result button.
+  - `[low]` `[reject]` Duplicate FR-10 strings in JSON, zod, pytest and e2e; `HOLD_MS` and the hint text can drift; `SessionStarted` has inline copy — the zod schema stops the build on a reword, and 4.5 replaces the session body.
+  - `[low]` `[reject]` Duplicate line keys, `useRunMode` never retries after a failed first call, core/caption derived from two props, StrictMode extra UUIDs, flaky timing margins in e2e — moved or unreachable today, no harm shown.
+
+## Auto Run Result
+
+Status: done
+
+**Summary:** `/felthjelper` shows the lock state (S6) until the Quiz is passed, then the Safety Gate (S7) with a 2 s Hold-ring (pointer, or Space/Enter held), then the session with the saw-off strip pinned. A session keyed by `sessionId` owns the confirmed flag, so reopening starts at S7. The Stump core, top nav, last Contents row and the Quiz pass result lead to the page.
+
+**Files changed:**
+- `content/safety/safety-gate.json`, `web/lib/content/*` — gate content and strict loader.
+- `web/lib/api/mode.ts`, `web/components/layout/DemoBadge.tsx` — shared `useRunMode`.
+- `web/components/stump/*` — core open state from progress.
+- `web/components/layout/*`, `web/features/course/ContentsList.tsx`, `web/features/quiz/QuizResult.tsx` — links to the Field Helper.
+- `web/features/field-helper/*`, `web/app/felthjelper/page.tsx` — lock, gate, hold-ring, strip, session.
+- `web/tests/*`, `web/e2e/*`, `api/tests/test_safety_text.py` — tests.
+
+**Review:** Blind Hunter and Edge Case Hunter ran. Patches applied: 3 (2 medium, 1 low). Deferred: 0. Rejected: see the triage log. Errors found in the AI-generated code: a full 2 s hold released before the next frame was discarded; the "Halvveis." announcement fired once only; the ring colours did not match the acceptance criteria.
+
+**Follow-up review recommended:** false.
+
+**Verification:** `web/`: `npm run lint`, `format:check`, `npm test` (309 passed), `npx playwright test e2e/field-helper.spec.ts` (15 passed). `api/`: `uv run ruff check`, `ruff format --check`, `uv run pytest` (495 passed).
+
+**Residual risks:** the strip is portaled into `<body>` as its first child (the Next/React tree owns `<body>`; works in the e2e run). Not checked on a real phone. After the gate the session body is a placeholder until 4.5.
 
 ## Design Notes
 
