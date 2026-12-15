@@ -802,6 +802,13 @@ describe("Stump", () => {
     );
   });
 
+  it('caption="none" (header mini on Quiz and Field Helper) has no text', () => {
+    const html = render({ size: "mini", caption: "none" });
+    expect(html).toMatch(/<svg [^>]*aria-hidden="true"/);
+    expect(html).not.toContain("ringer er fylt");
+    expect(spokenText(html)).toBe("");
+  });
+
   it("counts only done rings: nothing filled, all filled", () => {
     expect(spokenText(render({ rings: ["current", "open"] }))).toMatch(
       /^0 av 2 ringer er fylt\./,
@@ -1243,6 +1250,14 @@ describe("QuizEntryView", () => {
     );
     expect(html).not.toContain("Start quizen");
     expect(html).not.toContain("<button");
+  });
+
+  it("locked: the stump sits over the lock, as on the Field Helper lock (S6)", () => {
+    const html = view(withDone(["step-a"]));
+    expect(html).toContain('data-testid="stump"');
+    expect(html.indexOf('data-testid="stump"')).toBeLessThan(
+      html.indexOf("Låst til ring 3 er fylt."),
+    );
   });
 
   it("open (S3): complete sentence, closed bark and a Start quizen button", () => {

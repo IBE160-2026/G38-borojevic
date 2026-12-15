@@ -129,19 +129,24 @@ function ChoiceQuestion({
         {question.options.map((option, i) => {
           const isCorrectOption = option.id === question.correct;
           const isWrongPick = committed && selected === option.id && !right;
-          const border = committed
-            ? isCorrectOption
-              ? "border-moss bg-meadow/40"
-              : isWrongPick
-                ? "border-bark"
-                : "border-bark-light"
-            : selected === option.id
-              ? "border-moss"
-              : "border-bark-light";
+          // DESIGN.md answer-option: after answering, moss fill + tick for the
+          // correct one (on-moss text, 6.0:1), bark border + cross for a wrong pick.
+          const filled = committed && isCorrectOption;
+          const look = filled
+            ? "border-moss bg-moss text-on-moss"
+            : `bg-surface ${
+                committed
+                  ? isWrongPick
+                    ? "border-bark"
+                    : "border-bark-light"
+                  : selected === option.id
+                    ? "border-moss"
+                    : "border-bark-light"
+              }`;
           return (
             <label
               key={option.id}
-              className={`flex min-h-tap-min cursor-pointer flex-wrap items-start gap-x-3 gap-y-1 rounded-md border-2 bg-surface px-4 py-3 ${border}`}
+              className={`flex min-h-tap-min cursor-pointer flex-wrap items-start gap-x-3 gap-y-1 rounded-md border-2 px-4 py-3 ${look}`}
             >
               <input
                 type="radio"
@@ -153,8 +158,8 @@ function ChoiceQuestion({
               />
               <span className="font-semibold">{LETTERS[i]}</span>
               <span className="min-w-[10ch] flex-1">{option.text}</span>
-              {committed && isCorrectOption && (
-                <span className="flex items-center gap-1 text-label text-moss-deep">
+              {filled && (
+                <span className="flex items-center gap-1 text-label text-on-moss">
                   <IconBadge kind="tick" label="" />
                   Riktig svar
                 </span>

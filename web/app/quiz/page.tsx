@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AppShell, BackLink } from "@/components/layout";
+import { ProgressStump } from "@/components/stump";
 import { QuizEntry } from "@/features/quiz/QuizEntry";
 import {
   ContentError,
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 };
 
 // Static: the step ids are read at build time. Whether the Quiz is open or
-// locked comes from this browser's progress after load (Story 3.2).
+// locked comes from this browser's progress after load (Story 3.2). The header
+// holds the mini stump, as on a step (EXPERIENCE.md, top of S4).
 export default function QuizPage() {
   const course = loadCourse();
   const stepIds = course.map((step) => step.id);
@@ -43,7 +45,14 @@ export default function QuizPage() {
   }
 
   return (
-    <AppShell backLink={<BackLink href="/kurs" label="Innhold" />}>
+    <AppShell
+      backLink={
+        <>
+          <BackLink href="/kurs" label="Innhold" />
+          <ProgressStump stepIds={stepIds} size="mini" caption="none" />
+        </>
+      }
+    >
       <div className="mx-auto flex w-full max-w-reading flex-col gap-5 px-margin-mobile py-7 wrap-break-word">
         <h1 className="font-serif text-heading-1 text-ink">Quiz</h1>
         <QuizEntry
