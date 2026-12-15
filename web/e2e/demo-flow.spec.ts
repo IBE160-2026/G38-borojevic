@@ -121,9 +121,11 @@ test("UJ-1 in Demo Mode: Course, Quiz, gate, scenario 4, POWER_LINE Hard Stop", 
   await expect(page.getByRole("banner").getByTestId("demo-badge")).toHaveText(
     "DEMO · uten KI-nøkkel",
   );
-  await page.getByTestId("scenario-4").click();
+  // Chosen by its Hard Stop code, not by its place in the list (#25, 4.7).
+  const n = scenarioWithOnly("POWER_LINE");
+  await page.getByTestId(`scenario-${n}`).click();
   await expect(page.getByRole("banner").getByTestId("demo-badge")).toHaveText(
-    "DEMO · testscenario 4",
+    `DEMO · testscenario ${n}`,
   );
   await expect(page.getByTestId("risk-check-form")).toBeVisible();
 
@@ -163,6 +165,26 @@ test("two demo scenarios in a row show the Safety Gate twice", async ({
   }
   await expect(page.getByTestId("safety-gate")).toBeVisible();
 });
+
+/** The lowest-numbered test scenario whose only Hard Stop is `code`. */
+function scenarioWithOnly(code: string): number {
+  const dir = fileURLToPath(
+    new URL("../../content/test-scenarios/", import.meta.url),
+  );
+  const numbers = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(
+      (entry) =>
+        JSON.parse(
+          readFileSync(`${dir}${entry.name}/scenario.json`, "utf-8"),
+        ) as { number: number; expected: { hardStops: string[] } },
+    )
+    .filter((s) => s.expected.hardStops.join() === code)
+    .map((s) => s.number)
+    .sort((a, b) => a - b);
+  if (numbers.length === 0) throw new Error(`Ingen scenario har bare ${code}`);
+  return numbers[0];
+}
 
 function courseStepIds(): string[] {
   const dir = fileURLToPath(new URL("../../content/course/", import.meta.url));
