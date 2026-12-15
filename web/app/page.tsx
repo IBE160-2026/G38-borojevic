@@ -16,7 +16,7 @@ const parts = [
   },
   {
     title: "Quiz",
-    text: "Quizen åpner når du har gått gjennom hele kurset. Den har flere typer spørsmål, for eksempel flervalg, velg riktig bilde og sett stegene i rekkefølge. Du kan prøve så mange ganger du vil.",
+    text: "Quizen åpner når du har gått gjennom hele kurset. Den har to typer spørsmål: flervalg og sett stegene i rekkefølge. Du trenger 19 riktige av 20. Du kan prøve så mange ganger du vil.",
   },
   {
     title: "Felthjelper",
