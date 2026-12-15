@@ -232,3 +232,15 @@ Målt 2026-12-16 på `main` med `uv run pytest --cov=app` og `npx vitest run --c
 | `web` totalt (Vitest) | 58 % | Sider og komponenter dekkes av de 191 e2e-testene i Playwright (axe, 360/320 px og 200 % tekst, tastatur, sikkerhetshoder, hele demo-flyten), ikke av Vitest. Playwright måler ikke dekning her |
 
 Dekningen er et mål på hva testene kjører, ikke på om de sjekker det riktige. Sikkerhetsreglene har derfor også grensetester (19,5/20, 70/70,5, 0 cm) og testscenarioene i tabellen over.
+
+## Avhengigheter og kjente sårbarheter
+
+Sjekket 2026-12-15 kl. 23:30 på `main`:
+
+| Del | Kommando | Resultat |
+|---|---|---|
+| `web/` (alle pakker, også utviklingspakker) | `npm audit` | 0 sårbarheter |
+| `web/` (det som kjører i appen) | `npm audit --omit=dev` | 0 sårbarheter |
+| `api/` (231 pakker fra `uv.lock`) | `uv export --no-hashes --no-emit-project > req.txt` og `uvx --from pip-audit python -m pip_audit -r req.txt` | Ingen kjente sårbarheter |
+
+Alle versjoner er låst (`package-lock.json`, `uv.lock`, og eksakte versjoner i `package.json` og `pyproject.toml`), så en ny installasjon får de samme pakkene. `pip-audit` er ikke en avhengighet i prosjektet, men kjøres med `uvx` ved behov. På macOS 12 må den kjøres som `python -m pip_audit`, fordi oppstartsskriptet bruker `realpath`, som macOS 12 ikke har.

@@ -107,6 +107,7 @@ Kjør alt dette før hver push. Kommandoene er kjørt 2026-12-15 (Story 6.3) og 
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
 | `api/` | `uv run pytest` | Tester: sikkerhetsreglene, demo-avspilling, testscenarioene, skjema-ruta, `/api/health` og `/api/status`, feilsvar, innholdet i `content/` (kurs, quiz, sikkerhetstekster) sjekket mot `docs/kilder.md`, og eval-porten |
 | `api/` | `uv run pytest --cov=app` | Testdekning for `api` (pytest-cov). Se tallene i [kvalitetssikring.md](docs/kvalitetssikring.md#testdekning) |
+| `web/` og `api/` | `npm audit` og `pip-audit` | Kjente sårbarheter i avhengighetene. Se [kvalitetssikring.md](docs/kvalitetssikring.md#avhengigheter-og-kjente-sårbarheter) for kommandoene og siste resultat |
 | `api/` | `uv run felleklar-eval` | Evalen mot ekte KI. Trenger nøkkel og modell, og kjøres ikke av de andre kommandoene (se [Eval og porten](#eval-og-porten)) |
 
 `npm run test:e2e` starter `api` (port 8000) og `web` (port 3000) selv hvis de ikke allerede kjører. Kjører appen på andre porter, peker `PLAYWRIGHT_BASE_URL` testene dit, og da startes ingen servere: `PLAYWRIGHT_BASE_URL=http://localhost:3400 npx playwright test`. Første gang må nettleseren lastes ned med `npx playwright install chromium`. Playwright har ingen nettlesere for macOS 12, og der stopper kommandoen med `Playwright does not support chromium on mac12`. Hopp over den der. Oppsettet bruker da Google Chrome som er installert på maskina (sett `PLAYWRIGHT_CHANNEL` for å velge en annen).
