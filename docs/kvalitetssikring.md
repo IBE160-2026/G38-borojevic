@@ -146,6 +146,8 @@ Dekning: hver stopp (`SAW_RUNNING` 9 og 14, `POWER_LINE` 4 og 12, `HUNG_UP_TREE`
 
 Svar på NFR7, NFR13, NFR16 og UX-DR33. Agenten kjørte alt som kan sjekkes i en nettleser uten menneske (2026-12-15). Det som krever telefon, VoiceOver eller et menneskeøye, står som åpne punkter for eieren.
 
+Designgjennomgangen av alle skjermene på telefon og PC, med det som ble pusset og det som ble latt være: [ux/gjennomgang-2026-12-15.md](ux/gjennomgang-2026-12-15.md).
+
 ### Kjørt av agenten
 
 | Sjekk | Hvordan | Resultat |

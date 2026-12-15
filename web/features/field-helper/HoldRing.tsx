@@ -116,7 +116,7 @@ export function HoldRing({
       <button
         type="button"
         data-testid="hold-ring"
-        className="relative inline-flex size-28 cursor-pointer touch-none items-center justify-center rounded-full bg-surface text-label text-ink select-none"
+        className="relative inline-flex size-28 cursor-pointer touch-none items-center justify-center rounded-full bg-surface text-label text-ink ring-2 ring-ink select-none focus-visible:outline-offset-4"
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           event.currentTarget.setPointerCapture?.(event.pointerId);

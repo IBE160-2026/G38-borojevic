@@ -26,16 +26,16 @@ export function SafetyGate({
       className="flex flex-col"
     >
       <h1 className="sr-only">Felthjelper</h1>
-      <div className="w-full bg-signal px-margin-mobile py-7 text-surface lg:px-6">
+      <div className="w-full bg-signal py-7 text-surface">
         <h2
           id="safety-gate-headline"
-          className="mx-auto w-full max-w-page text-alarm wrap-break-word"
+          className="mx-auto w-full max-w-reading px-margin-mobile text-alarm wrap-break-word"
         >
           {gate.headline}
         </h2>
       </div>
-      <div className="mx-auto flex w-full max-w-page flex-col items-start gap-6 px-margin-mobile py-7 lg:px-6">
-        <div className="flex max-w-reading flex-col gap-3">
+      <div className="mx-auto flex w-full max-w-reading flex-col items-start gap-6 px-margin-mobile py-7">
+        <div className="flex flex-col gap-3">
           {gate.lines.map((line) => (
             <p key={line} className="text-body text-ink">
               {line}

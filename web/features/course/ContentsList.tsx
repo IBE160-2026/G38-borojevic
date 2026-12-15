@@ -171,19 +171,23 @@ export function ContentsListView({
 function BarkRow({ state }: { state: "open" | "locked" | null }) {
   const content = (
     <>
-      <span className="flex w-5 shrink-0 self-center justify-center">
+      <span className={gutterClass}>
         {state === "locked" && <IconBadge kind="lock" label="låst" />}
       </span>
       <span aria-hidden="true" className="w-6 shrink-0" />
-      <span className="min-w-0 text-title">Barken: quizen</span>
-      <span
-        aria-hidden="true"
-        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
-      />
-      {state === "open" && (
-        <span className="font-hand text-hand text-moss-deep">åpen</span>
-      )}
-      {state === "locked" && <span className="text-meta">Låst</span>}
+      <span className={restClass}>
+        <span className="min-w-0 text-title">Barken: quizen</span>
+        <span
+          aria-hidden="true"
+          className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+        />
+        {state === "open" && (
+          <span className="ml-auto font-hand text-hand text-moss-deep">
+            åpen
+          </span>
+        )}
+        {state === "locked" && <span className="ml-auto text-meta">Låst</span>}
+      </span>
     </>
   );
   return (
@@ -207,19 +211,23 @@ function BarkRow({ state }: { state: "open" | "locked" | null }) {
 function CoreRow({ state }: { state: "open" | "locked" | null }) {
   const content = (
     <>
-      <span className="flex w-5 shrink-0 self-center justify-center">
+      <span className={gutterClass}>
         {state === "locked" && <IconBadge kind="lock" label="låst" />}
       </span>
       <span aria-hidden="true" className="w-6 shrink-0" />
-      <span className="min-w-0 text-title">Kjernen: felthjelperen</span>
-      <span
-        aria-hidden="true"
-        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
-      />
-      {state === "open" && (
-        <span className="font-hand text-hand text-moss-deep">åpen</span>
-      )}
-      {state === "locked" && <span className="text-meta">Låst</span>}
+      <span className={restClass}>
+        <span className="min-w-0 text-title">Kjernen: felthjelperen</span>
+        <span
+          aria-hidden="true"
+          className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+        />
+        {state === "open" && (
+          <span className="ml-auto font-hand text-hand text-moss-deep">
+            åpen
+          </span>
+        )}
+        {state === "locked" && <span className="ml-auto text-meta">Låst</span>}
+      </span>
     </>
   );
   return (
@@ -236,7 +244,18 @@ function CoreRow({ state }: { state: "open" | "locked" | null }) {
 }
 
 const rowClass =
-  "flex min-h-tap-min w-full flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md py-2 text-left text-ink no-underline";
+  "flex min-h-tap-min w-full items-baseline gap-x-3 rounded-md py-2 text-left text-ink no-underline";
+
+/**
+ * The tick, bookmark or padlock: centred on the first line (2rem, the row's
+ * inner height), so it stays beside the number when the title wraps.
+ */
+const gutterClass =
+  "flex h-[2rem] w-5 shrink-0 items-center justify-center self-start";
+
+/** Everything after the step number: wraps in place on a narrow screen. */
+const restClass =
+  "flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1";
 
 function RowContent({
   n,
@@ -251,19 +270,26 @@ function RowContent({
 }) {
   return (
     <>
-      <span className="flex w-5 shrink-0 self-center justify-center">
+      <span className={gutterClass}>
         <Gutter status={status} drawTick={drawTick} />
       </span>
       <span aria-hidden="true" className="w-6 shrink-0 font-serif text-number">
         {n}
       </span>
-      <span className="min-w-0 text-title">{title}</span>
-      <span
-        aria-hidden="true"
-        className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
-      />
-      <span className="text-label">Ring {n}</span>
-      <StateWord status={status} />
+      {/* Title, leader and "Ring N" wrap inside their own column, so a long
+          title on a phone keeps the ring and state word under the title,
+          right-aligned, not under the tick. */}
+      <span className={restClass}>
+        <span className="min-w-0 text-title">{title}</span>
+        <span
+          aria-hidden="true"
+          className="min-w-0 flex-1 basis-4 self-center border-b border-dotted border-bark-light"
+        />
+        <span className="ml-auto inline-flex items-baseline gap-x-3">
+          <span className="text-label">Ring {n}</span>
+          <StateWord status={status} />
+        </span>
+      </span>
     </>
   );
 }

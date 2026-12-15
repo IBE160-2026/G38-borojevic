@@ -11,7 +11,7 @@ export function PlanBubble({ text }: { text: string }) {
     <div className="flex justify-end">
       <p
         data-testid="plan-bubble"
-        className="max-w-reading rounded-md bg-path-sand px-4 py-3 text-body text-ink"
+        className="max-w-reading rounded-lg bg-meadow px-4 py-3 text-body text-ink"
       >
         {text.trim() || "Ingen plan skrevet."}
       </p>
@@ -31,7 +31,7 @@ export function WaitingBubble({
     <div className="flex flex-col gap-3">
       <div
         data-testid="waiting-bubble"
-        className="flex max-w-reading items-center gap-3 rounded-md bg-surface px-4 py-3 text-body text-ink"
+        className="flex max-w-reading items-center gap-3 rounded-lg border border-bark-light bg-surface px-4 py-3 text-body text-ink"
       >
         <span>{WAITING_TEXT}</span>
         <span
@@ -115,7 +115,7 @@ export function AnswerView({
         <div className="flex flex-col gap-5">
           <div
             data-testid="answer-bubble"
-            className="flex max-w-reading flex-col gap-2 rounded-md bg-surface px-4 py-3"
+            className="flex max-w-reading flex-col gap-2 rounded-lg border border-bark-light bg-surface px-4 py-3"
           >
             <p className="text-meta text-ink-secondary">
               FELTHJELPER · EN MASKIN{demo ? " · DEMO" : ""}
@@ -140,7 +140,7 @@ export function AnswerView({
           <section
             aria-labelledby="recap-heading"
             data-testid="plan-recap"
-            className="rounded-md border-2 border-ink p-4"
+            className="rounded-md border-2 border-ink bg-path-sand p-4"
           >
             <h2
               id="recap-heading"

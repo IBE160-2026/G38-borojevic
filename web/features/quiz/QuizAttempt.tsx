@@ -77,7 +77,7 @@ export function QuizAttempt({
             return (
               <li
                 key={q.id}
-                className={`h-3 w-2 rounded-sm border ${
+                className={`h-3 w-2 rounded-[2px] border ${
                   !answered
                     ? "border-bark-light"
                     : right

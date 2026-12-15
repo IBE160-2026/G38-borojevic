@@ -58,7 +58,7 @@ export function FieldHelper({
 
   if (progress === null) {
     return (
-      <div className="mx-auto w-full max-w-page px-margin-mobile py-7 lg:px-6">
+      <div className="mx-auto w-full max-w-reading px-margin-mobile py-7">
         <h1 className="font-serif text-heading-1 text-ink">Felthjelper</h1>
       </div>
     );
@@ -176,7 +176,7 @@ function AfterGate({
       <SawOffStrip text={gate.strip} />
       <div
         data-testid="field-helper-session"
-        className="mx-auto flex w-full max-w-page flex-col items-start gap-5 px-margin-mobile py-7 lg:px-6"
+        className="mx-auto flex w-full max-w-reading flex-col items-start gap-5 px-margin-mobile py-7"
       >
         <h1 className="font-serif text-heading-1 text-ink">Felthjelper</h1>
         <p data-testid="status-error" className="max-w-reading text-body">
