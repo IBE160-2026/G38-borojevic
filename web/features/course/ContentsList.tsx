@@ -172,7 +172,8 @@ function BarkRow({ state }: { state: "open" | "locked" | null }) {
   const content = (
     <>
       <span className={gutterClass}>
-        {state === "locked" && <IconBadge kind="lock" label="låst" />}
+        {/* The word "Låst" at the end says it: no second "låst" from the icon. */}
+        {state === "locked" && <IconBadge kind="lock" label="" />}
       </span>
       <span aria-hidden="true" className="w-6 shrink-0" />
       <span className={restClass}>
@@ -212,7 +213,8 @@ function CoreRow({ state }: { state: "open" | "locked" | null }) {
   const content = (
     <>
       <span className={gutterClass}>
-        {state === "locked" && <IconBadge kind="lock" label="låst" />}
+        {/* The word "Låst" at the end says it: no second "låst" from the icon. */}
+        {state === "locked" && <IconBadge kind="lock" label="" />}
       </span>
       <span aria-hidden="true" className="w-6 shrink-0" />
       <span className={restClass}>
