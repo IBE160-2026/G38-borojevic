@@ -12,9 +12,11 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 ## Status
 
-Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen.
+Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics). Epic 1 til 5 er bygget, og Epic 6 (helhetstest, avvik og levering) er i sluttfasen. Avvik fra planen står i [docs/avvik.md](docs/avvik.md).
 
-Epic 1 til 4 er ferdige. Appen har:
+**Ikke gjort ennå (eierens oppgaver, se [åpne issues](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-owner)):** README er ikke prøvd på en ren maskin ([sjekkliste](docs/ren-maskin-test.md)), Docker-veien er bare kjørt i CI (ikke på eierens maskin), modellen til live-modus er ikke valgt og evalen ikke kjørt med ekte nøkkel, og telefontestene står igjen.
+
+Appen har:
 
 - **Kurset (`/kurs`):** 13 ringer, tatt i rekkefølge (Epic 2, se [Kurset](#kurset)).
 - **Quizen (`/quiz`):** 20 spørsmål, og den åpner felthjelperen når den er bestått (Epic 3).
@@ -26,9 +28,11 @@ Epic 1 til 4 er ferdige. Appen har:
 
 Felthjelperen med ekte KI (ett bilde og ett svar) er bygget i Epic 5, se [live-modus](#felthjelperen-med-ekte-ki-live-modus). Eval og port er på plass, men modellen er ikke valgt ennå.
 
-![Startsiden på PC i Demo-modus](docs/skjermbilder/startside-pc.png)
+Skjermbildene i `docs/screenshots/` lages av `npm run screenshot` i `web/` (Demo-modus).
 
-Mobilversjonen: [docs/skjermbilder/startside-mobil.png](docs/skjermbilder/startside-mobil.png).
+![Startsiden på PC i Demo-modus](docs/screenshots/startside-pc.png)
+
+Mobilversjonen: [docs/screenshots/startside-mobil.png](docs/screenshots/startside-mobil.png).
 
 ## Kjøre appen
 
@@ -71,7 +75,7 @@ npm run dev
 
 ### Lint, format og tester
 
-Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
+Kjør alt dette før hver push. Kommandoene er kjørt 2026-12-15 (Story 6.3) og gikk grønt, bortsett fra `felleklar-eval`, som trenger nøkkel. De er ikke kjørt på en ren maskin ennå, se [sjekklista](docs/ren-maskin-test.md).
 
 | Hvor | Kommando | Hva |
 |---|---|---|
@@ -79,11 +83,12 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 | `web/` | `npm run format:check` | Prettier, sjekk (`npm run format` retter) |
 | `web/` | `npm test` | Vitest: designtokens, UI-komponenter, konvensjoner og innholdet i `content/` (zod) |
 | `web/` | `npm run test:e2e` | Playwright: startsiden, kurset (steg, fremgang, stubben, bevegelse og redusert bevegelse), quizen, felthjelperen og hele demo-flyten, app-skallet, `/kilder` og `/api/health` gjennom `web` |
-| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden, kurset og felthjelperen i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
+| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden, kurset og felthjelperen i `docs/screenshots/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
 | `web/` | `npm run build` | Bygger appen. Stopper med `Innholdsfeil i content/<fil>, felt "<felt>"` hvis innholdet er ugyldig |
 | `api/` | `uv run ruff check` | Lint |
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
-| `api/` | `uv run pytest` | Tester: `/api/health`, `/api/status`, feilsvar, og innholdet i `content/` sjekket mot `docs/kilder.md` |
+| `api/` | `uv run pytest` | Tester: sikkerhetsreglene, demo-avspilling, testscenarioene, skjema-ruta, `/api/health` og `/api/status`, feilsvar, innholdet i `content/` (kurs, quiz, sikkerhetstekster) sjekket mot `docs/kilder.md`, og eval-porten |
+| `api/` | `uv run felleklar-eval` | Evalen mot ekte KI. Trenger nøkkel og modell, og kjøres ikke av de andre kommandoene (se [Eval og porten](#eval-og-porten)) |
 
 `npm run test:e2e` starter `api` og `web` selv hvis de ikke allerede kjører. Første gang må nettleseren lastes ned med `npx playwright install chromium`. Playwright har ingen nettlesere for macOS 12. Der bruker oppsettet Google Chrome som er installert på maskina (sett `PLAYWRIGHT_CHANNEL` for å velge en annen).
 
@@ -98,7 +103,16 @@ Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innhold
 
 ### Miljøvariabler
 
-Alle står i [`.env.example`](.env.example) med en kommentar. Bare `api` leser `.env`. `web` har to variabler: `API_INTERNAL_URL` og `NEXT_PUBLIC_APP_ENV`.
+Alle står i [`.env.example`](.env.example) med en kommentar, og alle er valgfrie. Bare `api` leser `.env`. `web` har to variabler (`API_INTERNAL_URL` og `NEXT_PUBLIC_APP_ENV`) som settes i skallet eller som build-argument i Compose.
+
+| Variabel | Leses av | Standard | Hva |
+|---|---|---|---|
+| `OPENROUTER_API_KEY` | `api` | tom | OpenRouter-nøkkel. Tom gir Demo-modus, satt gir live-modus (se [live-modus](#felthjelperen-med-ekte-ki-live-modus)) |
+| `OPENROUTER_MODEL` | `api` | tom | Modell-id for live-modus og evalen. Må kunne lese bilder |
+| `API_INTERNAL_URL` | `web` (ved bygging) | `http://localhost:8000` | Dit `web` sender `/api/*`. Compose setter `http://api:8000` |
+| `NEXT_PUBLIC_APP_ENV` | `web` | `local` | Miljømerke. Appen er ikke driftet noe sted |
+
+Test-kommandoene setter ingen av dem. Pytest og Playwright kjører i Demo-modus uten `.env`.
 
 ### Rewrite-målet låses når `web` bygges
 
@@ -120,9 +134,9 @@ Kurset er den obligatoriske delen av Felleklar: 13 korte steg («ringer») som t
 - **Fremgang:** lagres bare i denne nettleseren (`localStorage`, nøkkelen `felleklar:v1`). Kurset virker uten `api`.
 - **Bevegelse (Story 2.7):** fra startsiden til innholdet zoomer stubben inn og listen glir opp. Et steg åpnes med at ringen lyser opp og illustrasjonen vokser. «Ferdig, neste ring» fyller ringen, gjør neste ring oker og tegner haken i listen. Zoom og fyll tar 400–600 ms, små endringer 150–250 ms. Tidene ligger i `web/lib/motion/`, sammen med en hjelper for redusert bevegelse som Quiz og Felthjelper skal bruke. Med `prefers-reduced-motion` blir alt et umiddelbart bytte med samme sluttilstand. Playwright sjekker det med redusert bevegelse slått på (`web/e2e/motion.spec.ts`).
 
-![Innholdslisten: tre steg er ferdige, ring 4 venter og resten er låst](docs/skjermbilder/kurs-innhold.png)
+![Innholdslisten: tre steg er ferdige, ring 4 venter og resten er låst](docs/screenshots/kurs-innhold.png)
 
-![Ett kurssteg med illustrasjon, tekst, nøkkelverdier og kilder](docs/skjermbilder/kurs-steg.png)
+![Ett kurssteg med illustrasjon, tekst, nøkkelverdier og kilder](docs/screenshots/kurs-steg.png)
 
 ### Slik skrives et kurssteg (`content/course`)
 
@@ -159,6 +173,44 @@ uv run pytest
 
 `pytest` er den eneste innholdsvalidatoren. Den sjekker kursfilene (kilder finnes, illustrasjonen finnes og følger palett- og SVG-reglene, tekstalternativ, `order` uten hull, id-form, 1–3 nøkkelverdier som står i teksten, ordbruk og «sier/sier aldri»-sjekkene), at hele planen er skrevet, og at dekningstabellen i `docs/kursplan.md` bare peker på skrevne steg. `web` sjekker bare formen med zod når appen bygges (`npm run build`). Et innholdssteg er ferdig når `uv run pytest` og `npm run build` går grønt. Husk å starte `npm run dev` på nytt etter en endring i `content/`.
 
+## Quizen
+
+Quizen er den andre obligatoriske delen: den åpnes når alle 13 ringene er fylt (`/quiz`), og den åpner felthjelperen når den er bestått.
+
+- **Et forsøk:** 20 spørsmål, trukket fra banken (`content/quiz/question-bank.json`, 57 spørsmål). Hvert spørsmål besvares med «Svar», og så vises fasiten med forklaring før «Neste spørsmål». Svar på 19 eller flere riktig er bestått (`PASS_MARK` i `web/lib/quiz/grade.ts`).
+- **Spørsmålstyper:** flervalg (4 alternativer, ett riktig) og rekkefølge (sett alternativene i riktig rekkefølge med ▲/▼).
+- **Nytt forsøk:** omtrent halvparten av spørsmålene byttes ut, resten gjentas fra forrige forsøk (`web/lib/quiz/select.ts`). Rekkefølge-spørsmål vises aldri ferdig sortert.
+- **Resultat:** antall riktige og «Det du bommet på», med en rad per bom som peker til ringen den hører til. Ingen KI og ingen nettverk er med i quizen. Resultatet lagres ikke. Bare «bestått» lagres i nettleseren (`quizPassedAt`).
+
+![Et quizspørsmål på mobil](docs/screenshots/quiz-sporsmal.png)
+
+![Resultatet av et forsøk som ikke var bestått, med ringene det ble bommet på](docs/screenshots/quiz-resultat.png)
+
+### Slik legges et spørsmål til i `question-bank.json`
+
+Filen er `{ "version": 1, "questions": [...] }`. Et spørsmål er ett objekt:
+
+```json
+{
+  "id": "q-verneutstyr-001",
+  "type": "multiple-choice",
+  "stem": "Du kjøper vernebukse og vernestøvler til motorsagen. Hva må du se etter på plaggene?",
+  "options": [
+    { "id": "a", "text": "At de er signalfargede" },
+    { "id": "b", "text": "CE-merke, og sagbeskyttelse" }
+  ],
+  "correct": "b",
+  "explanation": "Vernebukse og vernestøvler skal være CE-merket, med sagbeskyttelse.",
+  "sourceIds": ["SK"],
+  "stepIds": ["step-verneutstyr"]
+}
+```
+
+- `type`: `multiple-choice` (`correct` er én alternativ-id) eller `order` (`correct` er alle alternativ-id-ene i riktig rekkefølge).
+- `id`: `q-<emne>-NNN`, unik, og brukes aldri om igjen. `stepIds` er ringene spørsmålet hører til, og er det som gir «Det du bommet på»-radene. `sourceIds` er koder fra `content/sources.json`, og hver kode må også være en kilde i et av stegene i `stepIds`.
+- Flervalg har 3–4 alternativer, rekkefølge har 3–6. Svaret må ha kilde. Fakta uten kilde i [docs/kilder.md](docs/kilder.md) skal ikke inn.
+- `uv run pytest` i `api/` sjekker banken (id-form, alternativer og fasit, at kilder og ringer finnes, ordbruk, at hver ring har nok spørsmål), og `npm test` i `web/` sjekker at den kan leses og at et forsøk kan trekkes. `npm run build` stopper med fil og felt hvis banken er ugyldig.
+
 ## Felthjelperen i Demo-modus
 
 Slik prøver du felthjelperen uten KI-nøkkel, fra en fersk utsjekk:
@@ -171,9 +223,9 @@ Slik prøver du felthjelperen uten KI-nøkkel, fra en fersk utsjekk:
 6. **Send.** Scenario 4 gir **Hard stopp** (`POWER_LINE`): skjermen sier «STOPP», viser hvem du skal ringe, og gir ingen flere råd. Scenario 5 (gran 45 cm) gir en **advarsel** og et svar.
 7. «Avslutt økta» eller «Ny økt» tar deg tilbake til sikkerhetsporten. Den vises hver gang, også for neste scenario.
 
-![En advarsel: diameter 20 cm eller mer, med svar og planen gjentatt](docs/skjermbilder/felthjelper-advarsel.png)
+![En advarsel: diameter 20 cm eller mer, med svar og planen gjentatt](docs/screenshots/felthjelper-advarsel.png)
 
-![Hard stopp: strøm i fallsonen, ingen flere råd](docs/skjermbilder/felthjelper-hard-stopp.png)
+![Hard stopp: strøm i fallsonen, ingen flere råd](docs/screenshots/felthjelper-hard-stopp.png)
 
 ### Hva Demo-modus er, og hva den ikke er
 
@@ -212,37 +264,34 @@ Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og 
 
 ## Mappestruktur
 
-Slik ser repoet ut etter Epic 2. Mappene vokser med hver epic.
-
 ```text
 .
 ├── api/                    FastAPI (Python 3.12, uv)
 │   ├── app/
 │   │   ├── main.py         appen og rutene /api/health og /api/status
 │   │   ├── schemas.py      Pydantic-modellene (camelCase på wire)
-│   │   ├── core/           innstillinger, feilsvar, logging, innhold
-│   │   └── advisor/prompts/ PROMPT_VERSION
+│   │   ├── routes/         /api/field-helper/check
+│   │   ├── safety/         sikkerhetsreglene: pre-sjekk, fakta, regler, etterbehandling, vakt (guard)
+│   │   ├── advisor/        AdvisorPort, DemoAdapter, OpenRouter-adapter og prompten (prompts/)
+│   │   ├── ai/             OpenRouter-klienten
+│   │   ├── evals/          felleklar-eval og porten (gate)
+│   │   └── core/           innstillinger, feilsvar, logging, innhold, tekst, bilder
 │   └── tests/              pytest, også innholdssjekken mot docs/kilder.md
 ├── web/                    Next.js (App Router, TypeScript, Tailwind)
-│   ├── app/                sidene: / (startsiden), /kurs, /kurs/<id>, /kilder, ikke-funnet-siden
-│   ├── components/
-│   │   ├── ui/             Button, Notice, IconBadge, LiveRegion
-│   │   ├── layout/         AppShell, Header, TopNav, Footer, DemoBadge
-│   │   ├── content/        SourceLink, KeyValue, Illustration, LockState (delt)
-│   │   └── stump/          Stump (full og mini) og ProgressStump (delt)
-│   ├── features/course/    innholdslisten, kurssteget, ferdig-knappen og startsiden
-│   ├── lib/
-│   │   ├── api/            det eneste stedet som kaller api (schema.d.ts er generert)
-│   │   ├── content/        leser content/ med zod
-│   │   ├── progress/       fremgangen i nettleseren (det eneste som rører lagring)
-│   │   └── motion/         tidsverdier og hjelper for redusert bevegelse (delt)
+│   ├── app/                sidene: /, /kurs, /kurs/<id>, /quiz, /felthjelper, /kilder, ikke-funnet
+│   ├── components/         ui/, layout/, content/ og stump/ (delt)
+│   ├── features/           course/, quiz/ og field-helper/
+│   ├── lib/                api/ (det eneste som kaller api), content/, progress/, quiz/, images/, motion/
 │   ├── scripts/            copy-content og gen-api
 │   ├── tests/              Vitest
 │   └── e2e/                Playwright
-├── content/                fagstoffet: sources.json, about.md, course/ (13 steg) og images/ (SVG)
-├── docs/                   planlegging, UX, arkitektur, kilder og skjermbilder
+├── content/                fagstoffet: sources.json, about.md, course/, images/ (SVG), quiz/, safety/, test-scenarios/
+├── docs/                   planlegging, UX, arkitektur, kilder, avvik, prosess/ og screenshots/
 ├── sprint/                 sprintstatus og story-spesifikasjoner
-├── scripts/autonom/        kjor-story.sh: kjører en story uten tilsyn
+├── scripts/
+│   ├── docker/             royktest.sh: røyktest av Docker-veien (kjøres også i CI)
+│   └── autonom/            kjor-story.sh: kjører en story uten tilsyn
+├── .github/workflows/      docker.yml: bygger og røyktester Docker-veien
 ├── .logs/                  sesjonslogger, én mappe per bruker
 ├── docker-compose.yml
 └── .env.example
@@ -262,6 +311,8 @@ Slik ser repoet ut etter Epic 2. Mappene vokser med hver epic.
 | Beslutninger og gjennomganger | [docs/prosess/](docs/prosess/README.md) |
 | Avvik fra planen (brief, PRD, kutt) | [docs/avvik.md](docs/avvik.md) |
 | Leveransekrav for del 1 | [docs/leveransekrav.md](docs/leveransekrav.md) |
+| Test av README på en ren maskin (sjekkliste og status) | [docs/ren-maskin-test.md](docs/ren-maskin-test.md) |
+| Skjermbilder | [docs/screenshots/](docs/screenshots/) |
 
 ## Slik bruker vi KI
 

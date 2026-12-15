@@ -16,7 +16,7 @@ test.describe("README screenshots", () => {
   test.skip(process.env.SCREENSHOT !== "1", "set SCREENSHOT=1 to write them");
 
   for (const { file, viewport } of shots) {
-    test(`writes docs/skjermbilder/${file}`, async ({ page }) => {
+    test(`writes docs/screenshots/${file}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       // Demo mode, as an assessor without an AI key sees it.
       await page.route("**/api/status", (route) =>
@@ -33,7 +33,7 @@ test.describe("README screenshots", () => {
       });
       await page.screenshot({
         path: fileURLToPath(
-          new URL(`../../docs/skjermbilder/${file}`, import.meta.url),
+          new URL(`../../docs/screenshots/${file}`, import.meta.url),
         ),
         fullPage: true,
       });
@@ -52,7 +52,7 @@ test.describe("README course screenshots", () => {
   ];
 
   for (const { file, path } of pages) {
-    test(`writes docs/skjermbilder/${file}`, async ({ page }) => {
+    test(`writes docs/screenshots/${file}`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.route("**/api/status", (route) =>
         route.fulfill({
@@ -83,12 +83,82 @@ test.describe("README course screenshots", () => {
       await page.waitForTimeout(800);
       await page.screenshot({
         path: fileURLToPath(
-          new URL(`../../docs/skjermbilder/${file}`, import.meta.url),
+          new URL(`../../docs/screenshots/${file}`, import.meta.url),
         ),
         fullPage: true,
       });
     });
   }
+});
+
+// Story 6.3 (DR4): a Quiz question and a result, for the README. An attempt
+// that always picks the first option cannot pass, so the result is a fail.
+test.describe("README Quiz screenshots", () => {
+  test.skip(process.env.SCREENSHOT !== "1", "set SCREENSHOT=1 to write them");
+
+  const courseDir = new URL("../../content/course/", import.meta.url);
+  const stepIds = () =>
+    readdirSync(fileURLToPath(courseDir))
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => {
+        const head = readFileSync(
+          fileURLToPath(new URL(name, courseDir)),
+          "utf-8",
+        ).split(/^---\s*$/m)[1];
+        return {
+          id: /^id:\s*['"]?([^'"\n]+)/m.exec(head)![1].trim(),
+          order: Number(/^order:\s*(\d+)/m.exec(head)![1]),
+        };
+      })
+      .sort((a, b) => a.order - b.order)
+      .map((step) => step.id);
+
+  test("writes docs/screenshots/quiz-sporsmal.png and quiz-resultat.png", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route("**/api/status", (route) =>
+      route.fulfill({ json: { mode: "demo", promptVersion: 1, model: null } }),
+    );
+    await page.goto("/kurs");
+    await page.evaluate(
+      ([key, value]) => localStorage.setItem(key, value),
+      [
+        "felleklar:v1",
+        JSON.stringify({
+          version: 1,
+          completedStepIds: stepIds(),
+          quizPassedAt: null,
+          lastAttemptQuestionIds: [],
+        }),
+      ],
+    );
+    await page.goto("/quiz");
+    await page.waitForLoadState("networkidle");
+    const main = page.getByRole("main");
+    await main.getByRole("button", { name: "Start quizen" }).click();
+    await expect(main.getByRole("button", { name: "Svar" })).toBeVisible();
+    const hide = "nextjs-portal { display: none !important; }";
+    const out = (file: string) =>
+      fileURLToPath(new URL(`../../docs/screenshots/${file}`, import.meta.url));
+    await page.addStyleTag({ content: hide });
+    await page.screenshot({ path: out("quiz-sporsmal.png"), fullPage: true });
+    for (let i = 1; i <= 20; i++) {
+      const radio = main.locator('input[type="radio"]').first();
+      if (await radio.count()) await radio.check();
+      await main.getByRole("button", { name: "Svar", exact: true }).click();
+      await main
+        .getByRole("button", {
+          name: i === 20 ? "Se resultatet" : "Neste spørsmål",
+        })
+        .click();
+    }
+    await expect(main).toContainText("Ikke bestått");
+    await page.addStyleTag({ content: hide });
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: out("quiz-resultat.png"), fullPage: true });
+  });
 });
 
 // Story 4.7 (DR4): a Warning and a Hard Stop in Demo Mode, for the Epic 4
@@ -123,7 +193,7 @@ test.describe("README Field Helper screenshots", () => {
   ];
 
   for (const { file, scenario, shown } of fhShots) {
-    test(`writes docs/skjermbilder/${file}`, async ({ page }) => {
+    test(`writes docs/screenshots/${file}`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto("/kurs");
       await page.evaluate(
@@ -153,7 +223,7 @@ test.describe("README Field Helper screenshots", () => {
       });
       await page.screenshot({
         path: fileURLToPath(
-          new URL(`../../docs/skjermbilder/${file}`, import.meta.url),
+          new URL(`../../docs/screenshots/${file}`, import.meta.url),
         ),
         fullPage: true,
       });
