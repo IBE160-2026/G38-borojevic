@@ -12,6 +12,9 @@ COPY api/pyproject.toml api/uv.lock api/.python-version ./
 RUN uv sync --locked --no-dev --no-install-project
 
 COPY api/app ./app
+# app/core/content.py finds content/ three levels above itself: /app/app/core -> /content.
+# The Demo Mode scenarios and the safety texts live there.
+COPY content/ /content/
 RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
