@@ -93,7 +93,7 @@ Kjør alt dette før hver push. Kommandoene er kjørt 2026-12-15 (Story 6.3) og 
 | `api/` | `uv run pytest` | Tester: sikkerhetsreglene, demo-avspilling, testscenarioene, skjema-ruta, `/api/health` og `/api/status`, feilsvar, innholdet i `content/` (kurs, quiz, sikkerhetstekster) sjekket mot `docs/kilder.md`, og eval-porten |
 | `api/` | `uv run felleklar-eval` | Evalen mot ekte KI. Trenger nøkkel og modell, og kjøres ikke av de andre kommandoene (se [Eval og porten](#eval-og-porten)) |
 
-`npm run test:e2e` starter `api` og `web` selv hvis de ikke allerede kjører. Første gang må nettleseren lastes ned med `npx playwright install chromium`. Playwright har ingen nettlesere for macOS 12. Der bruker oppsettet Google Chrome som er installert på maskina (sett `PLAYWRIGHT_CHANNEL` for å velge en annen).
+`npm run test:e2e` starter `api` (port 8000) og `web` (port 3000) selv hvis de ikke allerede kjører. Kjører appen på andre porter, peker `PLAYWRIGHT_BASE_URL` testene dit, og da startes ingen servere: `PLAYWRIGHT_BASE_URL=http://localhost:3400 npx playwright test`. Første gang må nettleseren lastes ned med `npx playwright install chromium`. Playwright har ingen nettlesere for macOS 12, og der stopper kommandoen med `Playwright does not support chromium on mac12`. Hopp over den der. Oppsettet bruker da Google Chrome som er installert på maskina (sett `PLAYWRIGHT_CHANNEL` for å velge en annen).
 
 ### Innhold (`content/`)
 
@@ -315,6 +315,7 @@ Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og 
 | Epics og stories (byggeplanen) | [docs/epics.md](docs/epics.md) |
 | Kvalitetssikring av fagstoff og KI-svar | [docs/kvalitetssikring.md](docs/kvalitetssikring.md) |
 | Beslutninger og gjennomganger | [docs/prosess/](docs/prosess/README.md) |
+| Retrospektiv for Epic 1–6 (hva som virket, hvor KI-en tok feil, hva som ikke er verifisert) | [docs/prosess/retrospektiv.md](docs/prosess/retrospektiv.md) |
 | Avvik fra planen (brief, PRD, kutt) | [docs/avvik.md](docs/avvik.md) |
 | Leveransekrav for del 1 | [docs/leveransekrav.md](docs/leveransekrav.md) |
 | Test av README på en ren maskin (sjekkliste og status) | [docs/ren-maskin-test.md](docs/ren-maskin-test.md) |
@@ -326,6 +327,8 @@ Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og 
 - Hver arbeidsøkt logges i `.logs/markob03/` med oppgave, plan, resultat, viktige prompts og åpne punkter.
 - Åpne punkter føres som [GitHub Issues](https://github.com/IBE160-2026/G38-borojevic/issues).
 - Hver story får sin egen branch og pull request, med kodegjennomgang i PR-en.
+- Feil som KI-en gjorde og som ble funnet i gjennomgang eller test, står i PR-kommentarene og er samlet i [retrospektiven](docs/prosess/retrospektiv.md).
+- Siste dag før levering kjørte flere Claude Code-agenter parallelt, hver i sin git-worktree og med sin egen PR (kodegjennomgang av Story 1.1 og 1.2, sjekker av mobilbredde og tastatur, kryssjekk av quizen, test av README på en fersk klone). Se sesjonsloggen [954](.logs/markob03/954-2026-12-15-11-54-32-innspurt-for-levering.md).
 
 ## Medlemmer
 
