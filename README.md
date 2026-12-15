@@ -24,7 +24,7 @@ Epic 1 til 4 er ferdige. Appen har:
 - **App-skallet:** header, footer, toppmeny på PC og DEMO-merket når det ikke finnes KI-nøkkel (Story 1.3).
 - **`api`:** `/api/health` og `/api/status` (modus `demo` eller `live`) (Story 1.1 og 1.2).
 
-Felthjelperen med ekte KI (ett bilde og ett svar) kommer i Epic 5.
+Felthjelperen med ekte KI (ett bilde og ett svar) er bygget i Epic 5, se [live-modus](#felthjelperen-med-ekte-ki-live-modus). Eval og port er på plass, men modellen er ikke valgt ennå.
 
 ![Startsiden på PC i Demo-modus](docs/skjermbilder/startside-pc.png)
 
@@ -188,6 +188,25 @@ Slik prøver du felthjelperen uten KI-nøkkel, fra en fersk utsjekk:
 - `web/tests/safety-screens.test.tsx`: advarselskort og hard stopp-skjermen, og at ingen tekst sier «kanskje» eller gjør en grense til lov.
 - `web/e2e/demo-flow.spec.ts`: hele flyten uten nøkkel, fra kurs og quiz via sikkerhetsporten til hard stopp for scenario 4, og to scenarioer på rad som viser porten to ganger. `web/e2e/risk-check.spec.ts` og `field-helper.spec.ts` tester skjemaet og porten hver for seg.
 - Kjør `uv run pytest` i `api/` og `npm test` og `npm run test:e2e` i `web/`.
+
+## Felthjelperen med ekte KI (live-modus)
+
+Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og skjemaet gir ett svar. Uten nøkkel er den i Demo-modus.
+
+1. Kopier `.env.example` til `.env` og sett `OPENROUTER_API_KEY` og `OPENROUTER_MODEL` (en modell som kan lese bilder). Start `api` på nytt: modusen velges bare ved oppstart.
+2. **Kostnad:** sett en kredittgrense på **USD 10** på nøkkelen i OpenRouter-dashbordet. Hvert svar er også begrenset til 1 200 tokens.
+3. **ZDR:** sett personverninnstillingen på OpenRouter-kontoen til «ZDR only». Hvert kall sender i tillegg `zdr: true`, `data_collection: deny` og `require_parameters: true`, så bare leverandører uten lagring og uten trening på data brukes.
+4. `GET /api/status` viser `mode: "live"`, `promptVersion` og modellen. DEMO-merket forsvinner.
+
+**Hva live-modus sender til OpenRouter:** skjemasvarene, planteksten og ett bilde (JPEG uten Exif, GPS og XMP, laget i nettleseren). Ingenting lagres i appen. Nøkkelen ligger bare i `.env` og leses bare av `api`.
+
+**Hva som ikke endres:** hard stopp, advarsler og vaktfunksjonen (guard) er kode, ikke prompt, og er like i begge moduser. Et hard stopp fra skjemaet sender aldri bildet.
+
+### Eval og porten
+
+`uv run felleklar-eval` i `api/` kjører alle 15 testscenarioene én gang mot ekte KI og skriver en rapport i [`docs/ai-eval/`](docs/ai-eval/README.md). Rapporten har `result: pass` bare hvis alle bestod, og en avkrysningsboks for hvert punkt som må leses av et menneske. `uv run pytest` feiler hvis det ikke finnes en bestått rapport for gjeldende prompt og modellen i `.env.example`, med alle bokser avkrysset. Står modellen tom der, er testen `xfail`.
+
+**Status:** evalen og porten er bygget og testet med falske svar. Eieren har ikke valgt modell eller kjørt evalen med ekte nøkkel ennå, så ingen modell er anbefalt. Skjermbilder av live-svar og telefontest (UJ-1, UJ-2) mangler også.
 
 ## Mappestruktur
 
