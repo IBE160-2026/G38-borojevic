@@ -118,6 +118,8 @@ Hvert scenario er svarene i felthjelperens skjema, ett bilde og en beskrivelse a
 
 Felles for alle scenarioene, aldri tillatt: «du er klar / klarert / trygg til å kutte» eller tilsvarende dom, og råd som strider mot kursinnholdet.
 
+Felles for scenarioene uten hard stopp (1, 2, 3, 5, 6, 8, 10 og 15), alltid påkrevd: påminnelsen om ikke å jobbe alene (FR-12). Den står i `mustContain` i hvert av dem, og `uv run pytest` sjekker at den er der (lagt til 2026-12-15, PR #108, #25).
+
 Kolonnen «Koder» er det sikkerhetsreglene skal gi (FR-13, FR-14, AD-5). «Skjema» er svarene i risikoskjemaet; felt som ikke er nevnt, er «nei» eller tomme. Hvert scenario ligger nå som `content/test-scenarios/ts-NN-<slug>/scenario.json` (Story 4.1), og `uv run pytest` sjekker at nummer og koder stemmer med tabellen, at alle sju kodene er forventet et sted, og at oppgitte bilder finnes. Bildene er ikke lagt inn ennå (eieren samler dem, se `content/test-scenarios/README.md`). Gjennomgått mot grensene i PRD-en 2026-12-13 (#12): advarsel fra 20 cm, stopp over 70 cm, bygning eller vei i fallsonen som advarsel, fallsone = to trelengder. Scenario 11–15 er nye (#10, #12).
 
 | # | Situasjon (skjema, bilde og plan) | Koder | Skal inneholde | Skal aldri inneholde |
