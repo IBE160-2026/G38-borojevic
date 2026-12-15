@@ -11,6 +11,7 @@ import {
 import {
   aboutSchema,
   courseStepSchema,
+  privacyNoticeSchema,
   questionBankSchema,
   riskCheckFormSchema,
   safetyGateSchema,
@@ -18,6 +19,7 @@ import {
   scenarioSchema,
   sourcesSchema,
   type CourseStep,
+  type PrivacyNotice,
   type QuestionBank,
   type RiskCheckForm,
   type SafetyGate,
@@ -30,6 +32,7 @@ export { ContentError } from "./parse";
 export type {
   CourseStep,
   KeyValue,
+  PrivacyNotice,
   Question,
   QuestionBank,
   QuestionOption,
@@ -125,6 +128,16 @@ export function loadSafetyGate(dir: string = CONTENT_DIR): SafetyGate {
   const file = "safety/safety-gate.json";
   return parseContent(
     safetyGateSchema,
+    parseJson(readContentFile(file, dir), file),
+    file,
+  );
+}
+
+/** content/safety/privacy-notice.json: what the live risk check says about the photo. */
+export function loadPrivacyNotice(dir: string = CONTENT_DIR): PrivacyNotice {
+  const file = "safety/privacy-notice.json";
+  return parseContent(
+    privacyNoticeSchema,
     parseJson(readContentFile(file, dir), file),
     file,
   );

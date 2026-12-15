@@ -4,6 +4,7 @@ import { AppShell, BackLink } from "@/components/layout";
 import { FieldHelper } from "@/features/field-helper/FieldHelper";
 import {
   loadCourse,
+  loadPrivacyNotice,
   loadRiskCheckForm,
   loadSafetyGate,
   loadSafetyTexts,
@@ -22,6 +23,7 @@ export default function FieldHelperPage() {
   const form = loadRiskCheckForm();
   const texts = loadSafetyTexts();
   const scenarios = loadScenarios();
+  const privacy = loadPrivacyNotice();
 
   return (
     <AppShell backLink={<BackLink href="/kurs" label="Innhold" />}>
@@ -31,6 +33,7 @@ export default function FieldHelperPage() {
         scenarios={scenarios}
         form={form}
         texts={texts}
+        privacy={privacy}
       />
     </AppShell>
   );
