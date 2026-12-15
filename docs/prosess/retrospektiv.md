@@ -111,6 +111,41 @@ Kriteriene er de som står for hver epic i [epics.md](../epics.md). Alle 29 stor
 | 5 | accepted-with-open-items, etter eierens beslutning | Kriteriet om ett live-svar og porten som krever at alle scenarioer består, er ikke vist. Uten eierens beslutning ville epicen vært *ikke akseptert*. Eieren valgte 2026-12-15 å levere i Demo-modus med live-koden uverifisert ([avvik.md §4](../avvik.md)). |
 | 6 | accepted-with-open-items, betinget | Automatisk gjennomgang, avvik og README er levert. Mobil, VoiceOver og ren maskin (#91, #92, #95) er en del av kriteriene og må gjøres av eieren før levering. Blir de ikke gjort, står de som kjente hull. |
 
+## Etter retrospektiven (2026-12-15 kl. 11 til 2026-12-16)
+
+Retrospektiven over ble skrevet før levering. Arbeidet fortsatte etter eierens instruks om å løfte appen så langt som mulig, først til fristen tirsdag kl. 15 og så til onsdag kl. 23:59. Det ble gjort som hele blokker: én branch og én PR per blokk, kodegjennomgang som PR-kommentar, grønne tester og så merge. Flere Claude Code-agenter jobbet parallelt i hver sin git-worktree. Sesjonsloggen er [954](../../.logs/markob03/954-2026-12-15-11-54-32-innspurt-for-levering.md).
+
+### Hva som ble lagt til
+
+| Område | Hva | PR |
+|---|---|---|
+| Sikkerhet i koden | Usynlige tegn og tegnsetting kan ikke skjule en sagfrase eller et forbudt ord. Hold-ringen åpner ikke porten etter at siden var skjult. En målt diameter blir ikke «usikker» av KI-ens gjetning. Et uleselig JPEG-hode avvises. | [PR #100](https://github.com/IBE160-2026/G38-borojevic/pull/100), [PR #109](https://github.com/IBE160-2026/G38-borojevic/pull/109), [PR #108](https://github.com/IBE160-2026/G38-borojevic/pull/108), [PR #120](https://github.com/IBE160-2026/G38-borojevic/pull/120) |
+| Personvern og drift | Feilmeldinger og nøkkelen havner ikke i loggen. Sikkerhetshoder på alle svar. Avhengighetene har 0 kjente sårbarheter. | [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [PR #119](https://github.com/IBE160-2026/G38-borojevic/pull/119), [PR #123](https://github.com/IBE160-2026/G38-borojevic/pull/123) |
+| Tilgjengelighet | Automatiske tester for 360/320 px og 200 % tekst, hele hovedreisen med bare tastatur, og skjermleser-semantikk på alle skjermene. Varsel når nettleseren er for gammel. | [PR #105](https://github.com/IBE160-2026/G38-borojevic/pull/105), [PR #107](https://github.com/IBE160-2026/G38-borojevic/pull/107), [PR #122](https://github.com/IBE160-2026/G38-borojevic/pull/122), [PR #102](https://github.com/IBE160-2026/G38-borojevic/pull/102) |
+| Design | Gjennomgang av alle skjermene mot DESIGN.md og EXPERIENCE.md, med rettinger. | [PR #116](https://github.com/IBE160-2026/G38-borojevic/pull/116), [PR #118](https://github.com/IBE160-2026/G38-borojevic/pull/118) |
+| Innhold | Alle 57 quizspørsmål sjekket mot kurset (fem rettinger, fem punkter til eieren på #62). Startsiden lovet bildespørsmål som var kuttet. | [PR #111](https://github.com/IBE160-2026/G38-borojevic/pull/111), [PR #110](https://github.com/IBE160-2026/G38-borojevic/pull/110) |
+| Kvalitet og dokumentasjon | Kodegjennomgang av Story 1.1 og 1.2 i ettertid, 29 utsatte punkter fra #25 sjekket, død kode fjernet, testdekning målt, README testet i en fersk klone, hurtigstart for sensor. | [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [PR #108](https://github.com/IBE160-2026/G38-borojevic/pull/108), [PR #114](https://github.com/IBE160-2026/G38-borojevic/pull/114), [PR #120](https://github.com/IBE160-2026/G38-borojevic/pull/120), [PR #112](https://github.com/IBE160-2026/G38-borojevic/pull/112), [PR #121](https://github.com/IBE160-2026/G38-borojevic/pull/121) |
+
+### Hvor KI-en tok feil i denne fasen
+
+| Hva KI-en gjorde | Hvordan det ble fanget | Rettet i |
+|---|---|---|
+| Forklarte en ustabil 404-test med treghet og la til `test.slow()` | Neste fulle e2e-kjøring viste status 200, ikke tidsavbrudd. Årsaken var at Next.js streamet siden før `notFound()` | [PR #109](https://github.com/IBE160-2026/G38-borojevic/pull/109) |
+| Antok at hodene i `next.config.ts` også gjaldt `/api` | E2e-testen for hodene feilet på `/api/health` | [PR #119](https://github.com/IBE160-2026/G38-borojevic/pull/119) |
+| Mistenkte at serveren på nettverksadressen ikke leverte JavaScript, da eieren ikke kunne klikke i kurset | En sjekk i Chrome viste at alt virket. Årsaken var Safari 15.6, som er eldre enn Next.js 16 støtter | [PR #102](https://github.com/IBE160-2026/G38-borojevic/pull/102) |
+| Skrev testfila for usynlige tegn med escapes, men verktøyet la inn de faktiske usynlige tegnene i koden | ruff (PLE2515) | [PR #100](https://github.com/IBE160-2026/G38-borojevic/pull/100) |
+| Lukket #27 med en kommentar om at alle innholdsissuene var lukket | En sjekk av hvert issue viste at #7 var åpen. Kommentaren ble rettet | #27 |
+| Merget en PR med bare dokumentasjon før Docker-sjekken var ferdig | KI-en så det selv. Sjekken ble grønn etterpå på `main` | [PR #101](https://github.com/IBE160-2026/G38-borojevic/pull/101) |
+| Bygde appen på nytt i mappa som eierens telefonserver kjørte fra, så serveren mistet stilarket | En kontroll etter bygget viste 500 på et stilark. KI-en fikk ikke stoppe en prosess den ikke hadde startet, og flyttet testserveren til en egen kopi på port 3001 | sesjonslogg 954 |
+| Startet flere agenter som kjørte `npm ci` og `next build` samtidig, til disken var nesten full | En agent meldte fra. Ferdige worktrees ble fjernet, npm-cachen tømt, og agentene fikk beskjed om å lenke avhengighetene i stedet | sesjonslogg 954 |
+
+### Lærdom fra denne fasen
+
+- **Test påstanden mot koden uten rettingen.** Flere av testene over ble kjørt mot bygget fra før endringen og feilet der. Det er det som viser at en test faktisk fanger feilen.
+- **En feilmelding slår en forklaring.** Både 404-testen og hodene på `/api` hadde en rimelig forklaring som var feil. Feilmeldingen fra neste kjøring viste den riktige.
+- **Parallelle agenter trenger rammer.** Egen worktree, lenkede avhengigheter, egne porter og ett bygg om gangen. Uten det fyller de disken og forstyrrer hverandre.
+- **Bygg aldri der en server kjører fra.** Server fra en kopi.
+
 ## Antakelser (headless)
 
 - Alle seks epics ble tatt samlet etter oppdrag, ikke valgt ved autodeteksjon. Alle stories var `done`, så listen over uferdige stories var tom for hver epic.
