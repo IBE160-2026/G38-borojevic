@@ -94,3 +94,40 @@ def test_exactly_8_mb_passes() -> None:
 def test_bad_base64_is_422() -> None:
     error = reject("this is not base64!!")
     assert (error.status_code, error.code) == (422, "VALIDATION_FAILED")
+
+
+# Parser edge cases (coverage 2026-12-16): metadata must not hide behind
+# fill bytes, standalone markers or harmless segments before it.
+EXIF = segment(0xE1, b"Exif\x00\x00" + b"\x00" * 8)
+
+
+def test_exif_behind_fill_bytes_is_400() -> None:
+    data = b"\xff\xd8" + b"\xff\xff\xff" + EXIF + segment(0xDA, b"\x00") + b"\xff\xd9"
+    assert reject(b64(data)).code == "IMAGE_HAS_METADATA"
+
+
+def test_exif_behind_a_standalone_marker_is_400() -> None:
+    data = b"\xff\xd8" + b"\xff\xd0" + EXIF + segment(0xDA, b"\x00") + b"\xff\xd9"
+    assert reject(b64(data)).code == "IMAGE_HAS_METADATA"
+
+
+def test_exif_after_jfif_and_tables_is_400() -> None:
+    data = jpeg(segment(0xE0, b"JFIF\x00\x01"), segment(0xDB, b"\x00" * 10), EXIF)
+    assert reject(b64(data)).code == "IMAGE_HAS_METADATA"
+
+
+def test_garbage_before_metadata_is_415_not_passed_on() -> None:
+    # A lenient decoder could skip the garbage and read the Exif after it.
+    data = jpeg(segment(0xE0, b"JFIF\x00\x01"), b"\x00\x00\x00\x00", EXIF)
+    error = reject(b64(data))
+    assert (error.status_code, error.code) == (415, "UNSUPPORTED_MEDIA_TYPE")
+
+
+def test_a_length_below_two_is_415() -> None:
+    data = b"\xff\xd8" + b"\xff\xe0\x00\x01" + EXIF + segment(0xDA, b"\x00")
+    assert reject(b64(data)).status_code == 415
+
+
+def test_no_scan_before_the_end_is_415() -> None:
+    data = b"\xff\xd8" + segment(0xE0, b"JFIF\x00\x01") + b"\xff\xd9"
+    assert reject(b64(data)).status_code == 415

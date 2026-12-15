@@ -24,13 +24,21 @@ _EOI = 0xD9
 _STANDALONE = {0x01, *range(0xD0, 0xD8)}
 
 
-def _has_metadata(data: bytes) -> bool:
-    """True when a segment before the scan holds Exif, XMP, IPTC or a comment."""
+def _scan_header(data: bytes) -> str:
+    """Walk the segments before the scan: "metadata", "clean" or "broken".
+
+    "metadata": a segment holds Exif, XMP, IPTC or a comment. "broken": the
+    header cannot be read to the start of the scan (garbage where a marker
+    should be, a length below 2, an end before any scan). A lenient decoder
+    may skip such garbage and still read metadata after it, so a header that
+    cannot be read is refused, not passed on (fail closed). The canvas
+    re-encode in web always writes a readable header.
+    """
     pos = 2
     end = len(data)
     while pos + 4 <= end:
         if data[pos] != 0xFF:
-            return False
+            return "broken"
         marker = data[pos + 1]
         if marker == 0xFF:  # fill byte
             pos += 1
@@ -38,19 +46,21 @@ def _has_metadata(data: bytes) -> bool:
         if marker in _STANDALONE:
             pos += 2
             continue
-        if marker in (_SOS, _EOI):
-            return False
+        if marker == _SOS:
+            return "clean"
+        if marker == _EOI:
+            return "broken"
         length = int.from_bytes(data[pos + 2 : pos + 4], "big")
         if length < 2:
-            return False
+            return "broken"
         if marker in (_APP13, _COM):
-            return True
+            return "metadata"
         if marker == _APP1:
             payload = data[pos + 4 : pos + 2 + length]
             if payload.startswith((_EXIF, _XMP)):
-                return True
+                return "metadata"
         pos += 2 + length
-    return False
+    return "broken"
 
 
 def validate_image(data_base64: str) -> bytes:
@@ -68,7 +78,12 @@ def validate_image(data_base64: str) -> bytes:
         raise ApiError(413, ErrorCode.PAYLOAD_TOO_LARGE, "Bildet er for stort.")
     if not data.startswith(_JPEG_MAGIC):
         raise ApiError(415, ErrorCode.UNSUPPORTED_MEDIA_TYPE, "Bildet må være en JPEG.")
-    if _has_metadata(data):
+    header = _scan_header(data)
+    if header == "broken":
+        raise ApiError(
+            415, ErrorCode.UNSUPPORTED_MEDIA_TYPE, "Bildet er ikke en gyldig JPEG."
+        )
+    if header == "metadata":
         raise ApiError(
             400,
             ErrorCode.IMAGE_HAS_METADATA,
