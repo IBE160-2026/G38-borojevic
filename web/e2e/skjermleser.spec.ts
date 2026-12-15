@@ -357,6 +357,17 @@ test.describe("S2 course step", () => {
     await expectStumpOnce(page, stumpText(0));
 
     const article = main(page).getByRole("article");
+    // Heading, image, the key values as a list, then the sources as a list.
+    await expect(article).toMatchAriaSnapshot(`
+      - article:
+        - heading "${steps[0].title}" [level=1]
+        - img
+        - list:
+          - listitem
+        - list:
+          - listitem:
+            - link /^Kilde:\\s/
+    `);
     // Every illustration has a text alternative.
     const img = article.getByRole("img");
     await expect(img).toHaveCount(1);
