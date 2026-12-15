@@ -8,7 +8,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context: ['{project-root}/docs/architecture/ARCHITECTURE-SPINE.md', '{project-root}/docs/prd.md', '{project-root}/sprint/epic-4-context.md']
 warnings: ['oversized']
-deferred: []
+deferred:
+  - summary: >-
+      The owner must read the demo.json answers against the sources (#74).
+    evidence: |-
+      Owner-only acceptance: content review. Issue #74 has the checklist.
 ---
 
 <intent-contract>
