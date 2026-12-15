@@ -33,6 +33,19 @@ export function buildRequest(
   };
 }
 
+/**
+ * The session's Warning codes (FR-14): everything shown so far stays, new codes
+ * are added after it. A later answer with fewer codes removes nothing.
+ */
+export function mergeCodes(
+  prev: readonly string[],
+  next: readonly string[],
+): string[] {
+  return [...prev, ...next.filter((code) => !prev.includes(code))].filter(
+    (code, index, all) => all.indexOf(code) === index,
+  );
+}
+
 /** Fills the one placeholder safety texts may hold, `{diameterCm}`. */
 export function fillText(body: string, diameterCm: number | null): string {
   return body.replaceAll(

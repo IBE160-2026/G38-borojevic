@@ -1,10 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Felleklar",
   description:
     "Kurs, quiz og felthjelper for deg som skal felle et tre i hagen.",
+};
+
+// The phone keyboard shrinks the layout, so the sticky saw-off strip stays
+// visible while a field is focused (UX-DR34).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

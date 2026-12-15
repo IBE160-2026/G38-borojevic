@@ -11,8 +11,9 @@ import type {
 } from "@/lib/content/schemas";
 
 import { AnswerView, ErrorView, PlanBubble, WaitingBubble } from "./AnswerView";
-import { buildRequest } from "./checkRun";
+import { buildRequest, safetyLines } from "./checkRun";
 import { RiskCheckForm } from "./RiskCheckForm";
+import { HardStopScreen } from "./SafetyScreens";
 import { SawOffStrip } from "./SawOffStrip";
 import { ScenarioChooser } from "./ScenarioChooser";
 import { newSessionId } from "./session";
@@ -40,10 +41,12 @@ export function DemoSession({
     scenario: Scenario;
     sessionId: string;
   } | null>(null);
-  const { state, start } = useCheckRun();
+  const { state, warned, start } = useCheckRun();
   const heading = useRef<HTMLHeadingElement>(null);
 
-  const screen = picked === null ? "chooser" : state.phase;
+  const stopCodes = state.phase === "answer" ? state.response.hardStops : [];
+  const stopped = stopCodes.length > 0;
+  const screen = picked === null ? "chooser" : stopped ? "stop" : state.phase;
   // The ring that was held is gone, and every screen change is an instant
   // swap: put focus on the heading of the new screen.
   useEffect(() => {
@@ -59,6 +62,24 @@ export function DemoSession({
   const send = () => {
     if (picked) start(buildRequest(picked.sessionId, picked.scenario));
   };
+
+  if (stopped && state.phase === "answer") {
+    // S10: an instant swap, no answer, no input, and nothing is sent again.
+    return (
+      <div data-testid="field-helper-session" className="flex flex-1 flex-col">
+        <SawOffStrip text={gate.strip} />
+        <HardStopScreen
+          lines={safetyLines(
+            stopCodes,
+            texts.hardStops,
+            state.response.facts.diameterCm ?? null,
+          )}
+          headingRef={heading}
+          onEnd={onNewSession}
+        />
+      </div>
+    );
+  }
 
   return (
     <div data-testid="field-helper-session" className="flex flex-col">
@@ -104,6 +125,7 @@ export function DemoSession({
           <AnswerView
             planText={picked.scenario.planText}
             response={state.response}
+            warned={warned}
             texts={texts}
             demo
             onNewSession={onNewSession}

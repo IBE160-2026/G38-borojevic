@@ -2,7 +2,8 @@
 title: 'Story 4.6: Warnings and Hard Stops on screen'
 type: 'feature'
 created: '2026-12-15'
-status: 'ready-for-dev'
+status: 'in-progress'
+baseline_revision: 'd9badb5874cfddf82088416b5a31e98416e88151'
 review_loop_iteration: 0
 followup_review_recommended: false
 context: ['{project-root}/docs/ux/DESIGN.md', '{project-root}/sprint/epic-4-context.md']
