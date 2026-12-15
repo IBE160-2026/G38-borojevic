@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
@@ -80,6 +81,76 @@ test.describe("README course screenshots", () => {
         content: "nextjs-portal { display: none !important; }",
       });
       await page.waitForTimeout(800);
+      await page.screenshot({
+        path: fileURLToPath(
+          new URL(`../../docs/skjermbilder/${file}`, import.meta.url),
+        ),
+        fullPage: true,
+      });
+    });
+  }
+});
+
+// Story 4.7 (DR4): a Warning and a Hard Stop in Demo Mode, for the Epic 4
+// README. Needs api in Demo Mode (see playwright.config.ts).
+test.describe("README Field Helper screenshots", () => {
+  test.skip(process.env.SCREENSHOT !== "1", "set SCREENSHOT=1 to write them");
+
+  const courseDir = new URL("../../content/course/", import.meta.url);
+  const stepIds = () =>
+    readdirSync(fileURLToPath(courseDir))
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => {
+        const head = readFileSync(
+          fileURLToPath(new URL(name, courseDir)),
+          "utf-8",
+        ).split(/^---\s*$/m)[1];
+        return {
+          id: /^id:\s*['"]?([^'"\n]+)/m.exec(head)![1].trim(),
+          order: Number(/^order:\s*(\d+)/m.exec(head)![1]),
+        };
+      })
+      .sort((a, b) => a.order - b.order)
+      .map((step) => step.id);
+
+  const fhShots = [
+    { file: "felthjelper-advarsel.png", scenario: 5, shown: "warning-cards" },
+    {
+      file: "felthjelper-hard-stopp.png",
+      scenario: 4,
+      shown: "hard-stop-screen",
+    },
+  ];
+
+  for (const { file, scenario, shown } of fhShots) {
+    test(`writes docs/skjermbilder/${file}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/kurs");
+      await page.evaluate(
+        ([key, value]) => localStorage.setItem(key, value),
+        [
+          "felleklar:v1",
+          JSON.stringify({
+            version: 1,
+            completedStepIds: stepIds(),
+            quizPassedAt: "2026-12-15T10:00:00.000Z",
+            lastAttemptQuestionIds: [],
+          }),
+        ],
+      );
+      await page.goto("/felthjelper");
+      await page.waitForLoadState("networkidle");
+      const box = (await page.getByTestId("hold-ring").boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(2400);
+      await page.mouse.up();
+      await page.getByTestId(`scenario-${scenario}`).click();
+      await page.getByRole("button", { name: "Send" }).click();
+      await expect(page.getByTestId(shown)).toBeVisible();
+      await page.addStyleTag({
+        content: "nextjs-portal { display: none !important; }",
+      });
       await page.screenshot({
         path: fileURLToPath(
           new URL(`../../docs/skjermbilder/${file}`, import.meta.url),

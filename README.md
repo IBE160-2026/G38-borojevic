@@ -14,15 +14,17 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics, 33 stories). Koden bygges nå, én story om gangen.
 
-Epic 1 og Epic 2 er ferdige. Appen har:
+Epic 1 til 4 er ferdige. Appen har:
 
 - **Kurset (`/kurs`):** 13 ringer, tatt i rekkefølge (Epic 2, se [Kurset](#kurset)).
+- **Quizen (`/quiz`):** 20 spørsmål, og den åpner felthjelperen når den er bestått (Epic 3).
+- **Felthjelperen (`/felthjelper`):** sikkerhetsporten og Demo-modus med 15 testscenarioer, uten KI-nøkkel (Epic 4, se [Felthjelperen i Demo-modus](#felthjelperen-i-demo-modus)).
 - **Startsiden (`/`):** hva Felleklar er, hvordan det virker (kurs, quiz, felthjelper), ærlig om grensene, og at fremgangen bare lagres i denne nettleseren. Nye brukere får «Start kurset», de som kommer tilbake får «Fortsett der du slapp» (Story 1.5 og 2.4).
 - **Kilder og om innholdet (`/kilder`):** kildelisten fra `content/` og teksten «Om innholdet» (Story 1.4).
 - **App-skallet:** header, footer, toppmeny på PC og DEMO-merket når det ikke finnes KI-nøkkel (Story 1.3).
 - **`api`:** `/api/health` og `/api/status` (modus `demo` eller `live`) (Story 1.1 og 1.2).
 
-Quizen og felthjelperen kommer i Epic 3 og 4.
+Felthjelperen med ekte KI (ett bilde og ett svar) kommer i Epic 5.
 
 ![Startsiden på PC i Demo-modus](docs/skjermbilder/startside-pc.png)
 
@@ -74,8 +76,8 @@ Kjør alt dette før hver push. Alle kommandoene er kjørt og går grønt.
 | `web/` | `npm run lint` | ESLint (`eslint-config-next`) |
 | `web/` | `npm run format:check` | Prettier, sjekk (`npm run format` retter) |
 | `web/` | `npm test` | Vitest: designtokens, UI-komponenter, konvensjoner og innholdet i `content/` (zod) |
-| `web/` | `npm run test:e2e` | Playwright: startsiden, kurset (steg, fremgang, stubben, bevegelse og redusert bevegelse), app-skallet, `/kilder` og `/api/health` gjennom `web` |
-| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden og kurset i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
+| `web/` | `npm run test:e2e` | Playwright: startsiden, kurset (steg, fremgang, stubben, bevegelse og redusert bevegelse), quizen, felthjelperen og hele demo-flyten, app-skallet, `/kilder` og `/api/health` gjennom `web` |
+| `web/` | `npm run screenshot` | Lager skjermbildene av startsiden, kurset og felthjelperen i `docs/skjermbilder/` på nytt (Playwright, Demo-modus; macOS og Linux). Hoppes over i en vanlig testkjøring |
 | `web/` | `npm run build` | Bygger appen. Stopper med `Innholdsfeil i content/<fil>, felt "<felt>"` hvis innholdet er ugyldig |
 | `api/` | `uv run ruff check` | Lint |
 | `api/` | `uv run ruff format --check` | Format, sjekk (`uv run ruff format` retter) |
@@ -154,6 +156,38 @@ uv run pytest
 ```
 
 `pytest` er den eneste innholdsvalidatoren. Den sjekker kursfilene (kilder finnes, illustrasjonen finnes og følger palett- og SVG-reglene, tekstalternativ, `order` uten hull, id-form, 1–3 nøkkelverdier som står i teksten, ordbruk og «sier/sier aldri»-sjekkene), at hele planen er skrevet, og at dekningstabellen i `docs/kursplan.md` bare peker på skrevne steg. `web` sjekker bare formen med zod når appen bygges (`npm run build`). Et innholdssteg er ferdig når `uv run pytest` og `npm run build` går grønt. Husk å starte `npm run dev` på nytt etter en endring i `content/`.
+
+## Felthjelperen i Demo-modus
+
+Slik prøver du felthjelperen uten KI-nøkkel, fra en fersk utsjekk:
+
+1. Start appen (se [Kjøre appen](#kjøre-appen)) og åpne http://localhost:3000. Uten `.env` eller med tom `OPENROUTER_API_KEY` står det **DEMO · uten KI-nøkkel** i toppen.
+2. **Kurset:** trykk «Start kurset» og ta de 13 stegene med «Ferdig, neste ring». Det siste steget åpner quizen.
+3. **Quizen:** «Start quizen» og svar på 20 spørsmål. 19 riktige er bestått. Nøkkelen står i `content/quiz/question-bank.json`.
+4. **Sikkerhetsporten:** «Gå til Felthjelperen». Hold ringen inne til den er full for å bekrefte at motorsagen er av. Holder du ikke, åpnes ingenting.
+5. **Testscenario:** velg ett av de 15 scenarioene, for eksempel nr. 4 («Strømledning i fallsonen»). Skjemaet er ferdig utfylt og kan ikke endres.
+6. **Send.** Scenario 4 gir **Hard stopp** (`POWER_LINE`): skjermen sier «STOPP», viser hvem du skal ringe, og gir ingen flere råd. Scenario 5 (gran 45 cm) gir en **advarsel** og et svar.
+7. «Avslutt økta» eller «Ny økt» tar deg tilbake til sikkerhetsporten. Den vises hver gang, også for neste scenario.
+
+![En advarsel: diameter 20 cm eller mer, med svar og planen gjentatt](docs/skjermbilder/felthjelper-advarsel.png)
+
+![Hard stopp: strøm i fallsonen, ingen flere råd](docs/skjermbilder/felthjelper-hard-stopp.png)
+
+### Hva Demo-modus er, og hva den ikke er
+
+- **Er:** ferdige svar til de 15 testscenarioene. Svarene går gjennom de samme sikkerhetsreglene som et ekte KI-svar, så advarsler og hard stopp kommer fra kode og ikke fra svarteksten. Skjermene, sikkerhetsporten og stoppene er de samme som med nøkkel.
+- **Er ikke:** et ekte KI-svar. Du kan ikke skrive egen plan eller laste opp bilde. Bildene til scenarioene er ikke lagt inn ennå (issue #69), og skjemaet viser «Bilde til testscenario N». Appen er merket DEMO hele veien, og den later aldri som den er live. Hvis `/api/status` ikke svarer, vises en feil og ikke Demo-modus.
+- Felthjelperen **godkjenner aldri** en felling. Den peker på risiko, stiller spørsmål og stopper.
+- Bevegelse: på felthjelperens skjermer byttes alt umiddelbart. Ingen zoom, glid eller fall inn (valgt 2026-12-14, se [endringsforslaget](docs/sprint-change-proposal-2026-12-13.md)). Kurset og quizen har fortsatt bevegelsen fra Epic 2.
+
+### Slik testes sikkerhetsreglene og testscenarioene
+
+- `api/tests/test_safety_rules.py` og `test_safety_postprocess.py`: reglene for advarsler og hard stopp (strøm, hengetre, bygning/vei, sag som går, hul/råte, diameter fra 20 og 70 cm, eik) og at ingen svartekst kan godkjenne en felling.
+- `api/tests/test_scenarios.py` og `test_demo_replay.py`: alle 15 scenarioene i `content/test-scenarios/` leses og spilles av, og hver gir nøyaktig de forventede kodene.
+- `api/tests/test_field_helper_route.py`: kontrollruta fra skjema til svar.
+- `web/tests/safety-screens.test.tsx`: advarselskort og hard stopp-skjermen, og at ingen tekst sier «kanskje» eller gjør en grense til lov.
+- `web/e2e/demo-flow.spec.ts`: hele flyten uten nøkkel, fra kurs og quiz via sikkerhetsporten til hard stopp for scenario 4, og to scenarioer på rad som viser porten to ganger. `web/e2e/risk-check.spec.ts` og `field-helper.spec.ts` tester skjemaet og porten hver for seg.
+- Kjør `uv run pytest` i `api/` og `npm test` og `npm run test:e2e` i `web/`.
 
 ## Mappestruktur
 
