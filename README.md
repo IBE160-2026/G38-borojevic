@@ -10,6 +10,20 @@ Felleklar er en nettapp for privatpersoner som skal felle et tre i hagen med mot
 
 Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioer, så hele appen kan prøves uten konto eller nøkkel.
 
+## Hurtigstart for sensor
+
+1. Start appen: `docker compose up --build`, eller uten Docker som beskrevet under [Kjøre appen](#kjøre-appen). Ingen nøkkel eller `.env` trengs.
+2. Åpne http://localhost:3000. Toppen sier **DEMO · uten KI-nøkkel**.
+3. Hele veien tar 15–20 minutter: 13 korte kurssteg, en quiz på 20 spørsmål (19 riktige for å bestå, nøkkelen står i `content/quiz/question-bank.json`), så sikkerhetsporten og et testscenario. Se [Felthjelperen i Demo-modus](#felthjelperen-i-demo-modus).
+4. Vil du rett til felthjelperen, lim dette inn i nettleserkonsollen på http://localhost:3000 og last siden på nytt. Det merker kurset og quizen som fullført i denne nettleseren (fremgangen ligger bare i `localStorage`, appen har ingen bakdør):
+
+   ```js
+   localStorage.setItem("felleklar:v1", JSON.stringify({ version: 1, completedStepIds: ["step-verneutstyr","step-sagas-sikkerhetsutstyr","step-oppstart-og-kast","step-drivstoff","step-arstid-og-vaer","step-vurder-treet","step-fallsone-og-fluktvei","step-felleskar","step-brytekant-og-hovedskjaer","step-nar-noe-gar-galt","step-nar-du-ikke-skal-felle-selv","step-regler","step-ikke-alene-og-veien-videre"], quizPassedAt: new Date().toISOString(), lastAttemptQuestionIds: [] }))
+   ```
+
+   Gå så til «Felthjelper», hold ringen inne, og velg scenario 4 (hard stopp) eller 5 (advarsel). `localStorage.clear()` starter på nytt.
+5. Hvor vurderingskriteriene dekkes, med lenker: [docs/leveransekrav.md](docs/leveransekrav.md). Hva som ble gjort annerledes enn planen: [docs/avvik.md](docs/avvik.md). Hvordan KI ble styrt og rettet: [docs/prosess/retrospektiv.md](docs/prosess/retrospektiv.md).
+
 ## Status
 
 Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics). Alle seks epics er bygget og merget. Avvik fra planen står i [docs/avvik.md](docs/avvik.md).
