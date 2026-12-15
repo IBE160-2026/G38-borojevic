@@ -53,6 +53,21 @@ def test_xmp_is_400() -> None:
     assert error.code == "IMAGE_HAS_METADATA"
 
 
+def test_extended_xmp_alone_is_400() -> None:
+    # Extended XMP (large XMP split over APP1 segments) has its own namespace.
+    # A file with only that segment still carries XMP, GPS included.
+    ext = b"http://ns.adobe.com/xmp/extension/\x00" + b"0" * 40 + b"<x:xmpmeta/>"
+    error = reject(b64(jpeg(segment(0xE0, b"JFIF\x00"), segment(0xE1, ext))))
+    assert (error.status_code, error.code) == (400, "IMAGE_HAS_METADATA")
+
+
+def test_exif_with_a_nonzero_pad_byte_is_400() -> None:
+    # The byte after "Exif\0" should be 0, but readers such as exiftool accept
+    # any value there and still read the Exif data.
+    error = reject(b64(jpeg(segment(0xE1, b"Exif\x00\xffMM\x00*"))))
+    assert (error.status_code, error.code) == (400, "IMAGE_HAS_METADATA")
+
+
 def test_iptc_is_400() -> None:
     iptc = b"Photoshop 3.0\x008BIM\x04\x04\x00\x00"
     error = reject(b64(jpeg(segment(0xE0, b"JFIF\x00"), segment(0xED, iptc))))
