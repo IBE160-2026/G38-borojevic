@@ -2,7 +2,7 @@
 title: 'Story 6.3: README tested on a clean machine, and the repo cleaned up'
 type: 'chore'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 baseline_revision: '5767ae292c82fd5858d09405596723117f1f6ca7'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -84,6 +84,27 @@ deferred:
 
 ## Review Triage Log
 
+### 2026-12-15 — Review pass
+- verdicts: 17 findings (Blind Hunter 10, Edge Case Hunter 7) — high 0, medium 0, low 9, false 8, maybe-false 0
+- findings:
+  - `[low]` `patch` EC: README says both web variables go to Compose as build args, but `docker-compose.yml:27` passes only `API_INTERNAL_URL` — README reworded.
+  - `[low]` `patch` BH: JSON example shows 2 options while the text says 3–4 — third option added.
+  - `[low]` `patch` BH: no example of an `order` answer — `["a", "c", "b"]` added in the text.
+  - `[low]` `patch` BH: result table has no versions column — added.
+  - `[false]` `reject` BH: status split across three places — the three statements agree (Epic 1–5 built, live model not chosen).
+  - `[false]` `reject` BH: env table incomplete — `.env.example` has exactly four variables, all in the table; `API_INTERNAL_URL` is marked "ved bygging".
+  - `[false]` `reject` BH: spec is in English — the workflow says spec files stay English; the docs are Norwegian.
+  - `[false]` `reject` BH: spec status `in-review` vs `in-progress` — transient, step 4 sets `done`.
+  - `[false]` `reject` BH: rename leaves loose ends — `grep` finds `skjermbilder` only in old logs and specs, which record history.
+  - `[false]` `reject` EC: stray root files unverified — `git ls-files` outside the known folders lists only `.dockerignore`, `.env.example`, `.github`, `.gitignore`, `CLAUDE.md`, `README.md`, `docker-compose.yml` (and the removed `.docs`).
+  - `[false]` `reject` EC: always picking the first option could pass — the same loop is used in `walkthrough.spec.ts`, and the screenshot run showed 5 of 20.
+  - `[false]` `reject` EC: `radio.count()` races the next question — the same pattern passes in `walkthrough.spec.ts`, and the screenshot test passed.
+  - `[low]` `reject` BH: Quiz numbers (57, 19, 20) can drift — the README names the file for each; a test tying prose to code is more than a correction.
+  - `[low]` `reject` BH: `npm ci` vs `npm install` — both work; README is for a first install.
+  - `[low]` `reject` BH: no Windows, teardown or port notes in the checklist — README scope is macOS and Linux; beyond this story.
+  - `[low]` `reject` BH/EC: screenshot spec regex and fixed 800 ms wait — copied from the existing screenshot tests, which are opt-in.
+  - `[low]` `reject` BH: dated test claims go stale — the claims are dated on purpose.
+
 ## Verification
 
 **Commands:**
@@ -94,4 +115,16 @@ deferred:
 
 ## Auto Run Result
 
-Status: in-review
+Status: done
+
+**Summary.** The README has every DR4 section, a Quiz section (how it works, how to add a question, two screenshots), an environment variable table, an updated status and folder structure. Screenshots moved to `docs/screenshots/`, and `npm run screenshot` writes the Quiz ones. A foreign file in `.docs/` was removed. The tree and the whole history were searched for key patterns and for `.env` files: no hits. Open issues: six without `needs-owner` were labelled `kjent-etter-levering` with a reason; the rest are owner tasks.
+
+**Not done (owner-only).** The README was not followed on a clean machine (#95; checklist in `docs/ren-maskin-test.md`). Docker was not run (#29). Issue triage of the `needs-owner` issues depends on the owner (#96). A dry run on a fresh clone without Docker worked, but is not a clean machine.
+
+**Files.** `README.md`, `docs/screenshots/*`, `docs/ren-maskin-test.md`, `docs/leveransekrav.md`, `web/e2e/screenshot.spec.ts`, `.docs/...` (removed), this spec.
+
+**Review.** Blind Hunter and Edge Case Hunter ran. Patches: 4 low. Deferred: none. Rejected: 13 (see triage log). Follow-up review recommended: false.
+
+**Verification.** Web lint, format, 368 Vitest tests, 160 Playwright tests (7 skipped), api ruff, format, 565 pytest (1 xfail) all passed. Relative links in README and new docs resolve.
+
+**Residual risks.** The README may have steps that fail on a clean machine; that is what #95 is for.

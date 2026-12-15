@@ -103,7 +103,7 @@ Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innhold
 
 ### Miljøvariabler
 
-Alle står i [`.env.example`](.env.example) med en kommentar, og alle er valgfrie. Bare `api` leser `.env`. `web` har to variabler (`API_INTERNAL_URL` og `NEXT_PUBLIC_APP_ENV`) som settes i skallet eller som build-argument i Compose.
+Alle står i [`.env.example`](.env.example) med en kommentar, og alle er valgfrie. Bare `api` leser `.env`. `web` har to variabler (`API_INTERNAL_URL` og `NEXT_PUBLIC_APP_ENV`) som settes i skallet når `web` startes eller bygges. Compose sender bare `API_INTERNAL_URL` videre (som build-argument), ikke `NEXT_PUBLIC_APP_ENV`.
 
 | Variabel | Leses av | Standard | Hva |
 |---|---|---|---|
@@ -197,7 +197,8 @@ Filen er `{ "version": 1, "questions": [...] }`. Et spørsmål er ett objekt:
   "stem": "Du kjøper vernebukse og vernestøvler til motorsagen. Hva må du se etter på plaggene?",
   "options": [
     { "id": "a", "text": "At de er signalfargede" },
-    { "id": "b", "text": "CE-merke, og sagbeskyttelse" }
+    { "id": "b", "text": "CE-merke, og sagbeskyttelse" },
+    { "id": "c", "text": "At de er vanntette" }
   ],
   "correct": "b",
   "explanation": "Vernebukse og vernestøvler skal være CE-merket, med sagbeskyttelse.",
@@ -206,7 +207,7 @@ Filen er `{ "version": 1, "questions": [...] }`. Et spørsmål er ett objekt:
 }
 ```
 
-- `type`: `multiple-choice` (`correct` er én alternativ-id) eller `order` (`correct` er alle alternativ-id-ene i riktig rekkefølge).
+- `type`: `multiple-choice` (`correct` er én alternativ-id) eller `order` (`correct` er alle alternativ-id-ene i riktig rekkefølge, for eksempel `["a", "c", "b"]`, og alternativene står i vilkårlig rekkefølge i filen).
 - `id`: `q-<emne>-NNN`, unik, og brukes aldri om igjen. `stepIds` er ringene spørsmålet hører til, og er det som gir «Det du bommet på»-radene. `sourceIds` er koder fra `content/sources.json`, og hver kode må også være en kilde i et av stegene i `stepIds`.
 - Flervalg har 3–4 alternativer, rekkefølge har 3–6. Svaret må ha kilde. Fakta uten kilde i [docs/kilder.md](docs/kilder.md) skal ikke inn.
 - `uv run pytest` i `api/` sjekker banken (id-form, alternativer og fasit, at kilder og ringer finnes, ordbruk, at hver ring har nok spørsmål), og `npm test` i `web/` sjekker at den kan leses og at et forsøk kan trekkes. `npm run build` stopper med fil og felt hvis banken er ugyldig.

@@ -39,7 +39,7 @@ Story 6.3 krever at eieren følger README ordrett på en maskin eller brukerkont
 
 ## Resultat (fylles ut av eieren)
 
-| Dato | Maskin og OS | Vei | Alt gikk som skrevet? | Rettet i README |
+| Dato | Maskin, OS og versjoner (Node, Python, uv, Docker) | Vei | Alt gikk som skrevet? | Rettet i README |
 |---|---|---|---|---|
 | | | Med Docker | | |
 | | | Uten Docker | | |
