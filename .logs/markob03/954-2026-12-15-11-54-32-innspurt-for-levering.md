@@ -17,6 +17,7 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - > but always run something to make the app better in the background, use sub-agents. remember to push and commit
 - > okey, from now on just do everything you can to finalize and clean up this application so that it is ready until 15 o´clock! remember to push and commit, communicate with the sub-agents, and the other tab of claude. dont ask questions and just run as bst as possible
 - > after 15 o´clock keep on going with polishing and fixing the app until you feel that it is good enough for a grade D or C, but most important, dont stop!
+- > just continue after 4.00pm
 - Eierens funn: på `/kurs` var ingen rad klikkbar (skjermbilde). KI-ens første mistanke var at serveren på nettverksadressen ikke leverte JavaScript. En sjekk i Chrome viste at alt virket der, og at Safari 15.6 på macOS 12 er eldre enn Next.js 16 støtter (16.4). Rettingen ble et varsel og en linje i README, ikke en endring i serveren.
 - Feil i KI-generert kode, rettet: testene for usynlige tegn ble skrevet med `\u`-escapes, men skriveverktøyet la inn de faktiske tegnene i kildekoden (ruff PLE2515 fanget det, PR #100). Varselet brukte først setState i en effekt, byttet til `useSyncExternalStore` (PR #102).
 - KI-en lukket #27 med en kommentar som sa at alle innholdsissuene var lukket. #7 er åpen, så kommentaren ble rettet.
@@ -40,6 +41,10 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - PR #110 (`fix/startside-quiztekst`): startsiden lovet «velg riktig bilde»-spørsmål i quizen, som ble kuttet (Story 3.5). Funnet ved å se gjennom skjermene på 390 px. Teksten sier nå de to typene og 19 av 20.
 - PR #111 (`fix/innhold-kryssjekk`, underagent): alle 57 quizspørsmålene sjekket mot kurssteget de peker på. Fem små tekstfeil rettet (blant annet at 40 m skal stå som Elvias råd, og tittelen på scenario 13). Fem punkter til eieren, lagt som kommentar på #62.
 - PR #112 (`docs/ren-klone-test`, underagent): README fulgt på en fersk klone med tom `HOME` uten `.env`, på andre porter fordi 3000, 3001 og 8000 var i bruk. Alt virket som skrevet, med ett unntak: `npx playwright install chromium` feiler på macOS 12. README sier det nå. I klonen: vitest 372, e2e 178 bestått og 7 hoppet over, pytest 618 (1 xfail), lint og format grønne. README lenker også til retrospektiven og beskriver de parallelle agentene.
+- PR #113 (`docs/arkitektur-etter-108`): arkitekturen (AD-8), epics (AR16) og kvalitetssikring stemmer med PR #108 (APP13/COM avvises, påminnelsen om ikke å jobbe alene kreves).
+- PR #114 (`fix/kodekvalitet`, underagent): død kode fjernet (`useReducedMotion`, `apiRequest`), sju utdaterte kommentarer rettet, mappestrukturen i README og arkitekturen stemmer med koden. Skann av avhengigheter, ubrukte importer og ubrukte variabler fant ingenting mer.
+- PR #115 (`fix/sikkerhet-docstrings`): docstringene i `api/app/safety/` stemmer med koden.
+- Full e2e mot bygget av `main` etter PR #112: 178 bestått, 7 hoppet over, 0 feilet.
 - #96 lukket med en oversikt: alle åpne issues er nå `needs-owner` eller `kjent-etter-levering`.
 - Tester på `main` etter PR #109: pytest 618 bestått (1 xfail), vitest 372, e2e mot produksjonsbygget 178 bestått og 7 hoppet over (185), lint, format og tsc grønne. Docker-sjekken grønn på alle PR-ene.
 
