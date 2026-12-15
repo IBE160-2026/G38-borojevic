@@ -59,7 +59,11 @@ describe("no screen text says the user is ready, cleared or safe (UX rule 5)", (
     for (const phrase of phrases) {
       let at = lower.indexOf(phrase);
       while (at !== -1) {
-        const before = lower.slice(Math.max(0, at - 40), at);
+        // A «ikke» in an earlier sentence does not negate this one.
+        const before = lower
+          .slice(Math.max(0, at - 40), at)
+          .split(/[.!?\n]/)
+          .pop()!;
         if (!negated.test(before)) hits.push(`${label}: «${phrase}»`);
         at = lower.indexOf(phrase, at + 1);
       }
@@ -70,7 +74,17 @@ describe("no screen text says the user is ready, cleared or safe (UX rule 5)", (
   it("course text, key values and quiz text never claim readiness", () => {
     const hits: string[] = [];
     for (const s of loadCourse(contentDir)) {
-      hits.push(...offenders(s.id, s.body));
+      hits.push(
+        ...offenders(
+          s.id,
+          [
+            s.title,
+            s.illustrationAlt,
+            s.body,
+            ...s.keyValues.map((k) => `${k.value} ${k.caption}`),
+          ].join("\n"),
+        ),
+      );
     }
     for (const q of loadQuestionBank(contentDir).questions) {
       hits.push(

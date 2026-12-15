@@ -124,7 +124,7 @@ function ChoiceQuestion({
 
   return (
     <>
-      <fieldset className="flex flex-col gap-3" disabled={committed}>
+      <fieldset className="flex min-w-0 flex-col gap-3" disabled={committed}>
         <legend className="sr-only">Svaralternativer</legend>
         {question.options.map((option, i) => {
           const isCorrectOption = option.id === question.correct;
@@ -141,7 +141,7 @@ function ChoiceQuestion({
           return (
             <label
               key={option.id}
-              className={`flex min-h-tap-min cursor-pointer items-start gap-3 rounded-md border-2 bg-surface px-4 py-3 ${border}`}
+              className={`flex min-h-tap-min cursor-pointer flex-wrap items-start gap-x-3 gap-y-1 rounded-md border-2 bg-surface px-4 py-3 ${border}`}
             >
               <input
                 type="radio"
@@ -152,7 +152,7 @@ function ChoiceQuestion({
                 className="mt-1 size-5 accent-moss"
               />
               <span className="font-semibold">{LETTERS[i]}</span>
-              <span className="flex-1">{option.text}</span>
+              <span className="min-w-[10ch] flex-1">{option.text}</span>
               {committed && isCorrectOption && (
                 <span className="flex items-center gap-1 text-label text-moss-deep">
                   <IconBadge kind="tick" label="" />
@@ -257,7 +257,7 @@ function OrderQuestion({
           return (
             <li
               key={id}
-              className={`flex items-start gap-3 rounded-md border-2 bg-surface px-4 py-3 ${
+              className={`flex flex-wrap items-start gap-x-3 gap-y-1 rounded-md border-2 bg-surface px-4 py-3 ${
                 committed
                   ? rowRight
                     ? "border-moss bg-meadow/40"
@@ -269,7 +269,7 @@ function OrderQuestion({
                 ⠿
               </span>
               <span className="font-semibold">{i + 1}.</span>
-              <span className="flex-1">{text(id)}</span>
+              <span className="min-w-[10ch] flex-1">{text(id)}</span>
               {committed ? (
                 <span
                   className={`flex items-center gap-1 text-label ${rowRight ? "text-moss-deep" : "text-bark"}`}

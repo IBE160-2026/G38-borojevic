@@ -72,7 +72,11 @@ function claims(text: string): string[] {
   for (const phrase of forbidden) {
     let at = lower.indexOf(phrase);
     while (at !== -1) {
-      const before = lower.slice(Math.max(0, at - 40), at);
+      // A «ikke» in an earlier sentence does not negate this one.
+      const before = lower
+        .slice(Math.max(0, at - 40), at)
+        .split(/[.!?\n]/)
+        .pop()!;
       if (!/(ikke|aldri|ingen)\s+(?:\S+\s+){0,3}$/.test(before)) {
         hits.push(phrase);
       }
@@ -94,23 +98,36 @@ async function sideways(page: Page): Promise<number> {
 async function tabAudit(page: Page, label: string) {
   const problems: string[] = [];
   await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
-  for (let i = 0; i < 60; i++) {
+  const seen = new Set<string>();
+  let wrapped = false;
+  for (let i = 0; i < 80; i++) {
     await page.keyboard.press("Tab");
     const stop = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
+      // The Next dev overlay is a dev tool, not the app.
+      if (el.tagName.toLowerCase().startsWith("nextjs-")) return "dev";
       const s = getComputedStyle(el);
-      const ring =
-        (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2) ||
-        (s.boxShadow !== "none" && s.boxShadow !== "");
+      // DESIGN.md: 2 px outline, 2 px offset. A decorative shadow is not one.
+      const ring = s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2;
+      const labelledBy = (el.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
+        .join(" ")
+        .trim();
+      const labels =
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLSelectElement ||
+        el instanceof HTMLTextAreaElement
+          ? [...(el.labels ?? [])].map((l) => l.textContent?.trim() ?? "")
+          : [];
       const name =
         (el.getAttribute("aria-label") ?? "").trim() ||
-        (el.getAttribute("aria-labelledby") ? "labelled" : "") ||
-        (el.innerText ?? "").trim() ||
-        (el instanceof HTMLInputElement
-          ? (el.labels?.[0]?.innerText ?? "").trim()
-          : "") ||
-        (el.getAttribute("title") ?? "").trim();
+        labelledBy ||
+        labels.join(" ").trim() ||
+        (el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement
+          ? ""
+          : (el.innerText ?? "").trim());
       const rect = el.getBoundingClientRect();
       return {
         tag: el.tagName.toLowerCase(),
@@ -118,14 +135,30 @@ async function tabAudit(page: Page, label: string) {
         name,
         inView: rect.width > 0 && rect.height > 0,
         id: el.id || el.getAttribute("data-testid") || "",
+        key: `${el.tagName}|${el.id}|${el.getAttribute("data-testid")}|${(el.innerText ?? "").slice(0, 30)}|${Math.round(rect.top + window.scrollY)}|${Math.round(rect.left)}`,
       };
     });
-    if (!stop) break;
-    if (!stop.inView) continue;
+    if (!stop) {
+      wrapped = true;
+      break;
+    }
+    if (stop === "dev") continue;
+    if (seen.has(stop.key)) {
+      wrapped = true;
+      break;
+    }
+    seen.add(stop.key);
     const who = `${label}: <${stop.tag}> ${stop.name || stop.id}`;
+    if (!stop.inView) {
+      problems.push(`${who} takes focus but is not visible`);
+      continue;
+    }
     if (!stop.ring) problems.push(`${who} has no visible focus ring`);
     if (!stop.name) problems.push(`${who} has no name`);
   }
+  expect(wrapped, `${label}: more than 80 Tab stops, audit cut short`).toBe(
+    true,
+  );
   expect(problems, label).toEqual([]);
 }
 
@@ -140,16 +173,45 @@ async function audit(page: Page, label: string) {
   expect(claims(text), `${label}: readiness claim`).toEqual([]);
   await tabAudit(page, label);
 
+  const before = await page.evaluate(() =>
+    parseFloat(getComputedStyle(document.body).fontSize),
+  );
   const style = await page.addStyleTag({ content: "html{font-size:200%}" });
-  expect(
-    await sideways(page),
-    `${label}: sideways scroll at 200 %`,
-  ).toBeLessThanOrEqual(0);
+  // The check means nothing if the text did not grow.
+  const after = await page.evaluate(() =>
+    parseFloat(getComputedStyle(document.body).fontSize),
+  );
+  expect(after, `${label}: body text doubled`).toBeGreaterThanOrEqual(
+    before * 1.9,
+  );
+  const wide = await sideways(page);
+  if (wide > 0) {
+    const who = await page.evaluate(() =>
+      [...document.querySelectorAll("body, body *")]
+        .filter(
+          (el) =>
+            el.getBoundingClientRect().right >
+            document.documentElement.clientWidth + 1,
+        )
+        .slice(0, 5)
+        .map(
+          (el) =>
+            `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} «${(el.textContent ?? "").slice(0, 40)}»`,
+        ),
+    );
+    expect(
+      wide,
+      `${label}: sideways scroll at 200 %: ${who.join(" | ")}`,
+    ).toBeLessThanOrEqual(0);
+  }
   // Nothing may be cut off: every main child still fits the viewport width.
   const clipped = await page.evaluate(() => {
     const limit = document.documentElement.clientWidth + 1;
     return [...document.querySelectorAll("main *")]
-      .filter((el) => el.getBoundingClientRect().right > limit)
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && (r.right > limit || r.left < -1);
+      })
       .slice(0, 5)
       .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
   });
@@ -178,6 +240,7 @@ test("S0, S1, S2, S11 and the locked S4 and S6 at 360 px and 200 % text", async 
 
   await page.goto(`/kurs/${ids[0]}`);
   await audit(page, "S2 first step (reread)");
+  expect(ids.length).toBeGreaterThan(6);
   await page.goto(`/kurs/${ids[5]}`);
   await audit(page, "S2 current step");
   await page.goto(`/kurs/${ids[ids.length - 1]}`);
@@ -207,18 +270,23 @@ test("S3, S4 and S5 (a failed attempt) at 360 px and 200 % text", async ({
   await expect(main.getByRole("button", { name: "Svar" })).toBeVisible();
   await audit(page, "S4 question");
 
-  for (let i = 1; i <= 20; i++) {
+  const total = 20; // the Quiz Attempt length (FR-5)
+  for (let i = 1; i <= total; i++) {
     const radio = main.locator('input[type="radio"]').first();
     if (await radio.count()) await radio.check();
     await main.getByRole("button", { name: "Svar", exact: true }).click();
     if (i === 1) await audit(page, "S4 feedback after Svar");
     await main
       .getByRole("button", {
-        name: i === 20 ? "Se resultatet" : "Neste spørsmål",
+        name: i === total ? "Se resultatet" : "Neste spørsmål",
       })
       .click();
   }
-  await expect(page.getByRole("heading", { level: 2 })).toContainText("av 20");
+  await expect(page.getByRole("heading", { level: 2 })).toContainText(
+    `av ${total}`,
+  );
+  // Always picking the first option cannot pass: the result is a fail (S5).
+  await expect(main).toContainText("Ikke bestått");
   await audit(page, "S5 quiz result");
 });
 
@@ -245,7 +313,7 @@ test("S7, S12, S8, S9 and S10 at 360 px and 200 % text", async ({ page }) => {
   await page.getByTestId("scenario-5").click();
   await expect(page.getByTestId("risk-check-form")).toBeVisible();
   await audit(page, "S8 risk check (scenario 5)");
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("answer-view")).toBeVisible();
   await audit(page, "S9 the answer with a Warning");
   await page.getByRole("button", { name: "Avslutt økta" }).click();
@@ -255,8 +323,9 @@ test("S7, S12, S8, S9 and S10 at 360 px and 200 % text", async ({ page }) => {
   await page.keyboard.down("Enter");
   await page.waitForTimeout(2400);
   await page.keyboard.up("Enter");
+  await expect(page.getByTestId("safety-gate")).toHaveCount(0);
   await page.getByTestId("scenario-4").click();
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("hard-stop-screen")).toBeVisible();
   await audit(page, "S10 Hard Stop");
 });

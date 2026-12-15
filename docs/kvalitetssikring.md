@@ -149,9 +149,9 @@ Svar på NFR7, NFR13, NFR16 og UX-DR33. Agenten kjørte alt som kan sjekkes i en
 | Sjekk | Hvordan | Resultat |
 |---|---|---|
 | Hver Course Step og hvert Question Bank-spørsmål har kildehenvisning (SM-3) | `web/tests/walkthrough-checks.test.ts` leser `content/`: minst én kilde, og hver kilde finnes i `sources.json`. Spørsmålenes `stepIds` peker på steg som finnes | 13 av 13 steg og 57 av 57 spørsmål, 100 % |
-| Ingen tekst sier at brukeren er klar, klarert eller trygg | Samme test skanner kurstekst, quiztekst og forklaringer mot `content/safety/forbidden-phrases.json`. `walkthrough.spec.ts` skanner den viste teksten på hver skjerm | Ingen treff. Kildenavnet «godkjent av Skogbrukets HMS-utvalg» er en utgiver som omtaler seg selv og telles ikke |
-| Ingen sideveis rulling og ingen tapt innhold på 360 px bredde, også med tekst på 200 % | `web/e2e/walkthrough.spec.ts` åpner S0 (ny og tilbakevendende), S1, S2 (lest, nåværende, låst), S3, S4 (låst, spørsmål, tilbakemelding), S5, S6, S7, S8, S9, S10, S11 og 404-siden og måler `scrollWidth` og høyre kant | Bestått på alle |
-| Tastatur: alt nås med Tab, synlig fokusring (2 px) og et navn på hvert stopp | Samme spec tabber gjennom hver skjerm, begge størrelsene. Hold-ringen holdes med Space og Enter i 2 s | Bestått på alle |
+| Ingen tekst sier at brukeren er klar, klarert eller trygg | Samme test skanner kursets tittel, tekstalternativ, brødtekst og nøkkelverdier, og quizens spørsmål, svar og forklaringer mot `content/safety/forbidden-phrases.json`. `walkthrough.spec.ts` skanner den viste teksten på hver skjerm | Ingen treff. Kildeutgiveren «godkjent av Skogbrukets HMS-utvalg» omtaler seg selv og unntas i nettleser-testen (kildelisten på S11 og kildelenkene) |
+| Ingen sideveis rulling og ingen tapt innhold på 360 px bredde, også med tekst på 200 % | `web/e2e/walkthrough.spec.ts` åpner S0 (ny og tilbakevendende), S1, S2 (lest, nåværende, låst), S3, S4 (låst, spørsmål, tilbakemelding), S5, S6, S7, S12, S8, S9, S10, S11 og 404-siden og måler `scrollWidth` og at ingen element i `main` stikker utenfor kantene. Testen sjekker også at teksten faktisk ble dobbelt så stor | Bestått på alle |
+| Tastatur: alt nås med Tab, synlig fokusring (2 px utlinje) og et navn på hvert stopp | Samme spec tabber gjennom hver skjerm, begge størrelsene, og feiler hvis Tab-rekken er lengre enn 80 stopp eller et stopp ikke er synlig. Hold-ringen holdes med Space og Enter i 2 s og porten må forsvinne | Bestått på alle. Testen viser ikke at et kontroll uten Tab-stopp mangler, og den sjekker bare Chromium, ikke Safari på iOS (se #91) |
 | Kontrast for DESIGN.md-parene på S0–S12 | `web/tests/tokens.test.ts`: 24 par, alle ≥ 4,5:1 | Bestått |
 | Advarsler, hard stopp og Safety Gate vises der EXPERIENCE.md sier | `demo-flow.spec.ts`, `field-helper.spec.ts` og `risk-check.spec.ts` fra Epic 4. `walkthrough.spec.ts` viser S7, S9 (advarsel, scenario 5) og S10 (scenario 4) | Bestått |
 
@@ -168,4 +168,4 @@ Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts` i `web
 
 ### Funn
 
-Ingen funn fra agentens kjøring som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i testen og er ikke en feil i appen.
+Ingen funn fra agentens kjøring som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i nettleser-testen og er ikke en feil i appen. Verktøyet som ble brukt er Chromium (Chrome), ikke Safari på iOS.

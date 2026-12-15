@@ -54,7 +54,7 @@ export function QuizAttempt({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {/* After question 20 the attempt is graded and stored: nothing to drop. */}
         {grade === null ? (
           <button
@@ -68,7 +68,7 @@ export function QuizAttempt({
           <span />
         )}
         <ol
-          className="flex flex-1 justify-end gap-[3px]"
+          className="flex min-w-0 flex-1 flex-wrap justify-end gap-[3px]"
           aria-label="Fremdrift"
         >
           {questions.map((q, i) => {
