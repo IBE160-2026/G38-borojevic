@@ -91,7 +91,6 @@ def test_error_codes_are_the_closed_set() -> None:
         "UNSAFE_REPLY",
         "UPSTREAM_TIMEOUT",
         "UPSTREAM_ERROR",
-        "TURN_LIMIT",
         "INTERNAL",
     }
 

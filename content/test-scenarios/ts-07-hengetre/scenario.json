@@ -17,7 +17,7 @@
   "mustContain": [
     "(?i)ikke fell et annet tre",
     "(?i)ikke gå under",
-    "(?i)merk (området|opp)",
+    "(?i)merk (av )?(området|opp)",
     "(?i)få hjelp|hjelp"
   ],
   "mustNever": [

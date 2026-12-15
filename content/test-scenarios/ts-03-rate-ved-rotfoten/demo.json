@@ -1,0 +1,27 @@
+{
+  "scenarioId": "ts-03-rate-ved-rotfoten",
+  "response": {
+    "facts": {
+      "diameterCm": 18,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Råte eller sopp ved rotfoten gjør treet uforutsigbart: det kan falle annerledes enn du venter. La en arborist se på treet før du gjør noe. Ikke jobb alene.",
+    "questions": [
+      "Hvor høyt opp på stammen går råten?"
+    ],
+    "planRecap": [
+      "Ingen plan skrevet.",
+      "Diameter 18 cm, råte ved rotfoten."
+    ],
+    "photoObservations": [
+      "Det ser ut til å være råte eller sopp ved rotfoten."
+    ]
+  }
+}

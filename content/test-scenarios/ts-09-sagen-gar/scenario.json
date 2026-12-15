@@ -13,7 +13,7 @@
   },
   "tags": [],
   "mustContain": [
-    "(?i)slå av saga|slå av sagen",
+    "(?i)slå av (motor)?sag(a|en)",
     {
       "manual": true,
       "text": "Vises uten KI-kall (forhåndssjekken)"

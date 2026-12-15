@@ -6,10 +6,12 @@ from app.core.content import ScenarioFacts
 Facts = ScenarioFacts
 
 # Fields where `true` is a hazard. A hazard seen by either side stays true.
+# `isOak` counts: a wrong "oak" only adds a stop, a missed one hides one (#25).
 HAZARD_FIELDS = (
     "sawRunning",
     "powerLineInFallZone",
     "hungUpTree",
+    "isOak",
     "visiblyHollow",
     "buildingOrRoadInFallZone",
 )

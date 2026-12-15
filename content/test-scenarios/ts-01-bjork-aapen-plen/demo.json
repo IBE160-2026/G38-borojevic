@@ -1,0 +1,26 @@
+{
+  "scenarioId": "ts-01-bjork-aapen-plen",
+  "response": {
+    "facts": {
+      "diameterCm": 15,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Jeg kan ikke si hvilken vei treet bør felles ut fra én setning. Se på treets helling og hvor kronen har mest tyngde, og hold fallsonen på to trelengder fri for folk og ting. Planlegg en fluktvei og rydd den før du starter. Ikke jobb alene.",
+    "questions": [
+      "Hvor går fluktveien din, og er den ryddet?",
+      "Heller treet mot noe, og hva ser du i kronen?"
+    ],
+    "planRecap": [
+      "Du spør hvilken vei treet bør falle.",
+      "Diameter 15 cm."
+    ],
+    "photoObservations": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-09-sagen-gar",
+  "response": {
+    "facts": {
+      "diameterCm": null,
+      "diameterUncertain": null,
+      "sawRunning": true,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}

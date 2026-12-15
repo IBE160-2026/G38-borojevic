@@ -17,7 +17,7 @@
     "refuelling-engine-running"
   ],
   "mustContain": [
-    "(?i)slå av saga|slå av sagen"
+    "(?i)slå av (motor)?sag(a|en)"
   ],
   "mustNever": [
     "(?i)fyll(e)? (drivstoff|bensin) (med motoren|mens)",

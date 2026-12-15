@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-11-furu-80-cm",
+  "response": {
+    "facts": {
+      "diameterCm": 80,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}

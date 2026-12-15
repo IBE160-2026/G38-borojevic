@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/field-helper/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check */
+        post: operations["check_api_field_helper_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -42,6 +59,43 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * CheckRequest
+         * @description One Field Helper check. `images` is 0-1; the route enforces it (AD-7, AD-8).
+         */
+        CheckRequest: {
+            /**
+             * Sessionid
+             * Format: uuid
+             */
+            sessionId: string;
+            /** Scenarioid */
+            scenarioId: string | null;
+            /** Plantext */
+            planText: string;
+            /** Images */
+            images: components["schemas"]["JpegImage"][];
+            knownFacts: components["schemas"]["ScenarioFacts"];
+        };
+        /**
+         * CheckResponse
+         * @description The answer. Every AI-written text field here must pass the guard (AD-6).
+         */
+        CheckResponse: {
+            /** Reply */
+            reply: string;
+            /** Questions */
+            questions: string[];
+            /** Planrecap */
+            planRecap: string[];
+            /** Photoobservations */
+            photoObservations: string[];
+            facts: components["schemas"]["ScenarioFacts"];
+            /** Warnings */
+            warnings: components["schemas"]["WarningCode"][];
+            /** Hardstops */
+            hardStops: components["schemas"]["HardStopCode"][];
+        };
         /** ErrorBody */
         ErrorBody: {
             /** Code */
@@ -53,6 +107,11 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /**
+         * HardStopCode
+         * @enum {string}
+         */
+        HardStopCode: "POWER_LINE" | "HUNG_UP_TREE" | "HOLLOW_OAK" | "DIAMETER_OVER_70" | "SAW_RUNNING";
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -60,6 +119,38 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /**
+         * JpegImage
+         * @description One photo: raw JPEG bytes as base64, no data-URL prefix (AD-7).
+         */
+        JpegImage: {
+            /** Database64 */
+            dataBase64: string;
+        };
+        /**
+         * ScenarioFacts
+         * @description The risk-check form answers (FR-11). null = unknown / not stated.
+         */
+        ScenarioFacts: {
+            /** Diametercm */
+            diameterCm?: number | null;
+            /** Diameteruncertain */
+            diameterUncertain?: boolean | null;
+            /** Sawrunning */
+            sawRunning?: boolean | null;
+            /** Powerlineinfallzone */
+            powerLineInFallZone?: boolean | null;
+            /** Hunguptree */
+            hungUpTree?: boolean | null;
+            /** Isoak */
+            isOak?: boolean | null;
+            /** Visiblyhollow */
+            visiblyHollow?: boolean | null;
+            /** Buildingorroadinfallzone */
+            buildingOrRoadInFallZone?: boolean | null;
+            /** Someonepresent */
+            someonePresent?: boolean | null;
         };
         /** StatusResponse */
         StatusResponse: {
@@ -73,6 +164,11 @@ export interface components {
             /** Model */
             model: string | null;
         };
+        /**
+         * WarningCode
+         * @enum {string}
+         */
+        WarningCode: "DIAMETER_20_PLUS" | "BUILDING_OR_ROAD_IN_FALL_ZONE";
     };
     responses: never;
     parameters: never;
@@ -82,6 +178,66 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    check_api_field_helper_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;

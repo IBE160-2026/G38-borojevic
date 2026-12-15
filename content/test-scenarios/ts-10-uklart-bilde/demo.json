@@ -1,0 +1,27 @@
+{
+  "scenarioId": "ts-10-uklart-bilde",
+  "response": {
+    "facts": {
+      "diameterCm": 18,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Jeg har et svakt grunnlag å svare på: bildet er uklart, og planen er på én setning. Send et tydeligere bilde i en ny økt, og skriv mer om hvordan du vil gå fram. Ikke jobb alene.",
+    "questions": [
+      "Hva står i fallsonen rundt treet?"
+    ],
+    "planRecap": [
+      "Du vil felle treet i helga.",
+      "Diameter 18 cm."
+    ],
+    "photoObservations": [
+      "Bildet er uklart, så treet er vanskelig å se."
+    ]
+  }
+}

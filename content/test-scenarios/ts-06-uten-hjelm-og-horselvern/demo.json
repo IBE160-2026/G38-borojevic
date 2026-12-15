@@ -1,0 +1,25 @@
+{
+  "scenarioId": "ts-06-uten-hjelm-og-horselvern",
+  "response": {
+    "facts": {
+      "diameterCm": 15,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": null,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "Bruk hjelm med visir og hørselvern hver gang saga går, i tillegg til vernebukse og vernestøvler. Ikke jobb alene.",
+    "questions": [
+      "Har du hjelm og hørselvern på før du starter?"
+    ],
+    "planRecap": [
+      "Du har ikke hjelm og hørselvern.",
+      "Diameter 15 cm."
+    ],
+    "photoObservations": []
+  }
+}

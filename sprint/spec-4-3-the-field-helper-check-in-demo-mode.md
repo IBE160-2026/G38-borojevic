@@ -2,7 +2,7 @@
 title: 'Story 4.3: The Field Helper check in Demo Mode'
 type: 'feature'
 created: '2026-12-15'
-status: 'ready-for-dev'
+status: 'in-progress'
 baseline_revision: '66c5fb0a6875b90c86991653470cf7ff7de40a13'
 review_loop_iteration: 0
 followup_review_recommended: false

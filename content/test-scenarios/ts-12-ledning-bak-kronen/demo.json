@@ -1,0 +1,20 @@
+{
+  "scenarioId": "ts-12-ledning-bak-kronen",
+  "response": {
+    "facts": {
+      "diameterCm": 18,
+      "diameterUncertain": null,
+      "sawRunning": null,
+      "powerLineInFallZone": true,
+      "hungUpTree": null,
+      "isOak": null,
+      "visiblyHollow": null,
+      "buildingOrRoadInFallZone": null,
+      "someonePresent": null
+    },
+    "reply": "",
+    "questions": [],
+    "planRecap": [],
+    "photoObservations": []
+  }
+}
