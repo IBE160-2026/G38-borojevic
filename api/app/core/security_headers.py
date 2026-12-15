@@ -17,6 +17,24 @@ HEADERS: list[tuple[bytes, bytes]] = [
 ]
 _NAMES = {name for name, _ in HEADERS}
 
+# FastAPI's own API docs (Swagger UI, ReDoc) are HTML with inline scripts and
+# files from cdn.jsdelivr.net, which `default-src 'none'` blocks: the page was
+# blank (#128). They get a policy that allows exactly that, and still no frames.
+DOCS_PATHS = frozenset({"/docs", "/docs/oauth2-redirect", "/redoc"})
+DOCS_CSP = (
+    b"default-src 'self'; "
+    b"script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+    b"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
+    b"img-src 'self' data: https://fastapi.tiangolo.com https://cdn.redoc.ly; "
+    b"font-src 'self' https://fonts.gstatic.com; "
+    b"worker-src 'self' blob:; "
+    b"frame-ancestors 'none'"
+)
+DOCS_HEADERS = [
+    (name, DOCS_CSP if name == b"content-security-policy" else value)
+    for name, value in HEADERS
+]
+
 
 class SecurityHeadersMiddleware:
     """Adds `HEADERS` to the start of every HTTP response. Add it last, so it
@@ -30,6 +48,8 @@ class SecurityHeadersMiddleware:
             await self.app(scope, receive, send)
             return
 
+        headers = DOCS_HEADERS if scope.get("path") in DOCS_PATHS else HEADERS
+
         async def send_with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
                 kept = [
@@ -37,7 +57,7 @@ class SecurityHeadersMiddleware:
                     for name, value in message.get("headers", [])
                     if name.lower() not in _NAMES
                 ]
-                message = {**message, "headers": kept + HEADERS}
+                message = {**message, "headers": kept + headers}
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
