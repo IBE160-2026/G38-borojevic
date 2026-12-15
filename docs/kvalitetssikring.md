@@ -180,7 +180,7 @@ Dagen før levering leste KI-en (Claude Code) kurset, spørsmålsbanken, demosva
 | Hvor | Hva var galt | Rettet til |
 |---|---|---|
 | Ring 10 (#56) | Kurset sa ikke hva du gjør hvis noen blir skadet | Ny kilde HN-113 (Helsenorge) og én setning: ring 113 når det står om liv og helse, ellers legevakten på 116 117 |
-| `q-regler-004` | Riktig svar sa «bare Bærum» ber folk unngå felling i hekketiden. Kurset bruker Bærum som et lokalt eksempel, og BERGEN ber om det samme | «Nei, men noen kommuner, for eksempel Bærum, …». Forklaringen nevner Bærum som lokalt eksempel |
+| `q-regler-004` | Riktig svar sa «bare Bærum» ber folk unngå felling i hekketiden. Kurset bruker Bærum som et lokalt eksempel, og BERGEN ber også om hensyn i hekketiden | «Nei. Bærum ber deg unngå felling 1. april–1. august, men det er et lokalt eksempel» |
 | `q-regler-001`, `q-regler-002` | Naboen ble omtalt som «han» | Kjønnsnøytralt |
 | Hard stopp `HOLLOW_OAK` | Tittelen «Mulig hul eik» vises også for en eik på 63 cm eller mer som ikke er hul (scenario 13) | «Eik som kan være utvalgt naturtype», samme ord som ring 11 |
 | `saw-running-phrases.json` (#71) | «sagen er i gang», «motoren er startet» og «på tomgang» ga ikke hard stopp | Lagt til «i gang»- og «startet»-varianter og «på tomgang». Bare scenario 9 og 14 treffer |
