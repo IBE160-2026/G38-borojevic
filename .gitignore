@@ -65,3 +65,6 @@ Thumbs.db
 
 # Logger fra autonom kjøring (scripts/autonom)
 .autonom/
+
+# Claude Code-agentenes arbeidskopier (git worktree)
+.claude/worktrees/

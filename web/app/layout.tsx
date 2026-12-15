@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+import { OldBrowserNotice } from "@/components/layout/OldBrowserNotice";
+
 export const metadata: Metadata = {
   title: "Felleklar",
   description:
@@ -18,7 +20,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nb" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <OldBrowserNotice />
+        {children}
+      </body>
     </html>
   );
 }

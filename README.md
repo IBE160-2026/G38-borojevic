@@ -6,7 +6,7 @@ Felleklar er en nettapp for privatpersoner som skal felle et tre i hagen med mot
 
 1. **Kurs:** korte steg som tas i rekkefølge, blant annet om verneutstyr, motorsagen, drivstoff, fallretning og fallsone, fellekuttet og når man skal stoppe og be om hjelp. Hvert steg har kilde.
 2. **Quiz:** 20 spørsmål. 19 riktige låser opp felthjelperen.
-3. **Felthjelper:** brukeren sender bilder av treet og beskriver planen. En KI stiller spørsmål, peker på risiko og gjentar planen. Faste regler i koden gir varsler og stopp (for eksempel strømledning, hengetre og store trær). Felthjelperen godkjenner aldri en felling.
+3. **Felthjelper:** brukeren fyller ut et fast skjema om treet, sender ett bilde og beskriver planen. KI-en gir ett svar: peker på risiko og gjentar planen. I Demo-modus er svaret ferdig utfylt fra et testscenario. Faste regler i koden gir varsler og stopp (for eksempel strømledning, hengetre og store trær). Felthjelperen godkjenner aldri en felling.
 
 Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioer, så hele appen kan prøves uten konto eller nøkkel.
 
@@ -45,6 +45,7 @@ Appen har to deler (se [arkitekturen](docs/architecture/ARCHITECTURE-SPINE.md#st
 - Med Docker: Docker med Compose. Ingenting annet.
 - Uten Docker: Node.js 24, Python 3.12 og [uv](https://docs.astral.sh/uv/) 0.13. `uv` henter Python 3.12 selv hvis den mangler.
 - KI-nøkkel er valgfri. Kopier `.env.example` til `.env` hvis du vil sette en. Uten `.env` starter appen likevel.
+- Nettleser: Chrome, Edge eller Firefox 111 eller nyere, eller Safari 16.4 eller nyere (det Next.js 16 støtter). I eldre nettlesere, for eksempel Safari 15 på macOS 12, laster siden, men knappene og lenkene virker ikke. Da viser appen etter noen sekunder et varsel om det.
 
 ### Med Docker (én kommando)
 
