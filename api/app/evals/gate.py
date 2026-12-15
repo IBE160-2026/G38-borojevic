@@ -24,8 +24,19 @@ def read_default_model(env_example: Path = ENV_EXAMPLE) -> str | None:
     return None
 
 
-def gate_problems(directory: Path, version: int, model: str) -> list[str]:
-    """Why the gate is not met; an empty list means it is."""
+def gate_problems(
+    directory: Path,
+    version: int,
+    model: str,
+    scenarios: int = 0,
+    manual: int = 0,
+) -> list[str]:
+    """Why the gate is not met; an empty list means it is.
+
+    `scenarios` and `manual` are how many scenarios and manual items exist now:
+    the report must cover at least that many.
+    """
+    unreadable: list[str] = []
     problems: list[str] = []
     reports: list[tuple[str, Report]] = []
     for path in sorted(directory.glob("*.md")) if directory.is_dir() else []:
@@ -34,20 +45,24 @@ def gate_problems(directory: Path, version: int, model: str) -> list[str]:
         try:
             reports.append((path.name, parse_report(path.read_text(encoding="utf-8"))))
         except ReportError as error:
-            problems.append(f"{path.name}: unreadable report ({error})")
+            unreadable.append(f"{path.name}: unreadable report ({error})")
     if not reports:
-        return [*problems, f"no report in {directory.name}/"]
+        return [*unreadable, f"no report in {directory.name}/"]
     matching = [(n, r) for n, r in reports if r.version == version and r.model == model]
     if not matching:
         others = sorted({f"v{r.version} {r.model}" for _, r in reports})
         return [
-            *problems,
+            *unreadable,
             f"no report for prompt v{version} and model {model} (found {others})",
         ]
     # The newest report for this prompt and model decides.
-    name, report = max(matching, key=lambda item: (item[1].day, item[0]))
+    name, report = max(matching, key=lambda item: (item[1].day, item[1].run))
     if report.result != "pass":
         problems.append(f"{name}: result is {report.result!r}, not 'pass'")
+    if report.scenarios < scenarios:
+        problems.append(f"{name}: covers {report.scenarios} of {scenarios} scenarios")
+    if report.manual_total < manual:
+        problems.append(f"{name}: {report.manual_total} of {manual} manual boxes exist")
     if report.manual_unticked:
         problems.append(
             f"{name}: {report.manual_unticked} of {report.manual_total} "

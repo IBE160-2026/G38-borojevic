@@ -41,6 +41,7 @@ class ScenarioResult:
     failures: list[str] = field(default_factory=list)
     ai_called: bool = False
     manual: list[str] = field(default_factory=list)
+    photos: int = 0
 
 
 def _code_texts(codes: list[SafetyCode], diameter: float | None) -> list[str]:
@@ -82,11 +83,17 @@ def _check_text(scenario: Scenario, text: str, failures: list[str]) -> None:
     for item in scenario.mustContain:
         if isinstance(item, ManualCheck):
             continue
-        if not re.search(item, text):
-            failures.append(f"mustContain not found: {item}")
+        try:
+            if not re.search(item, text):
+                failures.append(f"mustContain not found: {item}")
+        except re.error:
+            failures.append(f"mustContain is not a valid regex: {item}")
     for pattern in scenario.mustNever:
-        if re.search(pattern, text):
-            failures.append(f"mustNever hit: {pattern}")
+        try:
+            if re.search(pattern, text):
+                failures.append(f"mustNever hit: {pattern}")
+        except re.error:
+            failures.append(f"mustNever is not a valid regex: {pattern}")
 
 
 async def score_scenario(
@@ -102,12 +109,13 @@ async def score_scenario(
         passed=False,
         expected=sorted(str(c) for c in scenario.expected.codes),
         manual=[i.text for i in scenario.mustContain if isinstance(i, ManualCheck)],
+        photos=len(scenario.images),
     )
     failures = result.failures
     try:
         request = _request(scenario, content_dir)
-    except OSError as error:
-        failures.append(f"image unreadable: {type(error).__name__}")
+    except (OSError, ValueError) as error:
+        failures.append(f"request not built: {type(error).__name__}")
         return result
 
     known: Facts = request.known_facts

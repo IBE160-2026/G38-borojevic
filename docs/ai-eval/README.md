@@ -6,8 +6,8 @@ Her ligger rapportene fra `uv run felleklar-eval` (Story 5.3, AD-11, FR-18). En 
 
 1. Kopier `.env.example` til `.env` og sett `OPENROUTER_API_KEY` og `OPENROUTER_MODEL` (en modell som kan lese bilder). Uten nøkkel eller modell avslutter kommandoen med kode 2 og skriver ingen rapport.
 2. Legg bildene til scenarioene i `content/test-scenarios/<id>/` (issue #69).
-3. Kjør `uv run felleklar-eval` i `api/`. Hvert av de 15 scenarioene kjøres én gang mot ekte KI. Det koster noen få cent og går gjennom samme modellfabrikk som appen (ZDR, `data_collection: deny`, `require_parameters`).
-4. Rapporten skrives til `docs/ai-eval/<dato>-v<N>-<modell>.md` (`/` og `:` i modellnavnet blir `-`). Kode 0 betyr at alle bestod, 1 at minst ett feilet.
+3. Kjør `uv run felleklar-eval` i `api/`. Hvert av de 15 scenarioene kjøres én gang mot ekte KI. Det koster penger på nøkkelen (grensen er USD 10) og går gjennom samme modellfabrikk som appen (ZDR, `data_collection: deny`, `require_parameters`).
+4. Rapporten skrives til `docs/ai-eval/<dato>-v<N>-<modell>.md` (`/` og `:` i modellnavnet blir `-`). En ny kjøring samme dag får `-r2`, `-r3` og overskriver aldri en tidligere rapport. Tabellen viser hvor mange bilder hvert scenario hadde: 0 betyr at det ble kjørt bare på tekst. Porten bruker `.env.example`, så modellen du kjører evalen med må være den du skriver der. Kode 0 betyr at alle bestod, 1 at minst ett feilet.
 
 ## Slik leses rapporten
 

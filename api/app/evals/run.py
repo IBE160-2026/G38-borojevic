@@ -19,7 +19,16 @@ from app.evals.scoring import ScenarioResult, score_scenario
 
 
 async def run_all(adapter: OpenRouterAdapter) -> list[ScenarioResult]:
-    return [await score_scenario(s, adapter) for s in load_scenarios()]
+    results: list[ScenarioResult] = []
+    for scenario in load_scenarios():
+        result = await score_scenario(scenario, adapter)
+        print(
+            f"{'pass' if result.passed else 'FAIL'}  {result.scenario_id}  "
+            f"{'; '.join(result.failures)}",
+            flush=True,
+        )
+        results.append(result)
+    return results
 
 
 def main() -> int:
@@ -34,14 +43,15 @@ def main() -> int:
         return 2
     results = asyncio.run(run_all(OpenRouterAdapter()))
     day = date.today().isoformat()
-    text = render_report(results, PROMPT_VERSION, model, day)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    path = REPORT_DIR / report_name(day, PROMPT_VERSION, model)
-    path.write_text(text, encoding="utf-8")
-    for r in results:
-        print(
-            f"{'pass' if r.passed else 'FAIL'}  {r.scenario_id}  {'; '.join(r.failures)}"
-        )
+    # A rerun never overwrites an earlier report (its ticked boxes are evidence).
+    run = 1
+    while (REPORT_DIR / report_name(day, PROMPT_VERSION, model, run)).exists():
+        run += 1
+    path = REPORT_DIR / report_name(day, PROMPT_VERSION, model, run)
+    path.write_text(
+        render_report(results, PROMPT_VERSION, model, day, run), encoding="utf-8"
+    )
     print(f"Report: {path}")
     return 0 if all(r.passed for r in results) else 1
 

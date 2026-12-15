@@ -15,7 +15,7 @@ from app.evals.gate import (
     gate_problems,
     read_default_model,
 )
-from app.evals.report import parse_report, render_report, report_name
+from app.evals.report import ReportError, parse_report, render_report, report_name
 from app.evals.scoring import ScenarioResult, score_scenario
 from app.safety.facts import Facts
 from app.schemas import CheckRequest
@@ -234,4 +234,102 @@ def test_repo_gate_needs_a_passing_report_for_the_default_model() -> None:
     model = read_default_model()
     if model is None:
         pytest.xfail("No default model chosen yet: the owner runs felleklar-eval.")
-    assert gate_problems(REPORT_DIR, PROMPT_VERSION, model) == []
+    assert gate_problems(REPORT_DIR, PROMPT_VERSION, model, *repo_counts()) == []
+
+
+def repo_counts() -> tuple[int, int]:
+    """How many scenarios and manual items exist now."""
+    manual = sum(
+        isinstance(i, ManualCheck) for s in SCENARIOS.values() for i in s.mustContain
+    )
+    return len(SCENARIOS), manual
+
+
+def test_gate_needs_full_coverage_and_the_boxes(tmp_path: Path) -> None:
+    ticked = render_report(results(), 1, "a/b", "2026-12-15").replace("[ ]", "[x]")
+    write(tmp_path, "r.md", ticked)
+    assert any("scenarios" in p for p in gate_problems(tmp_path, 1, "a/b", 15, 0))
+    assert any(
+        "manual boxes exist" in p for p in gate_problems(tmp_path, 1, "a/b", 2, 5)
+    )
+    no_boxes = ticked.split("## Manual checks")[0]
+    write(tmp_path, "r.md", no_boxes)
+    assert gate_problems(tmp_path, 1, "a/b", 2, 0) == []
+    assert gate_problems(tmp_path, 1, "a/b", 2, 1)
+
+
+def test_gate_ignores_a_stray_file_when_a_report_passes(tmp_path: Path) -> None:
+    ticked = render_report(results(), 1, "a/b", "2026-12-15").replace("[ ]", "[x]")
+    write(tmp_path, "r.md", ticked)
+    write(tmp_path, "notes.md", "just notes")
+    assert gate_problems(tmp_path, 1, "a/b") == []
+
+
+def test_gate_newest_run_decides(tmp_path: Path) -> None:
+    ticked = render_report(results(), 1, "a/b", "2026-12-15").replace("[ ]", "[x]")
+    write(tmp_path, report_name("2026-12-15", 1, "a/b"), ticked)
+    failing = render_report(results(passed=False), 1, "a/b", "2026-12-15", run=2)
+    write(tmp_path, report_name("2026-12-15", 1, "a/b", 2), failing)
+    assert gate_problems(tmp_path, 1, "a/b")
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "---\npromptVersion: true\nmodel: a/b\ndate: 2026-12-15\n---\n",
+        "---\npromptVersion: 1\nmodel: ''\ndate: 2026-12-15\n---\n",
+        "---\npromptVersion: 1\nmodel: a/b\n---\n",
+    ],
+)
+def test_parse_rejects_bad_frontmatter(bad: str) -> None:
+    with pytest.raises(ReportError):
+        parse_report(bad)
+
+
+def test_report_flattens_newlines() -> None:
+    bad = [ScenarioResult("ts-01-x", 1, "X", True, [], [], [], True, ["a\n- [x] b"])]
+    report = parse_report(render_report(bad, 1, "a/b", "2026-12-15"))
+    assert (report.manual_total, report.manual_unticked) == (1, 1)
+
+
+def test_invalid_regex_fails_the_scenario_not_the_run() -> None:
+    scenario = SCENARIOS[4].model_copy(update={"mustContain": ["(unclosed"]})
+    result = score(scenario, FakeAdvisor())
+    assert not result.passed
+    assert any("not a valid regex" in f for f in result.failures)
+
+
+def _live(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, passes: bool) -> None:
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(run, "REPORT_DIR", tmp_path)
+    monkeypatch.setattr(
+        run, "get_settings", lambda: SimpleNamespace(mode="live", model="a/b:c")
+    )
+
+    async def fake(adapter: object) -> list[ScenarioResult]:
+        return results(passed=passes)
+
+    monkeypatch.setattr(run, "run_all", fake)
+
+
+def test_cli_writes_a_report_and_never_overwrites(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _live(monkeypatch, tmp_path, passes=True)
+    assert run.main() == 0
+    assert run.main() == 0
+    names = sorted(p.name for p in tmp_path.iterdir())
+    assert len(names) == 2
+    assert names[0].endswith("-v1-a-b-c-r2.md") or names[1].endswith("-v1-a-b-c-r2.md")
+    for p in tmp_path.iterdir():
+        assert parse_report(p.read_text(encoding="utf-8")).result == "pass"
+
+
+def test_cli_exits_1_and_writes_a_failing_report(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _live(monkeypatch, tmp_path, passes=False)
+    assert run.main() == 1
+    (path,) = tmp_path.iterdir()
+    assert parse_report(path.read_text(encoding="utf-8")).result == "fail"
