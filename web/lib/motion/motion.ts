@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 // Story 2.7 (UX-DR32, UX-DR33, AR24): the shared motion values. Zooms and
 // fills take 400–600 ms ease-out, small changes 150–250 ms. The CSS in
 // app/globals.css reads the same numbers from custom properties; a test keeps
-// the two in step. The Quiz and the Field Helper reuse this module.
+// the two in step.
 
 export const MOTION = {
   /** Zooms and fills: the stump zooming in, a ring filling. */
@@ -37,19 +37,6 @@ export function prefersReducedMotion(): boolean {
 /** A duration that is 0 (an instant swap) when motion is reduced. */
 export function motionMs(ms: number, reduced = prefersReducedMotion()): number {
   return reduced ? 0 : ms;
-}
-
-function subscribe(onChange: () => void) {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function")
-    return () => {};
-  const query = window.matchMedia(REDUCED_MOTION_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-/** Live value of the reduced-motion setting. False on the server. */
-export function useReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, prefersReducedMotion, () => false);
 }
 
 // "Ferdig, neste ring" navigates at once, so the page that opens next cannot

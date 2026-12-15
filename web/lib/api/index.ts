@@ -83,5 +83,3 @@ export function isCheckResponse(value: unknown): value is CheckResponse {
     r.facts !== null
   );
 }
-
-export { request as apiRequest };

@@ -1,5 +1,5 @@
 // Pure helpers with no file access, so shared components (also client ones,
-// such as the Quiz later) can import them without pulling in node:fs.
+// such as SourceLink in the Quiz) can import them without pulling in node:fs.
 import type { Source } from "./schemas";
 
 export type SourceGroup = { heading: string; sources: Source[] };

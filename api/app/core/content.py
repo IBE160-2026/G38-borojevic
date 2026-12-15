@@ -1,6 +1,6 @@
 """Shared loader for content/ (AR8, AR9). pytest validates content through it.
 
-Later stories add loaders for quiz, safety and test scenarios here.
+Loaders for sources, course, question bank, safety texts and test scenarios.
 """
 
 import json

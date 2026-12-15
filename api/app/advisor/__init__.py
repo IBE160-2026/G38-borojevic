@@ -1,1 +1,1 @@
-"""The AI boundary (AD-9): one port, a demo adapter now, a live adapter in Epic 5."""
+"""The AI boundary (AD-9): one port, a demo adapter and a live adapter."""

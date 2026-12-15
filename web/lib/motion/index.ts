@@ -8,5 +8,4 @@ export {
   recentlyFinished,
   useRecentlyFinished,
   REDUCED_MOTION_QUERY,
-  useReducedMotion,
 } from "./motion";

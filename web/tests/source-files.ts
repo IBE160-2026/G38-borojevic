@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const webDir = fileURLToPath(new URL("..", import.meta.url));
 
-/** Folders with app source: app/, components/, lib/ and features/ once it exists. */
+/** Folders with app source: app/, components/, lib/ and features/. */
 export const sourceDirs = ["app", "components", "lib", "features"]
   .map((dir) => path.join(webDir, dir))
   .filter((dir) => existsSync(dir));

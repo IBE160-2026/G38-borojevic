@@ -289,14 +289,15 @@ Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og 
 │   ├── features/           course/, quiz/ og field-helper/
 │   ├── lib/                api/ (det eneste som kaller api), content/, progress/, quiz/, images/, motion/
 │   ├── scripts/            copy-content og gen-api
+│   ├── proxy.ts            404 for ukjente kurssteg før siden rendres
 │   ├── tests/              Vitest
 │   └── e2e/                Playwright
 ├── content/                fagstoffet: sources.json, about.md, course/, images/ (SVG), quiz/, safety/, test-scenarios/
-├── docs/                   planlegging, UX, arkitektur, kilder, avvik, prosess/ og screenshots/
+├── docs/                   planlegging, UX, arkitektur, kilder, avvik, ai-eval/ (eval-rapporter), prosess/ og screenshots/
 ├── sprint/                 sprintstatus og story-spesifikasjoner
 ├── scripts/
 │   ├── docker/             royktest.sh: røyktest av Docker-veien (kjøres også i CI)
-│   └── autonom/            kjor-story.sh: kjører en story uten tilsyn
+│   └── autonom/            kjor-story.sh og kjor-alle.sh: kjører stories uten tilsyn
 ├── .github/workflows/      docker.yml: bygger og røyktester Docker-veien
 ├── .logs/                  sesjonslogger, én mappe per bruker
 ├── docker-compose.yml
