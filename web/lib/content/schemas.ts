@@ -197,6 +197,69 @@ export const safetyGateSchema = z.strictObject({
 
 export type SafetyGate = z.infer<typeof safetyGateSchema>;
 
+const tristate = z.union([z.boolean(), z.null()]);
+
+/**
+ * content/safety/risk-check-form.json (Story 4.5, FR-11): the form's questions,
+ * choices and help text. api pytest checks the keys against `ScenarioFacts`.
+ */
+export const riskCheckFormSchema = z.strictObject({
+  fields: z
+    .array(
+      z.discriminatedUnion("kind", [
+        z.strictObject({
+          key: z.string().min(1),
+          kind: z.literal("number"),
+          question: text,
+          help: text,
+          missing: text,
+        }),
+        z.strictObject({
+          key: z.string().min(1),
+          kind: z.literal("choice"),
+          question: text,
+          help: text,
+          choices: z
+            .array(z.strictObject({ value: tristate, label: text }))
+            .min(2),
+        }),
+      ]),
+    )
+    .min(1),
+});
+
+export type RiskCheckForm = z.infer<typeof riskCheckFormSchema>;
+export type RiskCheckField = RiskCheckForm["fields"][number];
+
+/** A Test Scenario's form values: only the fields it states. */
+export type ScenarioForm = Record<string, number | boolean | null>;
+
+/**
+ * One content/test-scenarios/ts-NN-slug/scenario.json, loosely: only what the
+ * chooser, the form and the request need. Other keys are dropped, so nothing
+ * but these fields reaches the browser. api pytest is the full validator.
+ */
+export const scenarioSchema = z.object({
+  id: z.string().min(1),
+  number: z.number().int().min(1),
+  title: text,
+  form: z.record(z.string(), z.union([z.number(), z.boolean(), z.null()])),
+  planText: z.string(),
+  images: z.array(z.string().min(1)).max(1),
+});
+
+export type Scenario = z.infer<typeof scenarioSchema>;
+
+const safetyTextSchema = z.strictObject({ title: text, body: text });
+
+/** content/safety/{hard-stops,warnings}.json by code; shown by code only. */
+export const safetyTextsSchema = z.strictObject({
+  hardStops: z.record(z.string(), safetyTextSchema),
+  warnings: z.record(z.string(), safetyTextSchema),
+});
+
+export type SafetyTexts = z.infer<typeof safetyTextsSchema>;
+
 export type QuestionOption = z.infer<typeof questionOptionSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type QuestionBank = z.infer<typeof questionBankSchema>;

@@ -5,6 +5,11 @@ import type { components } from "./schema";
 export type StatusResponse = components["schemas"]["StatusResponse"];
 export type ApiErrorBody = components["schemas"]["ErrorBody"];
 export type RunMode = StatusResponse["mode"];
+export type CheckRequest = components["schemas"]["CheckRequest"];
+export type CheckResponse = components["schemas"]["CheckResponse"];
+export type ScenarioFacts = components["schemas"]["ScenarioFacts"];
+export type HardStopCode = components["schemas"]["HardStopCode"];
+export type WarningCode = components["schemas"]["WarningCode"];
 
 export class ApiError extends Error {
   constructor(
@@ -41,6 +46,42 @@ export async function getStatus(): Promise<StatusResponse | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * One Field Helper check (AR17). Throws ApiError on an api error and the
+ * fetch error on a network failure or an abort; callers show one error state.
+ */
+export async function checkField(
+  body: CheckRequest,
+  signal?: AbortSignal,
+): Promise<CheckResponse> {
+  const response = await request<CheckResponse>("/field-helper/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  // A partial answer is never shown (AR25): an incomplete body is an error.
+  if (!isCheckResponse(response)) {
+    throw new ApiError(200, "INTERNAL", "Svaret var ufullstendig.");
+  }
+  return response;
+}
+
+/** True when every part of a CheckResponse the screen reads is present. */
+export function isCheckResponse(value: unknown): value is CheckResponse {
+  if (typeof value !== "object" || value === null) return false;
+  const r = value as Record<string, unknown>;
+  return (
+    typeof r.reply === "string" &&
+    Array.isArray(r.questions) &&
+    Array.isArray(r.planRecap) &&
+    Array.isArray(r.warnings) &&
+    Array.isArray(r.hardStops) &&
+    typeof r.facts === "object" &&
+    r.facts !== null
+  );
 }
 
 export { request as apiRequest };

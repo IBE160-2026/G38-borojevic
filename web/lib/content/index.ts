@@ -12,11 +12,17 @@ import {
   aboutSchema,
   courseStepSchema,
   questionBankSchema,
+  riskCheckFormSchema,
   safetyGateSchema,
+  safetyTextsSchema,
+  scenarioSchema,
   sourcesSchema,
   type CourseStep,
   type QuestionBank,
+  type RiskCheckForm,
   type SafetyGate,
+  type SafetyTexts,
+  type Scenario,
   type Source,
 } from "./schemas";
 
@@ -27,7 +33,12 @@ export type {
   Question,
   QuestionBank,
   QuestionOption,
+  RiskCheckField,
+  RiskCheckForm,
   SafetyGate,
+  SafetyTexts,
+  Scenario,
+  ScenarioForm,
   Source,
 } from "./schemas";
 export {
@@ -117,6 +128,54 @@ export function loadSafetyGate(dir: string = CONTENT_DIR): SafetyGate {
     parseJson(readContentFile(file, dir), file),
     file,
   );
+}
+
+/** content/safety/risk-check-form.json: the form's questions and choices. */
+export function loadRiskCheckForm(dir: string = CONTENT_DIR): RiskCheckForm {
+  const file = "safety/risk-check-form.json";
+  return parseContent(
+    riskCheckFormSchema,
+    parseJson(readContentFile(file, dir), file),
+    file,
+  );
+}
+
+/** content/safety/{hard-stops,warnings}.json: shown by code, never AI-written. */
+export function loadSafetyTexts(dir: string = CONTENT_DIR): SafetyTexts {
+  const read = (name: string) => {
+    const file = `safety/${name}`;
+    return parseJson(readContentFile(file, dir), file);
+  };
+  return parseContent(
+    safetyTextsSchema,
+    { hardStops: read("hard-stops.json"), warnings: read("warnings.json") },
+    "safety/{hard-stops,warnings}.json",
+  );
+}
+
+const SCENARIO_DIR = "test-scenarios";
+
+/** Every content/test-scenarios/ts-NN-slug/scenario.json, by number. */
+export function loadScenarios(dir: string = CONTENT_DIR): Scenario[] {
+  let names: string[];
+  try {
+    names = readdirSync(path.join(dir, SCENARIO_DIR), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && /^ts-\d+/.test(entry.name))
+      .map((entry) => entry.name);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new ContentError(SCENARIO_DIR, "(rot)", `kan ikke leses: ${reason}`);
+  }
+  return names
+    .map((name) => {
+      const file = `${SCENARIO_DIR}/${name}/scenario.json`;
+      return parseContent(
+        scenarioSchema,
+        parseJson(readContentFile(file, dir), file),
+        file,
+      );
+    })
+    .sort((a, b) => a.number - b.number);
 }
 
 /** One course step by id, or null when no course file has that id. */
