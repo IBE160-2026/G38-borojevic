@@ -50,7 +50,9 @@ docker compose up --build
 
 Begge bildene bygges fra rotmappa (`context: .`). `web` bygges som en Next standalone-build og får `API_INTERNAL_URL=http://api:8000` som build-argument.
 
-> Docker-veien er skrevet, men ikke kjørt ennå: utviklingsmaskina har macOS 12 uten Docker. Den skal verifiseres på en maskin med Docker (#29). Veien uten Docker under er testet.
+`web` venter til `api` svarer på helsesjekken før den starter. Uten `.env` kjører appen i Demo-modus.
+
+Docker-veien testes på GitHub ved hver PR og push til `main` ([`.github/workflows/docker.yml`](.github/workflows/docker.yml)): `docker compose up --build`, så [`scripts/docker/royktest.sh`](scripts/docker/royktest.sh), som sjekker helse og modus, sidene `/`, `/kurs`, `/quiz`, `/felthjelper` og `/kilder`, et demo-scenario og en Hard Stop. Den sjekker også at ingen `.env` havner i bildene. Røyktesten kan kjøres lokalt mens appen kjører: `bash scripts/docker/royktest.sh`.
 
 ### Uten Docker (to terminaler)
 
