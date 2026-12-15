@@ -4,14 +4,12 @@ import re
 from collections.abc import Iterable
 
 from app.core.content import load_safety_json
-from app.core.text import normalize
-
-_PUNCTUATION = re.compile(r"[.,!?;:«»\"']")
+from app.core.text import normalize_words
 
 
 def prepare(text: str) -> str:
     """Normalize, strip punctuation, collapse the gaps it leaves."""
-    return normalize(_PUNCTUATION.sub(" ", normalize(text)))
+    return normalize_words(text)
 
 
 def load_phrases() -> list[str]:
