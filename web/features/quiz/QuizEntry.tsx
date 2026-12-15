@@ -116,14 +116,20 @@ export function QuizEntryView({
   if (!quizUnlocked(progress, stepIds)) {
     // Not unlocked means some step is not done, so there is a current one.
     const current = currentStepId(progress, stepIds) ?? stepIds[0];
+    // The stump over the lock, like S6: the dashed bark says what is locked.
     return (
-      <LockState
-        message={`Låst til ring ${stepIds.length} er fylt.`}
-        action={{
-          href: `/kurs/${current}`,
-          label: `Fortsett: ring ${stepIds.indexOf(current) + 1}`,
-        }}
-      />
+      <div className="flex flex-col gap-5">
+        <div className="flex w-full max-w-[200px] justify-center self-center lg:self-start">
+          <ProgressStump stepIds={stepIds} size="full" caption="hidden" />
+        </div>
+        <LockState
+          message={`Låst til ring ${stepIds.length} er fylt.`}
+          action={{
+            href: `/kurs/${current}`,
+            label: `Fortsett: ring ${stepIds.indexOf(current) + 1}`,
+          }}
+        />
+      </div>
     );
   }
 

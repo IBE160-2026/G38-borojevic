@@ -22,8 +22,13 @@ export type StumpProps = {
   quiz?: StumpQuiz;
   fieldHelper?: StumpFieldHelper;
   size?: "full" | "mini";
-  /** "hidden": the text equivalent is screen-reader only. Mini is always hidden. */
-  caption?: "visible" | "hidden";
+  /**
+   * "hidden": the text equivalent is screen-reader only. Mini is always hidden.
+   * "none": no text. For the header mini on the Quiz and the Field Helper,
+   * where the full stump in main (S3, S5, S6) carries the text, so the status
+   * is never read twice.
+   */
+  caption?: "visible" | "hidden" | "none";
   /** 0-based ring indices that carry a knot (a missed topic, Story 3.4). */
   knots?: readonly number[];
   /** 0-based ring index to outline, or null. */
@@ -295,7 +300,7 @@ export function Stump({
           <span>{count}</span>
           <span className="sr-only">. {layers}</span>
         </p>
-      ) : (
+      ) : caption === "none" ? null : (
         <p className="sr-only">
           {count}. {layers}
         </p>
