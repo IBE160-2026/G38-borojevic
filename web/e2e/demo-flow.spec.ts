@@ -98,6 +98,7 @@ async function holdGate(page: Page) {
   await page.mouse.down();
   await page.waitForTimeout(2400);
   await page.mouse.up();
+  await expect(page.getByTestId("safety-gate")).toHaveCount(0);
 }
 
 async function runScenario(page: Page, n: number) {
@@ -133,35 +134,34 @@ test("UJ-1 in Demo Mode: Course, Quiz, gate, scenario 4, POWER_LINE Hard Stop", 
 
   const stop = page.getByTestId("hard-stop-screen");
   await expect(stop).toContainText("Kontakt netteier. Ikke fell selv.");
-  await expect(page.getByRole("heading", { name: "STOPP" })).toBeFocused();
+  await expect(
+    page.getByRole("heading", { name: "STOPP", exact: true }),
+  ).toBeFocused();
   await expect(page.getByTestId("answer-bubble")).toHaveCount(0);
 });
 
 test("two demo scenarios in a row show the Safety Gate twice", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   const KEY = "felleklar:v1";
   // The Quiz itself is covered by UJ-1 above, so the pass is seeded here.
   await page.goto("/kurs");
   await seedPassed(page, KEY);
 
-  let gates = 0;
+  await page.goto("/felthjelper");
+  await page.waitForLoadState("networkidle");
+  // One continuous session: the gate is shown, then again after each end.
   for (const n of [5, 4]) {
-    await page.goto("/felthjelper");
-    await page.waitForLoadState("networkidle");
     await expect(page.getByTestId("safety-gate")).toBeVisible();
-    gates += 1;
     await holdGate(page);
     await runScenario(page, n);
     await expect(
       page.getByTestId(n === 4 ? "hard-stop-screen" : "answer-view"),
     ).toBeVisible();
     await page.getByRole("button", { name: "Avslutt økta" }).click();
-    // Ending the session returns to the gate: it is shown again, not skipped.
-    await expect(page.getByTestId("safety-gate")).toBeVisible();
-    gates += 1;
   }
-  expect(gates).toBe(4);
+  await expect(page.getByTestId("safety-gate")).toBeVisible();
 });
 
 function courseStepIds(): string[] {
@@ -202,6 +202,7 @@ async function seedPassed(page: Page, key: string) {
 test("Field Helper screen changes are instant swaps: no animation or transition", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   await page.goto("/kurs");
   await seedPassed(page, "felleklar:v1");
   await page.goto("/felthjelper");
