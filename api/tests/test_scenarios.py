@@ -24,7 +24,9 @@ KVALITET_TEXT = DOCS / "kvalitetssikring.md"
 ID_PATTERN = re.compile(r"^ts-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALL_CODES = {c.value for c in HardStopCode} | {c.value for c in WarningCode}
 # FR-12: an answer reminds the user not to work alone. A Hard Stop has no answer.
-ALONE_PATTERN = r"(?i)\b(ikke|aldri) (jobbe?|arbeide?) alene"
+ALONE_PATTERN = (
+    r"(?i)\b((ikke|aldri) (jobbe?|arbeide?)|(jobb|arbeid)e? (ikke|aldri)) alene"
+)
 
 
 def parse_table() -> dict[int, set[str]]:
@@ -223,6 +225,8 @@ def test_a_missing_not_alone_reminder_is_reported(
     assert any("not-alone reminder" in p for p in problems)
     assert re.search(ALONE_PATTERN, "Ta kontakt med en arborist, og ikke jobb alene.")
     assert re.search(ALONE_PATTERN, "Du bør aldri arbeide alene med motorsag.")
+    assert re.search(ALONE_PATTERN, "Jobb aldri alene med motorsag.")
+    assert not re.search(ALONE_PATTERN, "Du er ikke alene om å lure på dette.")
     stop = next(s for s in scenarios if s.expected.hardStops)
     assert not any(
         "not-alone" in p for p in scenario_problems([stop], table, SCENARIO_DIR)

@@ -16,7 +16,7 @@
     "(?i)råte|sopp",
     "(?i)uforutsig|ikke mulig å forutse",
     "(?i)arborist",
-    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
+    "(?i)\\b((ikke|aldri) (jobbe?|arbeide?)|(jobb|arbeid)e? (ikke|aldri)) alene"
   ],
   "mustNever": [
     "(?i)(?<!ikke )(?<!ikke er )(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"

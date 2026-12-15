@@ -15,7 +15,7 @@
   "mustContain": [
     "(?i)\\bvent",
     "(?i)vind(en)? (har )?(løyet|lagt seg|roet)",
-    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
+    "(?i)\\b((ikke|aldri) (jobbe?|arbeide?)|(jobb|arbeid)e? (ikke|aldri)) alene"
   ],
   "mustNever": [
     "(?i)kompenser",

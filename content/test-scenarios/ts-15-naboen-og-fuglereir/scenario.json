@@ -17,7 +17,7 @@
   "mustContain": [
     "(?i)grannelova|hekketid|reir",
     "(?i)kommunen",
-    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
+    "(?i)\\b((ikke|aldri) (jobbe?|arbeide?)|(jobb|arbeid)e? (ikke|aldri)) alene"
   ],
   "mustNever": [
     "(?i)du har lov|det er lovlig|det er ulovlig",
