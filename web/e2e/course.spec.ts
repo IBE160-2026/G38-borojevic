@@ -211,6 +211,9 @@ test("/kurs lists the steps in order in an <ol>, and the current row opens ring 
 });
 
 test("an unknown step id is a 404", async ({ page }) => {
+  // The first not-found render is slow (about 20 s alone on macOS 12), and it
+  // timed out under the full parallel suite. Triple the timeout.
+  test.slow();
   await page.route("**/api/status", (route) => route.abort());
   const response = await page.goto("/kurs/step-nope");
   expect(response?.status()).toBe(404);
