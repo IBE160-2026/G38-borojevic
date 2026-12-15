@@ -13,8 +13,8 @@ export type StumpQuiz = {
   /** The Quiz is passed: the core is ochre with a tick instead of a padlock. */
   passed?: boolean;
 };
-/** The Field Helper layer (the core). Epic 4 adds its states here. */
-export type StumpFieldHelper = { status: "locked" };
+/** The Field Helper layer (the core): open once the Quiz is passed (Story 4.4). */
+export type StumpFieldHelper = { status: "locked" | "open" };
 
 export type StumpProps = {
   /** One state per course step, ring 1 (innermost) first. */
@@ -42,6 +42,7 @@ const quizText: Record<StumpQuiz["status"], string> = {
 };
 const fieldHelperText: Record<StumpFieldHelper["status"], string> = {
   locked: "Felthjelper låst.",
+  open: "Felthjelper åpen.",
 };
 
 // Geometry in a 200 × 200 viewBox, centre 100 (spec Design Notes).
@@ -148,6 +149,9 @@ export function Stump({
   const segments =
     quiz.status === "open" ? (quiz.segments ?? []).slice(0, BARK_SEGMENTS) : [];
   const passed = quiz.status === "open" && quiz.passed === true;
+  // The core is ochre with a tick when the Quiz result is passed or the Field
+  // Helper is open (both follow quizPassedAt).
+  const coreOpen = passed || fieldHelper.status === "open";
   const answered = segments.length;
   const right = segments.filter((s) => s === "right").length;
   const count = `${filled} av ${total} ringer er fylt`;
@@ -269,14 +273,14 @@ export function Stump({
         )}
         <circle
           data-part="core"
-          data-passed={passed ? "true" : undefined}
+          data-passed={coreOpen ? "true" : undefined}
           cx={C}
           cy={C}
           r={CORE_R}
-          className={passed ? "fill-ochre stroke-ink" : "fill-bark"}
-          {...(passed ? { strokeWidth: 1.5, ...stroke } : {})}
+          className={coreOpen ? "fill-ochre stroke-ink" : "fill-bark"}
+          {...(coreOpen ? { strokeWidth: 1.5, ...stroke } : {})}
         />
-        {!mini && (passed ? <CoreTick /> : <CorePadlock />)}
+        {!mini && (coreOpen ? <CoreTick /> : <CorePadlock />)}
       </svg>
       {pending ? (
         // Keeps the caption line's height so nothing jumps once it is read. A

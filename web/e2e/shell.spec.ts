@@ -126,7 +126,7 @@ for (const [name, viewport] of [
 }
 
 test.describe("TopNav", () => {
-  test("shows Kurs, Quiz, Kilder and Om innholdet on desktop", async ({
+  test("shows Kurs, Quiz, Felthjelper, Kilder and Om innholdet on desktop", async ({
     page,
   }) => {
     await page.setViewportSize(DESKTOP);
@@ -136,6 +136,7 @@ test.describe("TopNav", () => {
     await expect(nav.getByRole("link")).toHaveText([
       "Kurs",
       "Quiz",
+      "Felthjelper",
       "Kilder",
       "Om innholdet",
     ]);
@@ -201,6 +202,7 @@ test.describe("keyboard", () => {
     { text: "Felleklar", landmark: "header" },
     { text: "Kurs", landmark: "header" },
     { text: "Quiz", landmark: "header" },
+    { text: "Felthjelper", landmark: "header" },
     { text: "Kilder", landmark: "header" },
     { text: "Om innholdet", landmark: "header" },
   ];

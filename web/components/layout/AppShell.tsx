@@ -4,7 +4,12 @@ import { loadCourse } from "@/lib/content";
 
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { baseNavItems, withQuizItem, type NavItem } from "./nav";
+import {
+  baseNavItems,
+  withFieldHelperItem,
+  withQuizItem,
+  type NavItem,
+} from "./nav";
 
 /**
  * Skip link + header + main + footer landmarks for every screen (UX-DR2, DR3).
@@ -14,9 +19,11 @@ import { baseNavItems, withQuizItem, type NavItem } from "./nav";
 export function AppShell({
   children,
   backLink,
-  navItems = withQuizItem(
-    baseNavItems,
-    loadCourse().map((step) => step.id),
+  navItems = withFieldHelperItem(
+    withQuizItem(
+      baseNavItems,
+      loadCourse().map((step) => step.id),
+    ),
   ),
 }: {
   children: ReactNode;

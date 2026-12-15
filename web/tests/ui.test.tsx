@@ -391,7 +391,7 @@ describe("ContentsListView", () => {
       <ContentsListView steps={STEPS} progress={null} noteFor={null} />,
     );
     expect(html).toMatch(/^<ol role="list"/);
-    expect(rows(html)).toHaveLength(4);
+    expect(rows(html)).toHaveLength(5);
     expect(html).not.toContain("<a ");
     expect(html).not.toContain("<button");
     expect(html).not.toMatch(/ferdig|du er her|låst|Les igjen|åpen/);
@@ -400,18 +400,20 @@ describe("ContentsListView", () => {
       "Beta Ring 2",
       "Gamma Ring 3",
       "Barken: quizen",
+      "Kjernen: felthjelperen",
     ]);
   });
 
   describe("the bark row (Story 3.2)", () => {
+    // The bark is the row before the core (Story 4.4).
     const last = (progress: Progress) =>
       rows(
         renderToStaticMarkup(
           <ContentsListView steps={STEPS} progress={progress} noteFor={null} />,
         ),
-      ).at(-1)!;
+      ).at(-2)!;
 
-    it("is last, a link to /quiz, and locked in words with a padlock", () => {
+    it("is next to last, a link to /quiz, and locked in words with a padlock", () => {
       const row = last(withDone(["step-a"]));
       expect(row).toContain('href="/quiz"');
       expect(accessibleText(row)).toBe("låst Barken: quizen Låst");

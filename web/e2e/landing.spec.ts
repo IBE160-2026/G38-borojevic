@@ -330,6 +330,7 @@ test.describe("structure and keyboard", () => {
       { text: "Felleklar", landmark: "header" },
       { text: "Kurs", landmark: "header" },
       { text: "Quiz", landmark: "header" },
+      { text: "Felthjelper", landmark: "header" },
       { text: "Kilder", landmark: "header" },
       { text: "Om innholdet", landmark: "header" },
       { text: "Start kurset", landmark: "main" },
