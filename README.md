@@ -98,7 +98,7 @@ Kjør alt dette før hver push. Kommandoene er kjørt 2026-12-15 (Story 6.3) og 
 
 Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innholdet med id. Der ligger `sources.json` (kildelisten, én oppføring per kode i [docs/kilder.md](docs/kilder.md)), `about.md` (teksten «Om innholdet» på `/kilder`), `course/` (kurssteg, se [Kurset](#kurset)) og `images/` (illustrasjonene).
 
-- `npm run dev` og `npm run build` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
+- `npm run dev`, `npm run build` og `npm test` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
 - Dev-serveren følger ikke med på `content/`. **Start `npm run dev` på nytt etter en endring i `content/`.** Med Docker Compose bygges `web` på nytt med `docker compose up --build`.
 - `web/lib/content/` leser kopien med zod og sjekker bare formen. Er en fil ugyldig, stopper bygget med en melding som sier hvilken fil og hvilket felt.
 - `uv run pytest` i `api/` sjekker innholdet mot kildene: hver oppføring i `sources.json` mot raden for koden i `docs/kilder.md` (lenke, tittel, utgiver, dato, gruppe og rekkefølge), og ordbruken i `about.md`.

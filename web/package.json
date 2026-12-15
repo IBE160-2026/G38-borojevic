@@ -16,7 +16,8 @@
     "gen:api": "bash scripts/gen-api.sh",
     "copy-content": "node scripts/copy-content.mjs",
     "predev": "npm run copy-content",
-    "prebuild": "npm run copy-content"
+    "prebuild": "npm run copy-content",
+    "pretest": "npm run copy-content"
   },
   "dependencies": {
     "next": "16.5.1",

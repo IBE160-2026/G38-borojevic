@@ -8,6 +8,7 @@ Story 6.3 krever at eieren følger README ordrett på en maskin eller brukerkont
 |---|---|
 | Uten Docker, fersk `git clone` på agentens maskin (macOS 12, ikke ren): `npm ci` i `web/`, `uv run fastapi dev` i `api/`, `npm run dev` i `web/`. `/api/health` ga `{"status":"ok"}` gjennom `web` og direkte fra `api`, og `/felthjelper` ga 200 (2026-12-15) | Gjort, men er ikke en ren maskin |
 | Alle testkommandoer i README kjørt på agentens maskin: `npm run lint`, `format:check`, `npm test`, `npm run test:e2e` (160 bestått, 7 hoppet over), `uv run ruff check`, `ruff format --check`, `uv run pytest` (565 bestått, 1 xfail) (2026-12-15) | Gjort, men er ikke en ren maskin |
+| Fersk `git clone` med tom hjemmemappe (`HOME` satt til en ny, tom mappe: ingen npm-, uv- eller Playwright-cache og ingen innstillinger), på agentens maskin (macOS 12, Node 24.20.0, npm 11.19.0, uv 0.13.15), uten `.env` (2026-12-15). `uv run ruff check`, `ruff format --check`, `uv run pytest` (577 bestått, 1 xfail), `npm install`, `npm run lint`, `format:check` og `npm run build` gikk grønt. **Funn:** `npm test` feilet i 4 av 16 testfiler når den ble kjørt før `npm run dev` eller `npm run build`, fordi testene leser `web/.content/`, som bare `copy-content` lager. Rettet med et `pretest`-skript i `web/package.json`. Etter rettingen: 368 bestått i den ferske klonen | Gjort, men er ikke en ren maskin |
 | Ren maskin, uten Docker | Ikke gjort (eier) |
 | Ren maskin, med Docker (`docker compose up --build`) | Ikke gjort (eier, #29) |
 
