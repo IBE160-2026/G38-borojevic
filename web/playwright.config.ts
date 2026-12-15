@@ -8,6 +8,10 @@ const isOldMac =
 const channel =
   process.env.PLAYWRIGHT_CHANNEL || (isOldMac ? "chrome" : undefined);
 
+// PLAYWRIGHT_BASE_URL points the suite at servers that are already running
+// (for example a build on another port). Then no webServer is started.
+const baseURL = process.env.PLAYWRIGHT_BASE_URL;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -15,7 +19,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: "list",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: baseURL ?? "http://localhost:3000",
     trace: "on-first-retry",
   },
   projects: [
@@ -28,20 +32,22 @@ export default defineConfig({
     },
   ],
   // Start both servers; web reaches api through the /api rewrite.
-  webServer: [
-    {
-      // An empty key beats .env: e2e always runs api in Demo Mode (FR-16).
-      command: "OPENROUTER_API_KEY= uv run fastapi run --port 8000",
-      cwd: "../api",
-      url: "http://localhost:8000/api/health",
-      reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
-    },
-    {
-      command: "npm run dev",
-      url: "http://localhost:3000",
-      reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
-    },
-  ],
+  webServer: baseURL
+    ? undefined
+    : [
+        {
+          // An empty key beats .env: e2e always runs api in Demo Mode (FR-16).
+          command: "OPENROUTER_API_KEY= uv run fastapi run --port 8000",
+          cwd: "../api",
+          url: "http://localhost:8000/api/health",
+          reuseExistingServer: !process.env.CI,
+          timeout: 120_000,
+        },
+        {
+          command: "npm run dev",
+          url: "http://localhost:3000",
+          reuseExistingServer: !process.env.CI,
+          timeout: 120_000,
+        },
+      ],
 });
