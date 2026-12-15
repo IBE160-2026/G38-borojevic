@@ -102,6 +102,8 @@ export function AnswerView({
   demo: boolean;
   onNewSession: () => void;
 }) {
+  // A Hard Stop is S10, never an answer: no AI text is shown next to a stop.
+  if (response.hardStops.length > 0) return null;
   const diameter = response.facts.diameterCm ?? null;
   const warnings = safetyLines(warned, texts.warnings, diameter);
 

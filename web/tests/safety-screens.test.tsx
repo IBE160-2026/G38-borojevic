@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
@@ -109,6 +112,34 @@ describe("HardStopScreen", () => {
     const power = html.indexOf(texts.hardStops.POWER_LINE.body);
     expect(hung).toBeGreaterThan(-1);
     expect(hung).toBeLessThan(power);
+  });
+
+  it("gives a stop code without text the generic referral", () => {
+    const html = screen(["NOPE"]);
+    expect(html).toContain("Situasjonen krever en fagperson");
+    expect(html).toContain("Kontakt en profesjonell fellingsutfører");
+  });
+
+  it("AnswerView shows nothing at all when the answer holds a Hard Stop", () => {
+    const html = renderToStaticMarkup(
+      <AnswerView
+        planText="Plan"
+        response={{ ...response, hardStops: ["POWER_LINE"] }}
+        warned={response.warnings}
+        texts={texts}
+        demo
+        onNewSession={noop}
+      />,
+    );
+    expect(html).toBe("");
+  });
+
+  it("the phone keyboard resizes the layout, so the sticky strip stays visible", () => {
+    const layout = readFileSync(
+      fileURLToPath(new URL("../app/layout.tsx", import.meta.url)),
+      "utf-8",
+    );
+    expect(layout).toContain('interactiveWidget: "resizes-content"');
   });
 
   it("has no input, one button and one help link", () => {

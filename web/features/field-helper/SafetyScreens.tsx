@@ -105,7 +105,7 @@ export function HardStopScreen({
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="text-display text-on-stop focus:outline-none"
+                className="scroll-mt-16 text-display text-on-stop focus:outline-none"
               >
                 STOPP
               </h1>

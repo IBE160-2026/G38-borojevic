@@ -50,7 +50,8 @@ export function DemoSession({
   // The ring that was held is gone, and every screen change is an instant
   // swap: put focus on the heading of the new screen.
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
+    // S10 replaces a page the user may have scrolled: bring its heading into view.
+    heading.current?.focus({ preventScroll: screen !== "stop" });
   }, [screen]);
 
   const number = picked?.scenario.number ?? null;
