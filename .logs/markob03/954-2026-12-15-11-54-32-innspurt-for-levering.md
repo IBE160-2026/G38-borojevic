@@ -44,6 +44,9 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - PR #113 (`docs/arkitektur-etter-108`): arkitekturen (AD-8), epics (AR16) og kvalitetssikring stemmer med PR #108 (APP13/COM avvises, påminnelsen om ikke å jobbe alene kreves).
 - PR #114 (`fix/kodekvalitet`, underagent): død kode fjernet (`useReducedMotion`, `apiRequest`), sju utdaterte kommentarer rettet, mappestrukturen i README og arkitekturen stemmer med koden. Skann av avhengigheter, ubrukte importer og ubrukte variabler fant ingenting mer.
 - PR #115 (`fix/sikkerhet-docstrings`): docstringene i `api/app/safety/` stemmer med koden.
+- PR #116 (`fix/design-pussing`, underagent): gjennomgang av alle skjermene på 390 og 1280 px mot DESIGN.md og EXPERIENCE.md, skrevet i `docs/ux/gjennomgang-2026-12-15.md`. Rettet: radene i «Innhold» brøt rart på telefon, quiz og felthjelper brukte hele sidebredden på PC, overskriften i sikkerhetsporten lå skjevt, hold-ringen manglet omrisset fra DESIGN.md, boblene i svaret hadde feil farger, det røde i hard stopp sluttet etter knappene (`main` var ikke en flex-kolonne, en feil i tidligere KI-skrevet kode), og quizfremdriften så ut som nuller. Seks større ting er notert for eieren.
+- Skjermbildene i `docs/screenshots/` er laget på nytt med `npm run screenshot` mot det endelige bygget.
+- Full e2e mot bygget av `main` etter PR #116: 178 bestått, 7 hoppet over, 0 feilet.
 - Full e2e mot bygget av `main` etter PR #112: 178 bestått, 7 hoppet over, 0 feilet.
 - #96 lukket med en oversikt: alle åpne issues er nå `needs-owner` eller `kjent-etter-levering`.
 - Tester på `main` etter PR #109: pytest 618 bestått (1 xfail), vitest 372, e2e mot produksjonsbygget 178 bestått og 7 hoppet over (185), lint, format og tsc grønne. Docker-sjekken grønn på alle PR-ene.
