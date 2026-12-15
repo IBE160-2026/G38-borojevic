@@ -237,6 +237,12 @@ test.describe("S7, the Safety Gate", () => {
       page.locator("body > *").first().getByTestId("saw-off-strip"),
     ).toBeVisible();
     await expect(strip.getByRole("button")).toHaveCount(0);
+    // Inside a named landmark, so it is not loose content outside every landmark.
+    await expect(
+      page
+        .getByRole("region", { name: "Påminnelse" })
+        .getByTestId("saw-off-strip"),
+    ).toBeVisible();
     // Pinned: it stays at the top of the viewport when the page scrolls.
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     const box = await strip.boundingBox();

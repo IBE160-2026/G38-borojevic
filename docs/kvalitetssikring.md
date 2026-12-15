@@ -154,8 +154,9 @@ Svar på NFR7, NFR13, NFR16 og UX-DR33. Agenten kjørte alt som kan sjekkes i en
 | Tastatur: alt nås med Tab, synlig fokusring (2 px utlinje) og et navn på hvert stopp | Samme spec tabber gjennom hver skjerm, begge størrelsene, og feiler hvis Tab-rekken er lengre enn 80 stopp eller et stopp ikke er synlig. Hold-ringen holdes med Space og Enter i 2 s og porten må forsvinne | Bestått på alle. Testen viser ikke at et kontroll uten Tab-stopp mangler, og den sjekker bare Chromium, ikke Safari på iOS (se #91) |
 | Kontrast for DESIGN.md-parene på S0–S12 | `web/tests/tokens.test.ts`: 24 par, alle ≥ 4,5:1 | Bestått |
 | Advarsler, hard stopp og Safety Gate vises der EXPERIENCE.md sier | `demo-flow.spec.ts`, `field-helper.spec.ts` og `risk-check.spec.ts` fra Epic 4. `walkthrough.spec.ts` viser S7, S9 (advarsel, scenario 5) og S10 (scenario 4) | Bestått |
+| Automatisk tilgjengelighetssjekk (axe-core, WCAG 2.1 A/AA og best practice) | `web/e2e/axe.spec.ts` kjører axe på de samme skjermene som gjennomgangen (S0–S12, låste tilstander og 404), på 360 px og 1280 px. Feiler ved ethvert brudd. Lagt til 2026-12-15 | Første kjøring: ett brudd (`region`, moderat) på S7–S10: sagstripa lå utenfor alle landemerker. Rettet (stripa ligger nå i en `section` med navnet «Påminnelse»). Etter rettingen: ingen brudd |
 
-Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts` i `web/`.
+Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts e2e/axe.spec.ts` i `web/`.
 
 ### Venter på eieren
 
@@ -168,4 +169,4 @@ Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts` i `web
 
 ### Funn
 
-Ingen funn fra agentens kjøring som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i nettleser-testen og er ikke en feil i appen. Verktøyet som ble brukt er Chromium (Chrome), ikke Safari på iOS.
+Axe-kjøringen 2026-12-15 fant at sagstripa (S7–S10) lå utenfor alle landemerker. Rettet i `web/features/field-helper/SawOffStrip.tsx`, og `field-helper.spec.ts` sjekker nå landemerket. Gjennomgangen fra Story 6.1 fant ellers ingen funn som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i nettleser-testen og er ikke en feil i appen. Verktøyet som ble brukt er Chromium (Chrome), ikke Safari på iOS.
