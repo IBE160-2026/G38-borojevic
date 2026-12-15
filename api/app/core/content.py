@@ -6,7 +6,7 @@ Later stories add loaders for quiz, safety and test scenarios here.
 import json
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
@@ -239,6 +239,49 @@ class Scenario(BaseModel):
     # Regexes the answer must not match.
     mustNever: list[str]
     folder: str
+
+
+class SafetyText(BaseModel):
+    """A Hard Stop or Warning text (Story 4.2). `body` may hold only `{diameterCm}`."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    title: str = Field(min_length=1)
+    body: str = Field(min_length=1)
+
+
+class AskDiameter(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    text: str = Field(min_length=1)
+
+
+class SafetyTexts(BaseModel):
+    """Texts by code, never AI-written (AD-6)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    hard_stops: dict[HardStopCode, SafetyText]
+    warnings: dict[WarningCode, SafetyText]
+    ask_diameter: str
+
+
+def load_safety_json(name: str, content_dir: Path = CONTENT_DIR) -> Any:
+    """Parse content/safety/<name>."""
+    return json.loads(load_text(f"safety/{name}", content_dir))
+
+
+def load_safety_texts(content_dir: Path = CONTENT_DIR) -> SafetyTexts:
+    """Hard Stop, Warning and ask-diameter texts; raises pydantic.ValidationError."""
+    return SafetyTexts.model_validate(
+        {
+            "hard_stops": load_safety_json("hard-stops.json", content_dir),
+            "warnings": load_safety_json("warnings.json", content_dir),
+            "ask_diameter": AskDiameter.model_validate(
+                load_safety_json("ask-diameter.json", content_dir)
+            ).text,
+        }
+    )
 
 
 def load_scenarios(content_dir: Path = CONTENT_DIR) -> list[Scenario]:

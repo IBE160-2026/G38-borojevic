@@ -1,0 +1,31 @@
+"""Facts and their merge (AD-5). Only `true` derives a code; null is unknown."""
+
+from app.core.content import ScenarioFacts
+
+# Same nine fields as the Risk-Check Form answers.
+Facts = ScenarioFacts
+
+# Fields where `true` is a hazard. A hazard seen by either side stays true.
+HAZARD_FIELDS = (
+    "sawRunning",
+    "powerLineInFallZone",
+    "hungUpTree",
+    "visiblyHollow",
+    "buildingOrRoadInFallZone",
+)
+
+
+def merge(known: Facts, new: Facts) -> Facts:
+    """Put `new` (the adapter's facts) under `known` (the form's facts).
+
+    Every known value is kept, the measured diameter included; nulls are filled
+    from `new`; a hazard that is true on either side is true in the result.
+    """
+    merged = {
+        name: getattr(known, name) if getattr(known, name) is not None else value
+        for name, value in new
+    }
+    for name in HAZARD_FIELDS:
+        if getattr(new, name) is True:
+            merged[name] = True
+    return Facts.model_validate(merged)

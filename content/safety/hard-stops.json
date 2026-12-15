@@ -1,0 +1,22 @@
+{
+  "SAW_RUNNING": {
+    "title": "Motorsagen går",
+    "body": "Slå av motorsagen før noe annet."
+  },
+  "POWER_LINE": {
+    "title": "Strømledning i fallsonen",
+    "body": "Kontakt netteier. Ikke fell selv. Faller treet på ledningen, er den strømførende. Gå unna, hold avstand og ring netteieren."
+  },
+  "HUNG_UP_TREE": {
+    "title": "Hengetre",
+    "body": "Ikke fell et annet tre over det. Ikke gå under det. Merk av området og hent hjelp."
+  },
+  "HOLLOW_OAK": {
+    "title": "Mulig hul eik",
+    "body": "Kontakt en arborist og kommunen."
+  },
+  "DIAMETER_OVER_70": {
+    "title": "Stammen er for tykk",
+    "body": "Stammen er {diameterCm} cm. Kontakt en fagperson."
+  }
+}
