@@ -129,3 +129,7 @@ def test_referrals_follow_the_prd() -> None:
     assert "fagperson" in hs[HardStopCode.DIAMETER_OVER_70].body
     hung = hs[HardStopCode.HUNG_UP_TREE].body
     assert "over det" in hung and "under det" in hung and "hjelp" in hung
+
+
+def test_guard_ignores_an_empty_phrase() -> None:
+    assert guard(["alt er fint"], phrases=["", "  ..  "]) == []

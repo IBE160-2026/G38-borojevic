@@ -20,7 +20,8 @@ def load_phrases() -> list[str]:
 
 def guard(texts: Iterable[str], phrases: Iterable[str] | None = None) -> list[str]:
     """The forbidden phrases that occur as whole words in any of `texts`."""
-    wanted = load_phrases() if phrases is None else [prepare(p) for p in phrases]
+    raw = load_phrases() if phrases is None else [prepare(p) for p in phrases]
+    wanted = [p for p in raw if p]  # an empty phrase would match every text
     prepared = [prepare(text) for text in texts]
     return [
         phrase

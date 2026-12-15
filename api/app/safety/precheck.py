@@ -5,7 +5,8 @@ from app.core.text import normalize
 
 
 def load_phrases() -> list[str]:
-    return [normalize(p) for p in load_safety_json("saw-running-phrases.json")]
+    phrases = (normalize(p) for p in load_safety_json("saw-running-phrases.json"))
+    return [p for p in phrases if p]  # an empty phrase would match every text
 
 
 def precheck(plan_text: str) -> HardStopCode | None:
