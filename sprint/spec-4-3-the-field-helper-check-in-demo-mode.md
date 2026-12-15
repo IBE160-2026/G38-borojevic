@@ -2,7 +2,7 @@
 title: 'Story 4.3: The Field Helper check in Demo Mode'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_revision: '66c5fb0a6875b90c86991653470cf7ff7de40a13'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -74,6 +74,47 @@ deferred: []
 ## Spec Change Log
 
 ## Review Triage Log
+
+### 2026-12-15 — Review pass
+- verdicts: 26 findings (Blind Hunter 13 grouped items, Edge Case Hunter 13) — high 0, medium 1, low 4, false 6, maybe-false 0; the rest rejected as out of intent or cosmetic
+- findings:
+  - `[medium]` `[patch]` `check_request` ran before the saw pre-check and form stops, so a Hard Stop with a null or unknown demo `scenarioId` gave 422 instead of the stop (Blind Hunter, last item) — moved after the stops in `routes/field_helper.py`; test `test_a_hard_stop_wins_over_an_unknown_demo_scenario` added.
+  - `[low]` `[patch]` Nothing asserted `demo.json` `scenarioId` equals the scenario id, so a copied file would replay for the wrong scenario (both layers) — asserted in `test_demo_json_stores_facts_never_codes`.
+  - `[low]` `[patch]` The code list in the "never codes" test was hardcoded and could miss a new code — now built from `HardStopCode` and `WarningCode`.
+  - `[false]` `[reject]` `schema.d.ts` not regenerated, `TURN_LIMIT` left in web types (Edge Case Hunter) — the diff given to the reviewers excluded the generated file; it is regenerated and committed.
+  - `[false]` `[reject]` Demo tests depend on the env or a cached mode — `conftest.py` forces demo for every test.
+  - `[false]` `[reject]` Replay fails with FileNotFoundError when a photo is missing — `test_scenarios` already reports a missing listed image.
+  - `[false]` `[reject]` A guard hit is not logged — the request log records the `UNSAFE_REPLY` code from the error header (AD-1); logging the text would break AD-1.
+  - `[false]` `[reject]` `TURN_LIMIT` removal unexplained — the story, AR21 and the spine document it.
+  - `[false]` `[reject]` `content_rules.py` not used for `demo.json` — the checks sit in the replay test; the spec's Code Map names the file only as a possible home.
+  - `[low]` `[reject]` Scenario regexes loosened for ts-07, 09, 11, 14 — the spec allows it; 4.2's fixed Hard Stop text says "Merk av området", "Slå av motorsagen", "fagperson". Explained in the PR comment.
+  - `[low]` `[reject]` `isOak` can be overridden by the AI with no user override — decided in the spec (a wrong oak call only adds a stop; deferred from 4.2).
+  - `[low]` `[reject]` Request size, base64 and JPEG checks, timeouts, adapter exceptions and live-adapter tests — Epic 5 (photo validation, AR23, live adapter); the spec says so.
+  - `[low]` `[reject]` Optional unwrapping in the guard-walk test, `scenarioId` omitted, blocking file read in the demo adapter, 422 not in the route's `responses`, `session_id` unused, `populate_by_name` repeated — cosmetic or unreachable today, and fixes add branches.
+  - `[low]` `[reject]` Test naming and rendering duplication (`test_the_plan_can_reveal_a_power_line`, `rendered()`), `ManualCheck` items skipped, demo replies drifting from stored facts, observations without an image — by design (spec Design Notes) or about fixture wording, no harm shown.
+
+## Auto Run Result
+
+Status: done
+
+**Summary:** `POST /api/field-helper/check` runs the full safety pipeline in Demo Mode. Schemas, `AdvisorPort`, `DemoAdapter`, a `LiveAdapter` placeholder (502 `UPSTREAM_ERROR` until Epic 5), `demo.json` for all 15 scenarios and a replay test. `TURN_LIMIT` is removed and web types regenerated.
+
+**Files changed:**
+- `api/app/schemas.py`, `api/app/core/errors.py` — wire models; `TURN_LIMIT` gone.
+- `api/app/advisor/{port,demo,live}.py` — adapters.
+- `api/app/routes/field_helper.py`, `api/app/main.py` — the route.
+- `api/app/safety/facts.py` — `isOak` is a "true wins" field.
+- `content/test-scenarios/*/demo.json` — 15 files; regexes loosened in four `scenario.json`.
+- `api/tests/*` — route, order, guard walk, merge and replay tests.
+- `web/lib/api/schema.d.ts` — regenerated.
+
+**Review:** Blind Hunter and Edge Case Hunter ran. Patches applied: 3 (1 medium, 2 low). Deferred: 0. Rejected: see the triage log. Errors found in the AI-generated code: the adapter check ran before the Hard Stops (patched), and `demo.json` `scenarioId` was never checked against the scenario (patched). Decision recorded: a Hard Stop answer returns `warnings: []`, matching the scenario table.
+
+**Follow-up review recommended:** false.
+
+**Verification:** `api/`: `uv run ruff check`, `ruff format --check`, `uv run pytest` — all green (493 passed). `web/`: `npm run lint`, `format:check`, `npm test` — all green.
+
+**Residual risks:** the scenario photos (#69) are empty, so the replay sends no image yet. Photo validation and size limits are Epic 5. The demo replies are the agent's own wording, so the owner should read them.
 
 ## Design Notes
 

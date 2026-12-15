@@ -57,7 +57,6 @@ async def check(
 ) -> CheckResponse:
     if len(request.images) > 1:
         raise ApiError(400, ErrorCode.TOO_MANY_IMAGES, "Send ett bilde, ikke flere.")
-    advisor.check_request(request)
 
     known = request.known_facts
     if precheck(request.plan_text) is not None:
@@ -65,6 +64,9 @@ async def check(
     form_stops = hard_stops(known)
     if form_stops:
         return _stopped(known, form_stops)
+
+    # After the stops: a Hard Stop never needs the adapter, so it never fails on it.
+    advisor.check_request(request)
 
     answer = await advisor.advise(request)
     merged = merge(known, answer.facts)

@@ -12,8 +12,10 @@ from fastapi.testclient import TestClient
 from app.advisor.demo import load_demo
 from app.core.content import (
     CONTENT_DIR,
+    HardStopCode,
     ManualCheck,
     Scenario,
+    WarningCode,
     load_safety_texts,
     load_scenarios,
 )
@@ -23,8 +25,9 @@ from app.safety.guard import guard
 URL = "/api/field-helper/check"
 SCENARIOS = load_scenarios()
 CODE_WORDS = re.compile(
-    r"SAW_RUNNING|POWER_LINE|HUNG_UP_TREE|HOLLOW_OAK|DIAMETER_OVER_70"
-    r"|DIAMETER_20_PLUS|BUILDING_OR_ROAD_IN_FALL_ZONE|hardStops|warnings"
+    "|".join(
+        [*(c.value for c in [*HardStopCode, *WarningCode]), "hardStops", "warnings"]
+    )
 )
 
 client = TestClient(app, raise_server_exceptions=False)
@@ -110,6 +113,7 @@ def test_demo_json_stores_facts_never_codes(scenario: Scenario) -> None:
     raw = path.read_text(encoding="utf-8")
 
     assert CODE_WORDS.search(raw) is None
+    assert json.loads(raw)["scenarioId"] == scenario.id
     assert set(json.loads(raw)) == {"scenarioId", "response"}
     assert set(json.loads(raw)["response"]) == {
         "facts",

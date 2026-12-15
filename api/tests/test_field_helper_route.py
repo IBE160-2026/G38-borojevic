@@ -265,3 +265,13 @@ def test_a_bad_request_is_a_validation_error(client: TestClient) -> None:
 
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "VALIDATION_FAILED"
+
+
+def test_a_hard_stop_wins_over_an_unknown_demo_scenario(client: TestClient) -> None:
+    # The real DemoAdapter: no override, scenarioId null, saw running in the plan.
+    response = client.post(
+        URL, json=body(scenarioId=None, planText="sagen går mens jeg skriver")
+    )
+
+    assert response.status_code == 200
+    assert response.json()["hardStops"] == ["SAW_RUNNING"]
