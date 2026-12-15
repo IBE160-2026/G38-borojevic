@@ -6,7 +6,7 @@ Felleklar er en nettapp for privatpersoner som skal felle et tre i hagen med mot
 
 1. **Kurs:** korte steg som tas i rekkefølge, blant annet om verneutstyr, motorsagen, drivstoff, fallretning og fallsone, fellekuttet og når man skal stoppe og be om hjelp. Hvert steg har kilde.
 2. **Quiz:** 20 spørsmål. 19 riktige låser opp felthjelperen.
-3. **Felthjelper:** brukeren sender bilder av treet og beskriver planen. En KI stiller spørsmål, peker på risiko og gjentar planen. Faste regler i koden gir varsler og stopp (for eksempel strømledning, hengetre og store trær). Felthjelperen godkjenner aldri en felling.
+3. **Felthjelper:** brukeren fyller ut et fast skjema om treet, sender ett bilde og beskriver planen. KI-en gir ett svar: peker på risiko og gjentar planen. I Demo-modus er svaret ferdig utfylt fra et testscenario. Faste regler i koden gir varsler og stopp (for eksempel strømledning, hengetre og store trær). Felthjelperen godkjenner aldri en felling.
 
 Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioer, så hele appen kan prøves uten konto eller nøkkel.
 
