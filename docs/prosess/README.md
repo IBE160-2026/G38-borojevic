@@ -1,6 +1,6 @@
 # Prosess: beslutningslogger og gjennomganger
 
-Denne mappa viser hvordan planleggingsdokumentene ble til, og hvor KI-forslag ble vurdert, rettet eller avvist. Produktdokumentene selv (brief, PRD, UX, arkitektur) ligger i `docs/`. Her ligger sporene etter arbeidet med dem.
+Denne mappa viser hvordan planleggingsdokumentene ble til, og hvor KI-forslag ble vurdert, rettet eller avvist. Produktdokumentene selv (brief, PRD, UX, arkitektur) ligger i `docs/`. Her ligger sporene etter arbeidet med dem. Den samlede [retrospektiven for Epic 1–6](retrospektiv.md) oppsummerer hva som ble levert, hvor KI-en tok feil og hva som ikke er verifisert.
 
 Filene er kopier fra BMad-arbeidsmappa `.docs/planning-artifacts/`, som ligger utenfor repoet. Stier inne i filene viser derfor ofte til `.docs/…`. Kopiert 2026-12-13.
 
@@ -69,6 +69,7 @@ Fra Story 1.1 ble koden skrevet av Claude Code med BMad-skillene `bmad-build` og
 
 ## Se også
 
+- [retrospektiv.md](retrospektiv.md): samlet retrospektiv for Epic 1–6, med funn, tiltak og akseptbeslutning per epic.
 - [docs/leveransekrav.md](../leveransekrav.md): hvordan prosjektet svarer på sensorveiledningen for del 1.
 - `.logs/markob03/`: én logg per arbeidsøkt med oppgave, plan, resultat og åpne punkter.
 - [GitHub Issues](https://github.com/IBE160-2026/G38-borojevic/issues): åpne og lukkede punkter.

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-13-2026 18:20
-last_updated: 12-15-2026 17:30
+last_updated: 12-15-2026 11:22
 project: Felleklar
 project_key: NOKEY
 tracking_system: file-system
@@ -41,7 +41,7 @@ development_status:
   1-3-design-tokens-shared-ui-and-the-app-shell: done
   1-4-content-pipeline-and-the-kilder-om-innholdet-page: done
   1-5-landing-page-what-felleklar-is-and-what-it-is-not: done
-  epic-1-retrospective: optional
+  epic-1-retrospective: done
 
   epic-2: done
   2-1-course-plan-checked-against-the-sources: done
@@ -51,14 +51,14 @@ development_status:
   2-5-course-content-rings-2-to-6: done
   2-6-course-content-the-remaining-rings: done
   2-7-moving-through-the-course-and-the-epic-2-readme: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
 
   epic-3: done
   3-1-question-bank-multiple-choice-and-order-questions: done
   3-2-course-complete-opens-the-bark: done
   3-3-take-a-quiz-attempt: done
   3-4-quiz-result-pass-knots-and-retry: done
-  epic-3-retrospective: optional
+  epic-3-retrospective: done
 
   epic-4: done
   4-1-test-scenarios-updated-for-the-new-limits: done
@@ -68,16 +68,16 @@ development_status:
   4-5-the-risk-check-form-and-the-answer-in-demo-mode: done
   4-6-warnings-and-hard-stops-on-screen: done
   4-7-the-assessor-s-demo-flow-end-to-end-and-the-epic-4-readme: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
 
   epic-5: done
   5-1-live-adapter-and-the-field-helper-prompt: done
   5-2-the-live-risk-check-one-photo-the-form-and-the-plan: done
   5-3-eval-the-all-pass-gate-and-the-epic-5-readme: done
-  epic-5-retrospective: optional
+  epic-5-retrospective: done
 
   epic-6: done
   6-1-full-walkthrough-and-accessibility-check: done
   6-2-deviations-and-the-ai-use-record: done
   6-3-readme-tested-on-a-clean-machine-and-the-repo-cleaned-up: done
-  epic-6-retrospective: optional
+  epic-6-retrospective: done
