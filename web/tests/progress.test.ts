@@ -56,6 +56,13 @@ describe("parseProgress", () => {
     expect(parseProgress(JSON.stringify(value))).toEqual(value);
   });
 
+  it("drops fields it does not know", () => {
+    const value = progress(["step-a"]);
+    expect(
+      parseProgress(JSON.stringify({ ...value, extra: "x", streak: 3 })),
+    ).toEqual(value);
+  });
+
   it.each([
     ["corrupt JSON", "{bad"],
     ["an old version", JSON.stringify({ ...emptyProgress, version: 0 })],
@@ -72,6 +79,11 @@ describe("parseProgress", () => {
     ["an array", "[]"],
     ["null", "null"],
     ["a number", "42"],
+    ["a string", '"tekst"'],
+    [
+      "lastAttemptQuestionIds missing",
+      JSON.stringify({ version: 1, completedStepIds: [], quizPassedAt: null }),
+    ],
   ])("reads %s as the empty value, without throwing", (_name, raw) => {
     expect(parseProgress(raw)).toEqual(emptyProgress);
   });

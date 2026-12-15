@@ -1,8 +1,3 @@
-// zod/mini, not "zod": this file is in every page's client bundle (the nav
-// links read progress), and the full zod build added about 37 kB gzip of
-// JavaScript to every page. The mini build validates the same way.
-import { z } from "zod/mini";
-
 // Story 2.3 (FR-3, AR7): the progress value and every selector that derives a
 // step state or an unlock from it. Pages and features never compute these.
 
@@ -10,15 +5,13 @@ import { z } from "zod/mini";
 export const STORAGE_KEY = "felleklar:v1";
 export const PROGRESS_VERSION = 1;
 
-const progressSchema = z.object({
-  version: z.literal(PROGRESS_VERSION),
-  completedStepIds: z.array(z.string()),
-  quizPassedAt: z.nullable(z.string()),
-  lastAttemptQuestionIds: z.array(z.string()),
-});
-
 /** Keyed by step id, never by ring number, so new steps keep old progress. */
-export type Progress = z.infer<typeof progressSchema>;
+export type Progress = {
+  version: typeof PROGRESS_VERSION;
+  completedStepIds: string[];
+  quizPassedAt: string | null;
+  lastAttemptQuestionIds: string[];
+};
 
 export type StepStatus = "done" | "current" | "locked";
 
@@ -42,8 +35,39 @@ export function parseProgress(raw: string | null): Progress {
   } catch {
     return emptyProgress;
   }
-  const result = progressSchema.safeParse(data);
-  return result.success ? result.data : emptyProgress;
+  return toProgress(data) ?? emptyProgress;
+}
+
+// Checked by hand, not with zod: this file is in every page's client bundle
+// (the nav links read progress), and zod added 37 kB gzip of JavaScript to
+// every page. Same rules as the zod object it replaces: every field must be
+// there with the right type, and unknown fields are dropped.
+function toProgress(data: unknown): Progress | null {
+  if (typeof data !== "object" || data === null || Array.isArray(data)) {
+    return null;
+  }
+  const value = data as Record<string, unknown>;
+  const { completedStepIds, quizPassedAt, lastAttemptQuestionIds } = value;
+  if (
+    value.version !== PROGRESS_VERSION ||
+    !isStringArray(completedStepIds) ||
+    !(quizPassedAt === null || typeof quizPassedAt === "string") ||
+    !isStringArray(lastAttemptQuestionIds)
+  ) {
+    return null;
+  }
+  return {
+    version: PROGRESS_VERSION,
+    completedStepIds: [...completedStepIds],
+    quizPassedAt,
+    lastAttemptQuestionIds: [...lastAttemptQuestionIds],
+  };
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === "string")
+  );
 }
 
 /**
