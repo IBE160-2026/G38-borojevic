@@ -784,7 +784,7 @@
     {
       "id": "q-vurder-004",
       "type": "multiple-choice",
-      "stem": "Du skal kviste lave greiner på et felt tre. Hvor står du, og hvilken del av sverdet bruker du?",
+      "stem": "Du skal kviste lave greiner på treet. Hvor står du, og hvilken del av sverdet bruker du?",
       "options": [
         {
           "id": "a",
@@ -1409,7 +1409,7 @@
         "a",
         "b"
       ],
-      "explanation": "Har et tre falt på en strømledning, er ledningen strømførende og farlig for alle innen 40 m. Gå unna, hold avstand og ring netteierens driftssentral.",
+      "explanation": "Har et tre falt på en strømledning, sier Elvia at ledningen er strømførende og farlig for alle innen 40 m. Gå unna, hold avstand og ring netteierens driftssentral.",
       "sourceIds": [
         "ELVIA",
         "ELVIA-T"
@@ -1550,7 +1550,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ingenting, han kan kappe med en gang"
+          "text": "Ingenting, naboen kan kappe med en gang"
         },
         {
           "id": "b",
@@ -1713,7 +1713,7 @@
         },
         {
           "id": "b",
-          "text": "Kurs trengs bare om du felles trær over 30 cm"
+          "text": "Kurs trengs bare om du feller trær over 30 cm"
         },
         {
           "id": "c",
