@@ -225,3 +225,28 @@
     stroke-dasharray: none;
   }
 }
+
+/* Old browser or JavaScript off (OldBrowserNotice). Plain CSS with hex
+   colours on purpose: it has to render in the browsers the rest of the
+   styling may not support. Hidden for the first 4 s, so a working browser,
+   where React removes it at once, never shows it. Not motion: the delay is
+   kept under prefers-reduced-motion too. */
+.old-browser-notice {
+  visibility: hidden;
+  animation: old-browser-show 0s linear 4s forwards;
+  background: #fcf9f1;
+  color: #2b2118;
+  border-bottom: 3px solid #e2a93b;
+  padding: 16px 20px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.old-browser-notice p {
+  max-width: 40em;
+  margin: 0 auto;
+}
+@keyframes old-browser-show {
+  to {
+    visibility: visible;
+  }
+}
