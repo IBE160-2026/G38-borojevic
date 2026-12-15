@@ -55,6 +55,7 @@ Løfte appen så mye som mulig før fristen kl. 15:00, og fortsette å pusse ett
 - PR #121 (`docs/hurtigstart-sensor`): «Hurtigstart for sensor» i README med en snarvei rett til felthjelperen, en e2e-test som sjekker snarveien, og `architecture-explained.md` oppdatert med herdingen fra de siste dagene.
 - PR #122 (`fix/skjermleser`, underagent): 20 e2e-tester for skjermleser-semantikk på alle skjermene. Fant at låsen ble lest opp to ganger på bark- og kjerneraden. Kommentar på #41, #45, #48, #50, #65, #67 og #79.
 - PR #123 (`docs/avhengighetssjekk`): `npm audit` og `pip-audit`: 0 kjente sårbarheter.
+- Full e2e mot bygget av `main` etter PR #123 (212 tester): 204 bestått, 7 hoppet over, 1 feilet: hodetesten for `/api/health`, fordi `api` på port 8000 er den gamle prosessen fra morgenen, som KI-en ikke får starte på nytt. Samme test mot `api` fra `main` (port 8002) og et bygg som peker dit: 6 av 6 bestått. Altså 205 av 205 på `main`. Tester på `main`: pytest 633 (1 xfail), Vitest 397.
 - Full e2e mot bygget av `main` etter PR #116: 178 bestått, 7 hoppet over, 0 feilet.
 - Full e2e mot bygget av `main` etter PR #112: 178 bestått, 7 hoppet over, 0 feilet.
 - #96 lukket med en oversikt: alle åpne issues er nå `needs-owner` eller `kjent-etter-levering`.
