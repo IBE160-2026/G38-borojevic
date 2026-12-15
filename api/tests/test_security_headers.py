@@ -59,3 +59,22 @@ def test_headers_are_not_doubled() -> None:
 
 def test_real_app_has_it_outermost() -> None:
     assert real_app.user_middleware[0].cls is SecurityHeadersMiddleware
+
+
+@pytest.mark.parametrize("path", ["/docs", "/redoc"])
+def test_api_docs_get_a_policy_that_lets_them_load(path: str) -> None:
+    # #128: `default-src 'none'` made Swagger UI and ReDoc blank pages.
+    response = client.get(path)
+
+    assert response.status_code == 200
+    csp = response.headers["content-security-policy"]
+    assert "https://cdn.jsdelivr.net" in csp
+    assert "frame-ancestors 'none'" in csp
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["x-content-type-options"] == "nosniff"
+
+
+def test_everything_else_keeps_the_strict_policy() -> None:
+    for path in ["/api/health", "/openapi.json", "/docs/x"]:
+        csp = client.get(path).headers["content-security-policy"]
+        assert csp == "default-src 'none'; frame-ancestors 'none'", path

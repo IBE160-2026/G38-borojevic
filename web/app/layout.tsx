@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import { OldBrowserNotice } from "@/components/layout/OldBrowserNotice";
+import {
+  MODERN_BROWSER_CHECK,
+  OldBrowserNotice,
+} from "@/components/layout/OldBrowserNotice";
 
 export const metadata: Metadata = {
   title: "Felleklar",
@@ -19,7 +22,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nb" className="h-full antialiased">
+    // suppressHydrationWarning: the check below adds an attribute to <html>
+    // before React hydrates, on purpose.
+    <html lang="nb" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MODERN_BROWSER_CHECK }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <OldBrowserNotice />
         {children}

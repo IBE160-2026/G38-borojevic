@@ -245,6 +245,10 @@
   max-width: 40em;
   margin: 0 auto;
 }
+/* A browser that passed the check in <head> never shows it (#127). */
+[data-moderne-nettleser] .old-browser-notice {
+  display: none;
+}
 @keyframes old-browser-show {
   to {
     visibility: visible;
