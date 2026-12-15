@@ -158,6 +158,20 @@ describe("the live form", () => {
     expect(filled).not.toContain("text-signal-text");
   });
 
+  it("holds Send back while the photo is being prepared", () => {
+    const html = renderToStaticMarkup(
+      <RiskCheckForm
+        content={form}
+        form={{ diameterCm: 20 }}
+        editable
+        onChange={noop}
+        onSend={noop}
+        sendBlocked
+      />,
+    );
+    expect(html).toMatch(/<button[^>]*\sdisabled=""[^>]*>Send/);
+  });
+
   it("the privacy notice avoids reassuring words", () => {
     const text = [privacy.title, ...privacy.lines].join(" ");
     expect(text).not.toMatch(/klarert|trygt|godkjent/i);

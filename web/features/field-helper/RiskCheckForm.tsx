@@ -180,6 +180,7 @@ export function RiskCheckForm({
   photo,
   plan,
   intro,
+  sendBlocked = false,
 }: {
   content: RiskCheckFormContent;
   form: ScenarioForm;
@@ -194,8 +195,10 @@ export function RiskCheckForm({
   plan?: ReactNode;
   /** Shown under the heading, before the questions (live: the privacy notice). */
   intro?: ReactNode;
+  /** Holds "Send" back for a reason other than the diameter (live: photo being prepared). */
+  sendBlocked?: boolean;
 }) {
-  const sendDisabled = editable && diameterMissing(form);
+  const sendDisabled = editable && (diameterMissing(form) || sendBlocked);
   return (
     <section
       aria-labelledby="risk-check-heading"

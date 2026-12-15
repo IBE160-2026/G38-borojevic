@@ -207,6 +207,7 @@ export function LiveSession({
             editable
             onChange={setForm}
             onSend={send}
+            sendBlocked={busy}
             intro={<PrivacyNoticeBlock privacy={privacy} />}
             photo={
               <LivePhotoSlot

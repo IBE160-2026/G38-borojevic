@@ -2,7 +2,7 @@
 title: 'Story 5.2: The live risk check: one photo, the form and the plan'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_revision: '90bab5f4ba276899481f9db72e2857ff7158afc3'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -79,6 +79,25 @@ deferred:
 
 ## Review Triage Log
 
+### 2026-12-15 — Review pass
+- verdicts: 25 findings (Blind Hunter 12, Edge Case Hunter 13) — high 0, medium 1, low 2, false 11, low-rejected 11
+- findings:
+  - `[medium]` `[patch]` Send could go out while the photo was still being prepared, so the photo was silently missing — `sendBlocked` prop on the form, set from `busy` (test added)
+  - `[low]` `[patch]` base64 chunk of 32768 spread args could hit an engine argument limit — chunk 8192
+  - `[low]` `[patch]` "Gjør bildet klart …" was not announced — `role="status"`
+  - `[false]` `[reject]` Stale `photo` closure in `pick` leaks a URL — the picker is disabled while busy and `remove` bumps `pickId`, so no pick can finish against a changed photo
+  - `[false]` `[reject]` `busy` stuck after answer — Send is blocked while busy now, so an answer cannot arrive during a pick
+  - `[false]` `[reject]` Non-ImageError gives null message — `reencodeImage` always throws `ImageError`
+  - `[false]` `[reject]` Null in `knownFacts` breaks the contract — every `ScenarioFacts` field is `number|boolean|null`
+  - `[false]` `[reject]` `retry` with cleared `sent` does nothing — retry shows only in waiting/error, where `sent` is set
+  - `[false]` `[reject]` Ny økt keeps old sessionId/form — `Session` is keyed by the parent's session id and remounts
+  - `[false]` `[reject]` Unknown mode shows the wrong error — `RunMode` is `demo|live`
+  - `[false]` `[reject]` Remove button label fails label-in-name — visible "Fjern" is the start of "Fjern bildet <navn>"
+  - `[false]` `[reject]` Fixture colours unverified — test samples red top and blue bottom on an asymmetric fixture
+  - `[false]` `[reject]` Old live Notice test missing — no test referenced it; suites pass
+  - `[false]` `[reject]` Plan rejected by api when long — api has no length limit
+  - `[low]` `[reject]` No pixel/size guard before decode, no fallback for HEIC or old Safari, no `reencodeImage` unit test, hard waits in e2e, weak `inspectJpeg` helper, no privacy-notice loader test, notice not repeated by the picker, trimming and `maxLength` on the plan, fixture provenance — spec says refuse on failure; covered by Playwright with a real canvas; fixes add guards or branches nobody meets in everyday use
+
 ## Design Notes
 
 A Hard Stop from the form is decided by the api before any model call, so the photo is never forwarded to the provider; the browser cannot know thresholds, so the request still carries the photo. Pointing the phone check at the owner is recorded in `deferred`.
@@ -89,3 +108,19 @@ A Hard Stop from the form is decided by the api before any model call, so the ph
 - `npm run lint && npm run format:check && npm test` (in `web/`) -- expected: pass
 - `npx playwright test` (in `web/`) -- expected: pass
 - `uv --directory api run pytest` -- expected: pass (content files unchanged for api)
+
+## Auto Run Result
+
+Status: done
+
+**Summary:** In live mode, after the Safety Gate, S8 shows the privacy notice, the editable Risk-Check Form, one photo slot and a labelled plan field. "Send" waits for the diameter. The photo is re-encoded in the browser (EXIF stripped, upright, max 1600 px) and S9/S10/the error state reuse the Epic 4 screens.
+
+**Files changed:** `content/safety/privacy-notice.json`; `web/lib/content/{schemas,index}.ts`; `web/lib/images/{reencode,index}.ts`; `web/features/field-helper/{LiveSession,LivePhotoSlot}.tsx`, `RiskCheckForm.tsx` (slot overrides, `sendBlocked`), `FieldHelper.tsx`, `checkRun.ts` (`buildLiveRequest`); `web/app/felthjelper/page.tsx`; tests `web/tests/live-risk-check.test.tsx`, `web/e2e/live-risk-check.spec.ts` and fixture `web/e2e/fixtures/exif-rotated.jpg`.
+
+**Review:** Blind Hunter and Edge Case Hunter ran. 3 patches (1 medium, 2 low), 22 rejected with reasons in the log, nothing deferred by review. Errors found in the AI-generated code: Send possible while the photo was still being prepared, an oversized base64 chunk, and an unannounced busy text.
+
+**Follow-up review recommended:** false. Patches by verdict: medium 1, low 2, high 0.
+
+**Verification:** `npm run lint`, `format:check`, `npm test` (352 passed); Playwright full run by the implementer (157 passed, 6 skipped) and again for `live-risk-check` and `risk-check` after patches (15 passed); api `pytest` 536 passed.
+
+**Residual risks:** The phone check (camera/library picker, phone keyboard not hiding "Send" or the saw-off strip) is owner-only (deferred). The fixture was made with a one-off script, not kept in the repo.

@@ -64,7 +64,9 @@ export function LivePhotoSlot({
         className="text-body text-ink"
       />
       {busy && (
-        <p className="text-meta text-ink-secondary">Gjør bildet klart …</p>
+        <p role="status" className="text-meta text-ink-secondary">
+          Gjør bildet klart …
+        </p>
       )}
       <LiveRegion politeness="assertive" visuallyHidden={false}>
         {error && (
