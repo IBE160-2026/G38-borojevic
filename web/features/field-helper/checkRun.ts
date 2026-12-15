@@ -41,6 +41,11 @@ export function fillText(body: string, diameterCm: number | null): string {
   );
 }
 
+/** Shown for a code with no content text, so a stop is never an unexplained code. */
+export const UNKNOWN_CODE_TITLE = "Situasjonen krever en fagperson";
+export const UNKNOWN_CODE_BODY =
+  "Ikke fell selv. Kontakt en profesjonell fellingsutfører eller arborist.";
+
 export type SafetyLine = { code: string; title: string; body: string };
 
 /**
@@ -53,13 +58,13 @@ export function safetyLines(
   diameterCm: number | null,
 ): SafetyLine[] {
   return codes.map((code) => {
-    const text = texts[code];
+    const text = Object.hasOwn(texts, code) ? texts[code] : undefined;
     return text
       ? {
           code,
           title: fillText(text.title, diameterCm),
           body: fillText(text.body, diameterCm),
         }
-      : { code, title: code, body: "" };
+      : { code, title: UNKNOWN_CODE_TITLE, body: UNKNOWN_CODE_BODY };
   });
 }

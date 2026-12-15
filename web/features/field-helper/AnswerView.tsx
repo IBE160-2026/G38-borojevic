@@ -58,13 +58,24 @@ export function WaitingBubble({
 }
 
 /** Any api error or a timeout: this text and "Prøv igjen", never AI text. */
-export function ErrorView({ onRetry }: { onRetry: () => void }) {
+export function ErrorView({
+  onRetry,
+  onEnd,
+}: {
+  onRetry: () => void;
+  onEnd: () => void;
+}) {
   return (
     <div data-testid="check-error" className="flex flex-col items-start gap-3">
       <LiveRegion politeness="assertive" visuallyHidden={false}>
         <p className="text-body text-ink">{ERROR_TEXT}</p>
       </LiveRegion>
-      <Button onClick={onRetry}>Prøv igjen</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={onRetry}>Prøv igjen</Button>
+        <Button variant="secondary" onClick={onEnd}>
+          Avslutt økta
+        </Button>
+      </div>
     </div>
   );
 }

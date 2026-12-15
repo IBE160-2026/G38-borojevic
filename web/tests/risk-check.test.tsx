@@ -11,13 +11,15 @@ import {
   ERROR_TEXT,
   fillText,
   safetyLines,
+  UNKNOWN_CODE_BODY,
+  UNKNOWN_CODE_TITLE,
 } from "@/features/field-helper/checkRun";
 import {
   diameterMissing,
   RiskCheckForm,
 } from "@/features/field-helper/RiskCheckForm";
 import { ScenarioChooser } from "@/features/field-helper/ScenarioChooser";
-import type { CheckResponse } from "@/lib/api";
+import { isCheckResponse, type CheckResponse } from "@/lib/api";
 import {
   loadRiskCheckForm,
   loadSafetyTexts,
@@ -102,6 +104,37 @@ describe("safety texts", () => {
     const [line] = safetyLines(["DIAMETER_20_PLUS"], texts.warnings, 45);
     expect(line.body).toContain("45 cm");
     expect(safetyLines(["NOPE"], texts.hardStops, null)[0].code).toBe("NOPE");
+  });
+
+  it("gives a code without text the generic referral, never a bare code", () => {
+    for (const code of ["NOPE", "constructor", "toString"]) {
+      const [line] = safetyLines([code], texts.hardStops, null);
+      expect(line.title).toBe(UNKNOWN_CODE_TITLE);
+      expect(line.body).toBe(UNKNOWN_CODE_BODY);
+    }
+  });
+});
+
+describe("isCheckResponse", () => {
+  const whole = {
+    reply: "",
+    questions: [],
+    planRecap: [],
+    photoObservations: [],
+    facts: {},
+    warnings: [],
+    hardStops: [],
+  };
+
+  it("accepts a complete answer", () => {
+    expect(isCheckResponse(whole)).toBe(true);
+  });
+
+  it("rejects a partial or malformed answer", () => {
+    expect(isCheckResponse(null)).toBe(false);
+    expect(isCheckResponse({ ...whole, facts: undefined })).toBe(false);
+    expect(isCheckResponse({ ...whole, planRecap: "x" })).toBe(false);
+    expect(isCheckResponse({ reply: "Hei" })).toBe(false);
   });
 });
 
@@ -207,7 +240,10 @@ describe("answer states", () => {
     const slow = renderToStaticMarkup(<WaitingBubble slow onRetry={noop} />);
     expect(slow).toContain("Dette tar lengre tid enn vanlig.");
     expect(slow).toContain("Prøv igjen");
-    const error = renderToStaticMarkup(<ErrorView onRetry={noop} />);
+    const error = renderToStaticMarkup(
+      <ErrorView onRetry={noop} onEnd={noop} />,
+    );
+    expect(error).toContain("Avslutt økta");
     expect(error).toContain(ERROR_TEXT);
     expect(error).toContain("Prøv igjen");
   });

@@ -137,7 +137,8 @@ function AfterGate({
   onNewSession: () => void;
 }) {
   const mode = useRunModeResult();
-  if (mode === undefined) return null;
+  // The saw-off strip is pinned for the whole session, also while this loads.
+  if (mode === undefined) return <SawOffStrip text={gate.strip} />;
   if (mode === "demo") {
     return (
       <DemoSession

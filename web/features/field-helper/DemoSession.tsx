@@ -97,7 +97,7 @@ export function DemoSession({
         {picked !== null && state.phase === "error" && (
           <>
             <PlanBubble text={picked.scenario.planText} />
-            <ErrorView onRetry={send} />
+            <ErrorView onRetry={send} onEnd={onNewSession} />
           </>
         )}
         {picked !== null && state.phase === "answer" && (
