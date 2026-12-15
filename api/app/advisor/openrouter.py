@@ -80,7 +80,7 @@ class OpenRouterAdapter:
         settings = get_settings()
         if settings.model is None:
             raise _UPSTREAM
-        return build_model(settings.model, settings.openrouter_api_key.strip())
+        return build_model(settings.model, settings.api_key)
 
     async def advise(self, request: CheckRequest) -> AdvisorResponse:
         # Validates and decodes each image once; also the guard when called alone.

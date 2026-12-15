@@ -48,3 +48,13 @@ def test_openapi_uses_camel_case() -> None:
 
     assert "promptVersion" in props
     assert "prompt_version" not in props
+
+
+def test_key_is_hidden_in_the_settings_repr(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", " sk-test-secret-value ")
+    get_settings.cache_clear()
+    settings = get_settings()
+
+    assert "sk-test-secret-value" not in repr(settings)
+    assert "sk-test-secret-value" not in str(settings)
+    assert settings.api_key == "sk-test-secret-value"

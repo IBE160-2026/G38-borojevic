@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 from pydantic_ai import BinaryContent
 from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
@@ -262,7 +263,7 @@ def test_a_model_that_cannot_be_built_is_upstream_error(
 
     monkeypatch.setattr(module, "build_model", boom)
     monkeypatch.setattr(module.get_settings(), "openrouter_model", "x/y")
-    monkeypatch.setattr(module.get_settings(), "openrouter_api_key", "k")
+    monkeypatch.setattr(module.get_settings(), "openrouter_api_key", SecretStr("k"))
     use(OpenRouterAdapter())
 
     response = client.post(URL, json=body())
