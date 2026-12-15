@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.advisor.prompts import PROMPT_VERSION
 from app.core.errors import install_error_handlers
 from app.core.request_log import RequestLogMiddleware
+from app.core.security_headers import SecurityHeadersMiddleware
 from app.core.settings import get_settings
 from app.routes.field_helper import router as field_helper_router
 from app.schemas import ErrorResponse, HealthResponse, StatusResponse
@@ -25,6 +26,8 @@ app = FastAPI(
 )
 install_error_handlers(app)
 app.add_middleware(RequestLogMiddleware)
+# Last added is outermost: the headers reach every response, errors included.
+app.add_middleware(SecurityHeadersMiddleware)
 app.include_router(field_helper_router)
 
 
