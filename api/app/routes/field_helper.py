@@ -7,7 +7,7 @@ Hard Stop and diameter-first, guard. Thresholds live only in safety/rules.py.
 from fastapi import APIRouter, Depends
 
 from app.advisor.demo import DemoAdapter
-from app.advisor.live import LiveAdapter
+from app.advisor.openrouter import OpenRouterAdapter
 from app.advisor.port import AdvisorPort
 from app.core.content import HardStopCode, WarningCode
 from app.core.errors import ApiError, ErrorCode
@@ -28,7 +28,7 @@ GUARDED_FIELDS = ("reply", "questions", "plan_recap", "photo_observations")
 
 def get_advisor() -> AdvisorPort:
     """The adapter for the mode chosen at startup (AD-9)."""
-    return DemoAdapter() if get_settings().mode == "demo" else LiveAdapter()
+    return DemoAdapter() if get_settings().mode == "demo" else OpenRouterAdapter()
 
 
 def _stopped(facts: Facts, codes: list[HardStopCode]) -> CheckResponse:
@@ -48,6 +48,9 @@ def _stopped(facts: Facts, codes: list[HardStopCode]) -> CheckResponse:
     "/api/field-helper/check",
     responses={
         400: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+        413: {"model": ErrorResponse},
+        415: {"model": ErrorResponse},
         502: {"model": ErrorResponse},
     },
 )

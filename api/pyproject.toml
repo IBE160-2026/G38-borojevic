@@ -9,6 +9,7 @@ dependencies = [
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "pyyaml==6.0.4",
+    "pydantic-ai-slim[openrouter]==2.81.0",
 ]
 
 [dependency-groups]
