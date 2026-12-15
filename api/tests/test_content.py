@@ -64,14 +64,15 @@ def _replace(sources: list[Source], sid: str, **update: object) -> list[Source]:
 # --- docs/kilder.md parser ---------------------------------------------------
 
 
-def test_kilder_md_has_39_codes_in_six_groups(rows: list[KilderRow]) -> None:
-    assert len(rows) == 39
-    assert len({row.code for row in rows}) == 39
+def test_kilder_md_has_40_codes_in_seven_groups(rows: list[KilderRow]) -> None:
+    assert len(rows) == 40
+    assert len({row.code for row in rows}) == 40
     assert list(dict.fromkeys(row.group for row in rows)) == [
         "Fagkilder og produsenter (teknikk og sikkerhet)",
         "Drivstoff",
         "Årstid og når man bør bruke fagfolk (kommersielle)",
         "Strøm og vei",
+        "Førstehjelp og nødnummer",
         "Standarder for verneutstyr",
         "Regler",
     ]

@@ -176,6 +176,14 @@
     "group": "Strøm og vei"
   },
   {
+    "id": "HN-113",
+    "title": "Førstehjelp og skader",
+    "publisher": "Helsenorge",
+    "date": null,
+    "url": "https://www.helsenorge.no/sykdom/forstehjelp-og-skader/",
+    "group": "Førstehjelp og nødnummer"
+  },
+  {
     "id": "STD-11393",
     "title": "SS-EN 381-5",
     "publisher": "SIS",

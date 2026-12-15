@@ -48,6 +48,12 @@ Sammenstilling av fagkildene kursinnholdet skal bygge på. Hører til [kvalitets
 | ELVIA-T | [Linjerydding, trefelling og beskjæring](https://www.elvia.no/drift-og-vedlikehold/trefelling-og-beskjaering/) | Elvia (netteier) | uten dato, lest 2026-12-13 |
 | SVV | [Arbeidsvarsling](https://www.vegvesen.no/fag/veg-og-gate/arbeidsvarsling/) | Statens vegvesen | uten dato, lest 2026-12-13 |
 
+### Førstehjelp og nødnummer (lagt til 2026-12-15, #56)
+
+| Kode | Kilde | Utgiver | Dato |
+|---|---|---|---|
+| HN-113 | [Førstehjelp og skader](https://www.helsenorge.no/sykdom/forstehjelp-og-skader/) | Helsenorge | uten dato, lest 2026-12-15 |
+
 ### Standarder for verneutstyr (lagt til 2026-12-13, #9)
 
 | Kode | Kilde | Hva den viser |
@@ -196,6 +202,11 @@ Lagt til 2026-12-14 (Story 2.1). Ordrett fra kildene:
   - arbeid i faresonen under et hengetre
   - gå fra det uten å merke området med varselteip
 - Rulling med vendehake og trapp-ned-metoden finnes, men vinsj og traktor regnes som avansert. Er du usikker, rådfør deg med en ekspert. (HQ-HENG) **Forslag:** appen skal bare gi «aldri»-reglene og si «be om hjelp».
+
+### Nødnummer ved skade
+Lagt til 2026-12-15 (#56).
+- «Ring 113 om situasjonen er kritisk, og det står om liv og helse. Det kan for eksempel være ved ulykker, alvorlig sykdom eller livstruende situasjoner.» «Haster det litt mindre, ring legevakten på 116 117.» (HN-113)
+- **Bruk i appen:** én setning i ring 10. Kurset lærer ikke bort førstehjelp.
 
 ### Alenearbeid
 - Alenearbeid anbefales ikke. (SK, HQ) Hvis du likevel jobber alene:
