@@ -26,7 +26,10 @@ export function SawOffStrip({ text }: { text: string }) {
   const [host, setHost] = useState<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
-    const element = document.createElement("div");
+    // A named section is a landmark, so the strip is not loose content outside
+    // every landmark (axe "region") and a screen reader can jump to it.
+    const element = document.createElement("section");
+    element.setAttribute("aria-label", "Påminnelse");
     element.className = "sticky top-0 z-40 w-full";
     element.dataset.part = "saw-off-host";
     document.body.prepend(element);

@@ -1519,7 +1519,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Naboen kan felle treet selv uten å varsle deg, siden det er hans rett"
+          "text": "Naboen kan felle treet selv uten å varsle deg"
         },
         {
           "id": "b",
@@ -1546,7 +1546,7 @@
     {
       "id": "q-regler-002",
       "type": "multiple-choice",
-      "stem": "Greiner fra treet ditt stikker inn over naboens hage og er til nevneverdig skade. Hva må naboen gjøre før han kapper dem?",
+      "stem": "Greiner fra treet ditt stikker inn over naboens hage og er til nevneverdig skade. Hva må naboen gjøre før greinene kappes?",
       "options": [
         {
           "id": "a",
@@ -1624,11 +1624,11 @@
         },
         {
           "id": "d",
-          "text": "Nei, bare Bærum ber folk unngå felling 1. april–1. august"
+          "text": "Nei. Bærum ber deg unngå felling 1. april–1. august, men det er et lokalt eksempel"
         }
       ],
       "correct": "d",
-      "explanation": "Det finnes ingen nasjonal hekketid. Naturmangfoldloven § 15 sier likevel at du skal unngå unødig skade på reir.",
+      "explanation": "Det finnes ingen nasjonal hekketid. Bærum kommune ber deg unngå felling 1. april–1. august, men det er et lokalt eksempel. Naturmangfoldloven § 15 sier likevel at du skal unngå unødig skade på reir.",
       "sourceIds": [
         "BAERUM",
         "NML"

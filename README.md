@@ -12,9 +12,11 @@ Uten KI-nøkkel kjører felthjelperen i **Demo-modus** med ferdige testscenarioe
 
 ## Status
 
-Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics). Epic 1 til 5 er bygget, og Epic 6 (helhetstest, avvik og levering) er i sluttfasen. Avvik fra planen står i [docs/avvik.md](docs/avvik.md).
+Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og stories](docs/epics.md) (6 epics). Alle seks epics er bygget og merget. Avvik fra planen står i [docs/avvik.md](docs/avvik.md).
 
-**Ikke gjort ennå (eierens oppgaver, se [åpne issues](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-owner)):** README er ikke prøvd på en ren maskin ([sjekkliste](docs/ren-maskin-test.md)), Docker-veien er bare kjørt i CI (ikke på eierens maskin), modellen til live-modus er ikke valgt og evalen ikke kjørt med ekte nøkkel, og telefontestene står igjen.
+**Levert i Demo-modus.** Felthjelperen leveres i Demo-modus. Live-modus (Epic 5) er bygget og testet med falske svar, men ikke verifisert mot ekte KI: testscenarioene mangler bilder (#69), så evalen er ikke kjørt (#87). Se [Felthjelperen med ekte KI](#felthjelperen-med-ekte-ki-live-modus).
+
+**Ikke gjort (se [åpne issues](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen)):** README er ikke prøvd på en ren maskin ([sjekkliste](docs/ren-maskin-test.md)). Docker-veien er bare kjørt i CI, fordi utviklingsmaskinen (macOS 12) ikke kan kjøre Docker Desktop.
 
 Appen har:
 
@@ -96,7 +98,7 @@ Kjør alt dette før hver push. Kommandoene er kjørt 2026-12-15 (Story 6.3) og 
 
 Fagstoffet ligger i `content/` i rotmappa, ikke i koden. Koden viser til innholdet med id. Der ligger `sources.json` (kildelisten, én oppføring per kode i [docs/kilder.md](docs/kilder.md)), `about.md` (teksten «Om innholdet» på `/kilder`), `course/` (kurssteg, se [Kurset](#kurset)) og `images/` (illustrasjonene).
 
-- `npm run dev` og `npm run build` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
+- `npm run dev`, `npm run build` og `npm test` kopierer først `content/` til `web/.content/` og bildene til `web/public/content/` (`npm run copy-content`). Begge kopiene er gitignorert.
 - Dev-serveren følger ikke med på `content/`. **Start `npm run dev` på nytt etter en endring i `content/`.** Med Docker Compose bygges `web` på nytt med `docker compose up --build`.
 - `web/lib/content/` leser kopien med zod og sjekker bare formen. Er en fil ugyldig, stopper bygget med en melding som sier hvilken fil og hvilket felt.
 - `uv run pytest` i `api/` sjekker innholdet mot kildene: hver oppføring i `sources.json` mot raden for koden i `docs/kilder.md` (lenke, tittel, utgiver, dato, gruppe og rekkefølge), og ordbruken i `about.md`.
@@ -247,6 +249,8 @@ Slik prøver du felthjelperen uten KI-nøkkel, fra en fersk utsjekk:
 ## Felthjelperen med ekte KI (live-modus)
 
 Med en OpenRouter-nøkkel kjører felthjelperen live: ett bilde, planteksten og skjemaet gir ett svar. Uten nøkkel er den i Demo-modus.
+
+**Ikke verifisert.** Appen leveres i Demo-modus. Live-modus er ikke kjørt mot ekte KI, og ingen modell er anbefalt. Settes en nøkkel uten `OPENROUTER_MODEL`, svarer felthjelperen «Ingen AI-modell er satt opp». La `OPENROUTER_API_KEY` stå tom for å bruke Demo-modus.
 
 1. Kopier `.env.example` til `.env` og sett `OPENROUTER_API_KEY` og `OPENROUTER_MODEL` (en modell som kan lese bilder). Start `api` på nytt: modusen velges bare ved oppstart.
 2. **Kostnad:** sett en kredittgrense på **USD 10** på nøkkelen i OpenRouter-dashbordet. Hvert svar er også begrenset til 1 200 tokens.

@@ -193,7 +193,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
 - **Tema (FR-1):** når noe går galt, og når du skal stoppe og hente hjelp
 - **Nøkkelverdier:**
   - `4`: ting du aldri gjør ved et hengetre
-- **sourceIds:** `HQ-HENG`, `HQ-HOV`, `MSK`, `HQ-FORB`
+- **sourceIds:** `HQ-HENG`, `HQ-HOV`, `MSK`, `HQ-FORB`, `HN-113`
 - **Avstand:** Kart
 - **Illustrasjon:** Ovenfra: et hengetre som lener mot et annet tre, faresonen under det avsperret med varselteip, og Kari utenfor sonen med telefonen.
 - **Tekstalternativ (idé):** Kart ovenfra. Et felt tre henger fast i et annet tre. Området under er sperret av med varselteip. Kari står utenfor sperringen og ringer etter hjelp.
@@ -204,6 +204,7 @@ Hver påstand slutter med kodene fra [kilder.md](kilder.md) den bygger på. Noen
   - Er du usikker, rådfør deg med en ekspert. (HQ-HENG)
   - Kile eller fellespett i tide hindrer at sagen kiler seg fast og at treet faller bakover. (HQ-HOV, MSK)
   - Begynner treet å falle, gå skrått bakover langs fluktveien. Rota kan slå opp. (MSK, HQ-FORB)
+  - Blir noen skadet og det står om liv og helse, ring 113. Haster det litt mindre, ring legevakten på 116 117. (HN-113)
 
 ### Ring 11 · Når du ikke skal felle selv
 - **id:** `step-nar-du-ikke-skal-felle-selv`
