@@ -3,6 +3,7 @@ import type { CheckResponse } from "@/lib/api";
 import type { SafetyTexts } from "@/lib/content/schemas";
 
 import { ERROR_TEXT, SLOW_TEXT, WAITING_TEXT, safetyLines } from "./checkRun";
+import { WarningCards } from "./SafetyScreens";
 
 /** The user's plan text, right-aligned like a sent message (S9). */
 export function PlanBubble({ text }: { text: string }) {
@@ -80,124 +81,84 @@ export function ErrorView({
   );
 }
 
-function SafetyBox({
-  lines,
-  kind,
-}: {
-  lines: ReturnType<typeof safetyLines>;
-  kind: "hard-stop" | "warning";
-}) {
-  if (lines.length === 0) return null;
-  const stop = kind === "hard-stop";
-  return (
-    <div
-      role="alert"
-      data-testid={stop ? "interim-hard-stops" : "interim-warnings"}
-      className={
-        stop
-          ? "flex flex-col gap-3 rounded-md bg-stop p-4 text-on-stop"
-          : "flex flex-col gap-3 rounded-md border-2 border-signal bg-signal-tint p-4 text-ink"
-      }
-    >
-      <p className="text-label">
-        {stop
-          ? "STOPP"
-          : `! ${lines.length} advarsel${lines.length > 1 ? "er" : ""}`}
-      </p>
-      <ul className="flex flex-col gap-3">
-        {lines.map((line) => (
-          <li key={line.code} data-code={line.code}>
-            <p className="text-title">{line.title}</p>
-            {line.body && <p className="text-body">{line.body}</p>}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /**
- * S9 (FR-12, UX-DR22/23): the plan bubble, then the one answer. A Hard Stop
- * shows its texts from content and no answer text at all. Warnings and Hard
- * Stops here are the plain interim list; Story 4.6 gives them their design.
- * No input field: the only actions end the session.
+ * S9 (FR-12, UX-DR22/23): the plan bubble, Warning cards for the session's
+ * Warning codes, then the one answer. A Hard Stop never gets here: it is S10
+ * (`HardStopScreen`). No input field: the only actions end the session.
  */
 export function AnswerView({
   planText,
   response,
+  warned,
   texts,
   demo,
   onNewSession,
 }: {
   planText: string;
   response: CheckResponse;
+  /** Union of the session's Warning codes, this answer's included. */
+  warned: string[];
   texts: SafetyTexts;
   demo: boolean;
   onNewSession: () => void;
 }) {
+  // A Hard Stop is S10, never an answer: no AI text is shown next to a stop.
+  if (response.hardStops.length > 0) return null;
   const diameter = response.facts.diameterCm ?? null;
-  const stops = safetyLines(response.hardStops, texts.hardStops, diameter);
-  const warnings = safetyLines(response.warnings, texts.warnings, diameter);
-  const stopped = stops.length > 0;
+  const warnings = safetyLines(warned, texts.warnings, diameter);
 
   return (
     <div data-testid="answer-view" className="flex flex-col gap-5">
       <PlanBubble text={planText} />
-      {stopped ? (
-        <SafetyBox lines={stops} kind="hard-stop" />
-      ) : (
-        <>
-          <SafetyBox lines={warnings} kind="warning" />
-          <LiveRegion visuallyHidden={false}>
-            <div className="flex flex-col gap-5">
-              <div
-                data-testid="answer-bubble"
-                className="flex max-w-reading flex-col gap-2 rounded-md bg-surface px-4 py-3"
+      <WarningCards lines={warnings} />
+      <LiveRegion visuallyHidden={false}>
+        <div className="flex flex-col gap-5">
+          <div
+            data-testid="answer-bubble"
+            className="flex max-w-reading flex-col gap-2 rounded-md bg-surface px-4 py-3"
+          >
+            <p className="text-meta text-ink-secondary">
+              FELTHJELPER · EN MASKIN{demo ? " · DEMO" : ""}
+            </p>
+            <p className="text-body text-ink">{response.reply}</p>
+          </div>
+          {response.questions.length > 0 && (
+            <section aria-labelledby="think-heading">
+              <h2
+                id="think-heading"
+                className="font-serif text-heading-2 text-ink"
               >
-                <p className="text-meta text-ink-secondary">
-                  FELTHJELPER · EN MASKIN{demo ? " · DEMO" : ""}
-                </p>
-                <p className="text-body text-ink">{response.reply}</p>
-              </div>
-              {response.questions.length > 0 && (
-                <section aria-labelledby="think-heading">
-                  <h2
-                    id="think-heading"
-                    className="font-serif text-heading-2 text-ink"
-                  >
-                    Tenk gjennom før du sager
-                  </h2>
-                  <ul className="mt-2 list-disc pl-6 text-body text-ink">
-                    {response.questions.map((question) => (
-                      <li key={question}>{question}</li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-              <section
-                aria-labelledby="recap-heading"
-                data-testid="plan-recap"
-                className="rounded-md border-2 border-ink p-4"
-              >
-                <h2
-                  id="recap-heading"
-                  className="font-serif text-heading-2 text-ink"
-                >
-                  Slik forstår jeg planen din
-                </h2>
-                <ul className="mt-2 list-disc pl-6 text-body text-ink">
-                  {response.planRecap.map((fact) => (
-                    <li key={fact}>{fact}</li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-meta text-ink-secondary">
-                  Stemmer ikke dette? Start en ny økt og rett svarene.
-                </p>
-              </section>
-            </div>
-          </LiveRegion>
-        </>
-      )}
+                Tenk gjennom før du sager
+              </h2>
+              <ul className="mt-2 list-disc pl-6 text-body text-ink">
+                {response.questions.map((question) => (
+                  <li key={question}>{question}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section
+            aria-labelledby="recap-heading"
+            data-testid="plan-recap"
+            className="rounded-md border-2 border-ink p-4"
+          >
+            <h2
+              id="recap-heading"
+              className="font-serif text-heading-2 text-ink"
+            >
+              Slik forstår jeg planen din
+            </h2>
+            <ul className="mt-2 list-disc pl-6 text-body text-ink">
+              {response.planRecap.map((fact) => (
+                <li key={fact}>{fact}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-meta text-ink-secondary">
+              Stemmer ikke dette? Start en ny økt og rett svarene.
+            </p>
+          </section>
+        </div>
+      </LiveRegion>
       <div className="flex flex-wrap gap-3">
         <Button onClick={onNewSession}>Ny økt</Button>
         <Button variant="secondary" onClick={onNewSession}>

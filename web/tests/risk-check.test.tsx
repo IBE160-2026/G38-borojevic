@@ -199,6 +199,7 @@ describe("answer states", () => {
       <AnswerView
         planText="Min plan"
         response={r}
+        warned={r.warnings}
         texts={texts}
         demo
         onNewSession={noop}
@@ -217,17 +218,6 @@ describe("answer states", () => {
     expect(html).toContain("Diameter 20 cm eller mer");
     expect(html.match(/<button/g)).toHaveLength(2);
     expect(html).not.toContain("<input");
-  });
-
-  it("a Hard Stop shows its texts and no answer text", () => {
-    const html = view({
-      ...response,
-      hardStops: ["POWER_LINE"],
-      warnings: [],
-    });
-    expect(html).toContain(texts.hardStops.POWER_LINE.title);
-    expect(html).not.toContain("Svar fra maskinen.");
-    expect(html).not.toContain("Tenk gjennom");
   });
 
   it("waiting, slow and error show the right text", () => {

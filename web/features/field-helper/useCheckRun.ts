@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { checkField, type CheckRequest } from "@/lib/api";
 
-import { ABORT_MS, SLOW_MS, type CheckState } from "./checkRun";
+import { ABORT_MS, SLOW_MS, mergeCodes, type CheckState } from "./checkRun";
 
 /**
  * Runs one check at a time (AR23, AR25). Slow notice at 30 s, abort at 55 s,
@@ -12,9 +12,12 @@ import { ABORT_MS, SLOW_MS, type CheckState } from "./checkRun";
  */
 export function useCheckRun(): {
   state: CheckState;
+  /** Union of every Warning code answered in this session. */
+  warned: string[];
   start: (request: CheckRequest) => void;
 } {
   const [state, setState] = useState<CheckState>({ phase: "idle" });
+  const [warned, setWarned] = useState<string[]>([]);
   const current = useRef<{
     controller: AbortController;
     timers: ReturnType<typeof setTimeout>[];
@@ -55,6 +58,9 @@ export function useCheckRun(): {
         if (current.current !== run) return;
         current.current = null;
         run.timers.forEach(clearTimeout);
+        if (next.phase === "answer") {
+          setWarned((prev) => mergeCodes(prev, next.response.warnings));
+        }
         setState(next);
       };
       checkField(request, controller.signal).then(
@@ -67,5 +73,5 @@ export function useCheckRun(): {
 
   useEffect(() => stop, [stop]);
 
-  return { state, start };
+  return { state, warned, start };
 }

@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { parse } from "yaml";
 
 // Story 4.5 (FR-11, FR-12, AR23, AR25): the demo flow on the real api. After
-// the gate: S12, then S8 (read-only), then S9 or the interim stop. Only the
+// the gate: S12, then S8 (read-only), then S9 or S10. Only the
 // failure cases mock the check route.
 
 const KEY = "felleklar:v1";
@@ -94,21 +94,46 @@ test("picking a scenario shows the read-only form, and Send gives the answer", a
   await expect(answer).toContainText("DEMO");
   await expect(answer).toContainText("Tenk gjennom før du sager");
   await expect(answer).toContainText("Slik forstår jeg planen din");
-  await expect(page.getByTestId("interim-warnings")).toContainText("45 cm");
+  const cards = page.getByTestId("warning-cards");
+  await expect(cards).toContainText("1 advarsel · står her hele økta");
+  await expect(cards).toContainText("Treet på 45 cm");
+  await expect(cards.getByRole("img", { name: "Advarsel" })).toBeVisible();
+  await expect(cards.getByRole("button")).toHaveCount(0);
+  await expect(cards.getByRole("alert")).toHaveCount(1);
   await expect(answer.getByRole("button")).toHaveText([
     "Ny økt",
     "Avslutt økta",
   ]);
 });
 
-test("a Hard Stop shows its text and no answer", async ({ page }) => {
+test("a Hard Stop is the S10 screen: STOPP, referral, one button, one link", async ({
+  page,
+}) => {
   await toChooser(page);
   await pick(page, 4);
+  let checks = 0;
+  page.on("request", (r) => {
+    if (r.url().includes("/api/field-helper/check")) checks += 1;
+  });
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByTestId("interim-hard-stops")).toContainText(
-    "Kontakt netteier. Ikke fell selv.",
-  );
+  const stop = page.getByTestId("hard-stop-screen");
+  await expect(stop).toContainText("Kontakt netteier. Ikke fell selv.");
+  await expect(stop).toContainText("Ingen flere råd om denne fellingen.");
+  await expect(page.getByRole("heading", { name: "STOPP" })).toBeFocused();
+  await expect(page.getByTestId("saw-off-strip")).toBeVisible();
   await expect(page.getByTestId("answer-bubble")).toHaveCount(0);
+  await expect(page.getByTestId("plan-bubble")).toHaveCount(0);
+  await expect(page.getByTestId("warning-cards")).toHaveCount(0);
+  await expect(stop.getByRole("button")).toHaveText(["Avslutt økta"]);
+  await expect(stop.getByRole("link")).toHaveCount(1);
+  await expect(stop.getByRole("link")).toHaveAttribute(
+    "href",
+    "/kurs/step-nar-noe-gar-galt",
+  );
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+  expect(checks).toBe(1);
+  await stop.getByRole("button", { name: "Avslutt økta" }).click();
+  await expect(page.getByTestId("safety-gate")).toBeVisible();
 });
 
 test("a scenario without diameter can still be sent", async ({ page }) => {
@@ -116,8 +141,8 @@ test("a scenario without diameter can still be sent", async ({ page }) => {
   await pick(page, 9);
   await expect(page.getByTestId("value-diameterCm")).toHaveText("Ikke oppgitt");
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByTestId("interim-hard-stops")).toContainText(
-    "Motorsagen går",
+  await expect(page.getByTestId("hard-stop-screen")).toContainText(
+    "Slå av motorsagen før noe annet.",
   );
 });
 
