@@ -111,3 +111,34 @@ def test_request_text_never_reaches_the_log(caplog: pytest.LogCaptureFixture) ->
     assert len(request_lines) == 3
     assert "codes=VALIDATION_FAILED status=422" in request_lines[0]
     assert all("mode=demo" in line for line in request_lines)
+
+
+def test_uncaught_exception_stops_in_the_app() -> None:
+    # Starlette's own handler re-raises, and uvicorn then logs the traceback
+    # with the message. The exception must not leave the app at all (AD-1).
+    strict = TestClient(make_app(), raise_server_exceptions=True)
+
+    response = strict.get("/boom")
+
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "INTERNAL"
+    assert response.headers["x-request-id"]
+
+
+def test_real_app_keeps_uncaught_exceptions_inside() -> None:
+    from app.core.errors import UnhandledErrorMiddleware
+
+    assert any(m.cls is UnhandledErrorMiddleware for m in real_app.user_middleware)
+
+
+def test_method_not_allowed_keeps_the_allow_header() -> None:
+    response = TestClient(real_app).post("/api/health")
+
+    assert response.status_code == 405
+    assert response.json()["error"]["code"] == "VALIDATION_FAILED"
+    assert response.headers["allow"] == "GET"
+
+
+def test_uvicorn_access_log_is_off() -> None:
+    # It would log the raw path, query string and client address (AD-1).
+    assert logging.getLogger("uvicorn.access").disabled

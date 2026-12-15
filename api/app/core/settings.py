@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Mode = Literal["demo", "live"]
@@ -24,12 +25,18 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    openrouter_api_key: str = ""
+    # SecretStr: repr, str and tracebacks show ********** instead of the key.
+    openrouter_api_key: SecretStr = SecretStr("")
     openrouter_model: str = ""
 
     @property
     def mode(self) -> Mode:
-        return "live" if self.openrouter_api_key.strip() else "demo"
+        return "live" if self.api_key else "demo"
+
+    @property
+    def api_key(self) -> str:
+        """The key itself, stripped. Pass it on only to the OpenRouter client."""
+        return self.openrouter_api_key.get_secret_value().strip()
 
     @property
     def model(self) -> str | None:

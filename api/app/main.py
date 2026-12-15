@@ -10,6 +10,10 @@ from app.routes.field_helper import router as field_helper_router
 from app.schemas import ErrorResponse, HealthResponse, StatusResponse
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+# uvicorn's access log writes the raw path, query string and client address.
+# The request log (core/request_log.py) is the only request line (AD-1).
+# uvicorn sets up its loggers before it imports this module.
+logging.getLogger("uvicorn.access").disabled = True
 
 # Mode is chosen once at startup (AR17): get_settings() is cached, and
 # reading it here makes a broken .env fail at start, not on first request.

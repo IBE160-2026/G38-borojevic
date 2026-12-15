@@ -42,7 +42,7 @@ Appen har to deler (se [arkitekturen](docs/architecture/ARCHITECTURE-SPINE.md#st
 
 ### Forutsetninger
 
-- Med Docker: Docker med Compose. Ingenting annet.
+- Med Docker: Docker med Compose 2.24 eller nyere (`env_file` med `required: false` i `docker-compose.yml` krever det). Ingenting annet.
 - Uten Docker: Node.js 24, Python 3.12 og [uv](https://docs.astral.sh/uv/) 0.13. `uv` henter Python 3.12 selv hvis den mangler.
 - KI-nøkkel er valgfri. Kopier `.env.example` til `.env` hvis du vil sette en. Uten `.env` starter appen likevel.
 
