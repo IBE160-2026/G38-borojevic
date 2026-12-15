@@ -56,7 +56,7 @@ dev = [
 requires-dist = [
     { name = "fastapi", extras = ["standard-no-fastapi-cloud-cli"], specifier = "==0.168.0" },
     { name = "pydantic", specifier = "==2.14.4" },
-    { name = "pydantic-ai-slim", extras = ["openrouter"], specifier = ">=2.81.0" },
+    { name = "pydantic-ai-slim", extras = ["openrouter"], specifier = "==2.81.0" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "pyyaml", specifier = "==6.0.4" },
     { name = "uvicorn", specifier = "==0.56.0" },

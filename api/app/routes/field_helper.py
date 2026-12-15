@@ -48,6 +48,7 @@ def _stopped(facts: Facts, codes: list[HardStopCode]) -> CheckResponse:
     "/api/field-helper/check",
     responses={
         400: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
         413: {"model": ErrorResponse},
         415: {"model": ErrorResponse},
         502: {"model": ErrorResponse},

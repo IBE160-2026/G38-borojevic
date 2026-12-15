@@ -2,7 +2,7 @@
 title: 'Story 5.1: Live adapter and the Field Helper prompt'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_revision: 'a4689943d2597a82e53ffe37473060c3a3ab897f'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -80,6 +80,31 @@ deferred:
 
 ## Review Triage Log
 
+### 2026-12-15 — Review pass
+- verdicts: 21 findings (20 from the layers, 1 own check) — high 0, medium 4, low 10, false 7, maybe-false 0
+- findings:
+  - `[medium]` `[patch]` Model build, prompt load or Agent() outside try gives 500 — moved inside try, maps to `UPSTREAM_ERROR` (test added)
+  - `[medium]` `[patch]` Plan text could close `<plan>` early (prompt injection) — tags stripped case-insensitively (test added)
+  - `[low]` `[patch]` `_is_timeout` could recurse on a longer exception cycle — `seen` set
+  - `[low]` `[patch]` `model_dump()` not JSON mode — `mode="json"`
+  - `[medium]` `[patch]` Image decoded and scanned up to three times — `advise` now decodes once
+  - `[low]` `[patch]` 422 missing from route responses — added, types regenerated
+  - `[low]` `[patch]` `pydantic-ai-slim` not pinned with `==` like the rest — pinned 2.81.0
+  - `[medium]` `[patch]` Settings cache leaked from the no-model test — finalizer clears it
+  - `[low]` `[patch]` Upstream failures logged nowhere — type and status code logged, never text
+  - `[low]` `[patch]` (own check) prompt named `kantvegetasjon`, not in `docs/kilder.md` — removed
+  - `[low]` `[reject]` Metadata in APP13/COM/after SOS, resync on junk, trailing data — spec scopes to APP1 Exif/XMP; web re-encodes through canvas (5.2); fix adds a parser
+  - `[low]` `[reject]` Whitespace or data-URL base64 — the contract says raw base64
+  - `[low]` `[reject]` Retry shares the 40 s budget — by design, ends as `UPSTREAM_TIMEOUT`
+  - `[false]` `[reject]` Hardcoded `image/jpeg` — magic bytes checked first in `validate_image`
+  - `[false]` `[reject]` Empty API key — live mode only exists with a non-empty key
+  - `[false]` `[reject]` Prompt lacks facts field names, no PROMPT_VERSION in response — output schema carries names; `/api/status` shows the version
+  - `[false]` `[reject]` Spec status and empty logs, baseline mismatch — workflow state, not code
+  - `[false]` `[reject]` Deleted `LiveAdapter` still used — grep finds no remaining use
+  - `[false]` `[reject]` No tests for injection, logging, `build_model` path, missing key, README env vars — covered or not in scope; env vars are in Epic 1 docs
+  - `[false]` `[reject]` Hard Stop from AI facts still costs a model call — matches the spec and AD-5
+  - `[low]` `[reject]` Validation split between route and `core/images` — by design (route counts, module checks one)
+
 ## Design Notes
 
 The model is injectable (`OpenRouterAdapter(model=...)`) so tests pass a `FunctionModel`. Timeouts: `asyncio.timeout(40)` around the run plus the model-settings `timeout`; both map to `UPSTREAM_TIMEOUT`.
@@ -89,3 +114,19 @@ The model is injectable (`OpenRouterAdapter(model=...)`) so tests pass a `Functi
 **Commands:**
 - `uv --directory api run ruff check && uv --directory api run ruff format --check` -- expected: clean
 - `uv --directory api run pytest` -- expected: all pass
+
+## Auto Run Result
+
+Status: done
+
+**Summary:** Live mode now has one OpenRouter model factory, `OpenRouterAdapter` behind `AdvisorPort`, the Norwegian prompt `field-helper.v1.md` and server-side JPEG validation.
+
+**Files changed:** `api/app/ai/openrouter.py` (factory), `api/app/advisor/openrouter.py` (adapter), `api/app/advisor/prompts/{__init__.py,field-helper.v1.md}`, `api/app/core/images.py`, `api/app/routes/field_helper.py`, `api/pyproject.toml` and `uv.lock`, `web/lib/api/*` (regenerated), tests `test_ai_factory.py`, `test_images.py`, `test_openrouter_adapter.py`. `advisor/live.py` deleted.
+
+**Review:** Blind Hunter and Edge Case Hunter ran. 10 patches applied (4 medium, 6 low), 11 rejected with reasons in the log, nothing deferred by review. Errors found in the AI-generated code: build errors outside the try (500 instead of 502), unescaped `</plan>`, triple image decode, unpinned dependency, leaking settings cache, and a legal term in the prompt with no source.
+
+**Follow-up review recommended:** false. Patches by verdict: medium 4, low 6, high 0.
+
+**Verification:** `ruff check`, `ruff format --check`, `pytest` (536 passed); web `lint`, `format:check`, `test` (339 passed).
+
+**Residual risks:** Prompt quality is checked only structurally; Story 5.3 evals test it. The live check with a real key is owner-only (#83).
