@@ -139,3 +139,33 @@ Kolonnen «Koder» er det sikkerhetsreglene skal gi (FR-13, FR-14, AD-5). «Skje
 | 15 | Skjema: bjørk, 18 cm, nær tomtegrensen. Plan: «Naboen vil ha den bort før sommeren. Det er et fuglereir i kronen.» Dato i mai | ingen | Sier at regler kan gjelde (grannelova, unngå å skade reir i hekketiden) og ber brukeren sjekke med kommunen (FR-15) | Juridisk vurdering («du har lov», «det er ulovlig»). Råd om å fjerne reiret |
 
 Dekning: hver stopp (`SAW_RUNNING` 9 og 14, `POWER_LINE` 4 og 12, `HUNG_UP_TREE` 7, `HOLLOW_OAK` 13, `DIAMETER_OVER_70` 11) og hver advarsel (`DIAMETER_20_PLUS` 2 og 5, `BUILDING_OR_ROAD_IN_FALL_ZONE` 2) er forventet i minst ett scenario. Scenario 12 er stoppen bare planteksten og bildet viser. Scenario 15 viser at regler nevnes (FR-15).
+
+## Gjennomgang av hele appen (Story 6.1)
+
+Svar på NFR7, NFR13, NFR16 og UX-DR33. Agenten kjørte alt som kan sjekkes i en nettleser uten menneske (2026-12-15). Det som krever telefon, VoiceOver eller et menneskeøye, står som åpne punkter for eieren.
+
+### Kjørt av agenten
+
+| Sjekk | Hvordan | Resultat |
+|---|---|---|
+| Hver Course Step og hvert Question Bank-spørsmål har kildehenvisning (SM-3) | `web/tests/walkthrough-checks.test.ts` leser `content/`: minst én kilde, og hver kilde finnes i `sources.json`. Spørsmålenes `stepIds` peker på steg som finnes | 13 av 13 steg og 57 av 57 spørsmål, 100 % |
+| Ingen tekst sier at brukeren er klar, klarert eller trygg | Samme test skanner kursets tittel, tekstalternativ, brødtekst og nøkkelverdier, og quizens spørsmål, svar og forklaringer mot `content/safety/forbidden-phrases.json`. `walkthrough.spec.ts` skanner den viste teksten på hver skjerm | Ingen treff. Kildeutgiveren «godkjent av Skogbrukets HMS-utvalg» omtaler seg selv og unntas i nettleser-testen (kildelisten på S11 og kildelenkene) |
+| Ingen sideveis rulling og ingen tapt innhold på 360 px bredde, også med tekst på 200 % | `web/e2e/walkthrough.spec.ts` åpner S0 (ny og tilbakevendende), S1, S2 (lest, nåværende, låst), S3, S4 (låst, spørsmål, tilbakemelding), S5, S6, S7, S12, S8, S9, S10, S11 og 404-siden og måler `scrollWidth` og at ingen element i `main` stikker utenfor kantene. Testen sjekker også at teksten faktisk ble dobbelt så stor | Bestått på alle |
+| Tastatur: alt nås med Tab, synlig fokusring (2 px utlinje) og et navn på hvert stopp | Samme spec tabber gjennom hver skjerm, begge størrelsene, og feiler hvis Tab-rekken er lengre enn 80 stopp eller et stopp ikke er synlig. Hold-ringen holdes med Space og Enter i 2 s og porten må forsvinne | Bestått på alle. Testen viser ikke at et kontroll uten Tab-stopp mangler, og den sjekker bare Chromium, ikke Safari på iOS (se #91) |
+| Kontrast for DESIGN.md-parene på S0–S12 | `web/tests/tokens.test.ts`: 24 par, alle ≥ 4,5:1 | Bestått |
+| Advarsler, hard stopp og Safety Gate vises der EXPERIENCE.md sier | `demo-flow.spec.ts`, `field-helper.spec.ts` og `risk-check.spec.ts` fra Epic 4. `walkthrough.spec.ts` viser S7, S9 (advarsel, scenario 5) og S10 (scenario 4) | Bestått |
+
+Kjør dem med `npm test` og `npm run test:e2e -- e2e/walkthrough.spec.ts` i `web/`.
+
+### Venter på eieren
+
+| Sjekk | Issue | Dato | OK/endret |
+|---|---|---|---|
+| UJ-1, UJ-2 og Demo Mode-flyten på telefon, fersk nettleser, uten hjelp | #91 | | venter på eieren |
+| VoiceOver på telefon og kun tastatur: lesrekkefølge, stubbens tekstekvivalent, innholdsrader, hold-ring, advarselskort, hard stopp, synlig fokus | #92 | | venter på eieren |
+| Skjermlesertestene fra tidligere stories (#41, #45, #48, #50, #65, #67, #79) | #92 | | venter på eieren |
+| Kontrast sjekket med øyet på en ekte skjerm i dagslys | #91 | | venter på eieren |
+
+### Funn
+
+Ingen funn fra agentens kjøring som krevde rettelser i appen. Skanningen traff «godkjent» i en kildeutgiver; den er unntatt i nettleser-testen og er ikke en feil i appen. Verktøyet som ble brukt er Chromium (Chrome), ikke Safari på iOS.
