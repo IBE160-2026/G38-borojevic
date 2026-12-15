@@ -269,6 +269,36 @@ test.describe("S7, the Safety Gate", () => {
     await expect(page.getByTestId("saw-off-strip")).toHaveCount(0);
   });
 
+  test("a hold interrupted by a hidden page does not confirm (#25)", async ({
+    page,
+  }) => {
+    await open(page, "/felthjelper", { passed: true });
+    await ring(page).focus();
+    await page.keyboard.down("Space");
+    await page.waitForTimeout(600);
+    // Tab switched or phone locked: the page reports itself hidden.
+    await page.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => "hidden",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await page.waitForTimeout(2000);
+    await page.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => "visible",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await page.waitForTimeout(300);
+    await page.keyboard.up("Space");
+    await expect(fill(page)).toHaveAttribute("data-progress", "0.00");
+    await expect(page.getByTestId("saw-off-strip")).toHaveCount(0);
+    await expect(page.getByTestId("hold-hint")).toHaveText("");
+  });
+
   test("reopening starts at the gate again", async ({ page }) => {
     await open(page, "/felthjelper", { passed: true });
     await holdRing(page, 2400);

@@ -39,6 +39,22 @@ export function HoldRing({
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
+  // Tab switched or phone locked mid-hold (#25, 4.4): frames stop while the
+  // page is hidden, but performance.now() runs on, so the first frame back
+  // would see 2 s passed and confirm a hold nobody made. Drop the hold
+  // instead, without the tap hint and without confirming.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== "hidden") return;
+      if (startedAt.current === null) return;
+      cancelAnimationFrame(frame.current);
+      startedAt.current = null;
+      setProgress(0);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   function begin() {
     if (startedAt.current !== null || finished.current) return;
     startedAt.current = performance.now();
