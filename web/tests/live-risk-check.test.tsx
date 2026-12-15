@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
@@ -8,6 +10,7 @@ import {
   type LivePhoto,
 } from "@/features/field-helper/LivePhotoSlot";
 import {
+  PLAN_MAX_LENGTH,
   PlanField,
   PrivacyNoticeBlock,
 } from "@/features/field-helper/LiveSession";
@@ -147,6 +150,18 @@ describe("the live form", () => {
     expect(html).toContain('for="live-plan"');
     expect(html).toContain("<textarea");
     expect(html).toContain('data-testid="photo-slot"');
+  });
+
+  it("caps the plan at the length api takes", () => {
+    const schemas = readFileSync(
+      fileURLToPath(new URL("../../api/app/schemas.py", import.meta.url)),
+      "utf-8",
+    );
+    const apiMax = Number(/^PLAN_TEXT_MAX_LENGTH = (\d+)$/m.exec(schemas)?.[1]);
+    expect(PLAN_MAX_LENGTH).toBe(apiMax);
+    expect(render({})).toMatch(
+      new RegExp(`maxlength="${PLAN_MAX_LENGTH}"`, "i"),
+    );
   });
 
   it("disables Send and shows the hint until the diameter is a number", () => {

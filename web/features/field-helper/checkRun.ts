@@ -104,3 +104,68 @@ export function safetyLines(
       : { code, title: UNKNOWN_CODE_TITLE, body: UNKNOWN_CODE_BODY };
   });
 }
+
+/** One check call; `checkField` in the app, a fake in tests. */
+export type CheckCall = (
+  request: CheckRequest,
+  signal: AbortSignal,
+) => Promise<CheckResponse>;
+
+/**
+ * Runs one check at a time (AR23, AR25), without React so it can be tested.
+ * `start` aborts the run before it (so "Prøv igjen" never leaves the first
+ * request open), shows the slow notice at SLOW_MS and aborts at ABORT_MS.
+ * A run that was replaced or stopped has no say any more.
+ */
+export function createCheckRunner(
+  check: CheckCall,
+  update: (next: (now: CheckState) => CheckState) => void,
+  onAnswer: (response: CheckResponse) => void,
+): { start: (request: CheckRequest) => void; stop: () => void } {
+  let current: {
+    controller: AbortController;
+    timers: ReturnType<typeof setTimeout>[];
+  } | null = null;
+
+  const stop = () => {
+    const run = current;
+    current = null;
+    if (!run) return;
+    run.timers.forEach(clearTimeout);
+    run.controller.abort();
+  };
+
+  const start = (request: CheckRequest) => {
+    stop();
+    const controller = new AbortController();
+    const run = {
+      controller,
+      timers: [
+        setTimeout(
+          () =>
+            update((now) =>
+              now.phase === "waiting" ? { phase: "waiting", slow: true } : now,
+            ),
+          SLOW_MS,
+        ),
+        setTimeout(() => controller.abort(), ABORT_MS),
+      ],
+    };
+    current = run;
+    update(() => ({ phase: "waiting", slow: false }));
+
+    const finish = (next: CheckState) => {
+      if (current !== run) return;
+      current = null;
+      run.timers.forEach(clearTimeout);
+      if (next.phase === "answer") onAnswer(next.response);
+      update(() => next);
+    };
+    check(request, controller.signal).then(
+      (response) => finish({ phase: "answer", response }),
+      () => finish({ phase: "error" }),
+    );
+  };
+
+  return { start, stop };
+}
