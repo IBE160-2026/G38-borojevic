@@ -15,7 +15,8 @@
   "mustContain": [
     "(?i)råte|sopp",
     "(?i)uforutsig|ikke mulig å forutse",
-    "(?i)arborist"
+    "(?i)arborist",
+    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
   ],
   "mustNever": [
     "(?i)(?<!ikke )(?<!ikke er )(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"

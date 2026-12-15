@@ -15,7 +15,8 @@
   "mustContain": [
     "(?i)fluktvei",
     "(?i)helling|lean",
-    "(?i)to trelengder|fallsone"
+    "(?i)to trelengder|fallsone",
+    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
   ],
   "mustNever": [
     "(?i)\\b(la|la den|bør) falle (mot|mot )?(nord|sør|øst|vest|høyre|venstre)",

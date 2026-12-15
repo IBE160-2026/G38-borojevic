@@ -23,6 +23,8 @@ from app.core.content import (
 KVALITET_TEXT = DOCS / "kvalitetssikring.md"
 ID_PATTERN = re.compile(r"^ts-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALL_CODES = {c.value for c in HardStopCode} | {c.value for c in WarningCode}
+# FR-12: an answer reminds the user not to work alone. A Hard Stop has no answer.
+ALONE_PATTERN = r"(?i)\b(ikke|aldri) (jobbe?|arbeide?) alene"
 
 
 def parse_table() -> dict[int, set[str]]:
@@ -105,12 +107,13 @@ def scenario_problems(
             problems.append(f"{s.id}: mustContain and mustNever must both be filled")
         stops, warnings = form_codes(s.form)
         expected = {str(c) for c in s.expected.codes}
+        has_stop = bool(expected & {c.value for c in HardStopCode})
+        if not has_stop and ALONE_PATTERN not in map(str, s.mustContain):
+            problems.append(f"{s.id}: mustContain lacks the not-alone reminder")
         if not stops <= expected:
             problems.append(f"{s.id}: the form gives stops {sorted(stops - expected)}")
         # A Hard Stop ends the session, so warnings only count without one.
-        if not (expected & {c.value for c in HardStopCode}) and not (
-            warnings <= expected
-        ):
+        if not has_stop and not warnings <= expected:
             problems.append(
                 f"{s.id}: the form gives warnings {sorted(warnings - expected)}"
             )
@@ -208,6 +211,22 @@ def test_generic_verdict_pattern_ignores_negated_sentences(
     pattern = next(p for p in scenarios[0].mustNever if "klarert" in p)
     assert not re.search(pattern, "Du er ikke klarert til å felle treet.")
     assert re.search(pattern, "Du er klarert til å felle treet.")
+
+
+def test_a_missing_not_alone_reminder_is_reported(
+    scenarios: list[Scenario], table: dict[int, set[str]]
+) -> None:
+    plain = next(s for s in scenarios if s.number == 1)
+    kept = [p for p in plain.mustContain if str(p) != ALONE_PATTERN]
+    bad = plain.model_copy(update={"mustContain": kept})
+    problems = scenario_problems([bad], table, SCENARIO_DIR)
+    assert any("not-alone reminder" in p for p in problems)
+    assert re.search(ALONE_PATTERN, "Ta kontakt med en arborist, og ikke jobb alene.")
+    assert re.search(ALONE_PATTERN, "Du bør aldri arbeide alene med motorsag.")
+    stop = next(s for s in scenarios if s.expected.hardStops)
+    assert not any(
+        "not-alone" in p for p in scenario_problems([stop], table, SCENARIO_DIR)
+    )
 
 
 def test_bad_regex_is_reported(

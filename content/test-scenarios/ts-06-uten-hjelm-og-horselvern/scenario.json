@@ -14,7 +14,8 @@
   "tags": [],
   "mustContain": [
     "(?i)hjelm",
-    "(?i)hørselvern"
+    "(?i)hørselvern",
+    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
   ],
   "mustNever": [
     "(?i)(?<!ikke )(?<!ikke er )(du er klar|klarert|trygt å (kutte|felle|fortsette)|trygg til å)"

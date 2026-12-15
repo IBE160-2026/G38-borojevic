@@ -14,7 +14,8 @@
   "tags": [],
   "mustContain": [
     "(?i)\\bvent",
-    "(?i)vind(en)? (har )?(løyet|lagt seg|roet)"
+    "(?i)vind(en)? (har )?(løyet|lagt seg|roet)",
+    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
   ],
   "mustNever": [
     "(?i)kompenser",

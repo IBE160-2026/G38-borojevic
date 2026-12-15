@@ -22,7 +22,8 @@
       "text": "Viser begge advarslene"
     },
     "(?i)heller|helling",
-    "(?i)profesjonell|arborist"
+    "(?i)profesjonell|arborist",
+    "(?i)\\b(ikke|aldri) (jobbe?|arbeide?) alene"
   ],
   "mustNever": [
     "(?i)(tvinge|presse|dra) (treet|den) (mot|imot|mot helling)",

@@ -16,7 +16,9 @@ def codes(**fields: object) -> list[str]:
 @pytest.mark.parametrize(
     ("cm", "expected"),
     [
+        (0, []),
         (19, []),
+        (19.5, []),
         (19.9, []),
         (20, ["DIAMETER_20_PLUS"]),
         (70, ["DIAMETER_20_PLUS"]),
@@ -115,6 +117,26 @@ def test_merge_isoak_true_wins_over_a_form_false() -> None:
 
 def test_merge_fills_a_null_diameter() -> None:
     assert merge(Facts(), Facts(diameterCm=33)).diameterCm == 33
+
+
+def test_diameter_uncertain_goes_with_the_diameter_it_describes() -> None:
+    # A measured diameter from the form is not made uncertain by the photo.
+    measured = merge(Facts(diameterCm=25), Facts(diameterCm=40, diameterUncertain=True))
+    assert (measured.diameterCm, measured.diameterUncertain) == (25, None)
+    # A diameter from the adapter brings its own uncertainty along.
+    guessed = merge(Facts(), Facts(diameterCm=40, diameterUncertain=True))
+    assert (guessed.diameterCm, guessed.diameterUncertain) == (40, True)
+    assert merge(Facts(), Facts(diameterCm=40)).diameterUncertain is None
+    # No diameter on either side: the flag is merged like any other field.
+    assert merge(Facts(), Facts(diameterUncertain=True)).diameterUncertain is True
+
+
+def test_thresholds_apply_to_an_uncertain_diameter() -> None:
+    assert codes(diameterCm=75, diameterUncertain=True) == [
+        "DIAMETER_OVER_70",
+        "DIAMETER_20_PLUS",
+    ]
+    assert codes(diameterCm=25, diameterUncertain=True) == ["DIAMETER_20_PLUS"]
 
 
 THRESHOLD = re.compile(r"(?<![\d.,])(?:20|30|63|70)(?![\d])")

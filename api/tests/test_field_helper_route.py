@@ -13,7 +13,7 @@ from app.core.content import load_safety_texts
 from app.main import app
 from app.routes.field_helper import GUARDED_FIELDS, get_advisor
 from app.safety.facts import Facts
-from app.schemas import CheckRequest, CheckResponse
+from app.schemas import PLAN_TEXT_MAX_LENGTH, CheckRequest, CheckResponse
 
 URL = "/api/field-helper/check"
 STOP_TEXT_FIELDS = ("reply", "questions", "planRecap", "photoObservations")
@@ -147,6 +147,17 @@ def test_the_form_diameter_wins_over_the_adapter(client: TestClient) -> None:
     assert data["facts"]["diameterCm"] == 15
 
 
+def test_a_measured_diameter_is_not_asked_for_again(client: TestClient) -> None:
+    # The adapter cannot see the diameter in the photo; the form measured it.
+    use(FakeAdvisor(facts=Facts(diameterCm=15, diameterUncertain=True)))
+
+    response = client.post(URL, json=body(knownFacts={"diameterCm": 15}))
+
+    data = response.json()
+    assert data["reply"] == "Se på treets helling først."
+    assert data["facts"]["diameterUncertain"] is None
+
+
 def test_unknown_diameter_asks_for_it(client: TestClient) -> None:
     use(FakeAdvisor(facts=Facts()))
     ask = load_safety_texts().ask_diameter
@@ -265,6 +276,19 @@ def test_a_bad_request_is_a_validation_error(client: TestClient) -> None:
 
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "VALIDATION_FAILED"
+
+
+def test_a_plan_over_the_limit_is_a_validation_error(client: TestClient) -> None:
+    advisor = FakeAdvisor()
+    use(advisor)
+
+    at_limit = client.post(URL, json=body(planText="a" * PLAN_TEXT_MAX_LENGTH))
+    over = client.post(URL, json=body(planText="a" * (PLAN_TEXT_MAX_LENGTH + 1)))
+
+    assert at_limit.status_code == 200
+    assert over.status_code == 422
+    assert over.json()["error"]["code"] == "VALIDATION_FAILED"
+    assert advisor.calls == 1
 
 
 def test_a_hard_stop_wins_over_an_unknown_demo_scenario(client: TestClient) -> None:
