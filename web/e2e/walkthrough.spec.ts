@@ -217,7 +217,7 @@ async function audit(page: Page, label: string) {
   });
   expect(clipped, `${label}: content past the right edge at 200 %`).toEqual([]);
   await tabAudit(page, `${label} (200 %)`);
-  await style.evaluate((el) => el.remove());
+  await style.evaluate((el) => (el as HTMLStyleElement).remove());
 }
 
 test.use({ viewport: { width: 360, height: 740 } });
