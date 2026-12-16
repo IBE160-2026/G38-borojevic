@@ -230,19 +230,14 @@
    colours on purpose: it has to render in the browsers the rest of the
    styling may not support. Hidden for the first 4 s, so a working browser,
    where React removes it at once, never shows it. Not motion: the delay is
-   kept under prefers-reduced-motion too. While hidden it also takes no
-   height (max-height, padding and border are 0), so removing it at
-   hydration does not push the page up (layout shift). Only long-supported,
-   animatable properties are used, so old browsers still show it. */
+   kept under prefers-reduced-motion too. */
 .old-browser-notice {
   visibility: hidden;
-  max-height: 0;
-  overflow: hidden;
   animation: old-browser-show 0s linear 4s forwards;
   background: #fcf9f1;
   color: #2b2118;
-  border-bottom: 0 solid #e2a93b;
-  padding: 0 20px;
+  border-bottom: 3px solid #e2a93b;
+  padding: 16px 20px;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
@@ -257,9 +252,5 @@
 @keyframes old-browser-show {
   to {
     visibility: visible;
-    max-height: 9999px;
-    border-bottom-width: 3px;
-    padding-top: 16px;
-    padding-bottom: 16px;
   }
 }
