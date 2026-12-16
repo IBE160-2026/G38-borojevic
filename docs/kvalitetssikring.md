@@ -222,7 +222,7 @@ KI-en (Claude Code) sjekket alle 57 spørsmålene i `content/quiz/question-bank.
 
 ## Stabilitet i e2e-testene
 
-2026-12-16 kl. 01:30–02:05 ble hele e2e-suiten kjørt tre ganger på rad mot et produksjonsbygg av `main` (etter PR #132), med `api` fra `main`: 207 bestått og 7 hoppet over (skjermbildene) hver gang, altså 621 kjøringer uten én feil. Den eneste ustabile testen tidligere (404 for ukjent kurssteg) var en ekte feil, rettet i PR #109.
+2026-12-16 kl. 01:30–02:05 ble hele e2e-suiten kjørt tre ganger på rad mot et produksjonsbygg av `main` (etter PR #132), med `api` fra `main`: 207 bestått og 7 hoppet over (skjermbildene) hver gang, altså 621 kjøringer uten én feil. Den eneste ustabile testen tidligere (404 for ukjent kurssteg) var en ekte feil, rettet i PR #109. I sluttsjekken 2026-12-16 om morgenen, etter siste kodeendring (PR #135), ble suiten kjørt en fjerde gang med samme resultat: 207 bestått, 7 hoppet over, 0 feilet.
 
 ## Testdekning
 

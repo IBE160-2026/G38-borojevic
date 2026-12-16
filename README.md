@@ -30,7 +30,7 @@ Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og
 
 **Levert i Demo-modus.** Felthjelperen leveres i Demo-modus. Live-modus (Epic 5) er bygget og testet med falske svar, men ikke verifisert mot ekte KI: testscenarioene mangler bilder (#69), så evalen er ikke kjørt (#87). Se [Felthjelperen med ekte KI](#felthjelperen-med-ekte-ki-live-modus).
 
-**Tester på `main` (2026-12-16):** pytest 643 bestått og 1 forventet feil (evalporten, se under), Vitest 402, Playwright 207 bestått og 7 hoppet over (skjermbildene). Hele e2e-suiten er kjørt tre ganger på rad uten én feil. Se [kvalitetssikring.md](docs/kvalitetssikring.md).
+**Tester på `main` (2026-12-16):** pytest 650 bestått og 1 forventet feil (evalporten, se under), Vitest 402, Playwright 207 bestått og 7 hoppet over (skjermbildene). Hele e2e-suiten er kjørt tre ganger på rad uten én feil, og en fjerde gang i sluttsjekken onsdag morgen etter siste kodeendring (PR #135). Se [kvalitetssikring.md](docs/kvalitetssikring.md).
 
 **Kjente begrensninger** (hver har et [åpent issue](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen) eller en lenke):
 
