@@ -5,18 +5,21 @@ The bytes live in memory for the one adapter call and are never written or logge
 
 import base64
 import binascii
+import re
 
 from app.core.errors import ApiError, ErrorCode
 
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 _JPEG_MAGIC = b"\xff\xd8\xff"
-# The pad byte after "Exif\0" is not checked: readers such as exiftool accept
-# any value there. Extended XMP (the overflow of a large XMP packet) has its own
-# namespace and is refused too, also when it comes without the main packet.
-_EXIF = b"Exif\x00"
-_XMP = b"http://ns.adobe.com/xap/1.0/\x00"
-_XMP_EXTENSION = b"http://ns.adobe.com/xmp/extension/\x00"
+# An APP1 payload is refused when a metadata reader would read it. These are
+# the rules exiftool uses (JPEG APP1 in lib/Image/ExifTool.pm): Exif behind up
+# to four stray bytes, in any letter case and with any pad byte; XMP behind any
+# header that starts with "http" (the XMP and extended XMP namespaces, among
+# others) or "XMP\0", or with no header when the packet itself is there.
+_EXIF = re.compile(rb"^.{0,4}exif\x00", re.IGNORECASE | re.DOTALL)
+_XMP_HEADER = re.compile(rb"^(?:http|XMP\x00)")
+_XMP_PACKET = re.compile(rb"<(?:exif:|\?xpacket)")
 _APP1 = 0xE1
 # APP13 holds Photoshop resources with IPTC (caption, author, place); COM is free
 # text. A canvas re-encode in web writes neither (#25).
@@ -61,7 +64,11 @@ def _scan_header(data: bytes) -> str:
             return "metadata"
         if marker == _APP1:
             payload = data[pos + 4 : pos + 2 + length]
-            if payload.startswith((_EXIF, _XMP, _XMP_EXTENSION)):
+            if (
+                _EXIF.match(payload)
+                or _XMP_HEADER.match(payload)
+                or _XMP_PACKET.search(payload)
+            ):
                 return "metadata"
         pos += 2 + length
     return "broken"
