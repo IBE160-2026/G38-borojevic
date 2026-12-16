@@ -220,6 +220,10 @@ KI-en (Claude Code) sjekket alle 57 spørsmålene i `content/quiz/question-bank.
 | `q-arstid-004` | Alternativ c («kaldt og bakken er frossen») er galt etter ring 5, som sier at frossen bakke tåler mer. Men ring 5 nevner også is som en ulempe om vinteren, og noen kan lese frossen bakke som glatt bakke | Til eieren: vurder et galt alternativ som ikke kan leses som glatt bakke |
 | Ring 6, kvisting | `kilder.md` sier «… og aldri over skulderhøyde» om kvisting (HQ-FORB, FK). Kursteksten tar ikke med den delen. Ring 3 sier det generelt | Til eieren: vurder å ta med «aldri over skulderhøyde» i ring 6 |
 
+## Stabilitet i e2e-testene
+
+2026-12-16 kl. 01:30–02:05 ble hele e2e-suiten kjørt tre ganger på rad mot et produksjonsbygg av `main` (etter PR #132), med `api` fra `main`: 207 bestått og 7 hoppet over (skjermbildene) hver gang, altså 621 kjøringer uten én feil. Den eneste ustabile testen tidligere (404 for ukjent kurssteg) var en ekte feil, rettet i PR #109.
+
 ## Testdekning
 
 Målt 2026-12-16 på `main` med `uv run pytest --cov=app` og `npx vitest run --coverage` (PR om testdekning, se sesjonslogg 954).

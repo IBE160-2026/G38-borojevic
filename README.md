@@ -30,7 +30,17 @@ Planleggingen er ferdig: brief, domeneresearch, PRD, UX, arkitektur og [epics og
 
 **Levert i Demo-modus.** Felthjelperen leveres i Demo-modus. Live-modus (Epic 5) er bygget og testet med falske svar, men ikke verifisert mot ekte KI: testscenarioene mangler bilder (#69), så evalen er ikke kjørt (#87). Se [Felthjelperen med ekte KI](#felthjelperen-med-ekte-ki-live-modus).
 
-**Ikke gjort (se [åpne issues](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen)):** README er ikke prøvd på en ren maskin ([sjekkliste](docs/ren-maskin-test.md)). Docker-veien er bare kjørt i CI, fordi utviklingsmaskinen (macOS 12) ikke kan kjøre Docker Desktop.
+**Tester på `main` (2026-12-16):** pytest 643 bestått og 1 forventet feil (evalporten, se under), Vitest 402, Playwright 207 bestått og 7 hoppet over (skjermbildene). Hele e2e-suiten er kjørt tre ganger på rad uten én feil. Se [kvalitetssikring.md](docs/kvalitetssikring.md).
+
+**Kjente begrensninger** (hver har et [åpent issue](https://github.com/IBE160-2026/G38-borojevic/issues?q=is%3Aissue+is%3Aopen) eller en lenke):
+
+- **Live-modus er ikke verifisert mot ekte KI.** Koden er testet med falske svar, men testscenarioene mangler bilder (#69), så evalen er ikke kjørt (#87). Appen leveres i Demo-modus.
+- **Docker er bare kjørt i CI.** GitHub Actions bygger og starter appen med `docker compose up --build --wait` og kjører en røyktest på hver PR. Utviklingsmaskinen (macOS 12) kan ikke kjøre Docker Desktop.
+- **README er fulgt på en fersk klone med tom hjemmemappe** ([PR #112](https://github.com/IBE160-2026/G38-borojevic/pull/112)), men ikke på en ren maskin ([sjekkliste](docs/ren-maskin-test.md), #95).
+- **Nettlesere:** Safari 16.4 eller nyere, eller Chrome, Edge eller Firefox 111 eller nyere (det Next.js 16 støtter). Eldre nettlesere får et varsel.
+- **Skjermleser:** navn, roller, live-regioner og fokus er testet automatisk på alle skjermene. En test med VoiceOver på telefon gjenstår (#91, #92).
+- **Fagstoffet** er skrevet med KI og kryssjekket av KI mot kursteksten ([PR #111](https://github.com/IBE160-2026/G38-borojevic/pull/111)). Eierens kontroll mot kildene gjenstår (#62 med flere).
+- **Ingen konto:** fremgangen lagres bare i nettleseren. Appen er ikke testet med ekte brukere.
 
 Appen har:
 
