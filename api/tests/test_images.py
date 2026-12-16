@@ -68,6 +68,26 @@ def test_exif_with_a_nonzero_pad_byte_is_400() -> None:
     assert (error.status_code, error.code) == (400, "IMAGE_HAS_METADATA")
 
 
+# exiftool (JPEG APP1 in lib/Image/ExifTool.pm) reads Exif behind up to four
+# stray bytes and in any letter case, and XMP behind any header that starts
+# with "http" or "XMP\0", or with no header when the packet is there.
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b"EXIF\x00\x00MM\x00*",
+        b"exif\x00\x00II*\x00",
+        b"\x00\x00\x00\x00Exif\x00\x00MM\x00*",
+        b"XMP\x00<x:xmpmeta/>",
+        b"http://ns.adobe.com/xap/1.0/ <x:xmpmeta/>",
+        b"<?xpacket begin=''?><x:xmpmeta/>",
+        b"x<rdf:RDF><exif:GPSLatitude>59,55N</exif:GPSLatitude>",
+    ],
+)
+def test_metadata_readers_accept_is_400(payload: bytes) -> None:
+    error = reject(b64(jpeg(segment(0xE0, b"JFIF\x00"), segment(0xE1, payload))))
+    assert (error.status_code, error.code) == (400, "IMAGE_HAS_METADATA")
+
+
 def test_iptc_is_400() -> None:
     iptc = b"Photoshop 3.0\x008BIM\x04\x04\x00\x00"
     error = reject(b64(jpeg(segment(0xE0, b"JFIF\x00"), segment(0xED, iptc))))
