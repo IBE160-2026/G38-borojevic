@@ -119,11 +119,12 @@ Retrospektiven over ble skrevet før levering. Arbeidet fortsatte etter eierens 
 
 | Område | Hva | PR |
 |---|---|---|
-| Sikkerhet i koden | Usynlige tegn og tegnsetting kan ikke skjule en sagfrase eller et forbudt ord. Hold-ringen åpner ikke porten etter at siden var skjult. En målt diameter blir ikke «usikker» av KI-ens gjetning. Et uleselig JPEG-hode avvises. | [PR #100](https://github.com/IBE160-2026/G38-borojevic/pull/100), [PR #109](https://github.com/IBE160-2026/G38-borojevic/pull/109), [PR #108](https://github.com/IBE160-2026/G38-borojevic/pull/108), [PR #120](https://github.com/IBE160-2026/G38-borojevic/pull/120) |
+| Sikkerhet i koden | Usynlige tegn og tegnsetting kan ikke skjule en sagfrase eller et forbudt ord. Hold-ringen åpner ikke porten etter at siden var skjult. En målt diameter blir ikke «usikker» av KI-ens gjetning. Et uleselig JPEG-hode avvises, og bildesjekken avviser metadata etter de samme reglene som exiftool. | [PR #100](https://github.com/IBE160-2026/G38-borojevic/pull/100), [PR #109](https://github.com/IBE160-2026/G38-borojevic/pull/109), [PR #108](https://github.com/IBE160-2026/G38-borojevic/pull/108), [PR #120](https://github.com/IBE160-2026/G38-borojevic/pull/120), [PR #129](https://github.com/IBE160-2026/G38-borojevic/pull/129), [PR #135](https://github.com/IBE160-2026/G38-borojevic/pull/135) |
 | Personvern og drift | Feilmeldinger og nøkkelen havner ikke i loggen. Sikkerhetshoder på alle svar. Avhengighetene har 0 kjente sårbarheter. | [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [PR #119](https://github.com/IBE160-2026/G38-borojevic/pull/119), [PR #123](https://github.com/IBE160-2026/G38-borojevic/pull/123) |
 | Tilgjengelighet | Automatiske tester for 360/320 px og 200 % tekst, hele hovedreisen med bare tastatur, og skjermleser-semantikk på alle skjermene. Varsel når nettleseren er for gammel. | [PR #105](https://github.com/IBE160-2026/G38-borojevic/pull/105), [PR #107](https://github.com/IBE160-2026/G38-borojevic/pull/107), [PR #122](https://github.com/IBE160-2026/G38-borojevic/pull/122), [PR #102](https://github.com/IBE160-2026/G38-borojevic/pull/102) |
 | Design | Gjennomgang av alle skjermene mot DESIGN.md og EXPERIENCE.md, med rettinger. | [PR #116](https://github.com/IBE160-2026/G38-borojevic/pull/116), [PR #118](https://github.com/IBE160-2026/G38-borojevic/pull/118) |
 | Innhold | Alle 57 quizspørsmål sjekket mot kurset (fem rettinger, fem punkter til eieren på #62). Startsiden lovet bildespørsmål som var kuttet. | [PR #111](https://github.com/IBE160-2026/G38-borojevic/pull/111), [PR #110](https://github.com/IBE160-2026/G38-borojevic/pull/110) |
+| Ytelse | Omtrent 30 kB gzip mindre JavaScript på hver side, målt på treg mobil. | [PR #132](https://github.com/IBE160-2026/G38-borojevic/pull/132) |
 | Kvalitet og dokumentasjon | Kodegjennomgang av Story 1.1 og 1.2 i ettertid, 29 utsatte punkter fra #25 sjekket, død kode fjernet, testdekning målt, README testet i en fersk klone, hurtigstart for sensor. | [PR #103](https://github.com/IBE160-2026/G38-borojevic/pull/103), [PR #108](https://github.com/IBE160-2026/G38-borojevic/pull/108), [PR #114](https://github.com/IBE160-2026/G38-borojevic/pull/114), [PR #120](https://github.com/IBE160-2026/G38-borojevic/pull/120), [PR #112](https://github.com/IBE160-2026/G38-borojevic/pull/112), [PR #121](https://github.com/IBE160-2026/G38-borojevic/pull/121) |
 
 ### Hvor KI-en tok feil i denne fasen
@@ -145,6 +146,10 @@ Retrospektiven over ble skrevet før levering. Arbeidet fortsatte etter eierens 
 - **En feilmelding slår en forklaring.** Både 404-testen og hodene på `/api` hadde en rimelig forklaring som var feil. Feilmeldingen fra neste kjøring viste den riktige.
 - **Parallelle agenter trenger rammer.** Egen worktree, lenkede avhengigheter, egne porter og ett bygg om gangen. Uten det fyller de disken og forstyrrer hverandre.
 - **Bygg aldri der en server kjører fra.** Server fra en kopi.
+
+### Sluttsjekk
+
+Onsdag 2026-12-16 om morgenen, etter siste kodeendring (PR #135), ble alt kjørt på nytt på `main`: ruff og pytest 650 bestått og 1 `xfail` (evalporten), lint, format, tsc og Vitest 402, og hele e2e-suiten mot et produksjonsbygg med `api` fra `main`: 207 bestått og 7 hoppet over (skjermbildene), 0 feilet. Etter dette ble det bare endret dokumentasjon.
 
 ## Antakelser (headless)
 
