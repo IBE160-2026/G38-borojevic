@@ -244,3 +244,46 @@ Sjekket 2026-12-15 kl. 23:30 på `main`:
 | `api/` (231 pakker fra `uv.lock`) | `uv export --no-hashes --no-emit-project > req.txt` og `uvx --from pip-audit python -m pip_audit -r req.txt` | Ingen kjente sårbarheter |
 
 Alle versjoner er låst (`package-lock.json`, `uv.lock`, og eksakte versjoner i `package.json` og `pyproject.toml`), så en ny installasjon får de samme pakkene. `pip-audit` er ikke en avhengighet i prosjektet, men kjøres med `uvx` ved behov. På macOS 12 må den kjøres som `python -m pip_audit`, fordi oppstartsskriptet bruker `realpath`, som macOS 12 ikke har.
+
+## Ytelse
+
+Målt 2026-12-16 med Playwright og Google Chrome over Chrome DevTools Protocol: `Network.emulateNetworkConditions` med «slow 4G» (150 ms ventetid, 1,6 Mbit/s ned, 750 kbit/s opp) og «fast 3G» (562,5 ms, 1,44 Mbit/s, 675 kbit/s), `Emulation.setCPUThrottlingRate` 4× og mobilskjerm 390 × 844. Hver side ble lastet tre ganger kald (ny kontekst, tom hurtigbuffer) og like etter varm (samme kontekst). Tallene er medianen. Bygget av `main` og bygget fra denne endringen ble målt om hverandre i samme kjøring, så de har samme last på maskinen.
+
+- **Overført** er bytes over nettet (gzip) til siden er hydrert. Etterpå henter Next.js på forhånd sidene det lenkes til (3–62 kB). Det er ikke regnet med.
+- **Hydrert** er tiden til React har tatt over siden, målt som tiden til meldingen om gammel nettleser er fjernet fra siden.
+- **LCP** og **CLS** er målt med `PerformanceObserver` (`largest-contentful-paint` og `layout-shift`).
+- Maskinen (macOS 12) kjørte andre prosesser samtidig (lastsnitt 6–14). Tidene varierer derfor med ±300 ms mellom kjøringene. Bytes og CLS er stabile.
+
+**Slow 4G, kald last, `main` → etter endringen:**
+
+| Side | Overført | Av det JS | Forespørsler | LCP | CLS | Hydrert |
+|---|---|---|---|---|---|---|
+| `/` | 200,0 → 169,6 kB | 184,1 → 153,7 kB | 11 → 11 | 1,12 → 0,88 s | 0,229 → 0,007 | 2,04 → 1,58 s |
+| `/kurs` | 200,1 → 169,8 kB | 184,8 → 154,5 kB | 11 → 11 | 1,38 → 1,34 s | 0,223 → 0,000 | 2,08 → 1,76 s |
+| `/kurs/step-verneutstyr` | 200,2 → 170,4 kB | 184,9 → 155,0 kB | 11 → 11 | 2,59 → 2,30 s | 0,121 → 0,086 | 2,04 → 1,83 s |
+| `/quiz` | 208,9 → 177,7 kB | 182,7 → 151,5 kB | 11 → 10 | 2,46 → 1,94 s | 0,240 → 0,034 | 2,16 → 1,81 s |
+| `/felthjelper` | 203,2 → 172,2 kB | 186,8 → 155,8 kB | 12 → 11 | 2,17 → 2,06 s | 0,240 → 0,034 | 1,94 → 1,94 s |
+
+Resten av det overførte er HTML (5,6–6,7 kB, `/quiz` 16,5 kB fordi spørsmålsbanken ligger i siden), CSS (6,6 kB) og favikonet (3,1 kB). Ingen sider laster skrifter. Med fast 3G ble LCP 1,9–3,3 s etter endringen (2,0–3,9 s før), og CLS gikk fra 0,12–0,24 til 0–0,068. Varm last henter 2 forespørsler og 3,7 kB over nettet. Resten kommer fra hurtigbufferen.
+
+Første-last-JS per side, summen av JS-filene HTML-en peker på (gzip, fra serveren): 221–225 kB på `main`, 190–194 kB etter endringen. Next.js 16 skriver ikke lenger størrelsene ut under `next build`.
+
+**Rettet:**
+
+| Funn | Før | Etter |
+|---|---|---|
+| Meldingen om gammel nettleser (`OldBrowserNotice`) lå i HTML-en med `visibility: hidden`, men tok 188 px øverst på siden. Siden startet med en tom stripe, og når React fjernet meldingen, hoppet hele siden opp | CLS 0,21–0,24 på `/`, `/kurs`, `/quiz` og `/felthjelper` | CLS 0–0,034. Høyden, polstringen og kanten er 0 til meldingen vises etter 4 s. Uten JavaScript ser meldingen lik ut som før (skjermbilde og e2e-testen `gammel-nettleser.spec.ts`) |
+| `lib/progress/progress.ts` brukte zod for å lese fremdriften fra nettleseren. Fila er med på alle sider (navigasjonen leser fremdriften), så hele zod ble sendt til nettleseren | 37 kB gzip (123 kB ukomprimert) JS på alle sider | Sjekken er skrevet for hånd med de samme reglene. Ingen zod i klient-JS. `/kurs` har 616 kB ukomprimert JS i stedet for 722 kB |
+
+**Vurdert og latt være:**
+
+| Hva | Hvorfor |
+|---|---|
+| Illustrasjonene (13 SVG-er, 2,4–12,8 kB, 1–2,5 kB gzip) | Små allerede. De har `width`/`height` 640 × 480, likt `viewBox`, så de gir ikke layoutskift. Minifisering ville spart under 1 kB per steg |
+| CLS 0,034 på steg, `/quiz` og `/felthjelper` | Merket «DEMO · uten KI-nøkkel» kommer først når appen har spurt api-et om modus, og gjør toppen høyere på mobil. Det skjer bare i Demo-modus |
+| CLS 0,05 og LCP 2,3 s på kurssteget | `StepGate` viser steget først når fremdriften er lest i nettleseren, så et låst steg aldri vises (FR-3). Det er en del av låsingen, ikke endret |
+| Meldingen om gammel nettleser kan vises et øyeblikk på en treg telefon | Den vises etter 4 s hvis React ikke har tatt over. I målingene over tok det 1,6–2,2 s med slow 4G og 2,6–3,1 s med fast 3G. I en første runde, da maskinen var tungt lastet, tok det 4,4–5,5 s, og meldingen ble vist et øyeblikk. Når brukeren skal få beskjed, er eierens valg: #131 |
+| Spørsmålsbanken i HTML-en til `/quiz` (ca. 10 kB ekstra) | Quizen virker da uten en ekstra forespørsel. Det er bedre på dårlig dekning enn å hente den etterpå |
+| Bildene i `public/content/` sendes med `Cache-Control: max-age=0` | En varm last spør serveren om bildet på nytt (304, uten bildet). Lengre hurtigbuffer kan gi gamle bilder når innholdet endres, og gevinsten er én liten forespørsel |
+| Favikonet (15 kB `.ico`, 2,5–3,1 kB overført) | Lite overført. Å lage det på nytt endrer ikke opplevelsen |
+| Resten av JS (React, Next.js-ruteren, ca. 150 kB gzip) | Rammeverket. Ingen andre store biblioteker i klient-JS (`react-markdown` og `yaml` kjører bare på serveren) |
